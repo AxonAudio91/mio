@@ -1,8 +1,8 @@
 # Bilanciamento
 
-**Nessuna carta è stata cambiata.** Sotto ci sono la proposta del compito 4C (in attesa del sì) e, più in fondo, le prime simulazioni.
+**La proposta del compito 4C è stata approvata dall'utente il 30/12/2026 ed è applicata alle carte.** Nelle tabelle, «oggi» vuol dire prima delle modifiche. Più in fondo ci sono le prime simulazioni, fatte con le carte vecchie.
 
-## Compito 4C: proposta (30/12/2026)
+## Compito 4C: proposta approvata (30/12/2026)
 
 Obiettivo: posto medio delle fazioni tra circa 4,2 e 4,8 (più basso è meglio, 4,5 è l'equilibrio).
 
@@ -91,7 +91,7 @@ Posto medio di chi punta sulla carta; tra parentesi la distanza dalla media del 
 - Il Cesto ha due aiuti insieme (3/2 e Briciola 2/2).
 - Gli avversari automatici sono semplici: ricontrollare dopo le partite tra persone.
 
-Per rifare la proposta: `npm run bilancia -- 20000 --prova=proposta`. Le singole modifiche sono in `strumenti/varianti.ts`.
+Per rifare i conti sulle carte di ora: `npm run bilancia -- 20000`. Per provare modifiche senza toccare le carte: `strumenti/varianti.ts`.
 
 ## Prime simulazioni (compito 4)
 

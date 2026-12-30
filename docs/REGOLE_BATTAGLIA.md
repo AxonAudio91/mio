@@ -215,7 +215,7 @@ Dove le regole non dicevano, vale la soluzione più semplice.
 | Campanella di Servizio con la fazione finita in riserva | I posti che non si possono riempire restano vuoti |
 | Oroscopo e Campanella | Contano come ricambio anche per la Volpe Contabile |
 | Sottosopra | Lo scambio è permanente |
-| "Evoca una Briciola 2/2" (dorate) | È un gettone dorato. Le Briciole della Credenza hanno i numeri scritti sulla carta |
+| "Evoca una Briciola 4/4" (dorate) | È un gettone dorato. Le Briciole della Credenza hanno i numeri scritti sulla carta |
 | Lanterna dei Desideri e ricompensa | Le 3 offerte sono esattamente del livello indicato ed escono dalla riserva finché non si sceglie |
 | Magia o ricompensa con la mano piena | È persa; una creatura torna nella riserva |
 | Danno contemporaneo di un attacco | Si applica prima all'attaccante: il suo "quando perde lo Scudo" entra in coda per primo |

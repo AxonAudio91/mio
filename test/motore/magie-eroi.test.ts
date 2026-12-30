@@ -151,11 +151,11 @@ describe('gli 8 eroi', () => {
     }
   });
 
-  it('Rosalinda, Sottosopra: scambia attacco e salute, non con 0 attacco', () => {
+  it('Rosalinda, Sottosopra: scambia attacco e salute, poi +1 salute, non con 0 attacco', () => {
     const { p, g } = con('rosalinda', [muta(0, 3), muta(1, 6)]);
     expect(potere(p)).toEqual([{ tipo: 'potere', bersaglio: 1 }]);
     mossa(p, { tipo: 'potere', bersaglio: 1 });
-    expect([g.campo[1]!.attacco, g.campo[1]!.salute]).toEqual([6, 1]);
+    expect([g.campo[1]!.attacco, g.campo[1]!.salute]).toEqual([6, 2]);
   });
 
   it('Grufolo, Alla carica!: attacco alla più a sinistra, solo nello scontro', () => {
@@ -206,22 +206,5 @@ describe('gli 8 eroi', () => {
     finisciTurno(p);
     expect(p.giocatori[0]!.monete).toBe(4 + 1);
     expect(p.giocatori[1]!.monete).toBe(4);
-  });
-});
-
-describe('Sottosopra con un «+N salute» nel testo (prova di bilanciamento)', () => {
-  it('la salute in più arriva dopo lo scambio', () => {
-    const eroe = EROI.get('rosalinda')!;
-    const testo = eroe.testo;
-    eroe.testo = `${testo.replace(/\.$/, '')}, poi ottiene +1 salute.`;
-    try {
-      const { p, g } = tavolo('rosalinda');
-      g.campo = [muta(2, 5)];
-      g.monete = 3;
-      mossa(p, { tipo: 'potere', bersaglio: 0 });
-      expect([g.campo[0]!.attacco, g.campo[0]!.salute]).toEqual([5, 3]);
-    } finally {
-      eroe.testo = testo;
-    }
   });
 });

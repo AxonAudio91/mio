@@ -52,7 +52,7 @@ exports[`coerenza con CARTE.md e con i dati > i testi sono quelli su cui il moto
   "Ricetta Segreta: Scegli una tua creatura non dorata: aggiungi alla mano una sua copia nuova.",
   "Ottavia Mestolo: La tua creatura più a sinistra ottiene +N salute, poi quella più a destra ottiene +N attacco.",
   "Baldovino il Gufo: Ricambia la taverna: almeno una creatura offerta è del tuo livello taverna.",
-  "Dama Rosalinda: Scegli una tua creatura con almeno N attacco: scambia il suo attacco con la sua salute.",
+  "Dama Rosalinda: Scegli una tua creatura con almeno N attacco: scambia il suo attacco con la sua salute, poi ottiene +N salute.",
   "Sergente Grufolo: Inizio scontro: la tua creatura più a sinistra ottiene attacco pari al tuo livello taverna.",
   "Conte Baffetto: Lancia una moneta. Testa: ottieni N monete. Croce: una tua creatura a caso ottiene +N/+N.",
   "Nonno Tappo: Aggiungi alla mano una magia a caso del tuo livello taverna o più basso.",

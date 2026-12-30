@@ -65,7 +65,7 @@
    "potere": "Sottosopra",
    "costo": 1,
    "armatura": 14,
-   "testo": "Scegli una tua creatura con almeno 1 attacco: scambia il suo attacco con la sua salute.",
+   "testo": "Scegli una tua creatura con almeno 1 attacco: scambia il suo attacco con la sua salute, poi ottiene +1 salute.",
    "visivo": "Rana verde in abito da corte blu, diadema sottile, ventaglio aperto, aria altezzosa.",
    "verde": true
   },
@@ -133,8 +133,8 @@
    "attacco": 2,
    "salute": 1,
    "abilita": [],
-   "testo": "Commiato: evoca una Briciola 1/1.",
-   "dorata": "Commiato: evoca una Briciola 2/2.",
+   "testo": "Commiato: evoca una Briciola 2/2.",
+   "dorata": "Commiato: evoca una Briciola 4/4.",
    "visivo": "Pagnotta rotonda con gambette e occhi spaventati, lascia una scia di briciole.",
    "verde": false
   },
@@ -145,8 +145,8 @@
    "attacco": 2,
    "salute": 2,
    "abilita": [],
-   "testo": "Inizio scontro: se hai un'altra creatura della Dispensa, ottiene +1 attacco.",
-   "dorata": "Inizio scontro: se hai un'altra creatura della Dispensa, ottiene +2 attacco.",
+   "testo": "Inizio scontro: se hai un'altra creatura della Dispensa, ottiene +2 attacco.",
+   "dorata": "Inizio scontro: se hai un'altra creatura della Dispensa, ottiene +4 attacco.",
    "visivo": "Cucchiaino d'argento con faccia fiera, mantellino rosso ricavato da un tovagliolo.",
    "verde": false
   },
@@ -155,7 +155,7 @@
    "fazione": "muschio",
    "livello": 1,
    "attacco": 1,
-   "salute": 3,
+   "salute": 2,
    "abilita": [],
    "testo": "Fine turno: ottiene +1 attacco.",
    "dorata": "Fine turno: ottiene +2 attacco.",
@@ -192,7 +192,7 @@
    "nome": "Candelina Coraggiosa",
    "fazione": "lanterne",
    "livello": 1,
-   "attacco": 1,
+   "attacco": 2,
    "salute": 1,
    "abilita": [
     "Rinascita"
@@ -233,8 +233,8 @@
    "attacco": 1,
    "salute": 4,
    "abilita": [],
-   "testo": "Commiato: infligge 2 danni a una creatura nemica a caso.",
-   "dorata": "Commiato: infligge 4 danni a una creatura nemica a caso.",
+   "testo": "Commiato: infligge 3 danni a una creatura nemica a caso.",
+   "dorata": "Commiato: infligge 6 danni a una creatura nemica a caso.",
    "visivo": "Teiera di porcellana blu con broncio, vapore che esce dal beccuccio.",
    "verde": false
   },
@@ -242,11 +242,11 @@
    "nome": "Cesto di Panini",
    "fazione": "dispensa",
    "livello": 2,
-   "attacco": 2,
+   "attacco": 3,
    "salute": 2,
    "abilita": [],
-   "testo": "Commiato: evoca 2 Briciole 1/1.",
-   "dorata": "Commiato: evoca 2 Briciole 2/2.",
+   "testo": "Commiato: evoca 2 Briciole 2/2.",
+   "dorata": "Commiato: evoca 2 Briciole 4/4.",
    "visivo": "Cesto di vimini con tre panini dagli occhi vispi che si affacciano.",
    "verde": false
   },
@@ -283,8 +283,8 @@
    "abilita": [
     "Provocazione"
    ],
-   "testo": "Provocazione. Commiato: la creatura alla sua destra ottiene +1/+1.",
-   "dorata": "Provocazione. Commiato: la creatura alla sua destra ottiene +2/+2.",
+   "testo": "Provocazione. Commiato: la creatura alla sua destra ottiene +2/+2.",
+   "dorata": "Provocazione. Commiato: la creatura alla sua destra ottiene +4/+4.",
    "visivo": "Statua di ghisa a forma di stufa con elmo, scudo tondo e brace accesa nella pancia.",
    "verde": false
   },
@@ -347,8 +347,8 @@
    "attacco": 3,
    "salute": 4,
    "abilita": [],
-   "testo": "Quando muore una tua Briciola, ottiene +2/+2.",
-   "dorata": "Quando muore una tua Briciola, ottiene +4/+4.",
+   "testo": "Quando muore una tua Briciola, ottiene +3/+3.",
+   "dorata": "Quando muore una tua Briciola, ottiene +6/+6.",
    "visivo": "Paiolo di ferro su tre zampe, coperchio a cappello, bolle luminose.",
    "verde": false
   },
@@ -359,8 +359,8 @@
    "attacco": 3,
    "salute": 4,
    "abilita": [],
-   "testo": "Fine turno: un'altra tua creatura a caso ottiene +1/+2.",
-   "dorata": "Fine turno: un'altra tua creatura a caso ottiene +2/+4.",
+   "testo": "Fine turno: un'altra tua creatura a caso ottiene +1/+1.",
+   "dorata": "Fine turno: un'altra tua creatura a caso ottiene +2/+2.",
    "visivo": "Cervo giovane con corna ramificate piene di fiori bianchi e foglie verdi.",
    "verde": true
   },
@@ -433,8 +433,8 @@
    "attacco": 3,
    "salute": 5,
    "abilita": [],
-   "testo": "Commiato: evoca 3 Briciole 1/1.",
-   "dorata": "Commiato: evoca 3 Briciole 2/2.",
+   "testo": "Commiato: evoca 4 Briciole 2/2.",
+   "dorata": "Commiato: evoca 4 Briciole 4/4.",
    "visivo": "Torta a tre piani con candeline, bocca nascosta tra gli strati di crema.",
    "verde": false
   },
@@ -445,8 +445,8 @@
    "attacco": 3,
    "salute": 5,
    "abilita": [],
-   "testo": "Fine turno: ottiene +1/+1 per ogni altra tua creatura del Muschio.",
-   "dorata": "Fine turno: ottiene +2/+2 per ogni altra tua creatura del Muschio.",
+   "testo": "Fine turno: ottiene +1/+0 per ogni altra tua creatura del Muschio.",
+   "dorata": "Fine turno: ottiene +2/+0 per ogni altra tua creatura del Muschio.",
    "visivo": "Tasso con bisaccia di erbe verdi, mortaio di pietra e foglie tra il pelo.",
    "verde": true
   },
@@ -471,8 +471,8 @@
    "attacco": 4,
    "salute": 5,
    "abilita": [],
-   "testo": "Inizio scontro: le tue altre creature con Provocazione ottengono +2/+3.",
-   "dorata": "Inizio scontro: le tue altre creature con Provocazione ottengono +4/+6.",
+   "testo": "Inizio scontro: le tue altre creature con Provocazione ottengono +3/+4.",
+   "dorata": "Inizio scontro: le tue altre creature con Provocazione ottengono +6/+8.",
    "visivo": "Guardiano alto con testa a lanterna di faro e alabarda d'argento.",
    "verde": false
   },
@@ -593,8 +593,8 @@
    "attacco": 7,
    "salute": 9,
    "abilita": [],
-   "testo": "Fine turno: le tue altre creature del Muschio ottengono +3/+3.",
-   "dorata": "Fine turno: le tue altre creature del Muschio ottengono +6/+6.",
+   "testo": "Fine turno: le tue altre creature del Muschio ottengono +2/+2.",
+   "dorata": "Fine turno: le tue altre creature del Muschio ottengono +4/+4.",
    "visivo": "Rospo colossale verde con falce di luna sulla fronte, seduto su una ninfea.",
    "verde": true
   },
@@ -632,8 +632,8 @@
    "nome": "Briciola",
    "fazione": "dispensa",
    "livello": 1,
-   "attacco": 1,
-   "salute": 1,
+   "attacco": 2,
+   "salute": 2,
    "abilita": [],
    "visivo": "Pezzetto di pane con due occhi e piedini.",
    "verde": false

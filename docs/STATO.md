@@ -77,14 +77,14 @@ Limiti: cercato il nome esatto, non nomi simili o dal suono vicino; il registro 
 
 Compito 4C (30/12/2026):
 - Corretta una regola: l'avversario si conosce dall'inizio del reclutamento. Il motore lo dà in `vista(...).avversario` e con l'evento privato `avversario`; la pagina di prova mostra le «Sfide del turno».
-- Prove di bilanciamento fatte solo in simulazione, con una proposta in [BILANCIAMENTO.md](BILANCIAMENTO.md). **Nessuna carta è cambiata: si aspetta il sì.**
+- Prove di bilanciamento e proposta in [BILANCIAMENTO.md](BILANCIAMENTO.md). **Proposta approvata il 30/12/2026 e applicata alle carte** (14 modifiche). L'approvazione riguarda le carte: il compito 4 resta da provare.
 
 Pagina di prova: **https://axonaudio91.github.io/mio/prova-motore.html** (si apre anche dal tasto «Prova motore» nella pagina iniziale).
 
 - Motore in `src/motore/` (la porta d'ingresso è `indice.ts`): regole, 8 eroi, 40 creature, 2 gettoni, 8 magie, scontro con elenco ordinato degli eventi, vista con le informazioni nascoste, avversario automatico.
 - Test in `test/motore/`: regole, ogni carta normale e dorata, eroi, magie, effetti insieme, catene senza fine, partite intere con controllo della riserva.
 - Regole chiarite al punto 9 di [REGOLE_BATTAGLIA.md](REGOLE_BATTAGLIA.md).
-- Bilanciamento: [BILANCIAMENTO.md](BILANCIAMENTO.md). Nessuna carta è stata cambiata.
+- Bilanciamento: [BILANCIAMENTO.md](BILANCIAMENTO.md).
 
 Per chi sviluppa: `npm test`, `npm run bilancia` (circa 20 minuti con il valore `-- 20000`).
 

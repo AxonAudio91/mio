@@ -26,7 +26,7 @@ Astronomo smemorato: legge il futuro, ma dimentica il presente.
 
 Principessa rimasta rana per scelta. Elegante e permalosa.
 
-- **Sottosopra** (costo 1): Scegli una tua creatura con almeno 1 attacco: scambia il suo attacco con la sua salute.
+- **Sottosopra** (costo 1): Scegli una tua creatura con almeno 1 attacco: scambia il suo attacco con la sua salute, poi ottiene +1 salute.
 - Armatura: 14
 - Immagine: Rana verde in abito da corte blu, diadema sottile, ventaglio aperto, aria altezzosa. **Soggetto verde: sfondo magenta.**
 
@@ -78,21 +78,21 @@ Paga sempre. Prima o poi. Nessuno ha visto il suo viso.
 
 La Dispensa Ribelle · 2/1 (dorata 4/2) · abilità: solo effetto scritto
 
-- Carta: Commiato: evoca una Briciola 1/1.
-- Dorata: Commiato: evoca una Briciola 2/2.
+- Carta: Commiato: evoca una Briciola 2/2.
+- Dorata: Commiato: evoca una Briciola 4/4.
 - Immagine: Pagnotta rotonda con gambette e occhi spaventati, lascia una scia di briciole.
 
 #### Cucchiaino Audace
 
 La Dispensa Ribelle · 2/2 (dorata 4/4) · abilità: solo effetto scritto
 
-- Carta: Inizio scontro: se hai un'altra creatura della Dispensa, ottiene +1 attacco.
-- Dorata: Inizio scontro: se hai un'altra creatura della Dispensa, ottiene +2 attacco.
+- Carta: Inizio scontro: se hai un'altra creatura della Dispensa, ottiene +2 attacco.
+- Dorata: Inizio scontro: se hai un'altra creatura della Dispensa, ottiene +4 attacco.
 - Immagine: Cucchiaino d'argento con faccia fiera, mantellino rosso ricavato da un tovagliolo.
 
 #### Riccio Muschiato
 
-Il Popolo del Muschio · 1/3 (dorata 2/6) · abilità: solo effetto scritto
+Il Popolo del Muschio · 1/2 (dorata 2/4) · abilità: solo effetto scritto
 
 - Carta: Fine turno: ottiene +1 attacco.
 - Dorata: Fine turno: ottiene +2 attacco.
@@ -116,7 +116,7 @@ La Guardia delle Lanterne · 2/2 (dorata 4/4) · abilità: Provocazione
 
 #### Candelina Coraggiosa
 
-La Guardia delle Lanterne · 1/1 (dorata 2/2) · abilità: Rinascita
+La Guardia delle Lanterne · 2/1 (dorata 4/2) · abilità: Rinascita
 
 - Carta: Rinascita.
 - Dorata: Uguale: raddoppiano solo attacco e salute.
@@ -144,16 +144,16 @@ La Banda delle Gazze · 2/1 (dorata 4/2) · abilità: solo effetto scritto
 
 La Dispensa Ribelle · 1/4 (dorata 2/8) · abilità: solo effetto scritto
 
-- Carta: Commiato: infligge 2 danni a una creatura nemica a caso.
-- Dorata: Commiato: infligge 4 danni a una creatura nemica a caso.
+- Carta: Commiato: infligge 3 danni a una creatura nemica a caso.
+- Dorata: Commiato: infligge 6 danni a una creatura nemica a caso.
 - Immagine: Teiera di porcellana blu con broncio, vapore che esce dal beccuccio.
 
 #### Cesto di Panini
 
-La Dispensa Ribelle · 2/2 (dorata 4/4) · abilità: solo effetto scritto
+La Dispensa Ribelle · 3/2 (dorata 6/4) · abilità: solo effetto scritto
 
-- Carta: Commiato: evoca 2 Briciole 1/1.
-- Dorata: Commiato: evoca 2 Briciole 2/2.
+- Carta: Commiato: evoca 2 Briciole 2/2.
+- Dorata: Commiato: evoca 2 Briciole 4/4.
 - Immagine: Cesto di vimini con tre panini dagli occhi vispi che si affacciano.
 
 #### Fungo Brontolone
@@ -176,8 +176,8 @@ Il Popolo del Muschio · 2/3 (dorata 4/6) · abilità: solo effetto scritto
 
 La Guardia delle Lanterne · 2/4 (dorata 4/8) · abilità: Provocazione
 
-- Carta: Provocazione. Commiato: la creatura alla sua destra ottiene +1/+1.
-- Dorata: Provocazione. Commiato: la creatura alla sua destra ottiene +2/+2.
+- Carta: Provocazione. Commiato: la creatura alla sua destra ottiene +2/+2.
+- Dorata: Provocazione. Commiato: la creatura alla sua destra ottiene +4/+4.
 - Immagine: Statua di ghisa a forma di stufa con elmo, scudo tondo e brace accesa nella pancia.
 
 #### Falena di Vetro
@@ -218,16 +218,16 @@ La Dispensa Ribelle · 1/4 (dorata 2/8) · abilità: Veleno
 
 La Dispensa Ribelle · 3/4 (dorata 6/8) · abilità: solo effetto scritto
 
-- Carta: Quando muore una tua Briciola, ottiene +2/+2.
-- Dorata: Quando muore una tua Briciola, ottiene +4/+4.
+- Carta: Quando muore una tua Briciola, ottiene +3/+3.
+- Dorata: Quando muore una tua Briciola, ottiene +6/+6.
 - Immagine: Paiolo di ferro su tre zampe, coperchio a cappello, bolle luminose.
 
 #### Cervo Fiorito
 
 Il Popolo del Muschio · 3/4 (dorata 6/8) · abilità: solo effetto scritto
 
-- Carta: Fine turno: un'altra tua creatura a caso ottiene +1/+2.
-- Dorata: Fine turno: un'altra tua creatura a caso ottiene +2/+4.
+- Carta: Fine turno: un'altra tua creatura a caso ottiene +1/+1.
+- Dorata: Fine turno: un'altra tua creatura a caso ottiene +2/+2.
 - Immagine: Cervo giovane con corna ramificate piene di fiori bianchi e foglie verdi. **Soggetto verde: sfondo magenta.**
 
 #### Armatura Vuota
@@ -276,16 +276,16 @@ Avventori · 3/6 (dorata 6/12) · abilità: Provocazione
 
 La Dispensa Ribelle · 3/5 (dorata 6/10) · abilità: solo effetto scritto
 
-- Carta: Commiato: evoca 3 Briciole 1/1.
-- Dorata: Commiato: evoca 3 Briciole 2/2.
+- Carta: Commiato: evoca 4 Briciole 2/2.
+- Dorata: Commiato: evoca 4 Briciole 4/4.
 - Immagine: Torta a tre piani con candeline, bocca nascosta tra gli strati di crema.
 
 #### Tasso Erborista
 
 Il Popolo del Muschio · 3/5 (dorata 6/10) · abilità: solo effetto scritto
 
-- Carta: Fine turno: ottiene +1/+1 per ogni altra tua creatura del Muschio.
-- Dorata: Fine turno: ottiene +2/+2 per ogni altra tua creatura del Muschio.
+- Carta: Fine turno: ottiene +1/+0 per ogni altra tua creatura del Muschio.
+- Dorata: Fine turno: ottiene +2/+0 per ogni altra tua creatura del Muschio.
 - Immagine: Tasso con bisaccia di erbe verdi, mortaio di pietra e foglie tra il pelo. **Soggetto verde: sfondo magenta.**
 
 #### Orso Sonnacchioso
@@ -300,8 +300,8 @@ Il Popolo del Muschio · 4/7 (dorata 8/14) · abilità: Provocazione
 
 La Guardia delle Lanterne · 4/5 (dorata 8/10) · abilità: solo effetto scritto
 
-- Carta: Inizio scontro: le tue altre creature con Provocazione ottengono +2/+3.
-- Dorata: Inizio scontro: le tue altre creature con Provocazione ottengono +4/+6.
+- Carta: Inizio scontro: le tue altre creature con Provocazione ottengono +3/+4.
+- Dorata: Inizio scontro: le tue altre creature con Provocazione ottengono +6/+8.
 - Immagine: Guardiano alto con testa a lanterna di faro e alabarda d'argento.
 
 #### Procione Alchimista
@@ -384,8 +384,8 @@ La Dispensa Ribelle · 6/8 (dorata 12/16) · abilità: solo effetto scritto
 
 Il Popolo del Muschio · 7/9 (dorata 14/18) · abilità: solo effetto scritto
 
-- Carta: Fine turno: le tue altre creature del Muschio ottengono +3/+3.
-- Dorata: Fine turno: le tue altre creature del Muschio ottengono +6/+6.
+- Carta: Fine turno: le tue altre creature del Muschio ottengono +2/+2.
+- Dorata: Fine turno: le tue altre creature del Muschio ottengono +4/+4.
 - Immagine: Rospo colossale verde con falce di luna sulla fronte, seduto su una ninfea. **Soggetto verde: sfondo magenta.**
 
 #### Faro Errante
@@ -408,7 +408,7 @@ La Banda delle Gazze · 7/8 (dorata 14/16) · abilità: Doppio attacco
 
 Non si comprano. Dorati hanno attacco e salute doppi.
 
-- **Briciola** (La Dispensa Ribelle) 1/1. Immagine: Pezzetto di pane con due occhi e piedini.
+- **Briciola** (La Dispensa Ribelle) 2/2. Immagine: Pezzetto di pane con due occhi e piedini.
 - **Moccolo** (La Guardia delle Lanterne) 1/1 · Provocazione. Immagine: Candelina minuscola con elmo-ditale e fiammella ambra.
 
 ## Magie della taverna

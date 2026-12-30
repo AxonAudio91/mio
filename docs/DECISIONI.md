@@ -43,9 +43,9 @@
 | 30/12/2026 | Le carte non si cambiano in base alle simulazioni senza il sì dell'utente | Richiesta dell'utente |
 | 30/12/2026 | L'avversario si conosce dall'inizio del reclutamento (prima si decideva alla fine) | Come nel video di riferimento. Richiesta dell'utente, compito 4C |
 | 30/12/2026 | Obiettivo di bilanciamento: posto medio delle fazioni tra circa 4,2 e 4,8 | Indicato dall'utente |
+| 30/12/2026 | Applicata la proposta di bilanciamento del compito 4C (14 modifiche, elenco in BILANCIAMENTO.md) | Approvata dall'utente |
 
 ## Da decidere
 
-- Bilanciamento: approvare o no la proposta del compito 4C (vedi [BILANCIAMENTO.md](BILANCIAMENTO.md)).
 - Immagini IA: per ora il progetto non dà ad altri il permesso di riusarle. Confermare, o scegliere un permesso di riuso (vedi [LICENZE_CONTENUTI.md](LICENZE_CONTENUTI.md)).
 - Database degli account e delle partite online: GitHub Pages ospita solo la pagina (compito 9).

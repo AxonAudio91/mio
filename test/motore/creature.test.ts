@@ -45,25 +45,25 @@ const muore = (io: Creatura, compagne: Creatura[] = [], muro = muta(1, 999)) => 
 describe('creature di livello 1', () => {
   carta('Pagnotta Scappata', 'Commiato: evoca una Briciola', (fa, d) => {
     const e = di(muore(fa()).eventi, 'evoca');
-    expect(e.map((x) => [x.creatura.carta, ...numeri(x.creatura)])).toEqual([['Briciola', d ? 2 : 1, d ? 2 : 1]]);
+    expect(e.map((x) => [x.creatura.carta, ...numeri(x.creatura)])).toEqual([['Briciola', d ? 4 : 2, d ? 4 : 2]]);
   });
 
   carta('Cucchiaino Audace', 'con un’altra creatura della Dispensa ottiene attacco', (fa, d) => {
     const io = fa();
     const con = di(lotta([io, c('Pagnotta Scappata')], [muta(0, 99)]).eventi, 'modifica');
-    expect(con[0]).toMatchObject({ id: io.id, attacco: d ? 2 : 1 });
+    expect(con[0]).toMatchObject({ id: io.id, attacco: d ? 4 : 2 });
     expect(di(lotta([fa(), muta(0, 9)], [muta(0, 99)]).eventi, 'modifica')).toHaveLength(0);
   });
 
   carta('Riccio Muschiato', 'Fine turno: attacco', (fa, d) => {
-    expect(numeri(alFineTurno([fa()])[0]!)).toEqual(d ? [4, 6] : [2, 3]);
+    expect(numeri(alFineTurno([fa()])[0]!)).toEqual(d ? [4, 4] : [2, 2]);
   });
 
   carta('Lumachina Paziente', 'Arrivo: un’altra creatura del Muschio', (fa, d) => {
     const riccio = c('Riccio Muschiato');
     const oca = muta(3, 6);
     arrivo(fa(), [riccio, oca]);
-    expect(numeri(riccio)).toEqual(d ? [3, 5] : [2, 4]);
+    expect(numeri(riccio)).toEqual(d ? [3, 4] : [2, 3]);
     expect(numeri(oca)).toEqual([3, 6]);
   });
 
@@ -72,7 +72,7 @@ describe('creature di livello 1', () => {
   });
 
   carta('Candelina Coraggiosa', 'ha Rinascita', (fa, d) => {
-    expect(fa()).toMatchObject({ rinascita: true, attacco: d ? 2 : 1, salute: d ? 2 : 1 });
+    expect(fa()).toMatchObject({ rinascita: true, attacco: d ? 4 : 2, salute: d ? 2 : 1 });
     expect(di(muore(fa()).eventi, 'rinascita')).toHaveLength(1);
   });
 
@@ -97,12 +97,12 @@ describe('creature di livello 1', () => {
 describe('creature di livello 2', () => {
   carta('Teiera Borbottona', 'Commiato: danni a una nemica', (fa, d) => {
     const muro = muta(1, 999);
-    expect(di(muore(fa({ attacco: 0 }), [muta(0, 1)], muro).eventi, 'danno').filter((x) => x.id === muro.id)[0]!.quanto).toBe(d ? 4 : 2);
+    expect(di(muore(fa({ attacco: 0 }), [muta(0, 1)], muro).eventi, 'danno').filter((x) => x.id === muro.id)[0]!.quanto).toBe(d ? 6 : 3);
   });
 
   carta('Cesto di Panini', 'Commiato: due Briciole', (fa, d) => {
     const e = di(muore(fa()).eventi, 'evoca');
-    expect(e.map((x) => numeri(x.creatura))).toEqual(d ? [[2, 2], [2, 2]] : [[1, 1], [1, 1]]);
+    expect(e.map((x) => numeri(x.creatura))).toEqual(d ? [[4, 4], [4, 4]] : [[2, 2], [2, 2]]);
   });
 
   carta('Fungo Brontolone', 'Fine turno: salute a destra', (fa, d) => {
@@ -121,7 +121,7 @@ describe('creature di livello 2', () => {
     const destra = muta(1, 9);
     muore(fa(), [destra]);
     const e = di(muore(fa(), [destra]).eventi, 'modifica');
-    expect(e[0]).toMatchObject({ id: destra.id, attacco: d ? 2 : 1, salute: d ? 2 : 1 });
+    expect(e[0]).toMatchObject({ id: destra.id, attacco: d ? 4 : 2, salute: d ? 4 : 2 });
   });
 
   carta('Falena di Vetro', 'perso lo Scudo ottiene attacco', (fa, d) => {
@@ -155,14 +155,14 @@ describe('creature di livello 3', () => {
     const io = fa();
     const briciola = c('Briciola', { provocazione: true });
     const e = di(lotta([briciola, io], [muta(1, 999)]).eventi, 'modifica');
-    expect(e[0]).toMatchObject({ id: io.id, attacco: d ? 4 : 2, salute: d ? 4 : 2 });
+    expect(e[0]).toMatchObject({ id: io.id, attacco: d ? 6 : 3, salute: d ? 6 : 3 });
     // La Briciola nemica non conta.
     expect(di(lotta([fa(), muta(1, 9)], [c('Briciola')]).eventi, 'modifica')).toHaveLength(0);
   });
 
   carta('Cervo Fiorito', 'Fine turno: un’altra creatura', (fa, d) => {
     const fila = alFineTurno([fa(), muta(1, 1)]);
-    expect(numeri(fila[1]!)).toEqual(d ? [3, 5] : [2, 3]);
+    expect(numeri(fila[1]!)).toEqual(d ? [3, 3] : [2, 2]);
     expect(numeri(alFineTurno([fa()])[0]!)).toEqual(d ? [6, 8] : [3, 4]);
   });
 
@@ -198,14 +198,14 @@ describe('creature di livello 3', () => {
 });
 
 describe('creature di livello 4', () => {
-  carta('Torta a Sorpresa', 'Commiato: tre Briciole', (fa, d) => {
+  carta('Torta a Sorpresa', 'Commiato: quattro Briciole', (fa, d) => {
     const e = di(muore(fa()).eventi, 'evoca');
-    expect(e.map((x) => x.creatura.attacco)).toEqual(Array(3).fill(d ? 2 : 1));
+    expect(e.map((x) => x.creatura.attacco)).toEqual(Array(4).fill(d ? 4 : 2));
   });
 
   carta('Tasso Erborista', 'cresce per ogni altra del Muschio', (fa, d) => {
     const fila = alFineTurno([fa(), c('Lumachina Paziente'), c('Lumachina Paziente')]);
-    expect(numeri(fila[0]!)).toEqual(d ? [10, 14] : [5, 7]);
+    expect(numeri(fila[0]!)).toEqual(d ? [10, 10] : [5, 5]);
   });
 
   carta('Orso Sonnacchioso', 'Fine turno: salute', (fa, d) => {
@@ -216,7 +216,7 @@ describe('creature di livello 4', () => {
     const topo = c('Topo Lanternaio');
     const e = di(primaDelPrimoAttacco(lotta([fa({ provocazione: true }), topo, muta(1, 1)], [muta(0, 99)]).eventi), 'modifica');
     expect(e).toHaveLength(1);
-    expect(e[0]).toMatchObject({ id: topo.id, attacco: d ? 4 : 2, salute: d ? 6 : 3 });
+    expect(e[0]).toMatchObject({ id: topo.id, attacco: d ? 6 : 3, salute: d ? 8 : 4 });
   });
 
   carta('Procione Alchimista', 'bonus extra alle magie', (fa, d) => {
@@ -246,7 +246,7 @@ describe('creature di livello 4', () => {
   carta('Menestrello Stonato', 'una creatura di ogni fazione', (fa, d) => {
     const fila = alFineTurno([fa(), c('Pagnotta Scappata'), c('Riccio Muschiato', { attacco: 1 }), muta(1, 1)]);
     expect(fila[1]!.salute).toBe(d ? 3 : 2);
-    expect(fila[2]!.salute).toBe(d ? 5 : 4);
+    expect(fila[2]!.salute).toBe(d ? 4 : 3);
     expect(numeri(fila[3]!)).toEqual([1, 1]);
   });
 });
@@ -271,7 +271,7 @@ describe('creature di livello 5 e 6', () => {
     const oca = muta(1, 1);
     const io = fa();
     arrivo(io, [riccio, oca]);
-    expect(numeri(riccio)).toEqual(d ? [5, 9] : [3, 6]);
+    expect(numeri(riccio)).toEqual(d ? [5, 8] : [3, 5]);
     expect([numeri(oca), numeri(io)]).toEqual([[1, 1], d ? [10, 14] : [5, 7]]);
   });
 
@@ -314,7 +314,7 @@ describe('creature di livello 5 e 6', () => {
   carta('Grande Rospo Lunare', 'Fine turno: le altre del Muschio', (fa, d) => {
     const fila = alFineTurno([fa(), c('Lumachina Paziente'), muta(1, 1)]);
     expect(numeri(fila[0]!)).toEqual(d ? [14, 18] : [7, 9]);
-    expect(numeri(fila[1]!)).toEqual(d ? [7, 8] : [4, 5]);
+    expect(numeri(fila[1]!)).toEqual(d ? [5, 6] : [3, 4]);
     expect(numeri(fila[2]!)).toEqual([1, 1]);
   });
 
@@ -335,10 +335,10 @@ describe('creature di livello 5 e 6', () => {
 });
 
 describe('gettoni', () => {
-  it('Briciola e Moccolo: 1/1, doppi se dorati, fuori dalla riserva', () => {
-    for (const nome of ['Briciola', 'Moccolo']) {
-      expect(numeri(nuovaCreatura(nome, 1))).toEqual([1, 1]);
-      expect(numeri(nuovaCreatura(nome, 1, true))).toEqual([2, 2]);
+  it('Briciola 2/2 e Moccolo 1/1, doppi se dorati, fuori dalla riserva', () => {
+    for (const [nome, n] of [['Briciola', 2], ['Moccolo', 1]] as const) {
+      expect(numeri(nuovaCreatura(nome, 1))).toEqual([n, n]);
+      expect(numeri(nuovaCreatura(nome, 1, true))).toEqual([n * 2, n * 2]);
       expect(nuovaCreatura(nome, 1).copie).toBe(0);
     }
     expect(nuovaCreatura('Moccolo', 1).provocazione).toBe(true);

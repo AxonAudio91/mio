@@ -13,7 +13,7 @@ fazioni = [
 E = [
  ("ottavia","Ottavia Mestolo","Cuoca della taverna: brusca, generosa, assaggia tutto.","Mestolata",1,10,"La tua creatura più a sinistra ottiene +1 salute, poi quella più a destra ottiene +1 attacco.","Cuoca robusta e sorridente, cuffia bianca storta, grembiule blu notte, grande mestolo d'argento alzato.",False),
  ("baldovino","Baldovino il Gufo","Astronomo smemorato: legge il futuro, ma dimentica il presente.","Oroscopo",1,12,"Ricambia la taverna: almeno una creatura offerta è del tuo livello taverna.","Gufo anziano color ardesia, occhialini tondi, mantello con stelle d'argento, cannocchiale di ottone.",False),
- ("rosalinda","Dama Rosalinda","Principessa rimasta rana per scelta. Elegante e permalosa.","Sottosopra",1,14,"Scegli una tua creatura con almeno 1 attacco: scambia il suo attacco con la sua salute.","Rana verde in abito da corte blu, diadema sottile, ventaglio aperto, aria altezzosa.",True),
+ ("rosalinda","Dama Rosalinda","Principessa rimasta rana per scelta. Elegante e permalosa.","Sottosopra",1,14,"Scegli una tua creatura con almeno 1 attacco: scambia il suo attacco con la sua salute, poi ottiene +1 salute.","Rana verde in abito da corte blu, diadema sottile, ventaglio aperto, aria altezzosa.",True),
  ("grufolo","Sergente Grufolo","Cinghiale veterano. Urla anche quando sussurra.","Alla carica!",None,8,"Inizio scontro: la tua creatura più a sinistra ottiene attacco pari al tuo livello taverna.","Cinghiale bruno con zanne, elmo ammaccato, mantellina rossa, corno da battaglia.",False),
  ("baffetto","Conte Baffetto","Gatto nobile e squattrinato, sempre pronto a una puntata.","Testa o croce",1,12,"Lancia una moneta. Testa: ottieni 2 monete. Croce: una tua creatura a caso ottiene +2/+2.","Gatto nero con baffi arricciati, cappello a tesa larga con piuma, lancia una moneta d'oro.",False),
  ("tappo","Nonno Tappo","Birraio minuscolo. La sua cantina non finisce mai.","Dalla cantina",2,10,"Aggiungi alla mano una magia a caso del tuo livello taverna o più basso.","Nano anziano, barba bianca legata con uno spago, botticella sulla schiena, chiave di ferro.",False),
@@ -26,37 +26,37 @@ eroi=[dict(zip("id nome carattere potere costo armatura testo visivo verde".spli
 SOLO="Uguale: raddoppiano solo attacco e salute."
 C=[
 # 1
-("Pagnotta Scappata","dispensa",1,2,1,[],"Commiato: evoca una Briciola 1/1.","Commiato: evoca una Briciola 2/2.","Pagnotta rotonda con gambette e occhi spaventati, lascia una scia di briciole.",False),
-("Cucchiaino Audace","dispensa",1,2,2,[],"Inizio scontro: se hai un'altra creatura della Dispensa, ottiene +1 attacco.","Inizio scontro: se hai un'altra creatura della Dispensa, ottiene +2 attacco.","Cucchiaino d'argento con faccia fiera, mantellino rosso ricavato da un tovagliolo.",False),
-("Riccio Muschiato","muschio",1,1,3,[],"Fine turno: ottiene +1 attacco.","Fine turno: ottiene +2 attacco.","Riccio con muschio verde e piccoli funghi sulla schiena, nasino all'insù.",True),
+("Pagnotta Scappata","dispensa",1,2,1,[],"Commiato: evoca una Briciola 2/2.","Commiato: evoca una Briciola 4/4.","Pagnotta rotonda con gambette e occhi spaventati, lascia una scia di briciole.",False),
+("Cucchiaino Audace","dispensa",1,2,2,[],"Inizio scontro: se hai un'altra creatura della Dispensa, ottiene +2 attacco.","Inizio scontro: se hai un'altra creatura della Dispensa, ottiene +4 attacco.","Cucchiaino d'argento con faccia fiera, mantellino rosso ricavato da un tovagliolo.",False),
+("Riccio Muschiato","muschio",1,1,2,[],"Fine turno: ottiene +1 attacco.","Fine turno: ottiene +2 attacco.","Riccio con muschio verde e piccoli funghi sulla schiena, nasino all'insù.",True),
 ("Lumachina Paziente","muschio",1,1,2,[],"Arrivo: un'altra tua creatura del Muschio a caso ottiene +1/+1.","Arrivo: un'altra tua creatura del Muschio a caso ottiene +2/+2.","Lumaca con guscio a spirale coperto di foglioline verdi, sorriso sereno.",True),
 ("Topo Lanternaio","lanterne",1,2,2,["Provocazione"],"Provocazione.",SOLO,"Topo incappucciato con mestolo e lanterna azzurra (quello della prova 1B).",False),
-("Candelina Coraggiosa","lanterne",1,1,1,["Rinascita"],"Rinascita.",SOLO,"Mozzicone di candela con occhi decisi, fiammella azzurra, stuzzicadenti come lancia.",False),
+("Candelina Coraggiosa","lanterne",1,2,1,["Rinascita"],"Rinascita.",SOLO,"Mozzicone di candela con occhi decisi, fiammella azzurra, stuzzicadenti come lancia.",False),
 ("Volpe Contabile","gazze",1,2,2,[],"Arrivo: se in questo turno hai già ricambiato, ottieni 1 moneta.","Arrivo: se in questo turno hai già ricambiato, ottieni 2 monete.","Volpe con occhialini a mezzaluna, penna d'oca e registro sotto il braccio.",False),
 ("Gazza Ladruncola","gazze",1,2,1,[],"Inizio scontro: ruba 1 attacco a una creatura nemica a caso.","Inizio scontro: ruba 2 attacco a una creatura nemica a caso.","Gazza bianca e nera con un anello d'oro nel becco e sguardo furbo.",False),
 # 2
-("Teiera Borbottona","dispensa",2,1,4,[],"Commiato: infligge 2 danni a una creatura nemica a caso.","Commiato: infligge 4 danni a una creatura nemica a caso.","Teiera di porcellana blu con broncio, vapore che esce dal beccuccio.",False),
-("Cesto di Panini","dispensa",2,2,2,[],"Commiato: evoca 2 Briciole 1/1.","Commiato: evoca 2 Briciole 2/2.","Cesto di vimini con tre panini dagli occhi vispi che si affacciano.",False),
+("Teiera Borbottona","dispensa",2,1,4,[],"Commiato: infligge 3 danni a una creatura nemica a caso.","Commiato: infligge 6 danni a una creatura nemica a caso.","Teiera di porcellana blu con broncio, vapore che esce dal beccuccio.",False),
+("Cesto di Panini","dispensa",2,3,2,[],"Commiato: evoca 2 Briciole 2/2.","Commiato: evoca 2 Briciole 4/4.","Cesto di vimini con tre panini dagli occhi vispi che si affacciano.",False),
 ("Fungo Brontolone","muschio",2,3,3,[],"Fine turno: la creatura alla sua destra ottiene +1 salute.","Fine turno: la creatura alla sua destra ottiene +2 salute.","Fungo grasso con cappello viola a puntini chiari, sopracciglia aggrottate, braccia conserte.",False),
 ("Talpa Giardiniera","muschio",2,2,3,[],"Arrivo: le creature vicine ottengono +1/+1.","Arrivo: le creature vicine ottengono +2/+2.","Talpa con cappello di paglia, annaffiatoio di latta e germogli verdi.",True),
-("Guardiana di Ghisa","lanterne",2,2,4,["Provocazione"],"Provocazione. Commiato: la creatura alla sua destra ottiene +1/+1.","Provocazione. Commiato: la creatura alla sua destra ottiene +2/+2.","Statua di ghisa a forma di stufa con elmo, scudo tondo e brace accesa nella pancia.",False),
+("Guardiana di Ghisa","lanterne",2,2,4,["Provocazione"],"Provocazione. Commiato: la creatura alla sua destra ottiene +2/+2.","Provocazione. Commiato: la creatura alla sua destra ottiene +4/+4.","Statua di ghisa a forma di stufa con elmo, scudo tondo e brace accesa nella pancia.",False),
 ("Falena di Vetro","lanterne",2,2,2,["Scudo"],"Scudo. Quando perde lo Scudo, ottiene +2 attacco.","Scudo. Quando perde lo Scudo, ottiene +4 attacco.","Grande falena con ali di vetro azzurro e ambra, antenne d'argento.",False),
 ("Furetto Borsaiolo","gazze",2,3,2,[],"Commiato: nel prossimo turno hai 1 moneta in più.","Commiato: nel prossimo turno hai 2 monete in più.","Furetto con mascherina nera e un borsellino più grande di lui.",False),
 ("Apprendista Stregato","avventori",2,2,3,[],"Dopo che lanci una magia, ottiene +1/+1.","Dopo che lanci una magia, ottiene +2/+2.","Ragazzino con cappello da mago troppo grande, bacchetta che scintilla, capelli dritti.",False),
 # 3
 ("Formaggio Stagionato","dispensa",3,1,4,["Veleno"],"Veleno.",SOLO,"Forma di formaggio con muffa azzurra, ghigno e odore visibile a volute gialle.",False),
-("Paiolo Vagante","dispensa",3,3,4,[],"Quando muore una tua Briciola, ottiene +2/+2.","Quando muore una tua Briciola, ottiene +4/+4.","Paiolo di ferro su tre zampe, coperchio a cappello, bolle luminose.",False),
-("Cervo Fiorito","muschio",3,3,4,[],"Fine turno: un'altra tua creatura a caso ottiene +1/+2.","Fine turno: un'altra tua creatura a caso ottiene +2/+4.","Cervo giovane con corna ramificate piene di fiori bianchi e foglie verdi.",True),
+("Paiolo Vagante","dispensa",3,3,4,[],"Quando muore una tua Briciola, ottiene +3/+3.","Quando muore una tua Briciola, ottiene +6/+6.","Paiolo di ferro su tre zampe, coperchio a cappello, bolle luminose.",False),
+("Cervo Fiorito","muschio",3,3,4,[],"Fine turno: un'altra tua creatura a caso ottiene +1/+1.","Fine turno: un'altra tua creatura a caso ottiene +2/+2.","Cervo giovane con corna ramificate piene di fiori bianchi e foglie verdi.",True),
 ("Armatura Vuota","lanterne",3,3,5,[],"Inizio scontro: la creatura alla sua sinistra ottiene Scudo.","Inizio scontro: le creature vicine ottengono Scudo.","Armatura d'argento senza nessuno dentro, luce azzurra nella visiera.",False),
 ("Campanaro di Ottone","lanterne",3,3,3,[],"Commiato: evoca 2 Moccoli 1/1 con Provocazione.","Commiato: evoca 2 Moccoli 2/2 con Provocazione.","Omino di ottone con una campana per cappello e due candele in mano.",False),
 ("Corvo Scrivano","gazze",3,3,3,[],"Arrivo: aggiungi alla mano una magia a caso di livello 1 o 2.","Arrivo: aggiungi alla mano 2 magie a caso di livello 1 o 2.","Corvo con occhiali, piuma intinta nell'inchiostro e pergamena svolazzante.",False),
 ("Gatta Strozzina","gazze",3,4,3,[],"Fine turno: se ti resta almeno 1 moneta, ottiene +2/+2.","Fine turno: se ti resta almeno 1 moneta, ottiene +4/+4.","Gatta rossa con scialle viola che conta monete con un artiglio.",False),
 ("Oca da Guardia","avventori",3,3,6,["Provocazione"],"Provocazione.",SOLO,"Oca bianca furiosa, ali aperte, collare con borchie e un piccolo elmo.",False),
 # 4
-("Torta a Sorpresa","dispensa",4,3,5,[],"Commiato: evoca 3 Briciole 1/1.","Commiato: evoca 3 Briciole 2/2.","Torta a tre piani con candeline, bocca nascosta tra gli strati di crema.",False),
-("Tasso Erborista","muschio",4,3,5,[],"Fine turno: ottiene +1/+1 per ogni altra tua creatura del Muschio.","Fine turno: ottiene +2/+2 per ogni altra tua creatura del Muschio.","Tasso con bisaccia di erbe verdi, mortaio di pietra e foglie tra il pelo.",True),
+("Torta a Sorpresa","dispensa",4,3,5,[],"Commiato: evoca 4 Briciole 2/2.","Commiato: evoca 4 Briciole 4/4.","Torta a tre piani con candeline, bocca nascosta tra gli strati di crema.",False),
+("Tasso Erborista","muschio",4,3,5,[],"Fine turno: ottiene +1/+0 per ogni altra tua creatura del Muschio.","Fine turno: ottiene +2/+0 per ogni altra tua creatura del Muschio.","Tasso con bisaccia di erbe verdi, mortaio di pietra e foglie tra il pelo.",True),
 ("Orso Sonnacchioso","muschio",4,4,7,["Provocazione"],"Provocazione. Fine turno: ottiene +2 salute.","Provocazione. Fine turno: ottiene +4 salute.","Grande orso bruno con berretto da notte blu e cuscino sotto il braccio.",False),
-("Sentinella del Faro","lanterne",4,4,5,[],"Inizio scontro: le tue altre creature con Provocazione ottengono +2/+3.","Inizio scontro: le tue altre creature con Provocazione ottengono +4/+6.","Guardiano alto con testa a lanterna di faro e alabarda d'argento.",False),
+("Sentinella del Faro","lanterne",4,4,5,[],"Inizio scontro: le tue altre creature con Provocazione ottengono +3/+4.","Inizio scontro: le tue altre creature con Provocazione ottengono +6/+8.","Guardiano alto con testa a lanterna di faro e alabarda d'argento.",False),
 ("Procione Alchimista","gazze",4,4,4,[],"Quando una tua magia dà attacco o salute a una creatura, dà in più +1/+1.","Quando una tua magia dà attacco o salute a una creatura, dà in più +2/+2.","Procione con grembiule di cuoio, ampolle colorate (ambra e blu) e guanti.",False),
 ("Gazza Spadaccina","gazze",4,4,4,["Doppio attacco"],"Doppio attacco. Inizio scontro: +1 attacco per ogni magia lanciata in questo turno.","Doppio attacco. Inizio scontro: +2 attacco per ogni magia lanciata in questo turno.","Gazza in farsetto rosso con due stiletti d'argento e piuma sul cappello.",False),
 ("Menestrello Stonato","avventori",4,3,5,[],"Fine turno: una tua creatura di ogni fazione ottiene +1/+1.","Fine turno: una tua creatura di ogni fazione ottiene +2/+2.","Menestrello allampanato con liuto a cui saltano le corde e note storte in aria.",False),
@@ -68,13 +68,13 @@ C=[
 ("Drago da Salotto","avventori",5,6,6,[],"Inizio scontro: infligge 3 danni alla creatura nemica con più salute.","Inizio scontro: infligge 6 danni alla creatura nemica con più salute.","Draghetto paffuto viola su una poltrona, pantofole e tazza, sbuffo di fuoco.",False),
 # 6
 ("Sua Maestà la Credenza","dispensa",6,6,8,[],"Commiato: evoca Briciole 4/4 finché hai posto.","Commiato: evoca Briciole 8/8 finché hai posto.","Credenza monumentale di legno scuro con corona, ante spalancate come una bocca, piatti volanti.",False),
-("Grande Rospo Lunare","muschio",6,7,9,[],"Fine turno: le tue altre creature del Muschio ottengono +3/+3.","Fine turno: le tue altre creature del Muschio ottengono +6/+6.","Rospo colossale verde con falce di luna sulla fronte, seduto su una ninfea.",True),
+("Grande Rospo Lunare","muschio",6,7,9,[],"Fine turno: le tue altre creature del Muschio ottengono +2/+2.","Fine turno: le tue altre creature del Muschio ottengono +4/+4.","Rospo colossale verde con falce di luna sulla fronte, seduto su una ninfea.",True),
 ("Faro Errante","lanterne",6,6,9,["Provocazione"],"Provocazione. Commiato: le tue altre creature ottengono Scudo.","Provocazione. Commiato: le tue altre creature ottengono Scudo e +4/+4.","Torre di faro che cammina su zampe di pietra, fascio di luce azzurra.",False),
 ("Re dei Borsaioli","gazze",6,7,8,["Doppio attacco"],"Doppio attacco. Inizio scontro: ruba 5 attacco alla creatura nemica con più attacco.","Doppio attacco. Inizio scontro: ruba 10 attacco alla creatura nemica con più attacco.","Ermellino con corona storta e mantello pieno di tasche e refurtiva.",False),
 ]
 creature=[dict(zip("nome fazione livello attacco salute abilita testo dorata visivo verde".split(),c)) for c in C]
 gettoni=[
- {"nome":"Briciola","fazione":"dispensa","livello":1,"attacco":1,"salute":1,"abilita":[],"visivo":"Pezzetto di pane con due occhi e piedini.","verde":False},
+ {"nome":"Briciola","fazione":"dispensa","livello":1,"attacco":2,"salute":2,"abilita":[],"visivo":"Pezzetto di pane con due occhi e piedini.","verde":False},
  {"nome":"Moccolo","fazione":"lanterne","livello":1,"attacco":1,"salute":1,"abilita":["Provocazione"],"visivo":"Candelina minuscola con elmo-ditale e fiammella ambra.","verde":False},
 ]
 M=[

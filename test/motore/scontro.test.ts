@@ -107,14 +107,14 @@ describe('parole chiave', () => {
     const e = lotta([candela], [muta(1, 50)]).eventi;
     const r = di(e, 'rinascita');
     expect(r).toHaveLength(1);
-    expect(r[0]!.creatura).toMatchObject({ attacco: 1, salute: 1, rinascita: false });
+    expect(r[0]!.creatura).toMatchObject({ attacco: 2, salute: 1, rinascita: false });
   });
 
   it('Rinascita: tornano le parole chiave stampate e l’attacco dorato è doppio', () => {
     const falena = c('Falena di Vetro', { rinascita: true, scudo: false, salute: 1 });
     expect(di(lotta([falena], [muta(1, 50)]).eventi, 'rinascita')[0]!.creatura.scudo).toBe(true);
     const d = oro('Candelina Coraggiosa', { salute: 1 });
-    expect(di(lotta([d], [muta(1, 50)]).eventi, 'rinascita')[0]!.creatura.attacco).toBe(2);
+    expect(di(lotta([d], [muta(1, 50)]).eventi, 'rinascita')[0]!.creatura.attacco).toBe(4);
   });
 });
 
