@@ -50,9 +50,10 @@
 | 30/12/2026 | Per le immagini IA il progetto non dà ad altri il permesso di riusarle | Confermato dall'utente |
 | 30/12/2026 | La somiglianza della carta grande con il gioco di riferimento va bene | Scelto dall'utente |
 | 30/12/2026 | Tavolo: disegno su 740x360 ingrandito in proporzione; lo spazio in più allarga i margini | Nessuna sovrapposizione su nessuno schermo |
-| 30/12/2026 | Nella scelta dell'eroe si vedono tutti gli 8 eroi (scelta del Costruttore, da confermare) | Permette di provare ogni potere |
-| 30/12/2026 | Il riepilogo dello scontro va avanti da solo dopo 8 secondi; il tempo è fermo durante il riepilogo, la richiesta di uscita, in verticale e a pagina nascosta (scelta del Costruttore) | Contro il computer nessuno aspetta |
+| 30/12/2026 | Nella scelta dell'eroe si vedono tutti gli 8 eroi (scelta del Costruttore, confermata dall'utente) | Permette di provare ogni potere |
+| 30/12/2026 | Il riepilogo dello scontro va avanti da solo dopo 8 secondi; il tempo è fermo durante il riepilogo, la richiesta di uscita, in verticale e a pagina nascosta (scelta del Costruttore, confermata dall'utente) | Contro il computer nessuno aspetta |
 | 30/12/2026 | Partita locale: un «arbitro» crea la partita e muove gli avversari; il tavolo usa solo vista, mosse valide, muovi ed eventi | Online l'arbitro passerà al server |
+| 30/12/2026 | Confermati: classifica con salute e armatura separate, partita che finisce quando si è eliminati, magie in piccolo senza nome | Approvato dall'utente |
 
 ## Da decidere
 
