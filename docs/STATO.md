@@ -8,8 +8,8 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 30/12/2
 | 1B | Prova grafica con IA (pulsante, cornice Provocazione, creatura) | approvato |
 | 2 | Documento di gioco: nome, regole, mondo, 8 eroi, 40 creature | approvato |
 | 4B-1 | Pagina dei prompt per le immagini IA | approvato |
-| 3 | Base web installabile, licenze, pubblicazione di prova | da provare |
-| 4 | Motore della Battaglia con test | da fare |
+| 3 | Base web installabile, licenze, pubblicazione di prova | approvato |
+| 4 | Motore della Battaglia con test | in corso |
 | 4B-2 | Montaggio delle immagini IA nella grafica | da fare |
 | 5 | Tavolo di reclutamento | da fare |
 | 6 | Combattimento animato | da fare |
@@ -47,7 +47,9 @@ La serie 4B può partire. Il conto delle immagini è in [SCELTE.md](SCELTE.md).
 
 Approvato dall'utente il 30/12/2026. [Pagina dei prompt](../immagini-ia/index.html) ([note](../immagini-ia/LEGGIMI.md)). L'utente ha generato tutte le 76 immagini (79 con le 3 della prova). Non sono ancora nella repository: le consegna nel 4B-2.
 
-## Compito 3: da provare
+## Compito 3: approvato
+
+Approvato dall'utente il 30/12/2026.
 
 Indirizzo: **https://axonaudio91.github.io/mio/**
 
@@ -70,7 +72,3 @@ Per chi sviluppa: `npm test`, `npm run build`, `npm run prova` (prove nel browse
 | TMview | non si è aperto (errore di connessione) |
 
 Limiti: cercato il nome esatto, non nomi simili o dal suono vicino; il registro italiano (UIBM) non è stato interrogato direttamente; non è un parere legale.
-
-### Da provare
-
-Aprire l'indirizzo, installare su telefono e Mac, girare il telefono. Dopo una modifica futura, riaprire e controllare che cambi la riga «Versione di prova» in basso a sinistra.
