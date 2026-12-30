@@ -34,12 +34,12 @@ with sync_playwright() as p:
         girato = pg.locator("#gira").is_visible()
         assert girato == (nome == "verticale"), f"avviso di rotazione sbagliato: {nome}"
         if not girato:
-            piccoli = pg.evaluate("""[...document.querySelectorAll('#scena button, #scena h1, .versione')].filter(e => {
+            piccoli = pg.evaluate("""[...document.querySelectorAll('#scena button, #scena h1, .versione, .motore')].filter(e => {
                 const r = e.getBoundingClientRect();
                 return r.left < 0 || r.top < 0 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1 || (e.tagName === 'BUTTON' && (r.height < 40 || r.width < 40));
             }).map(e => e.textContent)""")
             assert not piccoli, f"{nome}: fuori schermo o troppo piccoli: {piccoli}"
-            sopra = pg.evaluate("""(() => { const q = [...document.querySelectorAll('#scena button, #scena h1, .versione')].map(e => [e.textContent, e.getBoundingClientRect()]);
+            sopra = pg.evaluate("""(() => { const q = [...document.querySelectorAll('#scena button, #scena h1, .versione, .motore')].map(e => [e.textContent, e.getBoundingClientRect()]);
                 return q.flatMap(([n, a], i) => q.slice(i + 1).filter(([, b]) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom).map(([m]) => n + ' / ' + m)) })()""")
             assert not sopra, f"{nome}: pezzi sovrapposti: {sopra}"
         c.close()
@@ -59,6 +59,19 @@ with sync_playwright() as p:
     manifesto = cdp.send("Page.getAppManifest"); assert not manifesto["errors"], manifesto["errors"]
     contrari = cdp.send("Page.getInstallabilityErrors")["installabilityErrors"]
     assert all(e["errorId"] == "in-incognito" for e in contrari), contrari
+
+    # prova motore: si apre dal gioco, simula e racconta, anche in verticale
+    t = b.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True); m = t.new_page()
+    m.on("console", lambda x: x.type == "error" and errori.append(x.text))
+    m.on("pageerror", lambda e: errori.append(str(e)))
+    m.goto(URL + "prova-motore.html"); m.click("#nuova"); m.wait_for_selector("#risultato h2")
+    m.locator("summary", has_text="Turno 3").click(); m.locator("summary", has_text="Colpo per colpo").nth(0)
+    m.screenshot(path=FOTO / "prova-motore.png", full_page=True)
+    testo = m.inner_text("#risultato")
+    assert "Ha vinto" in testo and "Reclutamento" in testo and "undefined" not in testo, testo[:500]
+    assert m.evaluate("document.documentElement.scrollWidth <= innerWidth"), "pagina di prova troppo larga"
+    t.close()
+    pg.click(".motore"); pg.wait_for_selector("#nuova"); pg.goto(URL)
 
     # senza rete
     pg.reload(); c.set_offline(True); pg.reload(); assert pg.inner_text("h1") == NOME; c.set_offline(False)

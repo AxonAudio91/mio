@@ -9,7 +9,7 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 30/12/2
 | 2 | Documento di gioco: nome, regole, mondo, 8 eroi, 40 creature | approvato |
 | 4B-1 | Pagina dei prompt per le immagini IA | approvato |
 | 3 | Base web installabile, licenze, pubblicazione di prova | approvato |
-| 4 | Motore della Battaglia con test | in corso |
+| 4 | Motore della Battaglia con test | da provare |
 | 4B-2 | Montaggio delle immagini IA nella grafica | da fare |
 | 5 | Tavolo di reclutamento | da fare |
 | 6 | Combattimento animato | da fare |
@@ -72,3 +72,21 @@ Per chi sviluppa: `npm test`, `npm run build`, `npm run prova` (prove nel browse
 | TMview | non si è aperto (errore di connessione) |
 
 Limiti: cercato il nome esatto, non nomi simili o dal suono vicino; il registro italiano (UIBM) non è stato interrogato direttamente; non è un parere legale.
+
+## Compito 4: da provare
+
+Pagina di prova: **https://axonaudio91.github.io/mio/prova-motore.html** (si apre anche dal tasto «Prova motore» nella pagina iniziale).
+
+- Motore in `src/motore/` (la porta d'ingresso è `indice.ts`): regole, 8 eroi, 40 creature, 2 gettoni, 8 magie, scontro con elenco ordinato degli eventi, vista con le informazioni nascoste, avversario automatico.
+- Test in `test/motore/`: regole, ogni carta normale e dorata, eroi, magie, effetti insieme, catene senza fine, partite intere con controllo della riserva.
+- Regole chiarite al punto 9 di [REGOLE_BATTAGLIA.md](REGOLE_BATTAGLIA.md).
+- Bilanciamento: [BILANCIAMENTO.md](BILANCIAMENTO.md). Nessuna carta è stata cambiata.
+
+Per chi sviluppa: `npm test`, `npm run bilancia` (circa 20 minuti con il valore `-- 20000`).
+
+Per il compito 5: la ricarica automatica va rimandata durante una partita; il tavolo parla col motore solo tramite `mosseValide`, `muovi`, `vista` ed `eventiPer`.
+
+### Da provare
+
+Aprire la pagina di prova dal telefono, toccare «Simula una partita», aprire qualche turno e un «Colpo per colpo» e controllare che il racconto si capisca. Con «Rivedi» e lo stesso numero torna la stessa partita.
+

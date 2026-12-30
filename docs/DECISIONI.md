@@ -38,8 +38,12 @@
 | 30/12/2026 | Pubblicazione su GitHub Pages con GitHub Actions | Gratuita per repository pubbliche. Limiti controllati: sito fino a 1 GB, circa 100 GB di traffico al mese, niente uso commerciale né password o pagamenti |
 | 30/12/2026 | Licenza MIT per il codice (copyright AxonAudio91); immagini IA, icone e caratteri in `LICENZE_CONTENUTI.md` | La MIT non può coprire materiali di altri o di diritti incerti |
 | 30/12/2026 | Il gioco si aggiorna da solo ricaricando la pagina | Tutti hanno la stessa versione; dal compito 5 la ricarica va rimandata durante una partita |
+| 30/12/2026 | Motore in `src/motore/`, senza grafica: stato della partita scrivibile come JSON, un solo generatore con seme, mosse controllate dal motore, vista separata per ogni giocatore | Serve per online, per rivedere gli errori e per le animazioni |
+| 30/12/2026 | I numeri degli effetti il motore li legge dai testi di `carte.json`; il comportamento sta in `src/motore/effetti.ts` | Un numero cambiato nei dati vale subito; se cambiano le parole, un test avvisa |
+| 30/12/2026 | Le carte non si cambiano in base alle simulazioni senza il sì dell'utente | Richiesta dell'utente |
 
 ## Da decidere
 
+- Bilanciamento: se e come correggere fazioni ed eroi (vedi [BILANCIAMENTO.md](BILANCIAMENTO.md)).
 - Immagini IA: per ora il progetto non dà ad altri il permesso di riusarle. Confermare, o scegliere un permesso di riuso (vedi [LICENZE_CONTENUTI.md](LICENZE_CONTENUTI.md)).
 - Database degli account e delle partite online: GitHub Pages ospita solo la pagina (compito 9).

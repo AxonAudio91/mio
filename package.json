@@ -14,7 +14,8 @@
     "build": "npm run controlla && vite build",
     "anteprima": "vite preview",
     "icone": "python3 strumenti/icone.py",
-    "prova": "python3 strumenti/prova.py"
+    "prova": "python3 strumenti/prova.py",
+    "bilancia": "node strumenti/bilancia.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

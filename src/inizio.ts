@@ -24,6 +24,7 @@ export function paginaIniziale(scena: HTMLElement, versione: string): void {
     <button id="gioca" style="background-image:url(${gioca})">Gioca</button>
     <nav class="lato destra">${VOCI.slice(2).map(bottone).join('')}<button class="b" data-apri="crediti">${icona('opzioni')}<span>Crediti</span></button></nav>
     <p class="versione">Versione di prova · ${versione}</p>
+    <a class="motore" href="${import.meta.env.BASE_URL}prova-motore.html">Prova motore</a>
     <p id="avviso" role="status"></p>
     <dialog id="riquadro"></dialog>`;
 

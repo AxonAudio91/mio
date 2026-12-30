@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Prova motore · %NOME%</title>
+  <meta name="theme-color" content="#0a0b34">
+  <link rel="icon" type="image/png" href="%BASE_URL%icone/icona-192.png">
+</head>
+<body>
+  <main>
+    <a href="%BASE_URL%">‹ Torna al gioco</a>
+    <h1>Prova motore</h1>
+    <p>Otto avversari automatici giocano una partita di Battaglia dall'inizio alla fine. Tocca un turno per leggerlo.</p>
+    <button id="nuova">Simula una partita</button>
+    <form id="rivedi">
+      <input id="numero" inputmode="numeric" aria-label="Numero della partita" placeholder="Numero partita">
+      <button>Rivedi</button>
+    </form>
+    <div id="risultato" aria-live="polite"></div>
+  </main>
+  <script type="module" src="/src/prova/pagina.ts"></script>
+</body>
+</html>

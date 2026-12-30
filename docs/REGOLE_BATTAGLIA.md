@@ -1,6 +1,6 @@
 # Regole della Battaglia
 
-**Compito 2: da provare.** Questo documento serve a scrivere il motore: dove un caso non è descritto, va aggiunto qui prima di programmarlo.
+**Compito 2: approvato. Motore scritto nel compito 4** (`src/motore/`, chiarimenti al punto 9). Questo documento serve a scrivere il motore: dove un caso non è descritto, va aggiunto qui prima di programmarlo.
 
 I testi delle carte sono in [CARTE.md](CARTE.md) e in [`dati/carte.json`](dati/carte.json).
 
@@ -197,6 +197,28 @@ Un Commiato si risolve anche se la creatura non è più in vita: è normale. Gli
 ## 8. Il caso
 
 Tutte le scelte "a caso" usano un unico generatore con seme, gestito da chi ospita la partita: così lo scontro è uguale su tutti i telefoni e si può rivedere.
+
+## 9. Chiarimenti decisi scrivendo il motore
+
+Dove le regole non dicevano, vale la soluzione più semplice.
+
+| Caso | Cosa succede |
+|---|---|
+| Quando si scelgono le coppie | Alla fine del reclutamento: prima non si sa chi si affronterà |
+| Partita che non finisce | Dopo il turno 50 si chiude: classifica per salute più armatura, a parità si sorteggia |
+| Catena senza fine in uno scontro | Dopo 2000 effetti risolti lo scontro si ferma ed è pareggio. Con le carte di oggi non succede |
+| Ordine delle mosse | Le mosse si applicano una alla volta, nell'ordine in cui arrivano: la riserva è comune |
+| Pane di Ieri e Brindisi senza bersagli | Si possono lanciare: contano come magia lanciata. Con una sola creatura, Pane di Ieri dà il bonus a quella |
+| Coperchio di Rame su chi ha già lo Scudo | Si può lanciare: non aggiunge nulla |
+| Campanella di Servizio con la fazione finita in riserva | I posti che non si possono riempire restano vuoti |
+| Oroscopo e Campanella | Contano come ricambio anche per la Volpe Contabile |
+| Sottosopra | Lo scambio è permanente |
+| "Evoca una Briciola 2/2" (dorate) | È un gettone dorato. Le Briciole della Credenza hanno i numeri scritti sulla carta |
+| Lanterna dei Desideri e ricompensa | Le 3 offerte sono esattamente del livello indicato ed escono dalla riserva finché non si sceglie |
+| Magia o ricompensa con la mano piena | È persa; una creatura torna nella riserva |
+| Danno contemporaneo di un attacco | Si applica prima all'attaccante: il suo "quando perde lo Scudo" entra in coda per primo |
+| Fantasma | Usa anche il potere "Inizio scontro" del suo eroe. Le monete che guadagnerebbe non contano |
+| Cosa vede un giocatore | Tutto il proprio. Degli altri: nome, eroe, salute, armatura, livello taverna e piazzamento. Per intero solo il proprio scontro |
 
 ## Fonti dei numeri
 

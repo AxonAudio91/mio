@@ -81,6 +81,7 @@ h1 {
 #gioca:active { transform: scale(.96); }
 #gioca:focus-visible, .b:focus-visible { outline: 3px solid var(--luce); outline-offset: 2px; }
 .versione { grid-area: 3 / 1; align-self: end; font-size: 12px; text-shadow: 0 0 4px var(--contorno), 0 0 2px var(--contorno); }
+.motore { grid-area: 3 / 3; justify-self: end; align-self: end; display: flex; align-items: center; min-height: 40px; min-width: 40px; color: var(--luce); font-size: max(13px, calc(15 * var(--u))); text-shadow: 0 0 4px var(--contorno), 0 0 2px var(--contorno); padding: 0 10px; border-radius: 12px 4px; background: #070a2ccc; }
 #avviso {
   position: absolute;
   left: 50%;

@@ -48,10 +48,14 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,webp,png,svg,woff2,txt,webmanifest}'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         cleanupOutdatedCaches: true,
+        // La pagina di prova ha il suo indirizzo: non va sostituita con quella del gioco.
+        navigateFallbackDenylist: [/prova-motore/],
+        ignoreURLParametersMatching: [/^utm_/, /^partita$/],
         skipWaiting: true,
         clientsClaim: true,
       },
     }),
   ],
+  build: { rollupOptions: { input: ['index.html', 'prova-motore.html'] } },
   test: { include: ['test/**/*.test.ts'] },
 });
