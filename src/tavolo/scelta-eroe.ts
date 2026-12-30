@@ -2,14 +2,22 @@
 import { CARTE } from '../dati/carte';
 import { immagine, stileTasto } from '../immagini';
 import { eroe, spiegazioni } from './pezzi';
+import { creaCaso, mescola } from '../motore/caso';
 
-export function sceltaEroe(radice: HTMLElement, conferma: (id: string) => void, indietro: () => void): () => void {
+export const EROI_OFFERTI = 4;
+
+/** Gli eroi offerti a inizio partita: a caso, ma sempre gli stessi con lo stesso numero di partita. */
+export function eroiOfferti(seme: number): (typeof CARTE.eroi)[number][] {
+  return mescola(creaCaso(seme ^ 0x0e01), [...CARTE.eroi]).slice(0, EROI_OFFERTI);
+}
+
+export function sceltaEroe(radice: HTMLElement, seme: number, conferma: (id: string) => void, indietro: () => void): () => void {
   let scelto = '';
   radice.innerHTML = `
     <img class="quadro scuro" src="${immagine('fondi/tavolo')}" alt="">
     <div class="palco scelta-eroe">
       <h1>Scegli il tuo eroe</h1>
-      <div class="eroi">${CARTE.eroi
+      <div class="eroi">${eroiOfferti(seme)
         .map((e) => `<button class="eroe" data-eroe="${e.id}" aria-label="${e.nome}, armatura ${e.armatura}">${eroe(e.id, undefined, e.armatura)}</button>`)
         .join('')}</div>
       <div class="potere-scelto"><p>Tocca un eroe per leggere il suo potere.</p></div>

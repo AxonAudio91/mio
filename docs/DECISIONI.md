@@ -57,6 +57,10 @@
 | 30/12/2026 | Creature del tavolo più grandi e vicine, prendendo a esempio il video di riferimento | Richiesta dell'utente: erano troppo piccole |
 | 30/12/2026 | Creature un po' più piccole, cornici larghe ridotte per non coprire i numeri; eroe al centro in basso con potere e mano a destra, come nel video | Richiesta dell'utente |
 | 30/12/2026 | Compito 5 approvato | Provato dall'utente |
+| 31/12/2026 | Scontro animato in HTML e CSS, muovendo solo posizione, grandezza e trasparenza, senza librerie (scelta del Costruttore) | Leggero sul telefono |
+| 31/12/2026 | Velocità ×1, ×2, ×3, tasto «Salta» e ritmo che sale da solo negli scontri lunghi (scelta del Costruttore) | Gli scontri lunghi non devono annoiare |
+| 31/12/2026 | Scelta iniziale tra 4 eroi a caso (sostituisce la scelta tra tutti gli 8) | Richiesta del compito 6 |
+| 31/12/2026 | Chi è eliminato guarda i risultati turno per turno fino al vincitore, senza scontri animati (scelta del Costruttore) | Degli altri un giocatore conosce solo i risultati |
 
 ## Da decidere
 

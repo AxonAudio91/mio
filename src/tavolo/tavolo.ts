@@ -4,6 +4,7 @@ import { immagine, simbolo, slug, stileTasto } from '../immagini';
 import { COSTO_CREATURA, COSTO_RICAMBIO, MAX_CAMPO, MAX_MANO, secondiDelTurno } from '../motore/regole';
 import type { Creatura, Evento, Mossa, Scontro } from '../motore/tipi';
 import type { Vista } from '../motore/vista';
+import { animaScontro, mostraArrivo, type Regia } from './animazione';
 import { IO, type Posto } from './arbitro';
 import * as P from './pezzi';
 
@@ -45,7 +46,13 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): (
         <div class="tempo" role="timer"><b></b><span></span></div>
         <button class="tasto fine" data-azione="fine" style="${stileTasto('menu')}">Fine turno</button>
         <div class="monete"></div>
+        <div class="comandi-scontro">
+          <p>Scontro</p>
+          <button class="tasto" data-azione="velocita" style="${stileTasto('menu')}"></button>
+          <button class="tasto" data-azione="salta" style="${stileTasto('menu')}">Salta</button>
+        </div>
       </aside>
+      <div class="arena" hidden></div>
       <div class="miccia" hidden><i></i><b></b></div>
       <div class="inserisci" hidden></div>
       <p class="avviso" role="status"></p>
@@ -59,7 +66,9 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): (
   let mosse: Mossa[] = posto.mosse();
   let scala = 1;
   /** Cosa copre il tavolo adesso. */
-  let sopra: 'niente' | 'carta' | 'scelta' | 'riepilogo' | 'esci' | 'fine' = 'niente';
+  let sopra: 'niente' | 'carta' | 'scelta' | 'scontro' | 'esci' | 'fine' = 'niente';
+  /** Lo scontro in corso, se c'è. */
+  let regia: Regia | null = null;
   let sceltaNascosta = false;
   let apertaDa = 0;
   /** Potere che aspetta un bersaglio. */
@@ -185,7 +194,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): (
         .join(''),
     );
 
-    metti(q('.mio-eroe'), P.eroe(io.eroe, io.salute, io.armatura));
+    metti(q('.mio-eroe'), P.eroe(io.eroe, Math.max(0, io.salute), io.armatura));
     const e = P.DEF_EROI.get(io.eroe)!;
     const potere = q<HTMLButtonElement>('.potere');
     potere.setAttribute('aria-label', `Potere dell'eroe: ${e.potere}`);
@@ -212,10 +221,10 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): (
     velo.hidden = false;
   }
   function chiudiVelo() {
-    sopra = 'niente';
+    sopra = regia ? 'scontro' : 'niente';
     velo.hidden = true;
     velo.innerHTML = '';
-    if (v.io.scelta) mostraScelta();
+    if (!regia && v.io.scelta) mostraScelta();
   }
 
   const bottone = (azione: string, testo: string) => `<button class="tasto" data-azione="${azione}" style="${stileTasto('menu')}">${testo}</button>`;
@@ -275,18 +284,24 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): (
 
   // ——— Mosse ———
   function fai(mossa: Mossa) {
-    const turno = v.turno;
+    const prima = v;
     const eventi = posto.muovi(mossa);
     const nuova = posto.vista();
+    const turnoNuovo = nuova.turno !== prima.turno || nuova.finita;
+    let arrivo: number | null = null;
     for (const e of eventi) {
+      if (turnoNuovo) break;
       if (e.tipo === 'dorata') avvisa(`Tripla! ${e.carta} è diventata dorata: è nella tua mano.`);
       else if (e.tipo === 'perde') avvisa(`Mano piena: ${e.carta} è persa.`);
       else if (e.tipo === 'monete' && e.g === IO) avvisa(`+${e.quante} monete`);
       else if (e.tipo === 'armatura' && e.g === IO) avvisa(`+${e.quanta} armatura`);
-      else if (e.tipo === 'potenziata' && nuova.turno === turno) lampi.add(e.id);
+      else if (e.tipo === 'potenziata') lampi.add(e.id);
+      else if (e.tipo === 'gioca' && e.g === IO && P.testoCreatura(P.stampata(e.carta)).startsWith('Arrivo')) arrivo = e.id;
     }
-    if (nuova.turno !== turno || nuova.finita) riepilogo(turno, eventi);
-    else disegna();
+    if (turnoNuovo) return combattimento(prima, eventi);
+    disegna();
+    const pezzo = arrivo === null ? null : radice.querySelector<HTMLElement>(`.campo [data-id="${arrivo}"]`);
+    if (pezzo) mostraArrivo(pezzo);
   }
 
   function prova(mossa: Mossa | undefined, perche: string) {
@@ -296,68 +311,129 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): (
   const trova = <T extends Mossa['tipo']>(tipo: T, filtro: (m: Extract<Mossa, { tipo: T }>) => boolean = () => true) =>
     mosse.find((m): m is Extract<Mossa, { tipo: T }> => m.tipo === tipo && filtro(m as Extract<Mossa, { tipo: T }>));
 
-  // ——— Fine turno: riepilogo dello scontro ———
-  let autoAvanti = 0;
-  function riepilogo(turno: number, eventi: Evento[]) {
+  // ——— Fine turno: lo scontro animato ———
+  const VELOCITA = [1, 2, 3];
+  let velocita = 1;
+  try {
+    velocita = Number(localStorage.getItem('velocita-scontro')) || 1;
+  } catch {
+    // Senza memoria del browser si riparte dalla velocità normale.
+  }
+  const scriviVelocita = () => (q('[data-azione=velocita]').textContent = `Velocità ×${velocita}`);
+
+  function combattimento(prima: Vista, eventi: Evento[]) {
     annullaTrascinamento();
     mira = false;
     sceltaNascosta = false;
+    velo.hidden = true;
     const scontro = eventi
       .flatMap((e) => (e.tipo === 'scontro' ? [e.scontro] : []))
       .find((s: Scontro) => s.giocatori.includes(IO) && (!s.fantasma || s.giocatori[0] === IO));
-    disegna();
-    const dopo = v.io;
-    const eliminati = eventi.flatMap((e) => (e.tipo === 'eliminato' ? [`${nomeGiocatore(e.g)} (${e.piazzamento}° posto)`] : []));
-    let corpo = '';
-    if (scontro) {
-      const lato = scontro.giocatori[0] === IO ? 0 : 1;
-      const altro = scontro.giocatori[lato === 0 ? 1 : 0];
-      const g = v.giocatori[altro]!;
-      const nome = scontro.fantasma ? `il fantasma di ${g.nome}` : g.nome;
-      const esito = scontro.vincitore === null ? 'Pareggio' : scontro.vincitore === lato ? 'Hai vinto!' : 'Hai perso';
-      const danni =
-        scontro.vincitore === null
-          ? 'Nessuno subisce danni.'
-          : scontro.vincitore !== lato
-            ? `Subisci <b>${scontro.danno}</b> danni.`
-            : scontro.fantasma
-              ? 'Il fantasma non subisce danni.'
-              : `Infliggi <b>${scontro.danno}</b> danni.`;
-      corpo = `<div class="sfida">${P.eroe(dopo.eroe)}<span>contro</span>${P.eroe(g.eroe)}</div>
-        <h2 class="${esito === 'Hai perso' ? 'rosso' : ''}">${esito}</h2>
-        <p>Contro ${nome}. ${danni}</p>
-        <p>La tua salute: ${Math.max(0, dopo.salute)} · armatura: ${dopo.armatura}</p>`;
+    if (!scontro) return dopoLoScontro();
+    const mio = scontro.giocatori[0] === IO ? 0 : 1;
+    const altro = scontro.giocatori[mio === 0 ? 1 : 0];
+    // I valori di prima dello scontro: in basso io, in alto l'avversario.
+    const inScena = (i: number) => {
+      const g = prima.giocatori[i]!;
+      return { id: g.eroe, nome: g.nome, salute: g.salute, armatura: g.armatura, livello: g.livello };
+    };
+    const perde = scontro.vincitore === null ? null : scontro.giocatori[1 - scontro.vincitore]!;
+    const colpo = eventi.find((e) => e.tipo === 'dannoEroe' && e.g === perde);
+    const arena = q('.arena');
+    sopra = 'scontro';
+    arena.hidden = false;
+    palco.classList.add('in-scontro');
+    q('.avviso').classList.remove('su');
+    scriviVelocita();
+    const avversario = inScena(altro);
+    if (scontro.fantasma) {
+      avversario.nome = `Fantasma di ${avversario.nome}`;
+      avversario.salute = Math.max(0, avversario.salute);
     }
-    if (eliminati.length) corpo += `<p>Eliminati: ${eliminati.join(', ')}.</p>`;
-    let secondi = 8;
-    const finita = v.finita || !dopo.vivo;
-    copri('riepilogo', `<div class="scheda larga"><p>Turno ${turno}</p>${corpo}${bottone('avanti', finita ? 'Vedi il risultato' : `Continua (${secondi})`)}</div>`);
-    clearInterval(autoAvanti);
-    if (!finita)
-      autoAvanti = window.setInterval(() => {
-        if (fermo()) return;
-        if (--secondi <= 0) avanti();
-        else {
-          const b = velo.querySelector('[data-azione=avanti]');
-          if (b) b.textContent = `Continua (${secondi})`;
-        }
-      }, 1000);
+    regia = animaScontro(arena, {
+      scontro,
+      mio,
+      io: inScena(IO),
+      avversario,
+      dopo:
+        colpo && colpo.tipo === 'dannoEroe'
+          ? { salute: colpo.salute, armatura: colpo.armatura, eliminato: eventi.some((e) => e.tipo === 'eliminato' && e.g === perde) }
+          : null,
+      velocita: () => velocita,
+      fermo: () => fermo() || sopra === 'esci',
+      colpito: () => {
+        v = posto.vista();
+        disegnaClassifica();
+      },
+      finito: dopoLoScontro,
+    });
   }
 
-  function avanti() {
-    clearInterval(autoAvanti);
-    if (v.finita || !v.io.vivo) {
-      const p = v.io.piazzamento!;
-      copri(
-        'fine',
-        `<div class="scheda larga">${P.eroe(v.io.eroe)}<h2>${p === 1 ? 'Hai vinto la partita!' : `Sei arrivato ${p}°`}</h2>
-          <p>Partita finita al turno ${v.turno}.</p><div class="fila">${bottone('ancora', 'Gioca ancora')}${bottone('menu', 'Menu')}</div></div>`,
-      );
-      return;
-    }
-    chiudiVelo();
+  function dopoLoScontro() {
+    regia?.chiudi();
+    regia = null;
+    const arena = q('.arena');
+    arena.hidden = true;
+    arena.innerHTML = '';
+    palco.classList.remove('in-scontro');
+    velo.hidden = true;
+    sopra = 'niente';
     nuovoTempo();
     disegna();
+    if (v.finita || !v.io.vivo) risultato();
+  }
+
+  // ——— Fine partita: il mio posto, e per chi è fuori il resto della partita ———
+  function risultato() {
+    const p = v.io.piazzamento!;
+    const vincitore = v.finita && v.vincitore !== IO ? `<p>Vince ${nomeGiocatore(v.vincitore!)}.</p>` : '';
+    copri(
+      'fine',
+      `<div class="scheda larga">${P.eroe(v.io.eroe)}<h2>${p === 1 ? 'Hai vinto la partita!' : `Sei arrivato ${p}°`}</h2>
+        ${v.finita ? `<p>Partita finita al turno ${v.turno}.</p>${vincitore}` : `<p>Sei fuori al turno ${v.turno - 1}. La partita continua senza di te.</p>`}
+        <div class="fila">${v.finita ? '' : bottone('guarda', 'Guarda chi vince')}${bottone('ancora', 'Gioca ancora')}${bottone('menu', 'Menu')}</div></div>`,
+    );
+  }
+
+  let cronaca = 0;
+  /** Gioca un turno degli altri e ne mostra i risultati. */
+  function guarda(finoInFondo = false) {
+    clearTimeout(cronaca);
+    let turno = v.turno;
+    let eventi: Evento[] = [];
+    do {
+      turno = v.turno;
+      eventi = posto.prosegui();
+      v = posto.vista();
+    } while (finoInFondo && !v.finita);
+    disegnaClassifica();
+    const nome = (i: number) => (i === IO ? 'Tu' : v.giocatori[i]!.nome);
+    const sfide = eventi
+      .flatMap((e) => (e.tipo === 'scontro' ? [e.scontro] : []))
+      .map((s) => {
+        const lato = (k: 0 | 1) =>
+          `<span class="sfidante${s.vincitore === k ? ' vince' : ''}">${P.ritrattoTondo(nome(s.giocatori[k]), P.slugEroe(v.giocatori[s.giocatori[k]]!.eroe))}<span>${k === 1 && s.fantasma ? (s.giocatori[k] === IO ? 'Il tuo fantasma' : `Fantasma di ${nome(s.giocatori[k])}`) : nome(s.giocatori[k])}</span></span>`;
+        return `<li>${lato(0)}<b>${s.vincitore === null ? 'pari' : s.danno ? `−${s.danno}` : '·'}</b>${lato(1)}</li>`;
+      })
+      .join('');
+    const fuori = eventi.flatMap((e) => (e.tipo === 'eliminato' ? [`${nome(e.g)} (${e.piazzamento}°)`] : []));
+    const campione = v.finita ? v.giocatori[v.vincitore!]! : null;
+    copri(
+      'fine',
+      `<div class="scheda cronaca">
+        ${campione ? `<div class="campione">${P.eroe(campione.eroe)}<h2>Vince ${campione.nome}!</h2></div>` : `<h2>Turno ${turno}</h2>`}
+        <ul>${sfide}</ul>
+        ${fuori.length ? `<p class="rosso">Eliminati: ${fuori.join(', ')}</p>` : ''}
+        <div class="fila">${
+          campione
+            ? `${bottone('ancora', 'Gioca ancora')}${bottone('menu', 'Menu')}`
+            : `${bottone('guarda', 'Avanti')}${bottone('allafine', 'Vai alla fine')}${bottone('menu', 'Menu')}`
+        }</div></div>`,
+    );
+    if (!v.finita) {
+      const prossimo = () => (fermo() ? (cronaca = window.setTimeout(prossimo, 500)) : guarda());
+      cronaca = window.setTimeout(prossimo, 3500);
+    }
   }
 
   // ——— Tempo ———
@@ -382,7 +458,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): (
     const ora = performance.now();
     const passato = (ora - ultimo) / 1000;
     ultimo = ora;
-    if (fermo() || sopra === 'riepilogo' || sopra === 'fine' || sopra === 'esci' || v.finita || !v.io.vivo) return;
+    if (fermo() || sopra === 'scontro' || sopra === 'fine' || sopra === 'esci' || regia || v.finita || !v.io.vivo) return;
     restano -= passato;
     scriviTempo();
     if (restano <= 0) scaduto();
@@ -610,9 +686,19 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): (
     } else if (azione === 'nascondi' || azione === 'mostra') {
       sceltaNascosta = azione === 'nascondi';
       mostraScelta();
-    } else if (azione === 'avanti') avanti();
+    } else if (azione === 'velocita') {
+      velocita = VELOCITA[(VELOCITA.indexOf(velocita) + 1) % VELOCITA.length]!;
+      try {
+        localStorage.setItem('velocita-scontro', String(velocita));
+      } catch {
+        // Vale comunque per questa partita.
+      }
+      scriviVelocita();
+    } else if (azione === 'salta') regia?.salta();
+    else if (azione === 'guarda') guarda();
+    else if (azione === 'allafine') guarda(true);
     else if (azione === 'esci') {
-      if (sopra !== 'niente' && sopra !== 'scelta') return;
+      if (sopra !== 'niente' && sopra !== 'scelta' && sopra !== 'scontro') return;
       copri('esci', `<div class="scheda larga"><h2>Abbandonare la partita?</h2><p>La partita andrà persa.</p><div class="fila">${bottone('resta', 'Continua a giocare')}${bottone('menu', 'Abbandona')}</div></div>`);
     } else if (azione === 'resta') chiudiVelo();
     else if (azione === 'menu') uscite.menu();
@@ -624,7 +710,8 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): (
 
   return () => {
     clearInterval(orologio);
-    clearInterval(autoAvanti);
+    regia?.chiudi();
+    clearTimeout(cronaca);
     clearTimeout(timerAvviso);
     osserva.disconnect();
   };

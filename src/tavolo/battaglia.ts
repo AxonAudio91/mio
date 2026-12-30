@@ -24,12 +24,13 @@ export function battaglia(scena: HTMLElement): () => void {
       partitaInCorso(false);
     };
     const scegli = () => {
+      // Con «?partita=123» nell'indirizzo torna sempre la stessa partita (utile per le prove).
+      const chiesto = Number(new URLSearchParams(location.search).get('partita'));
+      const seme = chiesto || crypto.getRandomValues(new Uint32Array(1))[0]!;
       chiudi = sceltaEroe(
         nuovaRadice(),
+        seme,
         (eroe) => {
-          // Con «?partita=123» nell'indirizzo torna sempre la stessa partita (utile per le prove).
-          const chiesto = Number(new URLSearchParams(location.search).get('partita'));
-          const seme = chiesto || crypto.getRandomValues(new Uint32Array(1))[0]!;
           const posto = partitaControIlComputer(eroe, seme);
           chiudi = apriTavolo(nuovaRadice(), posto, { menu, ancora: scegli });
         },

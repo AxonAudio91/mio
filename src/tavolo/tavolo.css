@@ -146,10 +146,19 @@
 .offerta .carta { --largo: 176px; pointer-events: none; }
 .offerta:hover, .offerta:focus-visible { box-shadow: 0 0 18px var(--luce); }
 .scheda { display: flex; flex-direction: column; align-items: center; gap: 7px; min-width: 230px; max-width: 340px; padding: 14px 18px; border: 2px solid var(--riga); border-radius: 28px 8px; background: #0a0e3cf7; text-align: center; font-size: 14px; }
-.scheda.larga { max-width: 460px; min-width: 360px; }
+.scheda.larga { max-width: 560px; min-width: 360px; }
 .scheda > .pedina { --largo: 76px; }
-.sfida { display: flex; align-items: center; gap: 18px; }
-.sfida .pedina { --largo: 66px; }
+.cronaca { max-width: 640px; min-width: 520px; gap: 5px; padding: 10px 18px; }
+.cronaca ul { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 2px; }
+.cronaca li { display: grid; grid-template-columns: 1fr 44px 1fr; align-items: center; }
+.cronaca li > b { color: #ff6b7d; }
+.sfidante { display: flex; align-items: center; gap: 7px; opacity: .6; font-size: 13px; }
+.sfidante:first-child { flex-direction: row-reverse; }
+.sfidante .tondino { width: 34px; height: 34px; margin: 0; flex: none; }
+.sfidante.vince { opacity: 1; font-weight: 700; }
+.sfidante.vince .tondino { border-color: #ffd27a; box-shadow: 0 0 8px #ffd27a; }
+.campione { display: flex; align-items: center; gap: 12px; }
+.campione .pedina { --largo: 52px; }
 .fila { display: flex; gap: 10px; justify-content: center; }
 .rosso { color: #ff6b7d; }
 
@@ -167,7 +176,77 @@
 .eroe .pedina { --largo: 98px; flex: none; pointer-events: none; }
 .eroe .simbolo.destra-sopra { right: 7%; bottom: 6%; }
 .eroe.scelto { box-shadow: 0 0 0 3px var(--luce), 0 0 16px var(--luce); }
+.scelta-eroe .eroi { gap: 26px; }
 .potere-scelto { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 148px; width: 600px; overflow: hidden; text-align: center; font-size: 14px; line-height: 1.3; }
 .potere-scelto p:nth-of-type(n+3) { font-size: 12px; color: #b7c8ee; }
+
+/* ——— Lo scontro ——— */
+.comandi-scontro { display: none; flex-direction: column; align-items: center; gap: 10px; margin: auto 0; }
+.comandi-scontro p { font: 20px MedievalSharp, serif; color: #ffd27a; text-shadow: 0 0 6px #000; }
+.destra-tavolo .comandi-scontro .tasto { --h: 42px; min-width: 104px; width: 104px; border-width: 0 22px; font-size: 13px; }
+.in-scontro .gioco, .in-scontro .tempo, .in-scontro .fine, .in-scontro .monete, .in-scontro .miccia { display: none !important; }
+.in-scontro .comandi-scontro { display: flex; }
+.in-scontro .destra-tavolo { bottom: 2px; justify-content: flex-start; }
+/* Un velo color vino dice a colpo d'occhio che si combatte. */
+.palco.in-scontro::before { content: ''; position: absolute; inset: -60px; background: radial-gradient(ellipse at 50% 50%, #8a1f4a66, #2a0520cc 75%); pointer-events: none; }
+.arena { position: absolute; left: 62px; right: 108px; top: 50%; height: min(100%, 410px); translate: 0 -50%; pointer-events: none; }
+.arena[hidden] { display: none; }
+.combattenti, .effetti { position: absolute; inset: 0; }
+.effetti { z-index: 3; }
+.lottatore { position: absolute; left: calc(50% - 39px); top: calc(50% - 50px); width: 78px; height: 100px; transition: translate .2s ease-out, opacity .25s; }
+.lottatore .corpo { width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; }
+.lottatore .pedina { --largo: 88px; flex: none; }
+.lottatore .pedina:has(.cornice:not([src*='/normale'])) { scale: .93; }
+.lottatore.morta { opacity: .28; }
+.lottatore.morta .corpo { filter: grayscale(1) brightness(.6); }
+.lottatore.attacca { z-index: 2; }
+.lottatore.attacca::before { content: ''; position: absolute; inset: 1px; border-radius: 50%; box-shadow: 0 0 0 3px #ff3b52, 0 0 16px #ff3b52; }
+.eroe-scontro { position: absolute; left: calc(50% - 32px); width: 64px; height: 72px; display: flex; justify-content: center; align-items: center; z-index: 2; }
+.eroe-scontro.su { top: 0; }
+.eroe-scontro.giu { bottom: 0; }
+.eroe-scontro .pedina { --largo: 58px; flex: none; }
+.eroe-scontro .pedina .simbolo { width: 27px; font-size: 14px; }
+.eroe-scontro .pedina .simbolo.destra { right: -9px; bottom: 2px; }
+.eroe-scontro .pedina .simbolo.destra-sopra { position: absolute; right: -9px; bottom: 28px; }
+.eroe-scontro .chi { position: absolute; right: calc(100% + 8px); top: 50%; translate: 0 -50%; white-space: nowrap; font: 15px MedievalSharp, serif; text-shadow: 0 0 5px #000, 0 0 2px #000; }
+.eroe-scontro.caduto .pedina { filter: grayscale(1) brightness(.5); rotate: -9deg; }
+.bollo { position: absolute; left: -12px; bottom: 0; display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 4px; border-radius: 16px; border: 2px solid #ffe3a0; background: #a0521a; font-size: 18px; box-shadow: 0 0 10px #ffd27a; }
+.bollo:empty { display: none; }
+
+/* Gli effetti partono dal centro dell'arena e si spostano con `translate`. */
+.effetti > div { position: absolute; left: 50%; top: 50%; width: 0; height: 0; display: grid; place-content: center; place-items: center; }
+.cartellino span, .cartello > span { width: max-content; grid-area: 1 / 1; }
+.cartellino span { padding: 2px 9px; border: 1px solid var(--riga); border-radius: 12px 4px; background: #070a2cf2; font-size: 12px; font-weight: 700; }
+.cartellino.grande span { font: 22px MedievalSharp, serif; padding: 8px 18px; color: #ffd27a; }
+.cartellino.oro span { border-color: #ffd27a; color: #ffe3a0; }
+.cartellino.vetro span { border-color: #bfeeff; color: #d8f6ff; }
+.cartellino.veleno span { border-color: #8dff6a; color: #b8ff9e; }
+.cartellino.bene span { border-color: #6dff7f; color: #9dffa9; font-size: 14px; }
+.cartellino.male span { border-color: #ff7a7a; color: #ffb0b0; font-size: 14px; }
+.cartellino.commiato span { border-color: #c79bff; color: #e0c9ff; }
+/* Il danno: un cristallo di rubino a punte. */
+.ferita::before { content: ''; grid-area: 1 / 1; width: 54px; height: 54px; background: radial-gradient(circle, #ff5b7a 20%, #a80f3c 65%, #5c0620); clip-path: polygon(50% 0, 61% 30%, 90% 14%, 74% 43%, 100% 56%, 70% 63%, 80% 94%, 54% 74%, 36% 100%, 32% 68%, 3% 74%, 24% 50%, 6% 24%, 37% 32%); filter: drop-shadow(0 0 3px #fff); }
+.ferita span { position: relative; z-index: 1; grid-area: 1 / 1; font-size: 21px; font-weight: 700; -webkit-text-stroke: 4px #050722; paint-order: stroke fill; }
+.bagliore i { width: 92px; height: 112px; border-radius: 50%; background: radial-gradient(closest-side, #ffffff00 40%, var(--tinta), #ffffff00); --tinta: #7ff0ffcc; }
+.bagliore.bene i { --tinta: #6dff7fcc; }
+.bagliore.male i { --tinta: #ff4a6acc; }
+.bagliore.veleno i { --tinta: #7dff3ae6; background: radial-gradient(closest-side, #4fbf22aa, var(--tinta) 55%, #ffffff00); }
+.bagliore.commiato i { --tinta: #a864ffdd; }
+.bagliore.magia i { --tinta: #ffd27add; }
+.bagliore.rinascita i { --tinta: #d8f6ffee; width: 66px; height: 170px; background: radial-gradient(closest-side, #fff, var(--tinta) 40%, #7ff0ff00); }
+.bagliore.urto i { width: 80px; height: 80px; background: radial-gradient(closest-side, #fff, #ffd27acc 40%, #ff4a1a00); }
+.scheggia i { width: 9px; height: 15px; background: #d8f6ff; clip-path: polygon(50% 0, 100% 70%, 20% 100%); }
+.scheggia.cenere i { background: #8c86a8; }
+.scheggia.male i { background: #ff4a6a; }
+.dardo i { width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(#fff 25%, #7ff0ff 55%, #7ff0ff00 72%); }
+.dardo.magia i, .dardo.oro i { background: radial-gradient(#fff 25%, #ffd24a 55%, #ffd24a00 72%); }
+.cartello > span.tasto { --h: 62px; min-width: 230px; font: 26px MedievalSharp, serif; filter: drop-shadow(0 0 14px #ffd27a); }
+
+/* «Arrivo» sul tavolo di reclutamento. */
+.arrivo { position: absolute; inset: 0; pointer-events: none; display: grid; place-items: center; z-index: 2; }
+.arrivo i { position: absolute; inset: 4px; border-radius: 50%; border: 3px solid #ffd27a; box-shadow: 0 0 14px #ffd27a, inset 0 0 14px #ffd27a; animation: onda .9s ease-out forwards; }
+.arrivo b { padding: 1px 8px; border: 1px solid #ffd27a; border-radius: 12px 4px; background: #070a2cf2; color: #ffe3a0; font-size: 12px; animation: sale 1.1s ease-out forwards; }
+@keyframes onda { from { scale: .5; opacity: 1; } to { scale: 1.35; opacity: 0; } }
+@keyframes sale { from { translate: 0 8px; opacity: 0; } 20%, 75% { opacity: 1; } to { translate: 0 -34px; opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) { .poco-tempo .tempo b, .miccia b, .lampo { animation: none; } }

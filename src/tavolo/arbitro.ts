@@ -20,6 +20,8 @@ export interface Posto {
   mosse(): Mossa[];
   /** La mossa del giocatore; restituisce solo ciò che lui può sapere. */
   muovi(mossa: Mossa): Evento[];
+  /** Per chi è stato eliminato: fa giocare un turno agli altri. */
+  prosegui(): Evento[];
 }
 
 /** Il giocatore è sempre il posto 0. */
@@ -33,6 +35,7 @@ export function partitaControIlComputer(eroe: string, seme: number): Posto {
 
   // Gli avversari fanno le loro mosse appena il turno comincia.
   const giocanoGliAltri = () => {
+    const fatti: Evento[] = [];
     const turno = vista(partita, IO).turno;
     for (let i = 1; i < 8; i++) {
       for (let passi = 0; vista(partita, i).turno === turno; passi++) {
@@ -41,9 +44,10 @@ export function partitaControIlComputer(eroe: string, seme: number): Posto {
         const m = passi > 200
           ? (valide.find((x) => x.tipo === 'scegli') ?? { tipo: 'finito' as const })
           : mossaDelBot(vista(partita, i), valide, caratteri[i]!, caso);
-        muovi(partita, i, m);
+        fatti.push(...muovi(partita, i, m));
       }
     }
+    return fatti;
   };
   giocanoGliAltri();
 
@@ -56,6 +60,11 @@ export function partitaControIlComputer(eroe: string, seme: number): Posto {
       const dopo = vista(partita, IO);
       if (dopo.turno !== turno && !dopo.finita && dopo.io.vivo) giocanoGliAltri();
       return eventi;
+    },
+    prosegui() {
+      const v = vista(partita, IO);
+      if (v.finita || v.io.vivo) return [];
+      return eventiPer(giocanoGliAltri(), IO);
     },
   };
 }

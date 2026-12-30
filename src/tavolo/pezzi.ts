@@ -1,6 +1,6 @@
 // I pezzi del tavolo: creature, magie, eroi e carte grandi, montati con le immagini IA.
 import { CARTE } from '../dati/carte';
-import { carta, cornicePer, immagine, pedina, simbolo } from '../immagini';
+import { carta, cornicePer, immagine, pedina, simbolo, slug } from '../immagini';
 import type { Creatura } from '../motore/tipi';
 
 export const DEF_CREATURE = new Map([...CARTE.creature, ...CARTE.gettoni].map((c) => [c.nome, c]));
@@ -78,6 +78,8 @@ export function eroe(id: string, salute?: number, armatura?: number): string {
   const html = pedina({ nome: e.nome, cornice: 'normale', salute }).replaceAll(' loading="lazy"', '');
   return armatura ? html.replace(/<\/span>$/, `${simbolo('armatura', armatura, 'destra-sopra')}</span>`) : html;
 }
+
+export const slugEroe = (id: string): string => slug(DEF_EROI.get(id)!.nome);
 
 export const ritrattoTondo = (nome: string, slugNome: string) =>
   `<span class="tondino"><img src="${immagine(`arte/${slugNome}`)}" alt="${nome}"></span>`;

@@ -89,7 +89,7 @@ with sync_playwright() as p:
         k = b.new_context(viewport={"width": l, "height": a}); t = k.new_page()
         t.on("pageerror", lambda e: errori.append(str(e)))
         t.clock.install()
-        t.goto(URL + "?partita=7"); t.click("#gioca"); t.click("[data-eroe=ottavia]"); t.click("[data-azione=conferma]")
+        t.goto(URL + "?partita=7"); t.click("#gioca"); assert t.locator("[data-eroe]").count() == 4, f"{nome}: eroi offerti"; t.locator("[data-eroe]").first.click(); t.click("[data-azione=conferma]")
         t.wait_for_selector(".vendita [data-presa=vendita]")
         def trascina(da, x, y):
             r = t.locator(da).first.bounding_box()
@@ -124,8 +124,35 @@ with sync_playwright() as p:
         trascina(".campo .pezzo", l / 2, 20); assert t.locator(".campo .pezzo").count() == 0, f"{nome}: vendita"
         t.clock.run_for(32000); assert t.locator(".miccia").is_visible(), f"{nome}: miccia"
         t.screenshot(path=FOTO / f"{nome}-miccia.png")
-        t.clock.run_for(12000); assert "Turno 1" in t.inner_text(".velo"), f"{nome}: riepilogo a tempo scaduto"
-        t.clock.run_for(10000); assert not t.locator(".velo").is_visible() and t.inner_text(".tempo span") == "Turno 2"
+        t.clock.run_for(8400); assert t.locator(".arena").is_visible(), f"{nome}: scontro a tempo scaduto"
+        t.clock.run_for(600)
+        fuori = t.evaluate("""[...document.querySelectorAll('.arena .lottatore, .eroe-scontro, .comandi-scontro .tasto, .esci')].filter((e) => {
+            const r = e.getBoundingClientRect(); return r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1; }).map((e) => e.className)""")
+        assert not fuori, f"{nome}: fuori schermo nello scontro: {fuori}"
+        t.screenshot(path=FOTO / f"{nome}-scontro.png")
+        # in pausa mentre si chiede se uscire
+        t.click("[data-azione=esci]"); t.clock.run_for(60000); t.click("[data-azione=resta]"); assert t.locator(".arena").is_visible(), f"{nome}: pausa"
+        t.click("[data-azione=velocita]"); assert "×2" in t.inner_text("[data-azione=velocita]")
+        t.clock.run_for(30000); assert not t.locator(".arena").is_visible() and t.inner_text(".tempo span") == "Turno 2", f"{nome}: ritorno al reclutamento"
+        # secondo scontro: con «salta» (due tocchi) si torna subito
+        t.click("[data-azione=fine]"); t.click("[data-azione=salta]"); t.click("[data-azione=salta]")
+        assert not t.locator(".arena").is_visible() and t.inner_text(".tempo span") == "Turno 3", f"{nome}: salta"
+        # senza comprare nulla si viene eliminati: piazzamento, poi chi vince
+        for giro in range(40):
+            if t.locator("[data-azione=ancora]").count(): break
+            if t.locator("[data-scegli]").count(): t.locator("[data-scegli]").first.click()
+            if t.locator(".arena").is_visible(): t.click("[data-azione=salta]"); t.clock.run_for(5000)
+            else: t.click("[data-azione=fine]")
+        assert "Sei arrivato" in t.inner_text(".velo"), f"{nome}: piazzamento"
+        t.screenshot(path=FOTO / f"{nome}-eliminato.png")
+        t.click("[data-azione=guarda]"); assert t.locator(".cronaca li").count() >= 1, f"{nome}: cronaca"
+        t.screenshot(path=FOTO / f"{nome}-cronaca.png")
+        def dentro():
+            return t.evaluate("""[...document.querySelectorAll('.cronaca, .cronaca .tasto')].every((e) => { const r = e.getBoundingClientRect(); return r.top >= -1 && r.left >= -1 && r.bottom <= innerHeight + 1 && r.right <= innerWidth + 1; })""")
+        assert dentro(), f"{nome}: cronaca fuori schermo"
+        if t.locator("[data-azione=allafine]").count(): t.click("[data-azione=allafine]")
+        assert "Vince" in t.inner_text(".velo") and dentro(), f"{nome}: vincitore"
+        t.screenshot(path=FOTO / f"{nome}-vincitore.png")
         k.close()
 
     # senza rete
@@ -133,7 +160,7 @@ with sync_playwright() as p:
 
     # aggiornamento: pubblico una versione con un altro nome e riapro; durante una partita la pagina non si ricarica
     pg.reload(); pg.evaluate("navigator.serviceWorker.ready.then(() => 1)")
-    pg.click("#gioca"); pg.click("[data-eroe=ottavia]"); pg.click("[data-azione=conferma]"); pg.wait_for_selector(".vendita")
+    pg.click("#gioca"); pg.locator("[data-eroe]").first.click(); pg.click("[data-azione=conferma]"); pg.wait_for_selector(".vendita")
     originale = CONFIG.read_text()
     try:
         CONFIG.write_text(originale.replace(f'"{NOME}"', '"Versione Nuova"'))

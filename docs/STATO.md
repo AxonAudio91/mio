@@ -1,6 +1,6 @@
 # Stato dei compiti
 
-Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 30/12/2026.
+Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 31/12/2026.
 
 | N. | Compito | Stato |
 |---|---|---|
@@ -12,7 +12,7 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 30/12/2
 | 4 | Motore della Battaglia con test | approvato |
 | 4B-2 | Montaggio delle immagini IA nella grafica | approvato |
 | 5 | Tavolo di reclutamento | approvato |
-| 6 | Combattimento animato | da fare |
+| 6 | Combattimento animato | da provare |
 | 7 | Partita contro 7 avversari del computer | da fare |
 | 8 | Effetti, suoni, menu, ricerca avversari | da fare |
 | 9 | Accesso, amici, partite online | da fare |
@@ -138,3 +138,21 @@ Limiti: la partita non si salva (chiudendo la pagina si perde); niente suoni; l'
 Pubblicazione: quella di «Compito 4 approvato» era fallita perché una prova delle partite aveva superato i 5 secondi sul computer di GitHub, più lento. Il tempo massimo delle prove è ora di 60 secondi.
 
 Per chi sviluppa: `src/tavolo/` (`arbitro.ts` crea la partita e muove gli avversari; `tavolo.ts` la conosce solo tramite vista, mosse valide, muovi ed eventi del giocatore). Per il compito 6: gli eventi dello scontro arrivano a `riepilogo()` in `tavolo.ts`.
+
+## Compito 6: da provare
+
+Dal gioco: **https://axonaudio91.github.io/mio/**, tasto «Gioca».
+
+- A fine turno il tavolo passa allo scontro: squadra ed eroe del giocatore in basso, avversario in alto. Il riepilogo di 8 secondi non c'è più.
+- Gli eventi del motore si vedono nel loro ordine: attacchi, danni, Provocazione, Scudo dato e rotto, Veleno, Rinascita, Doppio attacco, Inizio scontro, Commiato, evocazioni, bonus, monete. «Arrivo» si vede sul tavolo di reclutamento, quando si gioca la creatura.
+- Alla fine i superstiti caricano il proprio eroe (livello taverna più livelli), che colpisce quello sconfitto; poi «Reclutamento».
+- Tasti «Velocità ×1/×2/×3» (ricordata sul telefono) e «Salta» (un tocco va al risultato, due tornano subito). Dopo 8 attacchi il ritmo sale da solo, fino a 2,2 volte.
+- Scelta iniziale tra 4 eroi a caso. Chi è eliminato vede il piazzamento e può guardare gli altri fino al vincitore, turno per turno (solo risultati, non gli scontri animati).
+- Niente suoni né online.
+
+Provato: `npm test` (su 3000 scontri a caso, rivedere gli eventi porta alle stesse creature decise dal motore); `npm run prova` su schermi da 740x360 a 1440x900; uno scontro 7 contro 7 registrato e controllato a immagini. Fluidità misurata solo nel browser di prova con processore rallentato, non su un telefono vero.
+
+Tempi: uno scontro molto pieno (19 attacchi, 21 morti) dura circa 35 secondi a velocità ×1.
+
+Per chi sviluppa: `src/tavolo/regia.ts` (passi presi dagli eventi, senza grafica) e `src/tavolo/animazione.ts`. `Posto.prosegui()` fa giocare un turno quando il giocatore è fuori.
+
