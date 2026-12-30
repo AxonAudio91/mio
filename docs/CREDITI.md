@@ -15,9 +15,13 @@ Cosa ne segue per il gioco: si possono usare, dichiarando che sono fatte con l'I
 
 Limiti: la versione gratuita ha un tetto di immagini che cambia nel tempo. Alcuni utenti segnalano sul forum di Google una decina di immagini o meno ogni 5 ore: per la serie 4B conviene prevedere più giorni.
 
-## Disegni provvisori della pagina iniziale (compito 3)
+### Serie completa (compito 4B-2)
 
-`src/assets` contiene la taverna e il cerchio «Gioca» dello stile C, presi da `proposte/index.html`: disegni originali del progetto. L'icona (mestolo e luna) è disegnata da `strumenti/icone.py`, originale. Le licenze sono riassunte in [LICENZE_CONTENUTI.md](LICENZE_CONTENUTI.md).
+`public/immagini` contiene le versioni ritagliate e ridotte di 81 immagini generate il 30/12/2026 dall'utente con la stessa app e alle stesse condizioni: le 76 della serie, le 3 della prova e i 2 scenari. I prompt sono in `immagini-ia`. Modifiche fatte con `strumenti/immagini.py`: fondo verde o magenta tolto, scenario dietro i soggetti, cornici allineate, aspetti premuto e spento dei pulsanti, riduzione in WebP. Nel ridurle si perdono le credenziali di contenuto (C2PA) dei file originali; la dichiarazione che sono fatte con l'IA è nei Crediti del gioco.
+
+## Icona (compito 3)
+
+L'icona (mestolo e luna) è disegnata da `strumenti/icone.py`, originale. I disegni provvisori della pagina iniziale sono stati tolti nel 4B-2. Le licenze sono riassunte in [LICENZE_CONTENUTI.md](LICENZE_CONTENUTI.md).
 
 ## Strumenti per il codice
 

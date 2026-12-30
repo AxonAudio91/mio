@@ -1,6 +1,7 @@
 import '@fontsource/medievalsharp/latin-400.css';
 import '@fontsource/philosopher/latin-400.css';
 import '@fontsource/philosopher/latin-700.css';
+import './immagini.css';
 import './stile.css';
 import { tieniAggiornato } from './aggiornamento';
 import { paginaIniziale } from './inizio';

@@ -10,7 +10,7 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 30/12/2
 | 4B-1 | Pagina dei prompt per le immagini IA | approvato |
 | 3 | Base web installabile, licenze, pubblicazione di prova | approvato |
 | 4 | Motore della Battaglia con test | approvato |
-| 4B-2 | Montaggio delle immagini IA nella grafica | da fare |
+| 4B-2 | Montaggio delle immagini IA nella grafica | da provare |
 | 5 | Tavolo di reclutamento | da fare |
 | 6 | Combattimento animato | da fare |
 | 7 | Partita contro 7 avversari del computer | da fare |
@@ -96,3 +96,20 @@ Per il compito 5: la ricarica automatica va rimandata durante una partita; il ta
 
 Aprire la pagina di prova dal telefono, toccare «Simula una partita», aprire qualche turno e un «Colpo per colpo» e controllare che il racconto si capisca. Con «Rivedi» e lo stesso numero torna la stessa partita.
 
+## Compito 4B-2: da provare
+
+Le immagini IA sono montate. Pagina da provare: **https://axonaudio91.github.io/mio/galleria.html** (anche dal tasto «Galleria» nella pagina iniziale).
+
+- Controllo dei file: 76 immagini nuove, le 3 della prova (i file `riferimento-…`) e i 2 scenari. Nessuna mancante, doppia o sbagliata. Gli originali non sono stati modificati.
+- Versioni leggere in `public/immagini` (91 file, circa 2 MB). Gli originali restano sul Mac, non nella repository.
+- La pagina iniziale usa lo sfondo del menu, il cerchio «Gioca» e il pulsante disegnati con l'IA. Il tavolo di gioco non è stato costruito.
+- Galleria: eroi, oste, creature, gettoni e magie (in piccolo alla grandezza del telefono, al tocco la carta grande), dorate, pulsanti nei tre aspetti, simboli, cornici, carte vuote e fondi.
+
+Da segnalare:
+
+- **Ricetta Segreta**: il sigillo di ceralacca ha una stella a sei punte con piccoli segni, che può sembrare un simbolo religioso o una scritta. Consigliato rifarla (prompt in [immagini-ia/LEGGIMI.md](../immagini-ia/LEGGIMI.md)).
+- **Dama Rosalinda** e **Cervo Fiorito**: nell'originale il busto finisce con un taglio netto. Ingranditi e spostati per nasconderlo; rifarli è facoltativo.
+- **Scritte**: nessuna lettera o numero trovato nelle immagini.
+- **Somiglianze con il gioco di riferimento**: nessun personaggio, disegno o icona riconoscibile come suo. L'impostazione è però simile per le scelte già approvate: cornici ovali, scudo per la Provocazione, involucro per lo Scudo, attacco in basso a sinistra e salute in basso a destra, carta con ovale in alto, nastro del nome e riquadro del testo (la più vicina).
+
+Per chi sviluppa: `python3 strumenti/immagini.py CARTELLA_ORIGINALI [CARTELLA_CONTROLLO]` rifà tutte le versioni leggere (Pillow, numpy, scipy, opencv). Per il compito 5: i pezzi si montano con `src/immagini.ts` e `src/immagini.css`.

@@ -44,6 +44,8 @@
 | 30/12/2026 | L'avversario si conosce dall'inizio del reclutamento (prima si decideva alla fine) | Come nel video di riferimento. Richiesta dell'utente, compito 4C |
 | 30/12/2026 | Obiettivo di bilanciamento: posto medio delle fazioni tra circa 4,2 e 4,8 | Indicato dall'utente |
 | 30/12/2026 | Applicata la proposta di bilanciamento del compito 4C (14 modifiche, elenco in BILANCIAMENTO.md) | Approvata dall'utente |
+| 30/12/2026 | Versioni leggere delle immagini in `public/immagini` (WebP); gli originali non entrano nella repository | Il gioco deve essere leggero sul telefono |
+| 30/12/2026 | Due scenari per i fondi magenta: bosco per le creature, taverna per gli eroi | Il prompt mancava; generati dall'utente nel 4B-2 |
 
 ## Da decidere
 

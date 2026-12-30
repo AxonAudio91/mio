@@ -1,0 +1,30 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0a0b34; color: #e6f1ff; font-family: Philosopher, Georgia, serif; padding: 0 max(10px, env(safe-area-inset-right)) 32px max(10px, env(safe-area-inset-left)); }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; padding: 8px 0; }
+header a { color: #7ff0ff; min-height: 40px; display: flex; align-items: center; }
+header label { min-height: 40px; display: flex; align-items: center; gap: 6px; }
+header input { width: 20px; height: 20px; }
+h1, h2 { font-family: MedievalSharp, Philosopher, serif; font-weight: 400; color: #8ff4ff; }
+h2 { margin: 22px 0 10px; font-size: 20px; }
+.guida { font-size: 14px; line-height: 1.4; }
+.griglia { display: flex; flex-wrap: wrap; gap: 10px 6px; }
+.fila { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
+.voce { display: flex; flex-direction: column; align-items: center; gap: 2px; width: calc(var(--largo, 84px) + 4px); border: 0; background: none; color: inherit; font: 12px/1.2 Philosopher, Georgia, serif; cursor: pointer; }
+.magie .voce { width: 162px; }
+.magie .carta { --largo: 160px; }
+.magie .carta .testo { font-size: 10px; }
+.grandi .griglia { --largo: 150px; }
+.grandi .magie .voce { width: 242px; }
+.grandi .magie .carta { --largo: 240px; }
+.grandi .magie .carta .testo { font-size: 13px; }
+.largo { width: min(100%, 420px); }
+.prova-simbolo { position: relative; width: 56px; height: 56px; }
+.prova-simbolo .simbolo { inset: 0; width: 100%; font-size: 24px; }
+figure { text-align: center; font-size: 12px; }
+figure img { display: block; width: var(--largo, 84px); }
+.vuota img { width: 150px; }
+.fondo img { width: min(100%, 420px); }
+.fondo { max-width: 100%; }
+dialog { margin: auto; border: 0; background: none; color: inherit; overflow: visible; max-width: 100vw; max-height: 100dvh; text-align: center; }
+dialog::backdrop { background: #05061fe6; }
+dialog .carta { --largo: min(300px, 90vw, calc((100dvh - 90px) * 0.6296)); margin: 0 auto 8px; }

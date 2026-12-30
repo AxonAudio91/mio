@@ -14,7 +14,7 @@ La [licenza MIT](../LICENSE) vale per il **codice** e per i disegni fatti col co
 **Cosa resta incerto:**
 - se qualcuno possa vantare diritti d'autore su queste immagini: con la sola richiesta scritta è probabile di no, quindi potrebbe essere difficile impedire ad altri di copiarle;
 - Google non garantisce che un'immagine sia unica, né che non somigli a opere altrui;
-- i file portano la filigrana SynthID e le credenziali C2PA, che il montaggio può togliere in parte (le credenziali): la dichiarazione nei Crediti resta necessaria;
+- i file portano la filigrana SynthID e le credenziali C2PA, che il montaggio toglie dalle versioni ridotte (le credenziali): la dichiarazione nei Crediti resta necessaria;
 - i termini possono cambiare.
 
 ## Icone (game-icons.net)

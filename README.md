@@ -10,10 +10,11 @@ La modalità principale è la Battaglia a 8 giocatori: si reclutano creature in 
 
 **Versione di prova:** https://axonaudio91.github.io/mio/
 
-Lo stile è scelto: **Notte Incantata**. Approvata la prova con le immagini fatte con l'IA (compito 1B). Non c'è ancora un gioco da giocare.
+Lo stile è scelto: **Notte Incantata**. Approvata la prova con le immagini fatte con l'IA (compito 1B). Le immagini sono montate (4B-2, da provare). Non c'è ancora un gioco da giocare.
 
 - Prova grafica con IA: [`prova-ia/index.html`](prova-ia/index.html)
 - Documento di gioco da leggere sul telefono (compito 2, approvato): [`documento/index.html`](documento/index.html)
+- Galleria dei pezzi montati (compito 4B-2): https://axonaudio91.github.io/mio/galleria.html
 - Prompt per le immagini IA (compito 4B-1): [`immagini-ia/index.html`](immagini-ia/index.html)
 - Le tre proposte iniziali: [`proposte/index.html`](proposte/index.html)
 

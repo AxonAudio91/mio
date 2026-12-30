@@ -44,44 +44,17 @@ h1 {
 .lato { grid-row: 2; display: flex; flex-direction: column; justify-content: center; gap: calc(14 * var(--u)); }
 .sinistra { grid-column: 1; align-items: flex-start; }
 .destra { grid-column: 3; align-items: flex-end; }
-.b {
-  --taglio: calc(12 * var(--u));
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: calc(8 * var(--u));
-  width: calc(158 * var(--u));
-  min-height: max(40px, calc(52 * var(--u)));
-  border: 0;
-  color: var(--testo);
-  font: 700 max(13px, calc(17 * var(--u))) Philosopher, Georgia, serif;
-  background: linear-gradient(#3a55c8, #1b2474);
-  clip-path: polygon(var(--taglio) 0, calc(100% - var(--taglio)) 0, 100% var(--taglio), 100% calc(100% - var(--taglio)), calc(100% - var(--taglio)) 100%, var(--taglio) 100%, 0 calc(100% - var(--taglio)), 0 var(--taglio));
-  cursor: pointer;
-}
-.b::before { content: ''; position: absolute; inset: 2px; z-index: -1; clip-path: inherit; background: linear-gradient(#1b2470, #0c1040); }
-.b:hover::before { background: linear-gradient(#2a36a0, #121860); }
-.b:active { transform: scale(.97); }
+.b { --h: max(44px, calc(56 * var(--u))); gap: calc(8 * var(--u)); width: calc(158 * var(--u)); min-width: calc(var(--h) * 2.8); font-size: max(13px, calc(17 * var(--u))); }
 .icona { width: 1.35em; height: 1.35em; fill: #8ff4ff; filter: drop-shadow(0 0 .25em #3fb8ff); }
 #gioca {
+  --lato: calc(178 * var(--u));
   grid-area: 2 / 2 / 4 / 3;
   align-self: end;
-  width: calc(178 * var(--u));
-  aspect-ratio: 1;
-  border: 0;
-  border-radius: 50%;
-  background: center / contain no-repeat;
-  color: #fff;
   font-size: calc(36 * var(--u));
-  text-shadow: 0 0 .35em var(--luce), 0 0 .15em #000;
-  cursor: pointer;
 }
-#gioca:active { transform: scale(.96); }
-#gioca:focus-visible, .b:focus-visible { outline: 3px solid var(--luce); outline-offset: 2px; }
 .versione { grid-area: 3 / 1; align-self: end; font-size: 12px; text-shadow: 0 0 4px var(--contorno), 0 0 2px var(--contorno); }
-.motore { grid-area: 3 / 3; justify-self: end; align-self: end; display: flex; align-items: center; min-height: 40px; min-width: 40px; color: var(--luce); font-size: max(13px, calc(15 * var(--u))); text-shadow: 0 0 4px var(--contorno), 0 0 2px var(--contorno); padding: 0 10px; border-radius: 12px 4px; background: #070a2ccc; }
+.prove { grid-area: 3 / 3; justify-self: end; align-self: end; display: flex; gap: 8px; }
+.motore { display: flex; align-items: center; min-height: 40px; min-width: 40px; color: var(--luce); font-size: max(13px, calc(15 * var(--u))); text-shadow: 0 0 4px var(--contorno), 0 0 2px var(--contorno); padding: 0 10px; border-radius: 12px 4px; background: #070a2ccc; }
 #avviso {
   position: absolute;
   left: 50%;
@@ -122,7 +95,7 @@ dialog h3 { margin-top: 12px; font-size: 15px; }
 dialog p { margin-top: 8px; }
 dialog ol { padding-left: 20px; }
 dialog a { color: var(--luce); }
-dialog .b { margin: 12px auto 0; min-height: 44px; width: 200px; }
+dialog .b { --h: 48px; display: flex; margin: 12px auto 0; width: 200px; }
 #gira { display: none; }
 @media (orientation: portrait) and (pointer: coarse) {
   #gira {

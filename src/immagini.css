@@ -1,0 +1,64 @@
+/* Pezzi di interfaccia fatti con le immagini IA. Misure in proporzione alla larghezza del pezzo. */
+.pedina, .carta { position: relative; display: block; width: var(--largo, 84px); aspect-ratio: 0.746; container-type: inline-size; color: #fff; }
+.carta { aspect-ratio: 0.6296; width: var(--largo, 260px); }
+.ovale { position: absolute; border-radius: 50%; overflow: hidden; background: #0c1040; }
+.ovale.lungo { border-radius: 50% 50% 45% 45% / 46% 46% 34% 34%; }
+.ovale img { width: 100%; height: 100%; object-fit: cover; }
+.cornice { position: absolute; inset: 0; width: 100%; height: 100%; }
+.simbolo {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: max(27px, 33cqi);
+  aspect-ratio: 1;
+  background: center / contain no-repeat;
+  font: 700 max(14px, 17cqi)/1 Philosopher, Georgia, serif;
+  color: #fff;
+  -webkit-text-stroke: 3px #050722;
+  paint-order: stroke fill;
+}
+.simbolo.sinistra { left: 0; bottom: 0; }
+.simbolo.destra { right: 0; bottom: 0; }
+.simbolo.alto { left: 0; top: 0; }
+.simbolo.alto-destra { right: 0; top: 0; }
+.carta .simbolo { width: 21cqi; font-size: max(14px, 11cqi); }
+.carta .nome, .carta .testo { position: absolute; display: grid; place-items: center; text-align: center; text-shadow: 0 1px 2px #050722; }
+.carta .nome { left: 14%; width: 72%; top: 53.5%; height: 7.5%; font: max(12px, 6.4cqi)/1 MedievalSharp, Philosopher, serif; white-space: nowrap; }
+.carta .testo { left: 16%; width: 68%; top: 68%; height: 23%; font: max(12px, 5.6cqi)/1.25 Philosopher, Georgia, serif; overflow: hidden; }
+.carta .nome.lungo { font-size: max(11px, 5.2cqi); }
+
+/* Pulsanti: le due estremità restano intere, si allunga solo il centro. */
+.tasto {
+  --h: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--h);
+  min-width: calc(var(--h) * 2.8);
+  padding: 0;
+  border-style: solid;
+  border-width: 0 calc(var(--h) * var(--fetta) / var(--alta));
+  border-image: var(--normale) 0 var(--fetta) fill / 1 / 0 stretch;
+  background: none;
+  color: #e6f1ff;
+  font: 700 max(13px, calc(var(--h) * 0.33)) Philosopher, Georgia, serif;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #050722;
+  cursor: pointer;
+}
+.tasto:active, .tasto.premuto { border-image-source: var(--premuto); }
+.tasto:disabled { border-image-source: var(--spento); color: #b9bcc8; cursor: default; }
+.tasto:focus-visible, .tondo:focus-visible { outline: 3px solid #7ff0ff; outline-offset: 2px; }
+.tondo {
+  width: var(--lato, 96px);
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 50%;
+  background: var(--normale) center / contain no-repeat;
+  color: #fff;
+  font: calc(var(--lato, 96px) * 0.2) MedievalSharp, Philosopher, serif;
+  text-shadow: 0 0 .35em #7ff0ff, 0 0 .15em #000;
+  cursor: pointer;
+}
+.tondo:active, .tondo.premuto { background-image: var(--premuto); }
+.tondo:disabled { background-image: var(--spento); color: #b9bcc8; text-shadow: 0 0 .15em #000; cursor: default; }

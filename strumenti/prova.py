@@ -71,7 +71,18 @@ with sync_playwright() as p:
     assert "Ha vinto" in testo and "Reclutamento" in testo and "undefined" not in testo, testo[:500]
     assert m.evaluate("document.documentElement.scrollWidth <= innerWidth"), "pagina di prova troppo larga"
     t.close()
-    pg.click(".motore"); pg.wait_for_selector("#nuova"); pg.goto(URL)
+    pg.click("text=Prova motore"); pg.wait_for_selector("#nuova"); pg.goto(URL)
+
+    # galleria: si apre dal gioco, tutte le immagini si caricano, la carta grande si apre
+    pg.click("text=Galleria"); pg.wait_for_selector(".voce")
+    pg.evaluate("document.querySelectorAll('img').forEach(i => i.loading = 'eager')")
+    pg.wait_for_function("[...document.images].every(i => i.complete)")
+    assert not pg.evaluate("[...document.images].filter(i => !i.naturalWidth).map(i => i.src)"), "immagini mancanti in galleria"
+    assert pg.locator(".voce").count() == 9 + 40 + 2 + 8
+    pg.locator(".voce", has_text="Cervo Fiorito").click(); assert "Cervo Fiorito" in pg.inner_text("dialog .nome")
+    pg.screenshot(path=FOTO / "galleria-carta.png"); pg.click("dialog form button")
+    assert pg.evaluate("document.documentElement.scrollWidth <= innerWidth"), "galleria troppo larga"
+    pg.goto(URL)
 
     # senza rete
     pg.reload(); c.set_offline(True); pg.reload(); assert pg.inner_text("h1") == NOME; c.set_offline(False)

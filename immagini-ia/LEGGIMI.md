@@ -7,3 +7,37 @@ Copia privata per l'utente, con il link: https://claude.ai/artifact/E6duRmmuAkmv
 - 79 voci: 3 già fatte nella prova 1B, 76 da generare. L'utente le ha generate tutte (30/12/2026); il 4B-2 le prende dalla cartella `Mestolune-immagini`, con lo scenario comune per i fondi magenta.
 - `elenco.json`: numero, nome del file, formato e fondo di ogni immagine (serve al compito 4B-2).
 - Per la chat Costruttore: i prompt stanno in `prompt.py`, l'aspetto in `modello.html`; `python3 genera.py` ricrea la pagina e l'elenco (serve Pillow). I numeri e i nomi dei file non vanno cambiati dopo che l'utente ha iniziato. Se si ripubblica la pagina, va aggiornato lo stesso link: le spunte restano.
+
+## Aggiunte del 4B-2
+
+Gli scenari per i fondi magenta non avevano un prompt: eccoli (generati dall'utente il 30/12/2026). File `scenario-bosco` (riferimento: `riferimento-topo`) e `scenario-taverna` (riferimento: l'immagine 21).
+
+```
+Vertical 3:4 image. Empty background scenery only: a moonlit night forest, simple, soft and blurred, deep midnight blue with a shaft of cool moonlight from the upper left, dark tree trunks and leaves at the sides, a few small fireflies, a mossy earth path in the lower third. The centre is calm and completely empty, because a character will be placed there later. No characters, no animals, no creatures, no objects, no frame, no border, no text, no letters, no numbers, no watermark. Match the painting style and lighting of the attached picture (style reference only: do not draw its character).
+```
+
+```
+Vertical 3:4 image. Empty background scenery only: a dim fantasy tavern interior at night, simple, soft and blurred, dark wooden beams, a leaded window with cool moonlight on the upper left, shelves and a few warm candles. The centre is calm and completely empty, because a character will be placed there later. No people, no characters, no animals, no frame, no border, no text, no letters, no numbers, no watermark. Match the painting style and lighting of the attached picture (style reference only: do not draw its character).
+```
+
+## Immagini da rifare
+
+Si salvano nella cartella con lo stesso nome di prima.
+
+`79-magia-ricetta-segreta` (consigliata):
+
+```
+Still-life illustration of one magic object for a game spell card, with no characters and no hands. Subject: A rolled parchment tied with cord and closed by a plain smooth violet wax seal stamped only with a simple crescent moon, spice smoke rising from it and forming the vague shape of a figure. No stars, no runes, no symbols. Vertical 3:4 image, subject centred with generous empty space on all sides. No frame, no border. Background: simple, soft and blurred, a dark wooden tavern table at night. Hand-painted fantasy game art with a clean dark outline and soft painterly shading. No text, no letters, no numbers, no watermark.
+```
+
+`23-eroe-dama-rosalinda` (facoltativa):
+
+```
+Portrait of one game hero, waist-up, facing the viewer. Subject: An elegant, haughty green frog lady in a blue court gown with a delicate tiara, holding an open fan. Vertical 3:4 image, face in the upper middle. The body and dress continue down and reach the bottom edge of the image: no oval or round cut. Background: one flat, uniform, pure magenta (#FF00FF), no scenery, no gradient, no shadow. No magenta or pink on the subject. Hand-painted fantasy game art with a clean dark outline and soft painterly shading. No text, no watermark.
+```
+
+`48-creatura-cervo-fiorito` (facoltativa):
+
+```
+Portrait of one game creature, facing the viewer. Subject: A young stag whose branching antlers are full of white blossoms and green leaves, wearing a short violet cape. Vertical 3:4 image, face in the upper middle, space around the antlers. The chest and cape continue down and reach the bottom edge of the image: no pointed or ragged cut. Background: one flat, uniform, pure magenta (#FF00FF), no scenery, no gradient, no shadow. No magenta or pink on the subject. Hand-painted fantasy game art with a clean dark outline and soft painterly shading. No text, no watermark.
+```
