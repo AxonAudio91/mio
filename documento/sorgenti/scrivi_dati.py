@@ -98,8 +98,8 @@ nomi=[
  ("Lanterne e Mestoli","Magia e cucina insieme."),
 ]
 caratteri=[
- ("Metamorphous","metamorphous","Quello attuale: la «u» sembra una «v»."),
- ("MedievalSharp","medievalsharp","Punte sottili, vicine ai cristalli dello stile. Consigliato."),
+ ("Metamorphous","metamorphous","Quello di prima: la «u» sembra una «v»."),
+ ("MedievalSharp","medievalsharp","Punte sottili, vicine ai cristalli dello stile. Scelto."),
  ("Berkshire Swash","berkshire-swash","Il più robusto e leggibile in piccolo, meno magico."),
  ("Fondamento","fondamento","Calligrafia leggera, da libro antico."),
 ]

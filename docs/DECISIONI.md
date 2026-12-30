@@ -19,15 +19,15 @@
 | 30/12/2026 | Prova 1B approvata | Il topo si riconosce in piccolo, la cornice si capisce come Provocazione, gli aspetti del pulsante si distinguono |
 | 30/12/2026 | Le cornici della serie hanno la stessa dimensione dell'immagine e l'ovale nella stessa posizione; fondo verde, o magenta per i soggetti verdi | Le creature si allineano sempre allo stesso modo e lo sfondo si toglie bene |
 
-| 30/12/2026 | Compito 2: 4 fazioni (Dispensa, Muschio, Lanterne, Gazze) più Avventori senza fazione; 8 eroi, 40 creature, 8 magie, 2 gettoni | Proposta del Costruttore, da provare |
-| 30/12/2026 | Regole: una sola coda degli effetti e segno "ha già attaccato"; Veleno vale una volta per scontro | Il motore non deve avere casi ambigui. Da provare |
+| 30/12/2026 | Compito 2: 4 fazioni (Dispensa, Muschio, Lanterne, Gazze) più Avventori senza fazione; 8 eroi, 40 creature, 8 magie, 2 gettoni | Approvato dall'utente |
+| 30/12/2026 | Regole: una sola coda degli effetti e segno "ha già attaccato"; Veleno vale una volta per scontro | Il motore non deve avere casi ambigui. Approvato |
 | 30/12/2026 | Costo dei livelli taverna 5 e 6: 11 e 11 | Ricontrollato su più fonti |
 | 30/12/2026 | Testi e numeri delle carte stanno in `docs/dati/carte.json` | Un solo punto da cui nascono documenti, pagina e motore |
+| 30/12/2026 | Nome del gioco: **Mestolune** | Scelto dall'utente tra cinque proposte: inventato, corto, si ricorda |
+| 30/12/2026 | Carattere dei titoli e dei pulsanti: MedievalSharp al posto di Metamorphous | La "u" di Metamorphous sembrava una "v" |
+| 30/12/2026 | Nelle dorate raddoppiano anche i numeri scritti nell'effetto | La terza copia si sente e la regola non ha eccezioni |
+| 30/12/2026 | "Mestolata": costo 1, +1 salute alla creatura più a sinistra e +1 attacco a quella più a destra | Piccola, e insegna che il posto conta |
 
 ## Da decidere
 
 - Licenza delle immagini IA: la MIT può coprire il codice, ma sulle immagini generate i diritti d'autore sono incerti (compito 3).
-- Nome del gioco: cinque proposte, consigliato Mestolune (compito 2).
-- Carattere dei titoli: consigliato MedievalSharp al posto di Metamorphous (compito 2).
-- Dorate: consigliato raddoppiare anche i numeri scritti nell'effetto; le carte sono scritte così (compito 2).
-- "Mestolata": costo 1, +1 salute alla creatura più a sinistra e +1 attacco a quella più a destra (compito 2).

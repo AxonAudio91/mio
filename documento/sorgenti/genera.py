@@ -9,7 +9,7 @@ e = html.escape
 costo = lambda h: "passivo" if h["costo"] is None else f"costo {h['costo']}"
 
 # ---------- documenti
-m = ["# Il mondo","","**Compito 2: da provare.** Il nome del gioco è ancora da scegliere: vedi [SCELTE.md](SCELTE.md).","","## La taverna",""]
+m = ["# Il mondo","","**Compito 2: approvato.** Il gioco si chiama **Mestolune**.","","## La taverna",""]
 for p in D["mondo"]: m += [p,""]
 m += [f"**L'oste, {D['locandiere']['nome']}.** {D['locandiere']['testo']}","","## Le fazioni",""]
 for f in D["fazioni"]: m += [f"### {f['nome']}","",f"*{f['motto']}*","",f["storia"],"",f"**Come si gioca:** {f['gioco']}",""]
@@ -17,7 +17,7 @@ m += ["Gli **Avventori** sono clienti senza fazione: entrano in qualsiasi squadr
 (R/"docs/MONDO.md").write_text("\n".join(m)+"\n",encoding="utf-8")
 
 v = lambda x: " **Soggetto verde: sfondo magenta.**" if x["verde"] else ""
-m = ["# Eroi, creature e magie","","**Compito 2: da provare.** File generato da [`dati/carte.json`](dati/carte.json) con `documento/sorgenti/genera.py`: si cambiano i dati, non questo file. Le regole sono in [REGOLE_BATTAGLIA.md](REGOLE_BATTAGLIA.md).","","## Eroi","","Tutti hanno 30 salute.",""]
+m = ["# Eroi, creature e magie","","**Compito 2: approvato.** File generato da [`dati/carte.json`](dati/carte.json) con `documento/sorgenti/genera.py`: si cambiano i dati, non questo file. Le regole sono in [REGOLE_BATTAGLIA.md](REGOLE_BATTAGLIA.md).","","## Eroi","","Tutti hanno 30 salute.",""]
 for h in D["eroi"]:
     m += [f"### {h['nome']}","",h["carattere"],"",f"- **{h['potere']}** ({costo(h)}): {h['testo']}",f"- Armatura: {h['armatura']}",f"- Immagine: {h['visivo']}{v(h)}",""]
 m += ["## Creature",""]
@@ -53,21 +53,21 @@ creature = "".join(carta(c) for c in sorted(D["creature"],key=lambda c:(c["livel
 gettoni = "".join(carta(c,True) for c in D["gettoni"])
 magie = "".join(f'''<article><header><b class="n mon" aria-label="costo {s["costo"]}"><i>{s["costo"]}</i></b><div><h3>{e(s["nome"])}</h3><p class="sotto">Magia di livello {s["livello"]} · costa {s["costo"]}</p></div></header><p>{e(s["testo"])}</p>{img(s)}</article>''' for s in D["magie"])
 fazioni = "".join(f'<article class="f-{f["id"]}"><h3>{e(f["nome"])}</h3><p class="sotto">{e(f["motto"])}</p><p>{e(f["storia"])}</p><p><strong>Come si gioca:</strong> {e(f["gioco"])}</p></article>' for f in D["fazioni"])
-nomi = "".join(f'<article class="nome"><h3>{i}. {e(n)}{" <span class=consiglio>consigliato</span>" if i==1 else ""}</h3><p>{e(t)}</p></article>' for i,(n,t) in enumerate(D["nomi"],1))
+nomi = "".join(f'<article class="nome"><h3>{i}. {e(n)}{" <span class=consiglio>scelto</span>" if i==1 else ""}</h3><p>{e(t)}</p></article>' for i,(n,t) in enumerate(D["nomi"],1))
 car = "".join(f'''<article><p class="sotto"><strong>{e(n)}</strong>. {e(t)}</p><div style="font-family:'{n}'"><p class="prova">Zuppa Bollente</p><p class="prova2">Guardiana di Ghisa · Potenzia uva uvuv</p></div>
-<button data-font="{n}" aria-pressed="{str(i==0).lower()}">Prova sui titoli</button></article>''' for i,(n,_,t) in enumerate(D["caratteri"]))
+<button data-font="{n}" aria-pressed="{str(n=='MedievalSharp').lower()}">Prova sui titoli</button></article>''' for i,(n,_,t) in enumerate(D["caratteri"]))
 def chips(attr, voci): return f'<div class="chips" role="group">' + "".join(f'<button data-{attr}="{k}" aria-pressed="{str(k=="").lower()}">{t}</button>' for k,t in voci) + '</div>'
 F = chips("ff", [("","Tutte"),("dispensa","Dispensa"),("muschio","Muschio"),("lanterne","Lanterne"),("gazze","Gazze"),("avventori","Avventori")])
 L = chips("fl", [("","Tutti i livelli")]+[(str(i),str(i)) for i in range(1,7)])
-scelte = [("Il nome","Mestolune: inventato, corto, si ricorda."),("Il carattere dei titoli","MedievalSharp: la «u» è chiara e le punte richiamano i cristalli."),("Le dorate","Raddoppiano anche i numeri scritti nell'effetto: la terza copia si sente davvero e la regola non ha eccezioni."),("Mestolata","Costo 1: +1 salute alla creatura più a sinistra, +1 attacco a quella più a destra. È piccola e insegna che il posto conta.")]
-sc = "".join(f"<li><strong>{a}</strong><br>Consiglio: {e(b)}</li>" for a,b in scelte)
+scelte = [("Nome","Mestolune"),("Carattere dei titoli","MedievalSharp"),("Dorate","raddoppiano anche i numeri scritti nell'effetto"),("Mestolata","costo 1: +1 salute alla creatura più a sinistra, +1 attacco a quella più a destra")]
+sc = "".join(f"<li><strong>{a}:</strong> {e(b)}</li>" for a,b in scelte)
 CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#141228;scroll-behavior:smooth;scroll-padding-top:64px}
 body{color:#e6f1ff;font:16px/1.45 'Philosopher',Georgia,serif;padding:0 max(12px,env(safe-area-inset-right)) 60px max(12px,env(safe-area-inset-left))}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:#141228 url(TAV) center/cover}
 main{max-width:720px;margin:0 auto}
-h1,h2,h3{font-family:var(--ft,'Metamorphous'),serif;font-weight:400;line-height:1.2;text-shadow:0 0 8px #050722}
+h1,h2,h3{font-family:var(--ft,'MedievalSharp'),serif;font-weight:400;line-height:1.2;text-shadow:0 0 8px #050722}
 h1{font-size:26px;text-align:center;padding:20px 0 4px}h2{font-size:22px;margin:30px 0 12px;color:#7ff0ff}h3{font-size:18px}
 nav{position:sticky;top:0;z-index:2;background:#070a2cf2;margin:8px -12px 0;padding:8px 12px;display:flex;gap:6px;overflow-x:auto}
 nav a,button{flex:none;min-height:40px;min-width:40px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;border-radius:20px;border:1px solid #7fb0e8;background:#070a2ce6;color:#e6f1ff;font:15px 'Philosopher',serif;text-decoration:none;cursor:pointer}
@@ -103,18 +103,18 @@ H = f"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Documento di gioco</title>
+<title>Mestolune: documento di gioco</title>
 <meta name="claude:search" content="Documento di gioco di un gioco di carte fantasy ambientato in una taverna: nomi proposti, mondo, fazioni, eroi, creature e magie. Le creature si filtrano per fazione e livello e si possono confrontare i caratteri dei titoli. Stile notturno, in italiano, per telefono.">
 <!-- Caratteri SIL OFL 1.1: Philosopher, Metamorphous, MedievalSharp, Berkshire Swash, Fondamento. Tavolo: disegno originale dalle proposte. -->
 <style>{CSSF}{CSS}</style>
 </head>
 <body>
 <main>
-<h1>Documento di gioco</h1>
-<p class="sotto" style="text-align:center">Compito 2, da provare · stile Notte Incantata</p>
-<nav><a href="#scelte">Da scegliere</a><a href="#nomi">Nomi</a><a href="#mondo">Mondo</a><a href="#eroi">Eroi</a><a href="#creature">Creature</a><a href="#magie">Magie</a><a href="#caratteri">Caratteri</a></nav>
-<section id="scelte"><h2>Da scegliere</h2><div class="box"><ol>{sc}</ol></div></section>
-<section id="nomi"><h2>Cinque nomi</h2>{nomi}<p class="sotto">Nella ricerca sul web non ho trovato giochi con questi nomi. Non è un controllo sui marchi registrati.</p></section>
+<h1>Mestolune</h1>
+<p class="sotto" style="text-align:center">Documento di gioco approvato · stile Notte Incantata</p>
+<nav><a href="#scelte">Scelte</a><a href="#nomi">Nomi</a><a href="#mondo">Mondo</a><a href="#eroi">Eroi</a><a href="#creature">Creature</a><a href="#magie">Magie</a><a href="#caratteri">Caratteri</a></nav>
+<section id="scelte"><h2>Scelte fatte</h2><div class="box"><ol>{sc}</ol></div></section>
+<section id="nomi"><h2>I nomi proposti</h2>{nomi}<p class="sotto">Nella ricerca sul web non ho trovato giochi con questi nomi. Non è un controllo sui marchi registrati.</p></section>
 <section id="mondo"><h2>La taverna</h2><div class="box">{"".join(f"<p>{e(p)}</p>" for p in D["mondo"])}<p><strong>{e(D["locandiere"]["nome"])}.</strong> {e(D["locandiere"]["testo"])}</p></div><h2>Le fazioni</h2>{fazioni}</section>
 <section id="eroi"><h2>Gli otto eroi</h2>{eroi}</section>
 <section id="creature"><h2>Le creature</h2>{F}{L}<p class="sotto" id="conta" aria-live="polite">40 creature</p><div id="lista">{creature}</div><p id="vuoto" class="box" hidden>Nessuna creatura con questi filtri.</p><h2>Gettoni evocati</h2>{gettoni}</section>

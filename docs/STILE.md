@@ -24,7 +24,7 @@ Scelto il 30/12/2026 (era la proposta C). Bosco notturno e magia: legno quasi ne
 | Bordo dei riquadri | `#7fb0e8` |
 | Fondo dei riquadri (semitrasparente) | `#070a2c` |
 
-Titoli e pulsanti: **Metamorphous**. Testi e numeri: **Philosopher**.
+Titoli e pulsanti: **MedievalSharp** (le prime proposte e la prova 1B usavano Metamorphous). Testi e numeri: **Philosopher**.
 
 ## Regole
 

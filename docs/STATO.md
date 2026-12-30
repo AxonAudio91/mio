@@ -6,7 +6,7 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 30/12/2
 |---|---|---|
 | 1 | Proposte grafiche | approvato |
 | 1B | Prova grafica con IA (pulsante, cornice Provocazione, creatura) | approvato |
-| 2 | Documento di gioco: nome, regole, mondo, 8 eroi, 40 creature | da provare |
+| 2 | Documento di gioco: nome, regole, mondo, 8 eroi, 40 creature | approvato |
 | 3 | Base web installabile, licenze, pubblicazione di prova | da fare |
 | 4 | Motore della Battaglia con test | da fare |
 | 4B | Serie completa delle immagini IA (dopo l'approvazione di 1B e del compito 2) | da fare |
@@ -34,10 +34,10 @@ Scelto lo stile C, Notte Incantata.
 
 Prova approvata dall'utente il 30/12/2026. La serie 4B può partire dopo l'approvazione del compito 2.
 
-## Compito 2: da provare
+## Compito 2: approvato
 
-Pronti: [mondo](MONDO.md), [eroi, creature e magie](CARTE.md), [regole](REGOLE_BATTAGLIA.md), [dati per il motore](dati/carte.json), [cose da scegliere](SCELTE.md) e la pagina `documento/index.html`.
+Approvato dall'utente il 30/12/2026, con il nome **Mestolune** e le scelte consigliate.
 
-Da fare da parte dell'utente: leggere la pagina e fare le quattro scelte.
+Documenti: [mondo](MONDO.md), [eroi, creature e magie](CARTE.md), [regole](REGOLE_BATTAGLIA.md), [dati per il motore](dati/carte.json), [scelte fatte](SCELTE.md) e la pagina `documento/index.html`.
 
-Immagini previste per la serie 4B: **78** (59 illustrazioni e 19 pezzi di interfaccia). Il conto è in [SCELTE.md](SCELTE.md).
+La serie 4B può partire: **78** immagini previste (59 illustrazioni e 19 pezzi di interfaccia). Il conto è in [SCELTE.md](SCELTE.md).

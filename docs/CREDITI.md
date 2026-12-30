@@ -40,7 +40,9 @@ Tutti con licenza [SIL Open Font License 1.1](https://openfontlicense.org), cont
 | Philosopher | C, testi | 2011, The Philosopher Project Authors | `@fontsource/philosopher` 6.0.1 |
 | Metamorphous | C, titoli | 2011-2012, Sorkin Type Co | `@fontsource/metamorphous` 6.0.0 |
 
-## Caratteri in prova per i titoli (compito 2)
+## Caratteri valutati per i titoli (compito 2)
+
+Scelto **MedievalSharp** per titoli e pulsanti.
 
 Usati solo nella pagina `documento/index.html`, con Philosopher e Metamorphous. Licenza SIL OFL 1.1, controllata il 30/12/2026 nel file `LICENSE` di ogni pacchetto.
 

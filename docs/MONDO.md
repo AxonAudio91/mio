@@ -1,6 +1,6 @@
 # Il mondo
 
-**Compito 2: da provare.** Il nome del gioco è ancora da scegliere: vedi [SCELTE.md](SCELTE.md).
+**Compito 2: approvato.** Il gioco si chiama **Mestolune**.
 
 ## La taverna
 

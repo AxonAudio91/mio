@@ -1,11 +1,11 @@
-# Cose da scegliere (compito 2)
+# Scelte del compito 2 (fatte il 30/12/2026)
 
-| Scelta | Possibilità | Consiglio |
-|---|---|---|
-| Nome del gioco | Mestolune · Il Paiolo Storto · Zuppa di Lune · Baruffe al Chiaro di Luna · Lanterne e Mestoli | **Mestolune**: inventato, corto, si ricorda |
-| Carattere dei titoli | MedievalSharp · Berkshire Swash · Fondamento · tenere Metamorphous | **MedievalSharp**: la "u" è chiara e le punte richiamano i cristalli |
-| Dorate | Raddoppiare anche l'effetto, oppure solo attacco e salute | **Anche l'effetto**: la terza copia si sente davvero e la regola non ha eccezioni |
-| Mestolata | Costo 1: +1 salute alla creatura più a sinistra, +1 attacco a quella più a destra | **Sì**: è piccola e insegna che il posto conta |
+| Scelta | Decisione |
+|---|---|
+| Nome del gioco | **Mestolune** |
+| Carattere dei titoli | **MedievalSharp** |
+| Dorate | Raddoppiano anche i numeri scritti nell'effetto |
+| Mestolata | Costo 1: +1 salute alla creatura più a sinistra, +1 attacco a quella più a destra |
 
 I cinque nomi sono stati cercati sul web il 30/12/2026 senza trovare giochi che li usano. Non è un controllo sui marchi registrati. "Rissa in Taverna" è già usato ed è stato scartato. I nomi delle singole carte non sono stati cercati uno per uno.
 

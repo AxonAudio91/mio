@@ -1,6 +1,6 @@
 # Eroi, creature e magie
 
-**Compito 2: da provare.** File generato da [`dati/carte.json`](dati/carte.json) con `documento/sorgenti/genera.py`: si cambiano i dati, non questo file. Le regole sono in [REGOLE_BATTAGLIA.md](REGOLE_BATTAGLIA.md).
+**Compito 2: approvato.** File generato da [`dati/carte.json`](dati/carte.json) con `documento/sorgenti/genera.py`: si cambiano i dati, non questo file. Le regole sono in [REGOLE_BATTAGLIA.md](REGOLE_BATTAGLIA.md).
 
 ## Eroi
 
