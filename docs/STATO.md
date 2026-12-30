@@ -12,7 +12,7 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 31/12/2
 | 4 | Motore della Battaglia con test | approvato |
 | 4B-2 | Montaggio delle immagini IA nella grafica | approvato |
 | 5 | Tavolo di reclutamento | approvato |
-| 6 | Combattimento animato | da provare |
+| 6 | Combattimento animato | approvato |
 | 7 | Partita contro 7 avversari del computer | da fare |
 | 8 | Effetti, suoni, menu, ricerca avversari | da fare |
 | 9 | Accesso, amici, partite online | da fare |
@@ -139,7 +139,9 @@ Pubblicazione: quella di «Compito 4 approvato» era fallita perché una prova d
 
 Per chi sviluppa: `src/tavolo/` (`arbitro.ts` crea la partita e muove gli avversari; `tavolo.ts` la conosce solo tramite vista, mosse valide, muovi ed eventi del giocatore). Per il compito 6: gli eventi dello scontro arrivano a `riepilogo()` in `tavolo.ts`.
 
-## Compito 6: da provare
+## Compito 6: approvato
+
+Approvato dall'utente il 31/12/2026, dopo il ritocco di fluidità.
 
 Dal gioco: **https://axonaudio91.github.io/mio/**, tasto «Gioca».
 
