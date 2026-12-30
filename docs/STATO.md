@@ -127,6 +127,8 @@ Si prova dal gioco: **https://axonaudio91.github.io/mio/**, tasto «Gioca».
 - A fine turno un riepilogo (vincitore e danni). Il combattimento animato è il compito 6.
 - Durante una partita la ricarica automatica aspetta il ritorno alla pagina iniziale.
 
+Dopo la prima occhiata dell'utente: creature, eroe, mano e magie ingranditi e più vicini, come nel video di riferimento.
+
 Provato: `npm test`; `npm run prova` (schermi da 740x360 a 1440x900 senza sovrapposizioni, trascinamenti col mouse, tempo scaduto, ricarica rimandata); 25 partite intere giocate in automatico con dito e mouse, senza errori. Non ancora provato su un telefono vero.
 
 Limiti: la partita non si salva (chiudendo la pagina si perde); niente suoni; l'eroe eliminato vede il proprio piazzamento e non il resto della partita.

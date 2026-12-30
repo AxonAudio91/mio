@@ -54,6 +54,7 @@
 | 30/12/2026 | Il riepilogo dello scontro va avanti da solo dopo 8 secondi; il tempo è fermo durante il riepilogo, la richiesta di uscita, in verticale e a pagina nascosta (scelta del Costruttore, confermata dall'utente) | Contro il computer nessuno aspetta |
 | 30/12/2026 | Partita locale: un «arbitro» crea la partita e muove gli avversari; il tavolo usa solo vista, mosse valide, muovi ed eventi | Online l'arbitro passerà al server |
 | 30/12/2026 | Confermati: classifica con salute e armatura separate, partita che finisce quando si è eliminati, magie in piccolo senza nome | Approvato dall'utente |
+| 30/12/2026 | Creature del tavolo più grandi e vicine, prendendo a esempio il video di riferimento | Richiesta dell'utente: erano troppo piccole |
 
 ## Da decidere
 

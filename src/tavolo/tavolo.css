@@ -29,29 +29,32 @@
 
 .gioco { position: absolute; left: 62px; right: 108px; top: 1px; bottom: 1px; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; }
 .riga { position: relative; display: flex; justify-content: center; align-items: center; }
-.banco { height: 66px; }
+.banco { height: 56px; }
 .lato-oste { flex: 1; display: flex; gap: 4px; }
 .lato-oste.sx { justify-content: flex-end; padding-right: 8px; }
 .lato-oste.dx { justify-content: flex-start; padding-left: 8px; }
-.banco .tasto { --h: 42px; position: relative; min-width: 122px; font-size: 13px; }
+.banco .tasto { --h: 40px; position: relative; min-width: 122px; font-size: 13px; }
 .prezzo { position: absolute; right: -2px; top: -5px; pointer-events: none; }
 .prezzo .simbolo, .destra-sopra { width: 26px; }
 .prezzo .simbolo { position: static; width: 25px; font-size: 13px; }
-.oste { position: relative; width: 60px; height: 64px; cursor: pointer; }
-.oste .tondino { width: 58px; height: 58px; margin-top: 3px; border-color: #ffc46b; }
+.oste { position: relative; width: 60px; height: 56px; cursor: pointer; }
+.oste .tondino { width: 54px; height: 54px; margin-top: 1px; border-color: #ffc46b; }
 .oste .simbolo { width: 26px; font-size: 13px; left: -6px; top: -1px; }
 .zona-vendi { position: absolute; inset: 2px 0; display: none; place-items: center; border: 2px dashed #ffd27a; border-radius: 24px 8px; background: #2a1606d9; color: #ffe3b0; font-size: 16px; font-weight: 700; z-index: 1; }
 .trascina-campo .zona-vendi { display: grid; }
 .zona-vendi.sotto { background: #7a4a10ee; }
 
-.vendita { height: 90px; gap: 5px; }
-.campo { height: 95px; gap: 4px; border-radius: 40px; }
-.vendita .pedina { --largo: 66px; }
-.campo .pedina { --largo: 68px; }
+/* La cornice occupa circa l'80% della sua immagine, il resto è trasparente: il posto di una creatura
+ * (.pezzo) è grande quanto ciò che si vede, e l'immagine sborda attorno. Così le creature stanno vicine. */
+.vendita { height: 100px; }
+.campo { height: 102px; border-radius: 40px; }
+.vendita .pezzo, .campo .pezzo, .ombra:not(.mio-eroe, .tondo) { width: 80px; height: 100px; display: flex; justify-content: center; align-items: center; }
+.vendita .pezzo.incanto { width: 66px; }
+.vendita .pedina, .campo .pedina, .ombra .pedina { --largo: 94px; flex: none; }
 .pezzo { position: relative; flex: none; cursor: grab; border-radius: 45%; }
 .pezzo > .pedina, .pezzo > .carta { pointer-events: none; }
-.vuoto { width: 66px; height: 88px; flex: none; }
-.vuoto.incanto { width: 58px; }
+.vuoto { width: 80px; height: 100px; flex: none; }
+.vuoto.incanto { width: 66px; }
 .incanto { margin-left: 8px; }
 .gelata .pezzo::after { content: ''; position: absolute; inset: 0; border-radius: 45%; background: linear-gradient(150deg, #d8f6ff99, #6fc8ff55 45%, #eafcff88); box-shadow: 0 0 9px #bfeeff; pointer-events: none; }
 .gelata .incanto::after { border-radius: 8px; }
@@ -62,9 +65,9 @@
 @keyframes lampo { from { filter: brightness(2.2) drop-shadow(0 0 10px #8fff9a); } to { filter: none; } }
 
 .basso { height: 90px; justify-content: flex-start; gap: 6px; }
-.mio-eroe { position: relative; flex: none; cursor: pointer; }
-.mio-eroe .pedina { --largo: 62px; pointer-events: none; }
-.simbolo.destra-sopra { right: 0; bottom: 28px; }
+.mio-eroe { position: relative; flex: none; width: 64px; height: 90px; display: flex; justify-content: center; align-items: center; cursor: pointer; }
+.mio-eroe .pedina { --largo: 76px; flex: none; pointer-events: none; }
+.mio-eroe .simbolo.destra-sopra { right: 4px; bottom: 34px; }
 .potere { --lato: 58px; position: relative; flex: none; font-size: 12px !important; }
 .potere > span:first-child { pointer-events: none; }
 .potere .simbolo { width: 25px; font-size: 13px; right: -4px; top: -6px; pointer-events: none; }
@@ -74,18 +77,21 @@
 /* La mano: le carte si stringono quando sono tante. */
 .mano { flex: 1; min-width: 0; height: 100%; display: flex; justify-content: center; align-items: center; border-radius: 16px; }
 .mano.sotto { box-shadow: inset 0 0 0 2px var(--luce), inset 0 0 16px #3fa8ff; }
-.mano .pezzo { flex: 0 1 62px; width: 62px; min-width: 0; display: flex; justify-content: center; }
-.mano .pezzo:last-child { flex-shrink: 0; flex-basis: 60px; width: 60px; }
-.mano .pedina { --largo: 60px; flex: none; }
-.carta.mini { --largo: 54px; flex: none; }
+.mano .pezzo { flex: 0 1 68px; width: 68px; height: 90px; min-width: 0; display: flex; justify-content: center; align-items: center; }
+.mano .pezzo:last-child { flex-shrink: 0; flex-basis: 64px; width: 64px; }
+.mano .pedina { --largo: 76px; flex: none; }
+.carta.mini { --largo: 60px; flex: none; }
 .carta.mini .nome, .carta.mini .testo { display: none; }
 .carta.mini .simbolo { width: 25px; font-size: 13px; right: -3px; top: -3px; }
 
-.pedina .simbolo { width: 25px; font-size: 14px; }
-.pedina .simbolo.alto { width: 22px; font-size: 12px; }
+/* I numeri stanno sul bordo della cornice, non sugli angoli trasparenti dell'immagine. */
+.pedina .simbolo { width: 28px; font-size: 16px; }
+.pedina .simbolo.alto { width: 23px; font-size: 13px; left: 9%; top: 6%; }
+.pedina .simbolo.sinistra { left: 7%; bottom: 6%; }
+.pedina .simbolo.destra { right: 7%; bottom: 6%; }
 .simbolo.piu { color: #6dff7f; }
 .simbolo.meno { color: #ff7a7a; }
-.segni { position: absolute; left: 0; right: 0; bottom: -1px; display: flex; justify-content: center; gap: 1px; pointer-events: none; }
+.segni { position: absolute; left: 0; right: 0; bottom: 6%; display: flex; justify-content: center; gap: 1px; pointer-events: none; }
 .segni svg { width: 14px; height: 14px; fill: #fff; stroke: #050722; stroke-width: 2.5px; paint-order: stroke; }
 .segni .veleno { fill: #8dff6a; }
 .segni .rinascita { fill: var(--luce); }
@@ -151,10 +157,11 @@
 /* Scelta dell'eroe */
 .scelta-eroe { display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8px 10px; }
 .scelta-eroe h1 { grid-area: auto; font-size: 26px; }
-.eroi { display: flex; gap: 6px; }
+.eroi { display: flex; }
 .eroe { border: 0; background: none; cursor: pointer; padding: 3px; border-radius: 45%; }
-.eroe .pedina { --largo: 78px; pointer-events: none; }
-.eroe .simbolo.destra-sopra { bottom: 0; }
+.eroe { width: 86px; height: 112px; display: flex; justify-content: center; align-items: center; }
+.eroe .pedina { --largo: 98px; flex: none; pointer-events: none; }
+.eroe .simbolo.destra-sopra { right: 7%; bottom: 6%; }
 .eroe.scelto { box-shadow: 0 0 0 3px var(--luce), 0 0 16px var(--luce); }
 .potere-scelto { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 148px; width: 600px; overflow: hidden; text-align: center; font-size: 14px; line-height: 1.3; }
 .potere-scelto p:nth-of-type(n+3) { font-size: 12px; color: #b7c8ee; }
