@@ -1,0 +1,713 @@
+[
+ {
+  "n": 1,
+  "file": "01-cornice-provocazione.png",
+  "titolo": "Cornice Provocazione (scudo)",
+  "gruppo": "Cornici",
+  "formato": "3:4",
+  "fondo": "verde",
+  "riusata": true
+ },
+ {
+  "n": 2,
+  "file": "02-cornice-normale.png",
+  "titolo": "Cornice normale",
+  "gruppo": "Cornici",
+  "formato": "3:4",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 3,
+  "file": "03-cornice-scudo.png",
+  "titolo": "Cornice Scudo (involucro)",
+  "gruppo": "Cornici",
+  "formato": "3:4",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 4,
+  "file": "04-cornice-dorata.png",
+  "titolo": "Cornice dorata",
+  "gruppo": "Cornici",
+  "formato": "3:4",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 5,
+  "file": "05-cornice-dorata-provocazione.png",
+  "titolo": "Cornice dorata con Provocazione",
+  "gruppo": "Cornici",
+  "formato": "3:4",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 6,
+  "file": "06-pulsante-menu.png",
+  "titolo": "Pulsante menu",
+  "gruppo": "Pulsanti",
+  "formato": "2:1",
+  "fondo": "verde",
+  "riusata": true
+ },
+ {
+  "n": 7,
+  "file": "07-pulsante-gioca.png",
+  "titolo": "Pulsante Gioca (cerchio di luce)",
+  "gruppo": "Pulsanti",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 8,
+  "file": "08-pulsante-potenzia.png",
+  "titolo": "Pulsante Potenzia",
+  "gruppo": "Pulsanti",
+  "formato": "2:1",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 9,
+  "file": "09-pulsante-ricambia.png",
+  "titolo": "Pulsante Ricambia",
+  "gruppo": "Pulsanti",
+  "formato": "2:1",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 10,
+  "file": "10-pulsante-congela.png",
+  "titolo": "Pulsante Congela",
+  "gruppo": "Pulsanti",
+  "formato": "2:1",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 11,
+  "file": "11-pulsante-potere.png",
+  "titolo": "Pulsante potere dell'eroe",
+  "gruppo": "Pulsanti",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 12,
+  "file": "12-simbolo-attacco.png",
+  "titolo": "Attacco (rombo d'ambra)",
+  "gruppo": "Simboli",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 13,
+  "file": "13-simbolo-salute.png",
+  "titolo": "Salute (cuore di rubino)",
+  "gruppo": "Simboli",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 14,
+  "file": "14-simbolo-armatura.png",
+  "titolo": "Armatura",
+  "gruppo": "Simboli",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 15,
+  "file": "15-simbolo-livello.png",
+  "titolo": "Livello (esagono azzurro)",
+  "gruppo": "Simboli",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 16,
+  "file": "16-simbolo-monete.png",
+  "titolo": "Moneta",
+  "gruppo": "Simboli",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 17,
+  "file": "17-carta-normale.png",
+  "titolo": "Carta grande normale",
+  "gruppo": "Carte grandi",
+  "formato": "2:3",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 18,
+  "file": "18-carta-dorata.png",
+  "titolo": "Carta grande dorata",
+  "gruppo": "Carte grandi",
+  "formato": "2:3",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 19,
+  "file": "19-fondo-tavolo.png",
+  "titolo": "Fondo del tavolo",
+  "gruppo": "Fondi",
+  "formato": "16:9",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 20,
+  "file": "20-fondo-menu.png",
+  "titolo": "Fondo del menu",
+  "gruppo": "Fondi",
+  "formato": "16:9",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 21,
+  "file": "21-eroe-ottavia-mestolo.png",
+  "titolo": "Ottavia Mestolo",
+  "gruppo": "Eroi e oste",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 22,
+  "file": "22-eroe-baldovino-il-gufo.png",
+  "titolo": "Baldovino il Gufo",
+  "gruppo": "Eroi e oste",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 23,
+  "file": "23-eroe-dama-rosalinda.png",
+  "titolo": "Dama Rosalinda",
+  "gruppo": "Eroi e oste",
+  "formato": "3:4",
+  "fondo": "magenta",
+  "riusata": false
+ },
+ {
+  "n": 24,
+  "file": "24-eroe-sergente-grufolo.png",
+  "titolo": "Sergente Grufolo",
+  "gruppo": "Eroi e oste",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 25,
+  "file": "25-eroe-conte-baffetto.png",
+  "titolo": "Conte Baffetto",
+  "gruppo": "Eroi e oste",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 26,
+  "file": "26-eroe-nonno-tappo.png",
+  "titolo": "Nonno Tappo",
+  "gruppo": "Eroi e oste",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 27,
+  "file": "27-eroe-ser-gisella-latta.png",
+  "titolo": "Ser Gisella Latta",
+  "gruppo": "Eroi e oste",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 28,
+  "file": "28-eroe-nebbia-la-straniera.png",
+  "titolo": "Nebbia la Straniera",
+  "gruppo": "Eroi e oste",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 29,
+  "file": "29-oste-il-lanternone.png",
+  "titolo": "Il Lanternone",
+  "gruppo": "Eroi e oste",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 30,
+  "file": "30-creatura-pagnotta-scappata.png",
+  "titolo": "Pagnotta Scappata",
+  "gruppo": "Creature di livello 1",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 31,
+  "file": "31-creatura-cucchiaino-audace.png",
+  "titolo": "Cucchiaino Audace",
+  "gruppo": "Creature di livello 1",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 32,
+  "file": "32-creatura-riccio-muschiato.png",
+  "titolo": "Riccio Muschiato",
+  "gruppo": "Creature di livello 1",
+  "formato": "3:4",
+  "fondo": "magenta",
+  "riusata": false
+ },
+ {
+  "n": 33,
+  "file": "33-creatura-lumachina-paziente.png",
+  "titolo": "Lumachina Paziente",
+  "gruppo": "Creature di livello 1",
+  "formato": "3:4",
+  "fondo": "magenta",
+  "riusata": false
+ },
+ {
+  "n": 34,
+  "file": "34-creatura-topo-lanternaio.png",
+  "titolo": "Topo Lanternaio",
+  "gruppo": "Creature di livello 1",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": true
+ },
+ {
+  "n": 35,
+  "file": "35-creatura-candelina-coraggiosa.png",
+  "titolo": "Candelina Coraggiosa",
+  "gruppo": "Creature di livello 1",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 36,
+  "file": "36-creatura-volpe-contabile.png",
+  "titolo": "Volpe Contabile",
+  "gruppo": "Creature di livello 1",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 37,
+  "file": "37-creatura-gazza-ladruncola.png",
+  "titolo": "Gazza Ladruncola",
+  "gruppo": "Creature di livello 1",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 38,
+  "file": "38-creatura-teiera-borbottona.png",
+  "titolo": "Teiera Borbottona",
+  "gruppo": "Creature di livello 2",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 39,
+  "file": "39-creatura-cesto-di-panini.png",
+  "titolo": "Cesto di Panini",
+  "gruppo": "Creature di livello 2",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 40,
+  "file": "40-creatura-fungo-brontolone.png",
+  "titolo": "Fungo Brontolone",
+  "gruppo": "Creature di livello 2",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 41,
+  "file": "41-creatura-talpa-giardiniera.png",
+  "titolo": "Talpa Giardiniera",
+  "gruppo": "Creature di livello 2",
+  "formato": "3:4",
+  "fondo": "magenta",
+  "riusata": false
+ },
+ {
+  "n": 42,
+  "file": "42-creatura-guardiana-di-ghisa.png",
+  "titolo": "Guardiana di Ghisa",
+  "gruppo": "Creature di livello 2",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 43,
+  "file": "43-creatura-falena-di-vetro.png",
+  "titolo": "Falena di Vetro",
+  "gruppo": "Creature di livello 2",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 44,
+  "file": "44-creatura-furetto-borsaiolo.png",
+  "titolo": "Furetto Borsaiolo",
+  "gruppo": "Creature di livello 2",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 45,
+  "file": "45-creatura-apprendista-stregato.png",
+  "titolo": "Apprendista Stregato",
+  "gruppo": "Creature di livello 2",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 46,
+  "file": "46-creatura-formaggio-stagionato.png",
+  "titolo": "Formaggio Stagionato",
+  "gruppo": "Creature di livello 3",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 47,
+  "file": "47-creatura-paiolo-vagante.png",
+  "titolo": "Paiolo Vagante",
+  "gruppo": "Creature di livello 3",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 48,
+  "file": "48-creatura-cervo-fiorito.png",
+  "titolo": "Cervo Fiorito",
+  "gruppo": "Creature di livello 3",
+  "formato": "3:4",
+  "fondo": "magenta",
+  "riusata": false
+ },
+ {
+  "n": 49,
+  "file": "49-creatura-armatura-vuota.png",
+  "titolo": "Armatura Vuota",
+  "gruppo": "Creature di livello 3",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 50,
+  "file": "50-creatura-campanaro-di-ottone.png",
+  "titolo": "Campanaro di Ottone",
+  "gruppo": "Creature di livello 3",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 51,
+  "file": "51-creatura-corvo-scrivano.png",
+  "titolo": "Corvo Scrivano",
+  "gruppo": "Creature di livello 3",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 52,
+  "file": "52-creatura-gatta-strozzina.png",
+  "titolo": "Gatta Strozzina",
+  "gruppo": "Creature di livello 3",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 53,
+  "file": "53-creatura-oca-da-guardia.png",
+  "titolo": "Oca da Guardia",
+  "gruppo": "Creature di livello 3",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 54,
+  "file": "54-creatura-torta-a-sorpresa.png",
+  "titolo": "Torta a Sorpresa",
+  "gruppo": "Creature di livello 4",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 55,
+  "file": "55-creatura-tasso-erborista.png",
+  "titolo": "Tasso Erborista",
+  "gruppo": "Creature di livello 4",
+  "formato": "3:4",
+  "fondo": "magenta",
+  "riusata": false
+ },
+ {
+  "n": 56,
+  "file": "56-creatura-orso-sonnacchioso.png",
+  "titolo": "Orso Sonnacchioso",
+  "gruppo": "Creature di livello 4",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 57,
+  "file": "57-creatura-sentinella-del-faro.png",
+  "titolo": "Sentinella del Faro",
+  "gruppo": "Creature di livello 4",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 58,
+  "file": "58-creatura-procione-alchimista.png",
+  "titolo": "Procione Alchimista",
+  "gruppo": "Creature di livello 4",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 59,
+  "file": "59-creatura-gazza-spadaccina.png",
+  "titolo": "Gazza Spadaccina",
+  "gruppo": "Creature di livello 4",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 60,
+  "file": "60-creatura-menestrello-stonato.png",
+  "titolo": "Menestrello Stonato",
+  "gruppo": "Creature di livello 4",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 61,
+  "file": "61-creatura-gran-calderone.png",
+  "titolo": "Gran Calderone",
+  "gruppo": "Creature di livello 5",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 62,
+  "file": "62-creatura-vecchia-quercia-ciarliera.png",
+  "titolo": "Vecchia Quercia Ciarliera",
+  "gruppo": "Creature di livello 5",
+  "formato": "3:4",
+  "fondo": "magenta",
+  "riusata": false
+ },
+ {
+  "n": 63,
+  "file": "63-creatura-lampionaio-gigante.png",
+  "titolo": "Lampionaio Gigante",
+  "gruppo": "Creature di livello 5",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 64,
+  "file": "64-creatura-baronessa-cornacchia.png",
+  "titolo": "Baronessa Cornacchia",
+  "gruppo": "Creature di livello 5",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 65,
+  "file": "65-creatura-drago-da-salotto.png",
+  "titolo": "Drago da Salotto",
+  "gruppo": "Creature di livello 5",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 66,
+  "file": "66-creatura-sua-maesta-la-credenza.png",
+  "titolo": "Sua Maestà la Credenza",
+  "gruppo": "Creature di livello 6",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 67,
+  "file": "67-creatura-grande-rospo-lunare.png",
+  "titolo": "Grande Rospo Lunare",
+  "gruppo": "Creature di livello 6",
+  "formato": "3:4",
+  "fondo": "magenta",
+  "riusata": false
+ },
+ {
+  "n": 68,
+  "file": "68-creatura-faro-errante.png",
+  "titolo": "Faro Errante",
+  "gruppo": "Creature di livello 6",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 69,
+  "file": "69-creatura-re-dei-borsaioli.png",
+  "titolo": "Re dei Borsaioli",
+  "gruppo": "Creature di livello 6",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 70,
+  "file": "70-gettone-briciola.png",
+  "titolo": "Briciola",
+  "gruppo": "Gettoni",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 71,
+  "file": "71-gettone-moccolo.png",
+  "titolo": "Moccolo",
+  "gruppo": "Gettoni",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 72,
+  "file": "72-magia-zuppa-bollente.png",
+  "titolo": "Zuppa Bollente",
+  "gruppo": "Magie",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 73,
+  "file": "73-magia-pane-di-ieri.png",
+  "titolo": "Pane di Ieri",
+  "gruppo": "Magie",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 74,
+  "file": "74-magia-campanella-di-servizio.png",
+  "titolo": "Campanella di Servizio",
+  "gruppo": "Magie",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 75,
+  "file": "75-magia-coperchio-di-rame.png",
+  "titolo": "Coperchio di Rame",
+  "gruppo": "Magie",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 76,
+  "file": "76-magia-brindisi.png",
+  "titolo": "Brindisi",
+  "gruppo": "Magie",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 77,
+  "file": "77-magia-lanterna-dei-desideri.png",
+  "titolo": "Lanterna dei Desideri",
+  "gruppo": "Magie",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 78,
+  "file": "78-magia-lievito-di-luna.png",
+  "titolo": "Lievito di Luna",
+  "gruppo": "Magie",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ },
+ {
+  "n": 79,
+  "file": "79-magia-ricetta-segreta.png",
+  "titolo": "Ricetta Segreta",
+  "gruppo": "Magie",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false
+ }
+]

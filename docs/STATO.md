@@ -7,9 +7,10 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 30/12/2
 | 1 | Proposte grafiche | approvato |
 | 1B | Prova grafica con IA (pulsante, cornice Provocazione, creatura) | approvato |
 | 2 | Documento di gioco: nome, regole, mondo, 8 eroi, 40 creature | approvato |
+| 4B-1 | Pagina dei prompt per le immagini IA | da provare |
 | 3 | Base web installabile, licenze, pubblicazione di prova | da fare |
 | 4 | Motore della Battaglia con test | da fare |
-| 4B | Serie completa delle immagini IA (dopo l'approvazione di 1B e del compito 2) | da fare |
+| 4B-2 | Montaggio delle immagini IA nella grafica | da fare |
 | 5 | Tavolo di reclutamento | da fare |
 | 6 | Combattimento animato | da fare |
 | 7 | Partita contro 7 avversari del computer | da fare |
@@ -24,7 +25,7 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 30/12/2
 | 16 | Collezione, pacchetti senza soldi veri, scambi | da fare |
 | 17 | Rifiniture e guida | da fare |
 
-I compiti grandi verranno divisi dall'Architetto.
+I compiti grandi verranno divisi dall'Architetto. La tabella è nell'ordine di lavoro: 4B-1, 3, 4, 4B-2, 5.
 
 ## Compito 1: approvato
 
@@ -40,4 +41,8 @@ Approvato dall'utente il 30/12/2026, con il nome **Mestolune** e le scelte consi
 
 Documenti: [mondo](MONDO.md), [eroi, creature e magie](CARTE.md), [regole](REGOLE_BATTAGLIA.md), [dati per il motore](dati/carte.json), [scelte fatte](SCELTE.md) e la pagina `documento/index.html`.
 
-La serie 4B può partire: **78** immagini previste (59 illustrazioni e 19 pezzi di interfaccia). Il conto è in [SCELTE.md](SCELTE.md).
+La serie 4B può partire. Il conto delle immagini è in [SCELTE.md](SCELTE.md).
+
+## Compito 4B-1: da provare
+
+[Pagina dei prompt](../immagini-ia/index.html) ([note](../immagini-ia/LEGGIMI.md)): 79 immagini, di cui 3 già fatte e 76 da generare con l'app Gemini gratuita. L'utente può generarle con calma mentre si fanno i compiti 3 e 4; il 4B-2 le monta.

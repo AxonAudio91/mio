@@ -12,6 +12,7 @@ Lo stile è scelto: **Notte Incantata**. Approvata la prova con le immagini fatt
 
 - Prova grafica con IA: [`prova-ia/index.html`](prova-ia/index.html)
 - Documento di gioco da leggere sul telefono (compito 2, approvato): [`documento/index.html`](documento/index.html)
+- Prompt per le immagini IA (compito 4B-1): [`immagini-ia/index.html`](immagini-ia/index.html)
 - Le tre proposte iniziali: [`proposte/index.html`](proposte/index.html)
 
 ## Documenti

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mestolune: prompt delle immagini</title>
+<meta name="claude:search" content="Elenco dei prompt per creare le immagini di un gioco di carte fantasy con l'app Gemini. Ogni voce ha il tasto Copia, l'immagine da allegare e la spunta Fatta, con il conto di quante ne mancano.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0e2e;color:#e6f1ff;font:16px/1.45 Georgia,serif;padding:0 max(12px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+main,header>div{max-width:620px;margin:0 auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:#0b0e2e;padding:10px 0;border-bottom:1px solid #7fb0e855}
+h1{font-size:19px;font-weight:400}h2{font-size:18px;font-weight:400;margin:26px 0 10px;color:#7ff0ff}
+#conto{font-size:22px;color:#7ff0ff;margin-top:2px}
+#salvo{font-size:12px;opacity:.75}
+progress{width:100%;height:8px;accent-color:#7ff0ff}
+.barra{display:flex;gap:8px;margin-top:6px}
+button,.btn{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid #7fb0e8;background:#16204f;color:#e6f1ff;font:16px Georgia,serif;cursor:pointer;touch-action:manipulation;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.barra button{flex:1;font-size:14px}
+button[aria-pressed=true]{background:#7ff0ff;color:#050722}
+.box{background:#070a2c;border:1px solid #7fb0e855;border-radius:14px;padding:12px;margin-top:12px}
+.box ol{padding-left:20px}
+.rifs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;text-align:center;font-size:13px}
+.rifs img{width:100%;height:110px;object-fit:contain;display:block;margin-bottom:6px}
+.rifs button{width:100%;padding:6px;font-size:14px}
+article{background:#070a2c;border:1px solid #7fb0e855;border-radius:14px;padding:12px;margin-bottom:10px}
+article.fatta{opacity:.55}
+.titolo{font-size:17px}
+.meta{font-size:14px;margin:4px 0}
+.meta b{color:#ffd58a;font-weight:400}
+.file{word-break:break-all;font-family:monospace;font-size:13px}
+.azioni{display:flex;gap:8px;margin-top:8px}
+.copia{flex:2;background:#1f3a7a}
+label{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #7fb0e8;border-radius:12px;cursor:pointer}
+input[type=checkbox]{width:22px;height:22px;accent-color:#7ff0ff}
+details{margin-top:8px;font-size:14px}summary{min-height:40px;display:flex;align-items:center;cursor:pointer;color:#a9c8ff}
+pre{white-space:pre-wrap;word-wrap:break-word;font:13px/1.45 monospace;background:#050722;border-radius:8px;padding:10px;user-select:all}
+.piccolo{padding:4px 10px;font-size:13px;min-height:40px}
+body.solo article.fatta,body.solo section.vuota{display:none}
+</style>
+</head>
+<body>
+<header><div>
+ <h1>Mestolune: prompt delle immagini</h1>
+ <div id="conto" aria-live="polite"></div>
+ <progress id="barra" max="1" value="0"></progress>
+ <div id="salvo"></div>
+ <div class="barra">
+  <button id="prossima">Vai alla prossima</button>
+  <button id="solo" aria-pressed="false">Solo da fare</button>
+ </div>
+</div></header>
+<main>
+ <div class="box">
+  <details><summary>Come si fa (leggi una volta)</summary>
+  <ol>
+   <li>Salva sul telefono le 3 immagini di riferimento qui sotto.</li>
+   <li>In Gemini apri una <b>chat nuova</b> per ogni immagine.</li>
+   <li>Allega l'immagine indicata in "Allega", poi incolla il prompt.</li>
+   <li>Controlla: niente scritte o numeri, soggetto intero, fondo verde o magenta tinta unita dove richiesto.</li>
+   <li>Scarica l'immagine a grandezza piena, segna il nome del file e spunta "Fatta".</li>
+  </ol>
+  <p>Fai per prime le cornici. Nelle cornici l'ovale deve restare grande uguale e nello stesso punto del modello: se si sposta, rifai. La versione gratuita ha un tetto: quando si ferma, riprendi più tardi.</p>
+  </details>
+  <div class="rifs" id="rifs"></div>
+ </div>
+ <div id="elenco"></div>
+</main>
+<script type="application/json" id="dati">%%DATI%%</script>
+<script>
+const {voci,gruppi,rifs}=JSON.parse(document.getElementById('dati').textContent);
+const $=id=>document.getElementById(id);
+const el=(tag,cl,testo)=>{const e=document.createElement(tag);if(cl)e.className=cl;if(testo!=null)e.textContent=testo;return e};
+const CHIAVE='mestolune-immagini-fatte';
+const nomiRif={cornice:'Cornice (prova)',pulsante:'Pulsante (prova)',topo:'Topo (prova)'};
+let fatte={};try{fatte=JSON.parse(localStorage.getItem(CHIAVE))||{}}catch(e){}
+const daFare=voci.filter(v=>!v.riusata);
+const righe={};let db=null,downloads=null;
+
+async function copia(testo,b){
+  const prima=b.dataset.t||(b.dataset.t=b.textContent);let ok=false;
+  try{await navigator.clipboard.writeText(testo);ok=true}catch(e){
+    const t=document.createElement('textarea');t.value=testo;t.style.position='fixed';t.style.opacity='0';
+    document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch(e2){}t.remove()}
+  b.textContent=ok?'Copiato ✓':'Non riuscito: apri "Leggi il prompt"';
+  setTimeout(()=>b.textContent=prima,1800);
+}
+
+for(const [k,r] of Object.entries(rifs)){
+  const d=el('div'),i=el('img'),b=el('button',null,'Salva');
+  i.src=r.src;i.alt=nomiRif[k];
+  b.onclick=async()=>{
+    if(downloads){
+      const bytes=Uint8Array.from(atob(r.src.split(',')[1]),c=>c.charCodeAt(0));
+      try{await downloads.save({filename:r.file,data:new Blob([bytes],{type:'image/jpeg'})})}catch(e){b.textContent='Tieni premuta'}
+    }else{const a=el('a');a.href=r.src;a.download=r.file;document.body.append(a);a.click();a.remove()}
+  };
+  d.append(i,el('div',null,nomiRif[k]),b);$('rifs').append(d);
+}
+
+for(const g of gruppi){
+  const s=el('section');s.append(el('h2',null,g));
+  for(const v of voci.filter(x=>x.gruppo===g)){
+    const a=el('article');a.id=v.id;
+    a.append(el('div','titolo',v.n+'. '+v.titolo));
+    const f=el('div','meta');f.append('File: ',el('span','file',v.file));a.append(f);
+    if(v.riusata){a.classList.add('fatta');a.append(el('div','meta','✓ '+v.nota+' Non va rifatta.'));s.append(a);continue}
+    a.append(el('div','meta','Formato '+v.formato+(v.fondo?' · fondo '+v.fondo:'')));
+    const all=el('div','meta');
+    all.append('Allega: ',el('b',null,v.rif==='carta'?'la carta grande normale appena fatta (n. '+voci.find(x=>x.id==='carta-normale').n+')':nomiRif[v.rif]));
+    a.append(all);
+    const az=el('div','azioni'),c=el('button','copia','Copia il prompt'),l=el('label'),x=el('input');
+    c.onclick=()=>copia(v.prompt,c);
+    x.type='checkbox';x.onchange=()=>segna(v.id,x.checked);
+    l.append(x,'Fatta');az.append(c,l);a.append(az);
+    const d=el('details'),n=el('button','piccolo','Copia il nome del file');n.onclick=()=>copia(v.file,n);
+    d.append(el('summary',null,'Leggi il prompt'),el('pre',null,v.prompt),n);a.append(d);
+    righe[v.id]={a,x};s.append(a);
+  }
+  $('elenco').append(s);
+}
+
+function disegna(){
+  let n=0;
+  for(const v of daFare){const si=!!fatte[v.id];righe[v.id].x.checked=si;righe[v.id].a.classList.toggle('fatta',si);if(si)n++}
+  $('conto').textContent=n===daFare.length?'Fatte tutte!':'Ne mancano '+(daFare.length-n)+' su '+daFare.length;
+  $('barra').value=n/daFare.length;
+  for(const s of $('elenco').children)s.classList.toggle('vuota',!s.querySelector('article:not(.fatta)'));
+}
+function salvaQui(){try{localStorage.setItem(CHIAVE,JSON.stringify(fatte));return true}catch(e){return false}}
+const stato=t=>$('salvo').textContent=t;
+const code={};
+function segna(id,si){
+  fatte[id]=si;const qui=salvaQui();disegna();
+  if(!db){stato(qui?'Spunte salvate su questo telefono.':'Attenzione: qui le spunte non si salvano.');return}
+  // una scrittura alla volta per ogni voce
+  code[id]=(code[id]||Promise.resolve()).then(()=>db.doc('fatte/'+id).set({fatta:fatte[id]}))
+    .then(()=>stato('Spunte salvate.'),()=>stato('Spunta salvata solo su questo telefono.'));
+}
+$('solo').onclick=e=>{const si=document.body.classList.toggle('solo');e.currentTarget.setAttribute('aria-pressed',si)};
+$('prossima').onclick=()=>{
+  const v=daFare.find(v=>!fatte[v.id]);if(!v)return;
+  const a=righe[v.id].a;
+  window.scrollTo({top:a.getBoundingClientRect().top+scrollY-document.querySelector('header').offsetHeight-8,behavior:'smooth'});
+};
+disegna();
+stato(salvaQui()?'Spunte salvate su questo telefono.':'Attenzione: qui le spunte non si salvano.');
+
+(async()=>{
+  if(!window.claude||!window.claude.use)return;
+  try{downloads=await window.claude.use('downloads')}catch(e){}
+  try{
+    const d=await window.claude.use('db');if(!d)return;
+    d.collection('fatte').onSnapshot(snap=>{
+      for(const doc of snap.docs)fatte[doc.id]=!!doc.data().fatta;
+      const primo=!db;db=d;salvaQui();disegna();stato('Spunte salvate.');
+      // spunte messe prima che il salvataggio fosse pronto
+      if(primo&&!snap.metadata?.fromCache){const note=new Set(snap.docs.map(x=>x.id));
+        for(const id in fatte)if(fatte[id]&&!note.has(id))segna(id,true)}
+    },()=>stato('Spunte salvate solo su questo telefono.'));
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

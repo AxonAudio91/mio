@@ -28,6 +28,7 @@ I cinque nomi sono stati cercati sul web il 30/12/2026 senza trovare giochi che 
 | **Totale** | **78** |
 
 - Tre immagini della prova 1B (topo, cornice Provocazione, pulsante) si possono forse riusare: in quel caso sono 75. La cornice va controllata, perché quelle della serie devono avere tutte la stessa misura.
+- Deciso nel compito 4B-1: le tre si riusano e c'è la cornice in più. Totale 79, da generare 76.
 - Le dorate non hanno illustrazioni proprie. Una dorata con Provocazione potrebbe richiedere una cornice in più (79).
 - Soggetti con sfondo magenta: Dama Rosalinda, Riccio Muschiato, Lumachina Paziente, Talpa Giardiniera, Cervo Fiorito, Tasso Erborista, Vecchia Quercia Ciarliera, Grande Rospo Lunare. Se un pezzo di interfaccia esce verde, vale la stessa regola.
 - La versione gratuita dello strumento ha un tetto (segnalate circa 10 immagini o meno ogni 5 ore): servono almeno 8 sessioni, di più con i rifacimenti.

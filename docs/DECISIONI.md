@@ -27,7 +27,12 @@
 | 30/12/2026 | Carattere dei titoli e dei pulsanti: MedievalSharp al posto di Metamorphous | La "u" di Metamorphous sembrava una "v" |
 | 30/12/2026 | Nelle dorate raddoppiano anche i numeri scritti nell'effetto | La terza copia si sente e la regola non ha eccezioni |
 | 30/12/2026 | "Mestolata": costo 1, +1 salute alla creatura più a sinistra e +1 attacco a quella più a destra | Piccola, e insegna che il posto conta |
+| 30/12/2026 | Ordine dei compiti: 4B-1, 3, 4, 4B-2, 5 | Le immagini si generano con calma mentre si fanno base web e motore |
+| 30/12/2026 | Serie di 79 immagini: in più la cornice dorata con Provocazione; topo, cornice Provocazione e pulsante della prova si riusano (76 da fare) | Una dorata con Provocazione deve riconoscersi dalla forma |
+| 30/12/2026 | La cornice Provocazione della prova è il modello: le altre cornici si ottengono modificandola | Stessa tela e ovale nello stesso punto |
 
 ## Da decidere
 
 - Licenza delle immagini IA: la MIT può coprire il codice, ma sulle immagini generate i diritti d'autore sono incerti (compito 3).
+- Fondo degli 8 soggetti verdi: esce magenta tinta unita, mentre gli altri hanno uno scenario sfumato. Nel 4B-2 va messo un fondo dietro di loro.
+- Come l'utente consegna le 76 immagini scaricate (da decidere prima del 4B-2).
