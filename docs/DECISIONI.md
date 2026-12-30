@@ -16,10 +16,13 @@
 | 30/12/2026 | Provocazione, Scudo e dorata si riconoscono dalla forma | Si leggono anche senza distinguere i colori |
 | 30/12/2026 | Tutto originale | Niente materiale di altri giochi |
 | 30/12/2026 | La serie completa di immagini (4B) parte solo dopo l'approvazione della prova 1B | Prima si controlla la qualità su pochi pezzi |
+| 30/12/2026 | Prova 1B approvata | Il topo si riconosce in piccolo, la cornice si capisce come Provocazione, gli aspetti del pulsante si distinguono |
+| 30/12/2026 | Le cornici della serie hanno la stessa dimensione dell'immagine e l'ovale nella stessa posizione; fondo verde, o magenta per i soggetti verdi | Le creature si allineano sempre allo stesso modo e lo sfondo si toglie bene |
 
 ## Da decidere
 
 - Licenza delle immagini IA: la MIT può coprire il codice, ma sulle immagini generate i diritti d'autore sono incerti (compito 3).
+- Carattere dei titoli: in Metamorphous la "u" sembra una "v". Tenerlo o cambiarlo.
 - Se nelle carte dorate raddoppia anche l'effetto scritto, oltre ad attacco e salute. Nelle proposte raddoppiano solo i valori base e il testo resta uguale (compito 2).
 - L'effetto della magia "Zuppa Bollente" e del potere "Mestolata" (compito 2).
 - Fazioni e livelli delle creature: quelli visibili nelle proposte sono di esempio (compito 2).

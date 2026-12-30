@@ -8,7 +8,7 @@ La modalità principale è la Battaglia a 8 giocatori: si reclutano creature in 
 
 ## A che punto siamo
 
-Lo stile è scelto: **Notte Incantata**. In prova le prime immagini fatte con l'IA (compito 1B). Non c'è ancora un gioco da giocare.
+Lo stile è scelto: **Notte Incantata**. Approvata la prova con le immagini fatte con l'IA (compito 1B). Non c'è ancora un gioco da giocare.
 
 - Prova grafica con IA: [`prova-ia/index.html`](prova-ia/index.html)
 - Le tre proposte iniziali: [`proposte/index.html`](proposte/index.html)
