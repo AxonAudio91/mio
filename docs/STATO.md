@@ -156,3 +156,5 @@ Tempi: uno scontro molto pieno (19 attacchi, 21 morti) dura circa 35 secondi a v
 
 Per chi sviluppa: `src/tavolo/regia.ts` (passi presi dagli eventi, senza grafica) e `src/tavolo/animazione.ts`. `Posto.prosegui()` fa giocare un turno quando il giocatore è fuori.
 
+Ritocco del 31/12/2026, dopo la richiesta di più fluidità: attacco e colpo all'eroe sono un movimento solo, senza stacchi; l'anello rosso segue chi attacca; spostamenti più morbidi; chi muore sfuma; immagini preparate prima, per non sfarfallare; corretto il salto del tavolo quando viene colpito l'eroe.
+

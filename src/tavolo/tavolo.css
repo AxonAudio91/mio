@@ -193,14 +193,16 @@
 .arena[hidden] { display: none; }
 .combattenti, .effetti { position: absolute; inset: 0; }
 .effetti { z-index: 3; }
-.lottatore { position: absolute; left: calc(50% - 39px); top: calc(50% - 50px); width: 78px; height: 100px; transition: translate .2s ease-out, opacity .25s; }
-.lottatore .corpo { width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; }
+.lottatore { position: absolute; left: calc(50% - 39px); top: calc(50% - 50px); width: 78px; height: 100px; transition: translate .34s cubic-bezier(.25,.8,.25,1), opacity .3s; }
+.lottatore .corpo { width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; will-change: transform; }
 .lottatore .pedina { --largo: 88px; flex: none; }
 .lottatore .pedina:has(.cornice:not([src*='/normale'])) { scale: .93; }
 .lottatore.morta { opacity: .28; }
 .lottatore.morta .corpo { filter: grayscale(1) brightness(.6); }
 .lottatore.attacca { z-index: 2; }
-.lottatore.attacca::before { content: ''; position: absolute; inset: 1px; border-radius: 50%; box-shadow: 0 0 0 3px #ff3b52, 0 0 16px #ff3b52; }
+.lottatore .corpo { position: relative; }
+.lottatore .corpo::before { content: ''; position: absolute; inset: 1px; border-radius: 50%; box-shadow: 0 0 0 3px #ff3b52, 0 0 16px #ff3b52; opacity: 0; transition: opacity .18s; }
+.lottatore.attacca .corpo::before { opacity: 1; }
 .eroe-scontro { position: absolute; left: calc(50% - 32px); width: 64px; height: 72px; display: flex; justify-content: center; align-items: center; z-index: 2; }
 .eroe-scontro.su { top: 0; }
 .eroe-scontro.giu { bottom: 0; }
@@ -214,7 +216,7 @@
 .bollo:empty { display: none; }
 
 /* Gli effetti partono dal centro dell'arena e si spostano con `translate`. */
-.effetti > div { position: absolute; left: 50%; top: 50%; width: 0; height: 0; display: grid; place-content: center; place-items: center; }
+.effetti > div { will-change: transform, opacity; position: absolute; left: 50%; top: 50%; width: 0; height: 0; display: grid; place-content: center; place-items: center; }
 .cartellino span, .cartello > span { width: max-content; grid-area: 1 / 1; }
 .cartellino span { padding: 2px 9px; border: 1px solid var(--riga); border-radius: 12px 4px; background: #070a2cf2; font-size: 12px; font-weight: 700; }
 .cartellino.grande span { font: 22px MedievalSharp, serif; padding: 8px 18px; color: #ffd27a; }
@@ -225,7 +227,7 @@
 .cartellino.male span { border-color: #ff7a7a; color: #ffb0b0; font-size: 14px; }
 .cartellino.commiato span { border-color: #c79bff; color: #e0c9ff; }
 /* Il danno: un cristallo di rubino a punte. */
-.ferita::before { content: ''; grid-area: 1 / 1; width: 54px; height: 54px; background: radial-gradient(circle, #ff5b7a 20%, #a80f3c 65%, #5c0620); clip-path: polygon(50% 0, 61% 30%, 90% 14%, 74% 43%, 100% 56%, 70% 63%, 80% 94%, 54% 74%, 36% 100%, 32% 68%, 3% 74%, 24% 50%, 6% 24%, 37% 32%); filter: drop-shadow(0 0 3px #fff); }
+.ferita::before { content: ''; grid-area: 1 / 1; width: 54px; height: 54px; background: radial-gradient(circle, #ff5b7a 20%, #a80f3c 65%, #5c0620); clip-path: polygon(50% 0, 61% 30%, 90% 14%, 74% 43%, 100% 56%, 70% 63%, 80% 94%, 54% 74%, 36% 100%, 32% 68%, 3% 74%, 24% 50%, 6% 24%, 37% 32%); }
 .ferita span { position: relative; z-index: 1; grid-area: 1 / 1; font-size: 21px; font-weight: 700; -webkit-text-stroke: 4px #050722; paint-order: stroke fill; }
 .bagliore i { width: 92px; height: 112px; border-radius: 50%; background: radial-gradient(closest-side, #ffffff00 40%, var(--tinta), #ffffff00); --tinta: #7ff0ffcc; }
 .bagliore.bene i { --tinta: #6dff7fcc; }

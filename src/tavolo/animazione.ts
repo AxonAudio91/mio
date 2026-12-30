@@ -1,7 +1,7 @@
 // Lo scontro animato. Mostra gli eventi del motore nel loro ordine e non decide nulla.
 // Si muovono solo posizione, grandezza e trasparenza, che il telefono disegna senza fatica.
 import { stileTasto } from '../immagini';
-import type { EventoScontro, Scontro } from '../motore/tipi';
+import type { Creatura, EventoScontro, Scontro } from '../motore/tipi';
 import * as P from './pezzi';
 import { applica, campiIniziali, colpoFinale, fretta, passi, trova, type Unita } from './regia';
 
@@ -59,9 +59,23 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
   const effetti = el.querySelector<HTMLElement>('.effetti')!;
   const eroeDi = (lato: 0 | 1) => el.querySelector<HTMLElement>(`.eroe-scontro[data-lato="${lato}"]`)!;
 
-  // Le immagini di chi comparirà si caricano subito.
-  for (const e of scontro.eventi)
-    if (e.tipo === 'evoca' || e.tipo === 'rinascita') P.creatura(e.creatura).replace(/src="([^"]+)"/g, (_, src: string) => ((new Image().src = src), ''));
+  // Tutte le immagini dello scontro, anche di chi comparirà o perderà lo Scudo, si preparano subito:
+  // così un cambio di cornice non fa sfarfallare la creatura.
+  const pronte = new Map<string, HTMLImageElement>();
+  const prepara = (c: Creatura) => {
+    for (const forma of [c, { ...c, scudo: !c.scudo }])
+      for (const [, src] of P.creatura(forma).matchAll(/src="([^"]+)"/g)) {
+        if (pronte.has(src!)) continue;
+        const img = new Image();
+        img.src = src!;
+        img.decode().catch(() => {});
+        pronte.set(src!, img);
+      }
+  };
+  for (const e of scontro.eventi) {
+    if (e.tipo === 'inizio') e.campi.flat().forEach(prepara);
+    else if (e.tipo === 'evoca' || e.tipo === 'rinascita') prepara(e.creatura);
+  }
 
   // ——— Tempo ———
   const passoTempo = () => a.velocita() * fretta(attacchi) * (saltato ? SVELTO : 1);
@@ -69,12 +83,17 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
   const attendi = (ms: number) => {
     const mioGiro = giro;
     let resta = durata(ms);
+    let prima = performance.now();
     return new Promise<void>((ok, no) => {
       const tic = () => {
         const t = window.setTimeout(() => {
           timer.delete(t);
           if (mioGiro !== giro) return no(INTERROTTO);
-          if (!a.fermo()) resta -= 40;
+          const ora = performance.now();
+          const inPausa = a.fermo();
+          if (!inPausa) resta -= ora - prima;
+          prima = ora;
+          pausa(inPausa);
           if (resta <= 0) ok();
           else tic();
         }, Math.min(40, Math.max(1, resta)));
@@ -82,6 +101,16 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
       };
       tic();
     });
+  };
+  let ferme: Animation[] = [];
+  const pausa = (si: boolean) => {
+    if (si && !ferme.length) {
+      ferme = el.getAnimations({ subtree: true }).filter((x) => x.playState === 'running');
+      ferme.forEach((x) => x.pause());
+    } else if (!si && ferme.length) {
+      ferme.forEach((x) => x.playState === 'paused' && x.play());
+      ferme = [];
+    }
   };
   const anima = (nodo: Element, fotogrammi: Keyframe[], ms: number, opzioni: KeyframeAnimationOptions = {}) =>
     nodo.animate(fotogrammi, { duration: durata(ms), easing: 'ease-out', ...opzioni });
@@ -113,15 +142,16 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
         n.nodo.classList.toggle('morta', u.morta);
         if (n.forma !== forma(u)) {
           n.forma = forma(u);
-          n.nodo.innerHTML = `<div class="corpo">${P.creatura(u)}</div>`;
+          n.nodo.innerHTML = `<div class="corpo">${P.creatura(u).replaceAll('<img ', '<img decoding="sync" ')}</div>`;
         }
         numeri(n.nodo, u);
       });
     }
     for (const [id, n] of nodi)
       if (!vivi.has(id)) {
-        n.nodo.remove();
         nodi.delete(id);
+        const uscita = anima(n.nodo, [{ opacity: 0.28, scale: 1 }, { opacity: 0, scale: 0.7 }], 220, { fill: 'forwards' });
+        uscita.onfinish = () => n.nodo.remove();
       }
   }
 
@@ -245,18 +275,26 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
         }
         const corpo = att.nodo.firstElementChild!;
         const [dx, dy] = [(dif.x - att.x) * 0.85, (dif.y - att.y) * 0.72];
-        anima(corpo, [{ transform: 'none' }, { transform: 'scale(1.18)' }], 200, { fill: 'forwards' });
-        await attendi(220);
-        const volo = anima(corpo, [{ transform: 'scale(1.18)' }, { transform: `translate(${dx}px, ${dy}px) scale(1.12)` }], 200, { easing: 'cubic-bezier(.6,0,1,.6)', fill: 'forwards' });
-        await attendi(200);
+        const colpo = `translate(${dx}px, ${dy}px) scale(1.12)`;
+        // Carica, scatto, impatto e ritorno sono un movimento solo, senza stacchi.
+        const totale = 880;
+        anima(
+          corpo,
+          [
+            { transform: 'translate(0, 0) scale(1)', easing: 'cubic-bezier(.3,0,.3,1)' },
+            { transform: 'translate(0, 0) scale(1.18)', offset: 230 / totale, easing: 'cubic-bezier(.5,0,.85,.55)' },
+            { transform: colpo, offset: 450 / totale },
+            { transform: colpo, offset: 530 / totale, easing: 'cubic-bezier(.3,.1,.25,1)' },
+            { transform: 'translate(0, 0) scale(1)' },
+          ],
+          totale,
+          { easing: 'linear' },
+        );
+        await attendi(450);
         lampo({ x: (att.x + dif.x) / 2, y: (att.y + dif.y) / 2 }, 'urto', 350);
         p.eventi.slice(1).forEach(mostra);
         disegna();
-        await attendi(130);
-        volo.cancel();
-        corpo.getAnimations().forEach((x) => x.cancel());
-        anima(corpo, [{ transform: `translate(${dx}px, ${dy}px) scale(1.12)` }, { transform: 'none' }], 240);
-        await attendi(320);
+        await attendi(totale - 450 + 60);
         att.nodo.classList.remove('attacca');
         break;
       }
@@ -381,17 +419,25 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
     }
     await attendi(250);
     const meta = doveEroe(perdente);
-    const volo = anima(eroe, [{ transform: 'none' }, { transform: 'scale(1.25)', offset: 0.4 }, { transform: `translateY(${(meta.y - centro.y) * 0.82}px) scale(1.15)` }], 460, {
-      easing: 'ease-in',
-      fill: 'forwards',
-    });
-    await attendi(460);
+    const arrivo = `translateY(${(meta.y - centro.y) * 0.82}px) scale(1.15)`;
+    const totale = 860;
+    anima(
+      eroe,
+      [
+        { transform: 'translateY(0) scale(1)', easing: 'cubic-bezier(.3,0,.3,1)' },
+        { transform: 'translateY(0) scale(1.25)', offset: 200 / totale, easing: 'cubic-bezier(.5,0,.85,.55)' },
+        { transform: arrivo, offset: 470 / totale },
+        { transform: arrivo, offset: 540 / totale, easing: 'cubic-bezier(.3,.1,.25,1)' },
+        { transform: 'translateY(0) scale(1)' },
+      ],
+      totale,
+      { easing: 'linear' },
+    );
+    await attendi(470);
     bollo.remove();
     colpisciEroe();
-    anima(el, [{ translate: '0 0' }, { translate: '7px -4px' }, { translate: '-6px 4px' }, { translate: '3px -2px' }, { translate: '0 0' }], 300);
-    volo.cancel();
-    anima(eroe, [{ transform: `translateY(${(meta.y - centro.y) * 0.82}px) scale(1.15)` }, { transform: 'none' }], 320);
-    await attendi(1200);
+    anima(el, [{ translate: '0 -50%' }, { translate: '7px calc(-50% - 4px)' }, { translate: '-6px calc(-50% + 4px)' }, { translate: '3px calc(-50% - 2px)' }, { translate: '0 -50%' }], 300);
+    await attendi(1500);
   }
 
   let colpito = false;
@@ -467,8 +513,9 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
       campi = campiIniziali(scontro.eventi);
       scontro.eventi.forEach((e) => applica(campi, e));
       fatti = elenco.length;
-      for (const n of nodi.values()) n.nodo.remove();
+      zona.innerHTML = '';
       nodi.clear();
+      ferme = [];
       disegna();
       avvia(() => corri(fatti));
     },
