@@ -11,7 +11,7 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 30/12/2
 | 3 | Base web installabile, licenze, pubblicazione di prova | approvato |
 | 4 | Motore della Battaglia con test | approvato |
 | 4B-2 | Montaggio delle immagini IA nella grafica | approvato |
-| 5 | Tavolo di reclutamento | da provare |
+| 5 | Tavolo di reclutamento | approvato |
 | 6 | Combattimento animato | da fare |
 | 7 | Partita contro 7 avversari del computer | da fare |
 | 8 | Effetti, suoni, menu, ricerca avversari | da fare |
@@ -116,9 +116,11 @@ Da segnalare:
 
 Per chi sviluppa: `python3 strumenti/immagini.py CARTELLA_ORIGINALI [CARTELLA_CONTROLLO]` rifà tutte le versioni leggere (Pillow, numpy, scipy, opencv). Per il compito 5: i pezzi si montano con `src/immagini.ts` e `src/immagini.css`.
 
-## Compito 5: da provare
+## Compito 5: approvato
 
-Si prova dal gioco: **https://axonaudio91.github.io/mio/**, tasto «Gioca».
+Provato e approvato dall'utente il 30/12/2026.
+
+Dal gioco: **https://axonaudio91.github.io/mio/**, tasto «Gioca».
 
 - Scelta tra tutti gli 8 eroi, poi il tavolo contro 7 avversari del computer.
 - Si compra, si vende, si gioca e si riordina trascinando (dito o mouse). Un tocco (o il tasto destro) apre la carta grande con le parole chiave.
