@@ -8,6 +8,8 @@ La modalità principale è la Battaglia a 8 giocatori: si reclutano creature in 
 
 ## A che punto siamo
 
+**Versione di prova:** https://axonaudio91.github.io/mio/
+
 Lo stile è scelto: **Notte Incantata**. Approvata la prova con le immagini fatte con l'IA (compito 1B). Non c'è ancora un gioco da giocare.
 
 - Prova grafica con IA: [`prova-ia/index.html`](prova-ia/index.html)
@@ -30,4 +32,4 @@ Lo stile è scelto: **Notte Incantata**. Approvata la prova con le immagini fatt
 
 ## Licenza
 
-Per il codice è proposta la licenza MIT, da applicare nel compito 3. Caratteri e icone hanno le loro licenze, elencate nei crediti.
+Codice con licenza [MIT](LICENSE). Immagini IA, icone e caratteri: [a parte](docs/LICENZE_CONTENUTI.md).

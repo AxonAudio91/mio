@@ -7,8 +7,8 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 30/12/2
 | 1 | Proposte grafiche | approvato |
 | 1B | Prova grafica con IA (pulsante, cornice Provocazione, creatura) | approvato |
 | 2 | Documento di gioco: nome, regole, mondo, 8 eroi, 40 creature | approvato |
-| 4B-1 | Pagina dei prompt per le immagini IA | da provare |
-| 3 | Base web installabile, licenze, pubblicazione di prova | da fare |
+| 4B-1 | Pagina dei prompt per le immagini IA | approvato |
+| 3 | Base web installabile, licenze, pubblicazione di prova | da provare |
 | 4 | Motore della Battaglia con test | da fare |
 | 4B-2 | Montaggio delle immagini IA nella grafica | da fare |
 | 5 | Tavolo di reclutamento | da fare |
@@ -43,6 +43,34 @@ Documenti: [mondo](MONDO.md), [eroi, creature e magie](CARTE.md), [regole](REGOL
 
 La serie 4B può partire. Il conto delle immagini è in [SCELTE.md](SCELTE.md).
 
-## Compito 4B-1: da provare
+## Compito 4B-1: approvato
 
-[Pagina dei prompt](../immagini-ia/index.html) ([note](../immagini-ia/LEGGIMI.md)): 79 immagini, di cui 3 già fatte e 76 da generare con l'app Gemini gratuita. L'utente può generarle con calma mentre si fanno i compiti 3 e 4; il 4B-2 le monta.
+Approvato dall'utente il 30/12/2026. [Pagina dei prompt](../immagini-ia/index.html) ([note](../immagini-ia/LEGGIMI.md)). L'utente ha generato tutte le 76 immagini (79 con le 3 della prova). Non sono ancora nella repository: le consegna nel 4B-2.
+
+## Compito 3: da provare
+
+Indirizzo: **https://axonaudio91.github.io/mio/**
+
+- Base: Vite, TypeScript, test con Vitest. Nome del gioco solo in `gioco.config.json`. I dati delle carte si leggono da `src/dati/carte.ts`.
+- Pagina iniziale in stile C con disegni provvisori, in orizzontale, con avviso in verticale, pulsanti «Installa» e «Crediti». «Gioca» e le altre voci dicono che arriveranno.
+- Installabile, funziona senza rete, si aggiorna da sola alla riapertura.
+- Pubblicazione a ogni salvataggio su `main` (`.github/workflows/pubblica.yml`): se i test falliscono non pubblica.
+- Licenze: [MIT](../LICENSE) per il codice, [il resto a parte](LICENZE_CONTENUTI.md).
+
+Per chi sviluppa: `npm test`, `npm run build`, `npm run prova` (prove nel browser), `npm run icone`.
+
+### Controllo del nome «Mestolune» (30/12/2026)
+
+| Dove | Esito |
+|---|---|
+| EUIPO eSearch (marchi e disegni dell'Unione Europea) | nessun risultato |
+| USPTO (marchi degli Stati Uniti, attivi e non) | nessun risultato |
+| WIPO Global Brand Database (nome contenuto nel marchio) | nessun risultato |
+| Ricerche sul web (nome, giochi, negozi di giochi) | nessun gioco con questo nome |
+| TMview | non si è aperto (errore di connessione) |
+
+Limiti: cercato il nome esatto, non nomi simili o dal suono vicino; il registro italiano (UIBM) non è stato interrogato direttamente; non è un parere legale.
+
+### Da provare
+
+Aprire l'indirizzo, installare su telefono e Mac, girare il telefono. Dopo una modifica futura, riaprire e controllare che cambi la riga «Versione di prova» in basso a sinistra.

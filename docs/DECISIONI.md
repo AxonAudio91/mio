@@ -30,9 +30,16 @@
 | 30/12/2026 | Ordine dei compiti: 4B-1, 3, 4, 4B-2, 5 | Le immagini si generano con calma mentre si fanno base web e motore |
 | 30/12/2026 | Serie di 79 immagini: in più la cornice dorata con Provocazione; topo, cornice Provocazione e pulsante della prova si riusano (76 da fare) | Una dorata con Provocazione deve riconoscersi dalla forma |
 | 30/12/2026 | La cornice Provocazione della prova è il modello: le altre cornici si ottengono modificandola | Stessa tela e ovale nello stesso punto |
+| 30/12/2026 | 4B-1 approvato. Generate tutte le 76 immagini (79 con le 3 della prova), non ancora nella repository | Approvato dall'utente |
+| 30/12/2026 | Nel 4B-2 le immagini arrivano dalla cartella `Mestolune-immagini`, sulla Scrivania del Mac | Indicato dall'utente |
+| 30/12/2026 | Dietro i soggetti con fondo magenta va uno scenario comune, che sta nella stessa cartella | Indicato dall'utente |
+| 30/12/2026 | Il pulsante tondo del potere dell'eroe è un'eccezione alla forma dei pulsanti | Approvato dall'utente |
+| 30/12/2026 | Base web: Vite, TypeScript, Vitest, vite-plugin-pwa; interfaccia in HTML e CSS senza librerie grafiche | Leggera, gratuita, adatta al motore e ai test del compito 4 |
+| 30/12/2026 | Pubblicazione su GitHub Pages con GitHub Actions | Gratuita per repository pubbliche. Limiti controllati: sito fino a 1 GB, circa 100 GB di traffico al mese, niente uso commerciale né password o pagamenti |
+| 30/12/2026 | Licenza MIT per il codice (copyright AxonAudio91); immagini IA, icone e caratteri in `LICENZE_CONTENUTI.md` | La MIT non può coprire materiali di altri o di diritti incerti |
+| 30/12/2026 | Il gioco si aggiorna da solo ricaricando la pagina | Tutti hanno la stessa versione; dal compito 5 la ricarica va rimandata durante una partita |
 
 ## Da decidere
 
-- Licenza delle immagini IA: la MIT può coprire il codice, ma sulle immagini generate i diritti d'autore sono incerti (compito 3).
-- Fondo degli 8 soggetti verdi: esce magenta tinta unita, mentre gli altri hanno uno scenario sfumato. Nel 4B-2 va messo un fondo dietro di loro.
-- Come l'utente consegna le 76 immagini scaricate (da decidere prima del 4B-2).
+- Immagini IA: per ora il progetto non dà ad altri il permesso di riusarle. Confermare, o scegliere un permesso di riuso (vedi [LICENZE_CONTENUTI.md](LICENZE_CONTENUTI.md)).
+- Database degli account e delle partite online: GitHub Pages ospita solo la pagina (compito 9).

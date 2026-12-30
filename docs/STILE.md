@@ -13,6 +13,7 @@ Scelto il 30/12/2026 (era la proposta C). Bosco notturno e magia: legno quasi ne
 | Livello | esagono di cristallo azzurro, in alto a sinistra |
 | Pulsanti | lastra blu scura con angoli tagliati, bordo azzurro, filo d'argento e piccole gemme |
 | Gioca | cerchio di luce |
+| Potere dell'eroe | pulsante tondo: eccezione approvata alla forma dei pulsanti |
 
 ## Colori e caratteri
 

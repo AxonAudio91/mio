@@ -15,6 +15,14 @@ Cosa ne segue per il gioco: si possono usare, dichiarando che sono fatte con l'I
 
 Limiti: la versione gratuita ha un tetto di immagini che cambia nel tempo. Alcuni utenti segnalano sul forum di Google una decina di immagini o meno ogni 5 ore: per la serie 4B conviene prevedere più giorni.
 
+## Disegni provvisori della pagina iniziale (compito 3)
+
+`src/assets` contiene la taverna e il cerchio «Gioca» dello stile C, presi da `proposte/index.html`: disegni originali del progetto. L'icona (mestolo e luna) è disegnata da `strumenti/icone.py`, originale. Le licenze sono riassunte in [LICENZE_CONTENUTI.md](LICENZE_CONTENUTI.md).
+
+## Strumenti per il codice
+
+Vite, TypeScript, Vitest, vite-plugin-pwa e Workbox: liberi, installati con npm con le versioni fissate in `package-lock.json`. Nel gioco pubblicato entra una piccola parte di Workbox (Google, licenza MIT).
+
 ## Disegni
 
 Creature, personaggi, taverne, cornici, carte, distintivi, legni e pergamena sono disegni originali fatti per questo progetto (`proposte/sorgenti`). Nessun disegno di altri giochi.
