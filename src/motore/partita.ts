@@ -56,6 +56,7 @@ export function nuovaPartita({ seme, eroi, nomi }: Impostazioni): { partita: Par
     giocatori,
     riserva: nuovaRiserva(),
     fantasma: null,
+    coppie: [],
   };
   const eventi: Evento[] = [];
   nuovoTurno(partita, eventi);
@@ -79,6 +80,8 @@ function nuovoTurno(p: Partita, eventi: Evento[]) {
     g.congelata = false;
     riempi(p, g);
   }
+  p.coppie = abbina(p);
+  for (const g of vivi(p)) eventi.push({ tipo: 'avversario', g: g.indice, ...avversarioDi(p, g.indice)! });
 }
 
 /** La mossa di un giocatore. Quando tutti hanno finito, parte lo scontro. */
@@ -109,6 +112,14 @@ const schieramento = (g: Giocatore): Schieramento => ({
   campo: g.campo.map((c): Creatura => ({ ...c })),
 });
 
+/** Chi affronterà il giocatore a fine turno; con il fantasma, l'eliminato di cui usa il campo. */
+export function avversarioDi(p: Partita, i: number): { avversario: number; fantasma: boolean } | null {
+  const coppia = p.finita ? undefined : p.coppie.find(([a, b]) => a === i || b === i);
+  if (!coppia) return null;
+  const altro = coppia[0] === i ? coppia[1] : coppia[0];
+  return altro === FANTASMA ? { avversario: p.fantasma!.giocatore, fantasma: true } : { avversario: altro, fantasma: false };
+}
+
 /** Coppie a caso, evitando quando si può l'avversario del giro prima. */
 export function abbina(p: Partita): [number, number][] {
   const indici = vivi(p).map((g) => g.indice);
@@ -134,7 +145,7 @@ function chiudiTurno(p: Partita, eventi: Evento[]) {
 
   const limite = R.limiteDanni(p.turno, vivi(p).length);
   const schierati = new Map<number, Schieramento>();
-  for (const [a, b] of abbina(p)) {
+  for (const [a, b] of p.coppie) {
     const ga = p.giocatori[a]!;
     const sa = schieramento(ga);
     const sb = b === FANTASMA ? p.fantasma! : schieramento(p.giocatori[b]!);

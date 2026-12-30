@@ -23,7 +23,7 @@ function mostra(dove: HTMLElement, r: Racconto) {
   classifica.append(...r.classifica.map((x) => testo('li', x)));
 
   const turni = r.turni.map((t) => {
-    const figli: Node[] = [testo('h3', 'Reclutamento')];
+    const figli: Node[] = [testo('h3', 'Sfide del turno'), ...t.sfide.map((x) => testo('p', x)), testo('h3', 'Reclutamento')];
     for (const x of t.reclutamento) {
       const p = testo('p', ` ${x.testo}`);
       p.prepend(testo('b', `${x.chi}:`));

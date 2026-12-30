@@ -4,6 +4,7 @@ import { CARTE } from '../src/dati/carte';
 import { creaCaso, intero, mescola } from '../src/motore/caso';
 import { giocaPartita, type Carattere } from '../src/motore/bot';
 import { MAX_TURNI } from '../src/motore/regole';
+import { applica } from './varianti';
 
 export interface Somma {
   volte: number;
@@ -41,7 +42,10 @@ function aggiungi(dove: Record<string, Somma>, chiave: string, posto: number, gi
  * "carte": in più ogni bot ha una carta preferita a caso, che compra ogni volta che può: così
  * il confronto tra carte non dipende da chi le avrebbe scelte.
  */
-export function simula(prova: 'normale' | 'carte', da: number, quante: number): Conti {
+/** `varianti`: modifiche di prova (strumenti/varianti.ts); "bot" cambia l'ordine del bot, non le carte. */
+export function simula(prova: 'normale' | 'carte', da: number, quante: number, varianti: string[] = []): Conti {
+  applica(varianti.filter((v) => v !== 'bot'));
+  const sostegniInFondo = varianti.includes('bot');
   const conti: Conti = { partite: 0, errori: [], turni: 0, alLimite: 0, scontri: 0, pareggi: 0, catene: 0, eroi: {}, fazioni: {}, carte: {} };
   const nomi = CARTE.creature.map((c) => c.nome);
   for (let seme = da; seme < da + quante; seme++) {
@@ -50,6 +54,7 @@ export function simula(prova: 'normale' | 'carte', da: number, quante: number): 
     const fazioni = CARTE.fazioni.map((f) => f.id);
     const caratteri: Carattere[] = Array.from({ length: 8 }, (_, i) => ({
       fazione: fazioni[intero(caso, fazioni.length)]!,
+      sostegniInFondo,
       ...(prova === 'carte' ? { carta: giro[i] } : {}),
     }));
     try {

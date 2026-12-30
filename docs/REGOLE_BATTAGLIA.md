@@ -192,6 +192,8 @@ Un Commiato si risolve anche se la creatura non è più in vita: è normale. Gli
 ## 7. Avversari
 
 - A ogni giro le coppie sono a caso, evitando di ripetere l'avversario del giro prima quando è possibile.
+- Le coppie si decidono all'inizio del reclutamento: ogni giocatore sa subito chi affronterà. Vede solo il proprio avversario, e di lui le stesse cose che vede di tutti (non il campo).
+- Chi affronta il fantasma lo sa subito, e sa di quale eroe è.
 - Con un numero dispari, uno affronta il **fantasma**: campo, eroe e livello taverna dell'ultimo eliminato (il meglio piazzato, se sono più d'uno), com'erano nel suo ultimo scontro. Il fantasma fa danni ma non ne subisce.
 
 ## 8. Il caso
@@ -204,7 +206,7 @@ Dove le regole non dicevano, vale la soluzione più semplice.
 
 | Caso | Cosa succede |
 |---|---|
-| Quando si scelgono le coppie | Alla fine del reclutamento: prima non si sa chi si affronterà |
+| Quando si scelgono le coppie | All'inizio del reclutamento, come nel video di riferimento (corretto nel compito 4C) |
 | Partita che non finisce | Dopo il turno 50 si chiude: classifica per salute più armatura, a parità si sorteggia |
 | Catena senza fine in uno scontro | Dopo 2000 effetti risolti lo scontro si ferma ed è pareggio. Con le carte di oggi non succede |
 | Ordine delle mosse | Le mosse si applicano una alla volta, nell'ordine in cui arrivano: la riserva è comune |

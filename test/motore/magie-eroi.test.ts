@@ -208,3 +208,20 @@ describe('gli 8 eroi', () => {
     expect(p.giocatori[1]!.monete).toBe(4);
   });
 });
+
+describe('Sottosopra con un «+N salute» nel testo (prova di bilanciamento)', () => {
+  it('la salute in più arriva dopo lo scambio', () => {
+    const eroe = EROI.get('rosalinda')!;
+    const testo = eroe.testo;
+    eroe.testo = `${testo.replace(/\.$/, '')}, poi ottiene +1 salute.`;
+    try {
+      const { p, g } = tavolo('rosalinda');
+      g.campo = [muta(2, 5)];
+      g.monete = 3;
+      mossa(p, { tipo: 'potere', bersaglio: 0 });
+      expect([g.campo[0]!.attacco, g.campo[0]!.salute]).toEqual([5, 3]);
+    } finally {
+      eroe.testo = testo;
+    }
+  });
+});

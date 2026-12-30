@@ -41,9 +41,11 @@
 | 30/12/2026 | Motore in `src/motore/`, senza grafica: stato della partita scrivibile come JSON, un solo generatore con seme, mosse controllate dal motore, vista separata per ogni giocatore | Serve per online, per rivedere gli errori e per le animazioni |
 | 30/12/2026 | I numeri degli effetti il motore li legge dai testi di `carte.json`; il comportamento sta in `src/motore/effetti.ts` | Un numero cambiato nei dati vale subito; se cambiano le parole, un test avvisa |
 | 30/12/2026 | Le carte non si cambiano in base alle simulazioni senza il sì dell'utente | Richiesta dell'utente |
+| 30/12/2026 | L'avversario si conosce dall'inizio del reclutamento (prima si decideva alla fine) | Come nel video di riferimento. Richiesta dell'utente, compito 4C |
+| 30/12/2026 | Obiettivo di bilanciamento: posto medio delle fazioni tra circa 4,2 e 4,8 | Indicato dall'utente |
 
 ## Da decidere
 
-- Bilanciamento: se e come correggere fazioni ed eroi (vedi [BILANCIAMENTO.md](BILANCIAMENTO.md)).
+- Bilanciamento: approvare o no la proposta del compito 4C (vedi [BILANCIAMENTO.md](BILANCIAMENTO.md)).
 - Immagini IA: per ora il progetto non dà ad altri il permesso di riusarle. Confermare, o scegliere un permesso di riuso (vedi [LICENZE_CONTENUTI.md](LICENZE_CONTENUTI.md)).
 - Database degli account e delle partite online: GitHub Pages ospita solo la pagina (compito 9).

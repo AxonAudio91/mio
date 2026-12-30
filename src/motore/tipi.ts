@@ -68,6 +68,8 @@ export interface Partita {
   giocatori: Giocatore[];
   riserva: Record<string, number>;
   fantasma: Schieramento | null;
+  /** Le sfide del turno, decise all'inizio del reclutamento. */
+  coppie: [number, number][];
 }
 
 export type Mossa =
@@ -116,6 +118,8 @@ export interface Scontro {
 
 export type Evento =
   | { tipo: 'turno'; turno: number }
+  /** Chi si affronterà a fine turno (con il fantasma, `avversario` è l'eliminato). */
+  | { tipo: 'avversario'; g: number; avversario: number; fantasma: boolean }
   | { tipo: 'compra'; g: number; carta: string; costo: number }
   | { tipo: 'riceve'; g: number; carta: string }
   | { tipo: 'perde'; g: number; carta: string }

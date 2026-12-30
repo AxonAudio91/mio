@@ -162,3 +162,48 @@ describe('partite intere', () => {
     expect(fazione('Faro Errante')).toBe('lanterne');
   }, 120_000);
 });
+
+describe('avversario noto dall’inizio del reclutamento', () => {
+  it('ognuno lo vede subito, e lo scontro di fine turno è proprio quello', () => {
+    for (let seme = 0; seme < 20; seme++) {
+      const { partita: p } = nuovaPartita({ seme });
+      for (let turno = 0; turno < 4; turno++) {
+        const annunci = p.giocatori.map((g) => vista(p, g.indice).avversario!);
+        annunci.forEach((a, i) => expect(annunci[a.avversario]!.avversario).toBe(i));
+        const scontri = finisciTurno(p).flatMap((e) => (e.tipo === 'scontro' ? [e.scontro] : []));
+        for (const s of scontri) expect(annunci[s.giocatori[0]]!.avversario).toBe(s.giocatori[1]);
+      }
+    }
+  });
+
+  it('non cambia durante il reclutamento, e gli altri non ricevono il mio', () => {
+    const { p } = tavolo();
+    const prima = vista(p, 0).avversario;
+    muovi(p, 0, { tipo: 'compra', posto: 0 });
+    muovi(p, 1, { tipo: 'finito' });
+    expect(vista(p, 0).avversario).toEqual(prima);
+    const annunci = eventiPer(finisciTurno(p), 0).filter((e) => e.tipo === 'avversario');
+    expect(annunci).toHaveLength(1);
+    expect(annunci[0]).toMatchObject({ g: 0, ...vista(p, 0).avversario });
+  });
+
+  it('con il fantasma si sa di chi è, e a partita finita non c’è avversario', () => {
+    let fantasmi = 0;
+    for (let seme = 0; seme < 20; seme++) {
+      const { partita } = giocaPartita({
+        seme,
+        controlla: (p) => {
+          for (const g of p.giocatori) {
+            const a = vista(p, g.indice).avversario;
+            expect(a === null).toBe(p.finita || !g.vivo);
+            if (!a) continue;
+            expect(p.giocatori[a.avversario]!.vivo).toBe(!a.fantasma);
+            if (a.fantasma) fantasmi++;
+          }
+        },
+      });
+      expect(vista(partita, 0).avversario).toBeNull();
+    }
+    expect(fantasmi).toBeGreaterThan(0);
+  });
+});

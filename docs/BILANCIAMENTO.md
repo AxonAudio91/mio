@@ -1,4 +1,99 @@
-# Bilanciamento: prime simulazioni
+# Bilanciamento
+
+**Nessuna carta è stata cambiata.** Sotto ci sono la proposta del compito 4C (in attesa del sì) e, più in fondo, le prime simulazioni.
+
+## Compito 4C: proposta (30/12/2026)
+
+Obiettivo: posto medio delle fazioni tra circa 4,2 e 4,8 (più basso è meglio, 4,5 è l'equilibrio).
+
+### Le modifiche di prova, una alla volta e tutte insieme
+
+20.000 partite per riga, stessi numeri di partenza. La regola dell'avversario noto non cambia i numeri: gli avversari automatici non la sfruttano.
+
+| Prova | Muschio | Gazze | Lanterne | Dispensa | Rosalinda |
+|---|---|---|---|---|---|
+| Oggi | 3,64 | 4,14 | 4,92 | 5,30 | 4,91 |
+| Riccio Muschiato 1/2 | 3,68 | 4,12 | 4,91 | 5,30 | 4,92 |
+| Teiera Borbottona 3 danni | 3,67 | 4,14 | 4,93 | 5,26 | 4,91 |
+| Cesto di Panini 3/2 | 3,64 | 4,15 | 4,96 | 5,24 | 4,91 |
+| Candelina Coraggiosa 2/1 | 3,64 | 4,20 | 4,83 | 5,33 | 4,91 |
+| Rosalinda +1 salute | 3,63 | 4,14 | 4,92 | 5,31 | 4,87 |
+| Tutte e cinque | 3,72 | 4,19 | 4,88 | 5,20 | 4,86 |
+
+Le cinque modifiche vanno nella direzione giusta ma **non bastano**.
+
+Da sole, sopra le cinque (5.000 partite): Paiolo Vagante +3/+3 porta la Dispensa da 5,21 a 5,17, e lo stesso fa Gran Calderone +3/+3. La leva più forte per la Dispensa è la Briciola più grande. Per il Muschio contano Grande Rospo Lunare, Tasso Erborista, Cervo Fiorito, Vecchia Quercia e Orso, pochi centesimi ciascuno che si sommano.
+
+### La proposta
+
+| Carta | Oggi (dorata) | Proposta (dorata) |
+|---|---|---|
+| Riccio Muschiato | 1/3 (2/6) | 1/2 (2/4) |
+| Cervo Fiorito | +1/+2 (+2/+4) | +1/+1 (+2/+2) |
+| Tasso Erborista | +1/+1 per altra del Muschio (+2/+2) | +1/+0 (+2/+0) |
+| Grande Rospo Lunare | +3/+3 (+6/+6) | +2/+2 (+4/+4) |
+| Briciola (gettone) | 1/1 | 2/2; cambiano i testi di Pagnotta, Cesto e Torta (dorate: 4/4) |
+| Cucchiaino Audace | +1 attacco (+2) | +2 attacco (+4) |
+| Teiera Borbottona | 2 danni (4) | 3 danni (6) |
+| Cesto di Panini | 2/2 (4/4) | 3/2 (6/4) |
+| Paiolo Vagante | +2/+2 (+4/+4) | +3/+3 (+6/+6) |
+| Torta a Sorpresa | 3 Briciole | 4 Briciole (anche dorata) |
+| Candelina Coraggiosa | 1/1 (2/2) | 2/1 (4/2) |
+| Guardiana di Ghisa | +1/+1 (+2/+2) | +2/+2 (+4/+4) |
+| Sentinella del Faro | +2/+3 (+4/+6) | +3/+4 (+6/+8) |
+| Dama Rosalinda | scambia attacco e salute | poi +1 salute |
+
+Gran Calderone resta com'è: cambiarlo spostava poco.
+
+### Prima e dopo: fazioni ed eroi (20.000 partite)
+
+| Fazione o eroe | Posto oggi | Posto proposta | Vinte oggi | Vinte proposta |
+|---|---|---|---|---|
+| Muschio | 3,64 | 4,35 | 24,0% | 15,6% |
+| Gazze | 4,14 | 4,18 | 18,2% | 22,6% |
+| Lanterne | 4,92 | 4,72 | 4,9% | 7,4% |
+| Dispensa | 5,30 | 4,75 | 2,9% | 4,5% |
+| Conte Baffetto | 4,05 | 4,01 | 13,9% | 14,6% |
+| Ser Gisella Latta | 4,12 | 4,08 | 13,0% | 13,0% |
+| Nebbia | 4,21 | 4,17 | 13,5% | 14,1% |
+| Nonno Tappo | 4,32 | 4,25 | 18,8% | 20,4% |
+| Ottavia | 4,79 | 4,80 | 8,5% | 8,4% |
+| Baldovino | 4,80 | 4,82 | 12,5% | 11,4% |
+| Dama Rosalinda | 4,91 | 4,91 | 8,9% | 8,4% |
+| Sergente Grufolo | 4,80 | 4,96 | 10,9% | 9,7% |
+
+### Prima e dopo: carte (12.000 partite)
+
+Posto medio di chi punta sulla carta; tra parentesi la distanza dalla media del suo livello (negativa: carta forte).
+
+| Carta | Oggi | Proposta |
+|---|---|---|
+| Riccio Muschiato | 4,32 (-0,67) | 4,81 (-0,26) |
+| Cervo Fiorito | 4,17 (-0,28) | 4,43 (-0,07) |
+| Tasso Erborista | 4,27 (-0,07) | 4,43 (+0,14) |
+| Grande Rospo Lunare | 4,10 (+0,03) | 4,17 (+0,20) |
+| Cucchiaino Audace | 5,26 (+0,27) | 5,22 (+0,15) |
+| Pagnotta Scappata | 5,06 (+0,07) | 4,86 (-0,21) |
+| Teiera Borbottona | 4,89 (+0,32) | 4,78 (+0,26) |
+| Cesto di Panini | 4,82 (+0,25) | 4,34 (-0,18) |
+| Paiolo Vagante | 4,66 (+0,22) | 4,74 (+0,24) |
+| Torta a Sorpresa | 4,45 (+0,11) | 4,21 (-0,09) |
+| Candelina Coraggiosa | 5,30 (+0,31) | 4,96 (-0,11) |
+| Guardiana di Ghisa | 4,65 (+0,08) | 4,42 (-0,10) |
+| Sentinella del Faro | 4,37 (+0,03) | 4,38 (+0,09) |
+
+### Cosa resta aperto
+
+- Dispensa e Lanterne rientrano nel posto medio ma **vincono ancora poche partite** (4,5% e 7,4% contro 12,5% di equilibrio): arrivano più spesso a metà classifica, di rado primi.
+- Faro Errante diventa più forte (-0,35 dal suo livello) e Baronessa Cornacchia resta forte (-0,26). Per loro non ho provato correzioni.
+- Rosalinda non si muove in modo utile, nemmeno con +2 salute o potere gratis (provato su 5.000 partite). Forse è l'avversario automatico che la usa male: non dimostrato.
+- Paiolo Vagante resta un po' debole anche a +3/+3. Mettendo Paiolo e Calderone a destra nell'ordine del bot la Dispensa migliora solo di 0,07.
+- Il Cesto ha due aiuti insieme (3/2 e Briciola 2/2).
+- Gli avversari automatici sono semplici: ricontrollare dopo le partite tra persone.
+
+Per rifare la proposta: `npm run bilancia -- 20000 --prova=proposta`. Le singole modifiche sono in `strumenti/varianti.ts`.
+
+## Prime simulazioni (compito 4)
 
 Fatte il 30/12/2026 con il motore del compito 4. **Nessuna carta è stata cambiata.**
 

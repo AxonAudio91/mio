@@ -12,6 +12,8 @@ export interface RaccontoScontro {
 
 export interface RaccontoTurno {
   numero: number;
+  /** Note fin dall'inizio del reclutamento. */
+  sfide: string[];
   reclutamento: { chi: string; testo: string }[];
   scontri: RaccontoScontro[];
   dopo: string[];
@@ -62,7 +64,7 @@ export function racconta({ partita, eventi }: PartitaGiocata): Racconto {
 
   for (const e of eventi) {
     if (e.tipo === 'turno') {
-      turno = { numero: e.turno, reclutamento: [], scontri: [], dopo: [] };
+      turno = { numero: e.turno, sfide: [], reclutamento: [], scontri: [], dopo: [] };
       turni.push(turno);
       azioni = new Map();
       bonus = new Map();
@@ -70,6 +72,11 @@ export function racconta({ partita, eventi }: PartitaGiocata): Racconto {
     }
     if (!turno) continue;
     switch (e.tipo) {
+      case 'avversario':
+        // Una riga per sfida: la scrive il giocatore col posto più basso, o chi affronta il fantasma.
+        if (e.fantasma) turno.sfide.push(`${corto(e.g)} contro il fantasma di ${corto(e.avversario)}`);
+        else if (e.g < e.avversario) turno.sfide.push(`${corto(e.g)} contro ${corto(e.avversario)}`);
+        break;
       case 'compra':
         azione(e.g, MAGIE.has(e.carta) ? `compra la magia ${e.carta}` : `compra ${e.carta}`);
         break;

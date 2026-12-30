@@ -13,10 +13,14 @@ export interface Carattere {
   fazione: string;
   /** Una carta che compra ogni volta che può (serve a misurare le carte). */
   carta?: string;
+  /** Solo per le prove: tiene a destra chi aiuta finché è vivo (Paiolo, Calderone). */
+  sostegniInFondo?: boolean;
 }
 
 /** Turno dal quale il bot vuole essere almeno a quel livello taverna. */
 const SALITA: [number, number][] = [[11, 6], [9, 5], [7, 4], [5, 3], [2, 2]];
+
+const SOSTEGNI = new Set(['Paiolo Vagante', 'Gran Calderone']);
 
 const forza = (c: Creatura, car: Carattere, miei: Creatura[]): number => {
   const simili = miei.filter((x) => x.id !== c.id && fazione(x.carta) === fazione(c.carta)).length;
@@ -121,6 +125,8 @@ export function mossaDelBot(v: Vista, mosse: Mossa[], car: Carattere, caso: Caso
   const ordine = [...g.campo].sort((a, b) => b.attacco - a.attacco || a.id - b.id);
   const armatura = ordine.findIndex((c) => c.carta === 'Armatura Vuota');
   if (armatura === 0 && ordine.length > 1) ordine.splice(1, 0, ...ordine.splice(0, 1));
+  if (car.sostegniInFondo)
+    ordine.sort((a, b) => Number(SOSTEGNI.has(a.carta)) - Number(SOSTEGNI.has(b.carta)));
   for (let a = 0; a < ordine.length; a++)
     if (g.campo[a]!.id !== ordine[a]!.id) return { tipo: 'sposta', da: g.campo.findIndex((c) => c.id === ordine[a]!.id), a };
   return { tipo: 'finito' };

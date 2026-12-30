@@ -253,7 +253,9 @@ function potere(p: Partita, g: Giocatore, bersaglio: number | undefined, eventi:
       break;
     case 'rosalinda': {
       const c = g.campo[bersaglio!]!;
-      b.potenzia(c, c.salute - c.attacco, c.attacco - c.salute, nome);
+      // Un eventuale «+N salute» nel testo si aggiunge dopo lo scambio (oggi non c'è).
+      const extra = Number(EROI.get(g.eroe)!.testo.match(/\+(\d+) salute/)?.[1] ?? 0);
+      b.potenzia(c, c.salute - c.attacco, c.attacco - c.salute + extra, nome);
       break;
     }
     case 'baffetto':

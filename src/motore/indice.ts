@@ -1,6 +1,6 @@
 // La porta d'ingresso del motore: la grafica e il server usano solo questo.
 export * from './tipi';
-export { nuovaPartita, muovi, scadiTempo, FANTASMA, type Impostazioni } from './partita';
+export { nuovaPartita, muovi, scadiTempo, avversarioDi, FANTASMA, type Impostazioni } from './partita';
 export { mosseValide, eValida, vuoleBersaglio, costoPotere } from './reclutamento';
 export { vista, eventiPer, type Vista, type Pubblico } from './vista';
 export { combatti, dannoDi, type Opzioni, type EsitoScontro } from './scontro';

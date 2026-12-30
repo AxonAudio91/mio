@@ -1,5 +1,6 @@
 // Ciò che un giocatore può vedere. Agli altri si nascondono taverna, mano, campo,
 // monete, la riserva e lo stato del caso.
+import { avversarioDi } from './partita';
 import type { Evento, Giocatore, Partita } from './tipi';
 
 export type Pubblico = Pick<Giocatore, 'indice' | 'nome' | 'eroe' | 'salute' | 'armatura' | 'livello' | 'vivo' | 'piazzamento'>;
@@ -9,6 +10,8 @@ export interface Vista {
   finita: boolean;
   vincitore: number | null;
   io: Giocatore;
+  /** Si conosce dall'inizio del reclutamento; `null` per chi è fuori o a partita finita. */
+  avversario: { avversario: number; fantasma: boolean } | null;
   giocatori: Pubblico[];
 }
 
@@ -18,6 +21,7 @@ export function vista(p: Partita, i: number): Vista {
     finita: p.finita,
     vincitore: p.vincitore,
     io: p.giocatori[i]!,
+    avversario: avversarioDi(p, i),
     giocatori: p.giocatori.map(({ indice, nome, eroe, salute, armatura, livello, vivo, piazzamento }) => ({
       indice,
       nome,
