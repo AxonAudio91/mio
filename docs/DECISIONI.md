@@ -55,6 +55,7 @@
 | 30/12/2026 | Partita locale: un «arbitro» crea la partita e muove gli avversari; il tavolo usa solo vista, mosse valide, muovi ed eventi | Online l'arbitro passerà al server |
 | 30/12/2026 | Confermati: classifica con salute e armatura separate, partita che finisce quando si è eliminati, magie in piccolo senza nome | Approvato dall'utente |
 | 30/12/2026 | Creature del tavolo più grandi e vicine, prendendo a esempio il video di riferimento | Richiesta dell'utente: erano troppo piccole |
+| 30/12/2026 | Creature un po' più piccole, cornici larghe ridotte per non coprire i numeri; eroe al centro in basso con potere e mano a destra, come nel video | Richiesta dell'utente |
 
 ## Da decidere
 

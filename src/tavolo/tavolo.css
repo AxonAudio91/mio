@@ -29,7 +29,7 @@
 
 .gioco { position: absolute; left: 62px; right: 108px; top: 1px; bottom: 1px; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; }
 .riga { position: relative; display: flex; justify-content: center; align-items: center; }
-.banco { height: 56px; }
+.banco { height: 54px; }
 .lato-oste { flex: 1; display: flex; gap: 4px; }
 .lato-oste.sx { justify-content: flex-end; padding-right: 8px; }
 .lato-oste.dx { justify-content: flex-start; padding-left: 8px; }
@@ -37,7 +37,7 @@
 .prezzo { position: absolute; right: -2px; top: -5px; pointer-events: none; }
 .prezzo .simbolo, .destra-sopra { width: 26px; }
 .prezzo .simbolo { position: static; width: 25px; font-size: 13px; }
-.oste { position: relative; width: 60px; height: 56px; cursor: pointer; }
+.oste { position: relative; width: 60px; height: 54px; cursor: pointer; }
 .oste .tondino { width: 54px; height: 54px; margin-top: 1px; border-color: #ffc46b; }
 .oste .simbolo { width: 26px; font-size: 13px; left: -6px; top: -1px; }
 .zona-vendi { position: absolute; inset: 2px 0; display: none; place-items: center; border: 2px dashed #ffd27a; border-radius: 24px 8px; background: #2a1606d9; color: #ffe3b0; font-size: 16px; font-weight: 700; z-index: 1; }
@@ -46,14 +46,16 @@
 
 /* La cornice occupa circa l'80% della sua immagine, il resto è trasparente: il posto di una creatura
  * (.pezzo) è grande quanto ciò che si vede, e l'immagine sborda attorno. Così le creature stanno vicine. */
-.vendita { height: 100px; }
-.campo { height: 102px; border-radius: 40px; }
-.vendita .pezzo, .campo .pezzo, .ombra:not(.mio-eroe, .tondo) { width: 80px; height: 100px; display: flex; justify-content: center; align-items: center; }
+.vendita { height: 108px; }
+.campo { height: 108px; border-radius: 40px; }
+.vendita .pezzo, .campo .pezzo, .ombra:not(.mio-eroe, .tondo) { width: 78px; height: 100px; display: flex; justify-content: center; align-items: center; }
 .vendita .pezzo.incanto { width: 66px; }
-.vendita .pedina, .campo .pedina, .ombra .pedina { --largo: 94px; flex: none; }
+.vendita .pedina, .campo .pedina, .ombra .pedina { --largo: 88px; flex: none; }
+/* Scudo, Provocazione e dorata hanno la cornice più larga: un po' ridotte, non coprono i numeri delle vicine. */
+.pezzo .pedina:has(.cornice:not([src*='/normale'])) { scale: .93; }
 .pezzo { position: relative; flex: none; cursor: grab; border-radius: 45%; }
 .pezzo > .pedina, .pezzo > .carta { pointer-events: none; }
-.vuoto { width: 80px; height: 100px; flex: none; }
+.vuoto { width: 78px; height: 100px; flex: none; }
 .vuoto.incanto { width: 66px; }
 .incanto { margin-left: 8px; }
 .gelata .pezzo::after { content: ''; position: absolute; inset: 0; border-radius: 45%; background: linear-gradient(150deg, #d8f6ff99, #6fc8ff55 45%, #eafcff88); box-shadow: 0 0 9px #bfeeff; pointer-events: none; }
@@ -64,18 +66,20 @@
 .lampo { animation: lampo .7s ease-out; }
 @keyframes lampo { from { filter: brightness(2.2) drop-shadow(0 0 10px #8fff9a); } to { filter: none; } }
 
-.basso { height: 90px; justify-content: flex-start; gap: 6px; }
-.mio-eroe { position: relative; flex: none; width: 64px; height: 90px; display: flex; justify-content: center; align-items: center; cursor: pointer; }
+/* Eroe al centro dello schermo, potere accanto, mano in basso a destra. Se la mano cresce,
+ * eroe e potere scivolano a sinistra per farle posto. */
+.basso { height: 88px; --mano: min(442px, calc(var(--carte, 0) * 64px)); --eroe: min(calc(50% - 9px), calc(100% - var(--mano) - 26px)); }
+.mio-eroe { position: absolute; left: var(--eroe); top: -1px; width: 64px; height: 90px; display: flex; justify-content: center; align-items: center; cursor: pointer; }
 .mio-eroe .pedina { --largo: 76px; flex: none; pointer-events: none; }
 .mio-eroe .simbolo.destra-sopra { right: 4px; bottom: 34px; }
-.potere { --lato: 58px; position: relative; flex: none; font-size: 12px !important; }
+.potere { --lato: 58px; position: absolute; left: calc(var(--eroe) + 70px); top: 15px; font-size: 12px !important; }
 .potere > span:first-child { pointer-events: none; }
 .potere .simbolo { width: 25px; font-size: 13px; right: -4px; top: -6px; pointer-events: none; }
 .potere.spento { background-image: var(--spento); color: #b9bcc8; }
 .potere.attivo { box-shadow: 0 0 10px var(--luce); }
 .potere.mira { box-shadow: 0 0 0 3px #ffd27a, 0 0 16px #ffd27a; }
 /* La mano: le carte si stringono quando sono tante. */
-.mano { flex: 1; min-width: 0; height: 100%; display: flex; justify-content: center; align-items: center; border-radius: 16px; }
+.mano { position: absolute; right: -106px; top: 0; width: var(--mano); height: 100%; display: flex; justify-content: flex-end; align-items: center; border-radius: 16px; }
 .mano.sotto { box-shadow: inset 0 0 0 2px var(--luce), inset 0 0 16px #3fa8ff; }
 .mano .pezzo { flex: 0 1 68px; width: 68px; height: 90px; min-width: 0; display: flex; justify-content: center; align-items: center; }
 .mano .pezzo:last-child { flex-shrink: 0; flex-basis: 64px; width: 64px; }
@@ -97,7 +101,7 @@
 .segni .rinascita { fill: var(--luce); }
 .segni .doppio { fill: #ffd27a; }
 
-.destra-tavolo { position: absolute; right: 2px; top: 2px; bottom: 2px; width: 104px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.destra-tavolo { position: absolute; right: 2px; top: 2px; bottom: 92px; width: 104px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
 .esci { align-self: flex-end; min-width: 52px; min-height: 40px; border: 1px solid var(--riga); border-radius: 12px 4px; background: #070a2ccc; color: var(--testo); font-size: 13px; cursor: pointer; }
 .tempo { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .tempo b { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 3px solid var(--riga); background: #070a2ce6; font-size: 23px; }
@@ -105,8 +109,8 @@
 .poco-tempo .tempo b { color: #ff5b6e; border-color: #ff3b52; box-shadow: 0 0 14px #ff3b52; animation: batte 1s infinite; }
 @keyframes batte { 50% { scale: 1.08; } }
 .destra-tavolo .tasto.fine { --h: 40px; min-width: 104px; width: 104px; border-width: 0 22px; font-size: 13px; line-height: 1; }
-.monete { display: flex; flex-direction: column; align-items: center; height: 84px; justify-content: center; }
-.monete .simbolo { position: static; width: 58px; font-size: 24px; }
+.monete { display: flex; flex-direction: column; align-items: center; height: 68px; justify-content: center; }
+.monete .simbolo { position: static; width: 50px; font-size: 22px; }
 .monete span { font-size: 12px; text-shadow: 0 0 4px var(--contorno), 0 0 2px var(--contorno); }
 
 /* La miccia degli ultimi secondi: brucia attraverso il tavolo, tra vendita e campo. */

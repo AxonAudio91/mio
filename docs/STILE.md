@@ -49,4 +49,4 @@ L'elenco di cosa si genera e le regole per le richieste sono in [DECISIONI.md](D
 - Creature: immagine verticale con sfondo semplice, muso al centro in alto e spazio attorno, perché l'ovale taglia gli angoli.
 - Pulsanti: ornamenti solo alle estremità, centro uniforme.
 - Cornici della serie: stesse dimensioni dell'immagine e ovale nella stessa posizione, così la creatura si allinea sempre allo stesso modo.
-- Sul tavolo del telefono il posto di una creatura è largo 80 pixel e l'immagine 94 (la cornice ne occupa circa l'80%, il resto è trasparente). Le immagini montate sono in `public/immagini`; i pezzi si costruiscono con `src/immagini.ts` e `src/immagini.css`.
+- Sul tavolo del telefono il posto di una creatura è largo 78 pixel e l'immagine 88 (la cornice ne occupa circa l'80%, il resto è trasparente). Le immagini montate sono in `public/immagini`; i pezzi si costruiscono con `src/immagini.ts` e `src/immagini.css`.

@@ -106,10 +106,21 @@ with sync_playwright() as p:
         # mano piena: 10 carte, ognuna con almeno 40 pixel scoperti
         passo = t.evaluate("""(() => { const m = document.querySelector('.mano'), prima = m.innerHTML;
             m.innerHTML = '<div class="pezzo"><span class="pedina"></span></div>'.repeat(10);
+            const prima_n = m.parentElement.style.getPropertyValue('--carte'); m.parentElement.style.setProperty('--carte', '10');
+            const libera = m.getBoundingClientRect().left - document.querySelector('.potere').getBoundingClientRect().right;
             const x = [...m.children].map((e) => e.getBoundingClientRect().left), fine = m.lastElementChild.getBoundingClientRect().right, limite = m.getBoundingClientRect().right;
-            m.innerHTML = prima; return { minimo: Math.min(...x.slice(1).map((v, i) => v - x[i])), dentro: fine <= limite + 1 }; })()""")
+            m.innerHTML = prima; m.parentElement.style.setProperty('--carte', prima_n); return { minimo: Math.min(...x.slice(1).map((v, i) => v - x[i])), dentro: fine <= limite + 1 && libera >= -1 }; })()""")
         assert passo["minimo"] >= 40 and passo["dentro"], f"{nome}: mano piena {passo}"
         t.screenshot(path=FOTO / f"{nome}.png")
+        coperti = t.evaluate("""(() => { const campo = document.querySelector('.campo'), vendita = document.querySelector('.vendita'), prima = [campo.innerHTML, vendita.innerHTML];
+            const uno = '<div class="pezzo"><span class="pedina"><img class="cornice" src="immagini/cornici/provocazione.webp"><span class="simbolo alto">1</span><span class="simbolo sinistra">1</span><span class="simbolo destra">1</span></span></div>';
+            campo.innerHTML = uno.repeat(7); vendita.innerHTML = uno.repeat(6);
+            // parte disegnata della cornice Provocazione: da 3,7% a 99,4% in altezza, quasi tutta la larghezza
+            const scudi = [...document.querySelectorAll('.campo .cornice, .vendita .cornice')].map((c) => { const r = c.getBoundingClientRect(); return { c, l: r.left + r.width * .02, r: r.right - r.width * .02, t: r.top + r.height * .05, b: r.bottom - r.height * .02 }; });
+            const n = [...document.querySelectorAll('.campo .simbolo, .vendita .simbolo')].filter((s) => { const a = s.getBoundingClientRect(), x = a.left + a.width / 2, y = a.top + a.height / 2;
+              return scudi.some((q) => q.c.parentElement !== s.parentElement && x > q.l && x < q.r && y > q.t && y < q.b); }).length;
+            [campo.innerHTML, vendita.innerHTML] = prima; return n; })()""")
+        assert coperti == 0, f"{nome}: {coperti} numeri coperti dagli scudi"
         trascina(".campo .pezzo", l / 2, 20); assert t.locator(".campo .pezzo").count() == 0, f"{nome}: vendita"
         t.clock.run_for(32000); assert t.locator(".miccia").is_visible(), f"{nome}: miccia"
         t.screenshot(path=FOTO / f"{nome}-miccia.png")

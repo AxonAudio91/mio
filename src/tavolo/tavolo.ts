@@ -174,6 +174,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): (
         .join('') || '<p class="invito">Trascina qui le creature dalla mano</p>',
     );
 
+    q('.basso').style.setProperty('--carte', String(io.mano.length));
     metti(
       q('.mano'),
       io.mano
