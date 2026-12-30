@@ -47,7 +47,7 @@ with sync_playwright() as p:
     c = b.new_context(viewport={"width": 844, "height": 390}); pg = c.new_page()
     pg.on("pageerror", lambda e: errori.append(str(e)))
     pg.goto(URL)
-    pg.click("#gioca"); assert "non è ancora pronta" in pg.inner_text("#avviso")
+    pg.click("#gioca"); pg.wait_for_selector("[data-eroe]"); pg.click("[data-azione=indietro]"); assert pg.locator("#scena").is_visible()
     pg.click("[data-apri=installa]"); assert "Schermata Home" in pg.inner_text("dialog") or "schermata Home" in pg.inner_text("dialog")
     pg.screenshot(path=FOTO / "installa.png"); pg.click("dialog form button")
     pg.click("[data-apri=crediti]"); assert "game-icons" in pg.inner_text("dialog")
@@ -84,17 +84,55 @@ with sync_playwright() as p:
     assert pg.evaluate("document.documentElement.scrollWidth <= innerWidth"), "galleria troppo larga"
     pg.goto(URL)
 
+    # il tavolo: su ogni schermo niente sovrapposizioni; si compra e si gioca trascinando; il tempo scade
+    for nome, l, a in [("tavolo-minimo", 740, 360), ("tavolo-telefono", 844, 390), ("tavolo-largo", 932, 430), ("tavolo-tablet", 1180, 820), ("tavolo-computer", 1440, 900)]:
+        k = b.new_context(viewport={"width": l, "height": a}); t = k.new_page()
+        t.on("pageerror", lambda e: errori.append(str(e)))
+        t.clock.install()
+        t.goto(URL + "?partita=7"); t.click("#gioca"); t.click("[data-eroe=ottavia]"); t.click("[data-azione=conferma]")
+        t.wait_for_selector(".vendita [data-presa=vendita]")
+        def trascina(da, x, y):
+            r = t.locator(da).first.bounding_box()
+            t.mouse.move(r["x"] + r["width"] / 2, r["y"] + r["height"] / 2); t.mouse.down(); t.mouse.move(x, y, steps=6); t.mouse.up()
+        campo = lambda: t.locator(".campo").bounding_box()
+        trascina(".vendita [data-presa=vendita]", l / 2, a - 30); assert t.locator(".mano .pezzo").count() == 1, f"{nome}: acquisto"
+        trascina(".mano .pezzo", l / 2, campo()["y"] + campo()["height"] / 2); assert t.locator(".campo .pezzo").count() == 1, f"{nome}: gioca"
+        t.click(".campo .pezzo"); t.wait_for_selector(".velo.esame .carta"); t.clock.run_for(400); t.mouse.click(5, a - 5)
+        assert not t.locator(".velo").is_visible(), f"{nome}: la carta grande non si chiude"
+        sopra = t.evaluate("""(() => { const q = [...document.querySelectorAll('.avversario, .banco .tasto, .oste, .vendita .pezzo, .campo .pezzo, .mio-eroe, .potere, .esci, .tempo, .fine, .monete')];
+            return q.flatMap((e, i) => { const A = e.getBoundingClientRect(); const fuori = A.left < -1 || A.top < -1 || A.right > innerWidth + 1 || A.bottom > innerHeight + 1;
+              return (fuori ? ['fuori ' + e.className] : []).concat(q.slice(i + 1).filter((f) => { const B = f.getBoundingClientRect(); return A.left < B.right - 1 && B.left < A.right - 1 && A.top < B.bottom - 1 && B.top < A.bottom - 1; }).map((f) => e.className + ' / ' + f.className)); }); })()""")
+        assert not sopra, f"{nome}: {sopra}"
+        # mano piena: 10 carte, ognuna con almeno 40 pixel scoperti
+        passo = t.evaluate("""(() => { const m = document.querySelector('.mano'), prima = m.innerHTML;
+            m.innerHTML = '<div class="pezzo"><span class="pedina"></span></div>'.repeat(10);
+            const x = [...m.children].map((e) => e.getBoundingClientRect().left), fine = m.lastElementChild.getBoundingClientRect().right, limite = m.getBoundingClientRect().right;
+            m.innerHTML = prima; return { minimo: Math.min(...x.slice(1).map((v, i) => v - x[i])), dentro: fine <= limite + 1 }; })()""")
+        assert passo["minimo"] >= 40 and passo["dentro"], f"{nome}: mano piena {passo}"
+        t.screenshot(path=FOTO / f"{nome}.png")
+        trascina(".campo .pezzo", l / 2, 20); assert t.locator(".campo .pezzo").count() == 0, f"{nome}: vendita"
+        t.clock.run_for(32000); assert t.locator(".miccia").is_visible(), f"{nome}: miccia"
+        t.screenshot(path=FOTO / f"{nome}-miccia.png")
+        t.clock.run_for(12000); assert "Turno 1" in t.inner_text(".velo"), f"{nome}: riepilogo a tempo scaduto"
+        t.clock.run_for(10000); assert not t.locator(".velo").is_visible() and t.inner_text(".tempo span") == "Turno 2"
+        k.close()
+
     # senza rete
     pg.reload(); c.set_offline(True); pg.reload(); assert pg.inner_text("h1") == NOME; c.set_offline(False)
 
-    # aggiornamento: pubblico una versione con un altro nome e riapro
+    # aggiornamento: pubblico una versione con un altro nome e riapro; durante una partita la pagina non si ricarica
+    pg.reload(); pg.evaluate("navigator.serviceWorker.ready.then(() => 1)")
+    pg.click("#gioca"); pg.click("[data-eroe=ottavia]"); pg.click("[data-azione=conferma]"); pg.wait_for_selector(".vendita")
     originale = CONFIG.read_text()
     try:
         CONFIG.write_text(originale.replace(f'"{NOME}"', '"Versione Nuova"'))
         compila()
     finally:
         CONFIG.write_text(originale)
-    pg.reload()
+    pg.evaluate("window.segno = 1; navigator.serviceWorker.getRegistration().then(r => r.update())")
+    pg.wait_for_timeout(5000)
+    assert pg.evaluate("window.segno") == 1 and pg.locator(".vendita").is_visible(), "ricaricata durante la partita"
+    pg.click("[data-azione=esci]"); pg.click(".velo [data-azione=menu]")
     pg.wait_for_function("document.querySelector('h1')?.textContent === 'Versione Nuova'", timeout=20000)
     b.close()
 server.shutdown(); shutil.rmtree(sito)

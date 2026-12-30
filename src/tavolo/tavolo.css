@@ -1,0 +1,162 @@
+/* Il tavolo è disegnato su 740x360 e ingrandito in proporzione (tavolo.ts).
+ * Qui le misure sono in pixel del disegno: a 740x360 sono pixel veri. */
+#battaglia {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+#battaglia .quadro { object-position: center; }
+#battaglia .quadro.scuro { filter: brightness(.45); }
+#battaglia img { -webkit-user-drag: none; pointer-events: none; }
+.palco { position: relative; transform-origin: 0 0; width: 740px; height: 360px; }
+.palco h2 { font: 400 20px/1.2 MedievalSharp, serif; text-align: center; }
+.palco button { font-family: Philosopher, Georgia, serif; }
+
+.classifica { position: absolute; left: 2px; top: 0; bottom: 0; width: 56px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.avversario { position: relative; width: 54px; height: 42px; border: 0; background: none; cursor: pointer; }
+.tondino { display: block; width: 38px; height: 38px; margin: 0 auto; border-radius: 50%; overflow: hidden; border: 2px solid var(--riga); background: #0c1040; }
+.tondino img { width: 100%; height: 100%; object-fit: cover; }
+.avversario .vita { position: absolute; right: 0; bottom: -1px; min-width: 22px; padding: 0 3px; border-radius: 8px; background: #7a1030; font: 700 12px/15px Philosopher, serif; color: #fff; border: 1px solid #050722; }
+.avversario .corazza { position: absolute; right: 0; top: -2px; min-width: 18px; padding: 0 2px; border-radius: 4px 4px 9px 9px; background: #55657f; font: 700 12px/14px Philosopher, serif; color: #fff; border: 1px solid #cfe0ff; }
+.avversario.io .tondino { border-color: var(--luce); box-shadow: 0 0 7px var(--luce); }
+.avversario.prossimo .tondino { border: 3px solid #ff3b52; box-shadow: 0 0 9px #ff3b52; }
+.avversario.prossimo::before { content: ''; position: absolute; left: -1px; top: 12px; border: 8px solid transparent; border-left-color: #ff3b52; z-index: 1; }
+.avversario.fuori .tondino { filter: grayscale(1) brightness(.5); }
+.avversario.fuori .vita { background: #333; }
+
+.gioco { position: absolute; left: 62px; right: 108px; top: 1px; bottom: 1px; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; }
+.riga { position: relative; display: flex; justify-content: center; align-items: center; }
+.banco { height: 66px; }
+.lato-oste { flex: 1; display: flex; gap: 4px; }
+.lato-oste.sx { justify-content: flex-end; padding-right: 8px; }
+.lato-oste.dx { justify-content: flex-start; padding-left: 8px; }
+.banco .tasto { --h: 42px; position: relative; min-width: 122px; font-size: 13px; }
+.prezzo { position: absolute; right: -2px; top: -5px; pointer-events: none; }
+.prezzo .simbolo, .destra-sopra { width: 26px; }
+.prezzo .simbolo { position: static; width: 25px; font-size: 13px; }
+.oste { position: relative; width: 60px; height: 64px; cursor: pointer; }
+.oste .tondino { width: 58px; height: 58px; margin-top: 3px; border-color: #ffc46b; }
+.oste .simbolo { width: 26px; font-size: 13px; left: -6px; top: -1px; }
+.zona-vendi { position: absolute; inset: 2px 0; display: none; place-items: center; border: 2px dashed #ffd27a; border-radius: 24px 8px; background: #2a1606d9; color: #ffe3b0; font-size: 16px; font-weight: 700; z-index: 1; }
+.trascina-campo .zona-vendi { display: grid; }
+.zona-vendi.sotto { background: #7a4a10ee; }
+
+.vendita { height: 90px; gap: 5px; }
+.campo { height: 95px; gap: 4px; border-radius: 40px; }
+.vendita .pedina { --largo: 66px; }
+.campo .pedina { --largo: 68px; }
+.pezzo { position: relative; flex: none; cursor: grab; border-radius: 45%; }
+.pezzo > .pedina, .pezzo > .carta { pointer-events: none; }
+.vuoto { width: 66px; height: 88px; flex: none; }
+.vuoto.incanto { width: 58px; }
+.incanto { margin-left: 8px; }
+.gelata .pezzo::after { content: ''; position: absolute; inset: 0; border-radius: 45%; background: linear-gradient(150deg, #d8f6ff99, #6fc8ff55 45%, #eafcff88); box-shadow: 0 0 9px #bfeeff; pointer-events: none; }
+.gelata .incanto::after { border-radius: 8px; }
+.pezzo.attivo > .pedina > .cornice, .pezzo.attivo > .carta > .cornice { filter: drop-shadow(0 0 4px var(--luce)); }
+.invito { font-size: 13px; color: #b7c8ee; text-shadow: 0 0 4px var(--contorno); }
+.bersaglio, .mirino { box-shadow: 0 0 0 3px #ffd27a, 0 0 14px #ffd27a; }
+.lampo { animation: lampo .7s ease-out; }
+@keyframes lampo { from { filter: brightness(2.2) drop-shadow(0 0 10px #8fff9a); } to { filter: none; } }
+
+.basso { height: 90px; justify-content: flex-start; gap: 6px; }
+.mio-eroe { position: relative; flex: none; cursor: pointer; }
+.mio-eroe .pedina { --largo: 62px; pointer-events: none; }
+.simbolo.destra-sopra { right: 0; bottom: 28px; }
+.potere { --lato: 58px; position: relative; flex: none; font-size: 12px !important; }
+.potere > span:first-child { pointer-events: none; }
+.potere .simbolo { width: 25px; font-size: 13px; right: -4px; top: -6px; pointer-events: none; }
+.potere.spento { background-image: var(--spento); color: #b9bcc8; }
+.potere.attivo { box-shadow: 0 0 10px var(--luce); }
+.potere.mira { box-shadow: 0 0 0 3px #ffd27a, 0 0 16px #ffd27a; }
+/* La mano: le carte si stringono quando sono tante. */
+.mano { flex: 1; min-width: 0; height: 100%; display: flex; justify-content: center; align-items: center; border-radius: 16px; }
+.mano.sotto { box-shadow: inset 0 0 0 2px var(--luce), inset 0 0 16px #3fa8ff; }
+.mano .pezzo { flex: 0 1 62px; width: 62px; min-width: 0; display: flex; justify-content: center; }
+.mano .pezzo:last-child { flex-shrink: 0; flex-basis: 60px; width: 60px; }
+.mano .pedina { --largo: 60px; flex: none; }
+.carta.mini { --largo: 54px; flex: none; }
+.carta.mini .nome, .carta.mini .testo { display: none; }
+.carta.mini .simbolo { width: 25px; font-size: 13px; right: -3px; top: -3px; }
+
+.pedina .simbolo { width: 25px; font-size: 14px; }
+.pedina .simbolo.alto { width: 22px; font-size: 12px; }
+.simbolo.piu { color: #6dff7f; }
+.simbolo.meno { color: #ff7a7a; }
+.segni { position: absolute; left: 0; right: 0; bottom: -1px; display: flex; justify-content: center; gap: 1px; pointer-events: none; }
+.segni svg { width: 14px; height: 14px; fill: #fff; stroke: #050722; stroke-width: 2.5px; paint-order: stroke; }
+.segni .veleno { fill: #8dff6a; }
+.segni .rinascita { fill: var(--luce); }
+.segni .doppio { fill: #ffd27a; }
+
+.destra-tavolo { position: absolute; right: 2px; top: 2px; bottom: 2px; width: 104px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.esci { align-self: flex-end; min-width: 52px; min-height: 40px; border: 1px solid var(--riga); border-radius: 12px 4px; background: #070a2ccc; color: var(--testo); font-size: 13px; cursor: pointer; }
+.tempo { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.tempo b { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 3px solid var(--riga); background: #070a2ce6; font-size: 23px; }
+.tempo span { font-size: 13px; text-shadow: 0 0 4px var(--contorno), 0 0 2px var(--contorno); }
+.poco-tempo .tempo b { color: #ff5b6e; border-color: #ff3b52; box-shadow: 0 0 14px #ff3b52; animation: batte 1s infinite; }
+@keyframes batte { 50% { scale: 1.08; } }
+.destra-tavolo .tasto.fine { --h: 40px; min-width: 104px; width: 104px; border-width: 0 22px; font-size: 13px; line-height: 1; }
+.monete { display: flex; flex-direction: column; align-items: center; height: 84px; justify-content: center; }
+.monete .simbolo { position: static; width: 58px; font-size: 24px; }
+.monete span { font-size: 12px; text-shadow: 0 0 4px var(--contorno), 0 0 2px var(--contorno); }
+
+/* La miccia degli ultimi secondi: brucia attraverso il tavolo, tra vendita e campo. */
+.miccia { position: absolute; left: 62px; right: 108px; top: calc(50% - 16px); height: 4px; pointer-events: none; z-index: 2; }
+.miccia[hidden] { display: none; }
+.miccia i { position: absolute; left: 0; top: 0; height: 100%; width: calc(var(--resta) * 100%); border-radius: 2px; background: repeating-linear-gradient(90deg, #d9b27a 0 6px, #8a6434 6px 10px); box-shadow: 0 0 5px #000; transition: width .1s linear; }
+.miccia b { position: absolute; left: calc(var(--resta) * 100% - 8px); top: -6px; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(#fff 15%, #ffd24a 40%, #ff4a1a 65%, transparent 72%); animation: scintilla .25s infinite alternate; transition: left .1s linear; }
+@keyframes scintilla { to { scale: 1.45; rotate: 40deg; } }
+
+.inserisci { position: absolute; width: 3px; border-radius: 2px; background: var(--luce); box-shadow: 0 0 8px var(--luce); pointer-events: none; }
+.inserisci[hidden] { display: none; }
+.presa { opacity: .25; }
+.ombra { position: absolute !important; z-index: 6; pointer-events: none; scale: 1.08; filter: drop-shadow(0 6px 8px #000a); display: flex; justify-content: center; }
+.ombra.mio-eroe, .ombra.tondo { opacity: .85; }
+.palco .avviso { position: absolute; left: 50%; top: 68px; translate: -50% 0; width: max-content; max-width: 480px; padding: 8px 16px; border: 2px solid var(--riga); border-radius: 22px 6px; background: #070a2cf2; font-size: 15px; text-align: center; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 7; }
+.palco .avviso.su { opacity: 1; }
+/* Con una scelta o un riepilogo aperti l'avviso scende in basso, per non coprire il titolo. */
+.palco:has(.velo:not([hidden], .nascosta)) .avviso { top: auto; bottom: 0; }
+
+/* Ciò che copre il tavolo: carta grande, scelte, riepilogo. */
+.velo { position: absolute; inset: -40px; padding: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: #05061fd9; z-index: 5; }
+.velo[hidden] { display: none; }
+.velo.esame { flex-direction: row; gap: 20px; }
+.velo.esame > .carta { --largo: 208px; flex: none; }
+.velo.esame .chiudi { position: absolute; right: 50px; bottom: 44px; font-size: 12px; color: #b7c8ee; }
+.spiega { display: flex; flex-direction: column; gap: 6px; max-width: 270px; max-height: 320px; overflow: hidden; }
+.spiega p { padding: 6px 10px; border: 1px solid var(--riga); border-radius: 14px 4px; background: #0a0e3cf2; font-size: 13px; line-height: 1.3; }
+.velo.nascosta { background: none; pointer-events: none; justify-content: flex-start; padding-top: 50px; }
+.velo.nascosta .tasto { pointer-events: auto; }
+.velo .tasto { --h: 44px; min-width: 150px; flex: none; }
+.offerte { display: flex; gap: 18px; }
+.offerta { border: 0; background: none; cursor: pointer; color: inherit; border-radius: 14px; }
+.offerta .carta { --largo: 176px; pointer-events: none; }
+.offerta:hover, .offerta:focus-visible { box-shadow: 0 0 18px var(--luce); }
+.scheda { display: flex; flex-direction: column; align-items: center; gap: 7px; min-width: 230px; max-width: 340px; padding: 14px 18px; border: 2px solid var(--riga); border-radius: 28px 8px; background: #0a0e3cf7; text-align: center; font-size: 14px; }
+.scheda.larga { max-width: 460px; min-width: 360px; }
+.scheda > .pedina { --largo: 76px; }
+.sfida { display: flex; align-items: center; gap: 18px; }
+.sfida .pedina { --largo: 66px; }
+.fila { display: flex; gap: 10px; justify-content: center; }
+.rosso { color: #ff6b7d; }
+
+/* Nelle carte del tavolo il riquadro del testo è più largo: i testi lunghi ci stanno interi. */
+#battaglia .carta:not(.mini) .testo { left: 12.5%; width: 75%; top: 66%; height: 26%; line-height: 1.16; }
+.banco .tasto.premuto { filter: drop-shadow(0 0 6px #bfeeff) brightness(1.25); }
+.offerte + .tasto { --h: 40px !important; }
+
+/* Scelta dell'eroe */
+.scelta-eroe { display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8px 10px; }
+.scelta-eroe h1 { grid-area: auto; font-size: 26px; }
+.eroi { display: flex; gap: 6px; }
+.eroe { border: 0; background: none; cursor: pointer; padding: 3px; border-radius: 45%; }
+.eroe .pedina { --largo: 78px; pointer-events: none; }
+.eroe .simbolo.destra-sopra { bottom: 0; }
+.eroe.scelto { box-shadow: 0 0 0 3px var(--luce), 0 0 16px var(--luce); }
+.potere-scelto { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 148px; width: 600px; overflow: hidden; text-align: center; font-size: 14px; line-height: 1.3; }
+.potere-scelto p:nth-of-type(n+3) { font-size: 12px; color: #b7c8ee; }
+
+@media (prefers-reduced-motion: reduce) { .poco-tempo .tempo b, .miccia b, .lampo { animation: none; } }

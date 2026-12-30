@@ -1,0 +1,630 @@
+// Il tavolo di reclutamento. Parla con la partita solo tramite `Posto`
+// (vista, mosse valide, muovi e gli eventi che il giocatore può ricevere).
+import { immagine, simbolo, slug, stileTasto } from '../immagini';
+import { COSTO_CREATURA, COSTO_RICAMBIO, MAX_CAMPO, MAX_MANO, secondiDelTurno } from '../motore/regole';
+import type { Creatura, Evento, Mossa, Scontro } from '../motore/tipi';
+import type { Vista } from '../motore/vista';
+import { IO, type Posto } from './arbitro';
+import * as P from './pezzi';
+
+const ULTIMI = 10;
+const SOGLIA = 9; // pixel di spostamento oltre i quali il tocco diventa trascinamento
+
+type Fonte = { da: 'vendita' | 'mano' | 'campo'; i: number } | { da: 'magia' | 'potere' | 'eroe' | 'oste' };
+
+export interface Uscite {
+  menu(): void;
+  ancora(): void;
+}
+
+export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): () => void {
+  radice.innerHTML = `
+    <img class="quadro" src="${immagine('fondi/tavolo')}" alt="">
+    <div class="palco">
+      <aside class="classifica" aria-label="Classifica"></aside>
+      <div class="gioco">
+        <div class="riga banco">
+          <div class="lato-oste sx"><button class="tasto" data-azione="potenzia" style="${stileTasto('potenzia')}"></button></div>
+          <div class="oste" data-presa="oste"></div>
+          <div class="lato-oste dx">
+            <button class="tasto" data-azione="ricambia" style="${stileTasto('ricambia')}"></button>
+            <button class="tasto" data-azione="congela" style="${stileTasto('congela')}"></button>
+          </div>
+          <div class="zona-vendi">Lascia qui per vendere · +1 moneta</div>
+        </div>
+        <div class="riga vendita"></div>
+        <div class="riga campo"></div>
+        <div class="riga basso">
+          <div class="mio-eroe" data-presa="eroe"></div>
+          <button class="tondo potere" data-presa="potere" style="${stileTasto('potere')}"></button>
+          <div class="mano"></div>
+        </div>
+      </div>
+      <aside class="destra-tavolo">
+        <button class="esci" data-azione="esci">Esci</button>
+        <div class="tempo" role="timer"><b></b><span></span></div>
+        <button class="tasto fine" data-azione="fine" style="${stileTasto('menu')}">Fine turno</button>
+        <div class="monete"></div>
+      </aside>
+      <div class="miccia" hidden><i></i><b></b></div>
+      <div class="inserisci" hidden></div>
+      <p class="avviso" role="status"></p>
+      <div class="velo" hidden></div>
+    </div>`;
+
+  const q = <T extends HTMLElement = HTMLElement>(s: string) => radice.querySelector<T>(s)!;
+  const palco = q('.palco');
+  const velo = q('.velo');
+  let v: Vista = posto.vista();
+  let mosse: Mossa[] = posto.mosse();
+  let scala = 1;
+  /** Cosa copre il tavolo adesso. */
+  let sopra: 'niente' | 'carta' | 'scelta' | 'riepilogo' | 'esci' | 'fine' = 'niente';
+  let sceltaNascosta = false;
+  let apertaDa = 0;
+  /** Potere che aspetta un bersaglio. */
+  let mira = false;
+  let lampi = new Set<number>();
+
+  const scritti = new Map<Element, string>();
+  const metti = (el: Element, html: string) => {
+    if (scritti.get(el) !== html) {
+      el.innerHTML = html;
+      scritti.set(el, html);
+    }
+  };
+
+  // ——— Misure: il disegno parte da 740x360 e si ingrandisce in proporzione ———
+  const misura = () => {
+    const stile = getComputedStyle(radice);
+    const l = radice.clientWidth - parseFloat(stile.paddingLeft) - parseFloat(stile.paddingRight);
+    const a = radice.clientHeight - parseFloat(stile.paddingTop) - parseFloat(stile.paddingBottom);
+    if (l <= 0 || a <= 0) return;
+    scala = Math.min(l / 740, a / 360);
+    palco.style.width = `${l / scala}px`;
+    palco.style.height = `${a / scala}px`;
+    palco.style.transform = `scale(${scala})`;
+  };
+  const osserva = new ResizeObserver(misura);
+  osserva.observe(radice);
+  misura();
+
+  /** Da coordinate dello schermo a coordinate del disegno. */
+  const rett = (el: Element) => {
+    const b = palco.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    return { x: (r.left - b.left) / scala, y: (r.top - b.top) / scala, l: r.width / scala, a: r.height / scala };
+  };
+
+  // ——— Avvisi ———
+  let timerAvviso = 0;
+  const avvisa = (testo: string) => {
+    const el = q('.avviso');
+    el.textContent = testo;
+    el.classList.add('su');
+    clearTimeout(timerAvviso);
+    timerAvviso = window.setTimeout(() => el.classList.remove('su'), 2200);
+  };
+
+  /** Il tavolo si può toccare: niente sopra, oppure una scelta nascosta per guardare il campo. */
+  const libero = () => sopra === 'niente' || (sopra === 'scelta' && sceltaNascosta);
+
+  // ——— Disegno ———
+  const puo = (tipo: Mossa['tipo'], altro: (m: any) => boolean = () => true) => mosse.some((m) => m.tipo === tipo && altro(m));
+  const nomeGiocatore = (i: number) => (i === IO ? 'Tu' : v.giocatori[i]!.nome);
+
+  function disegnaClassifica() {
+    const ordine = [...v.giocatori].sort(
+      (a, b) => Number(b.vivo) - Number(a.vivo) || (a.vivo ? b.salute + b.armatura - a.salute - a.armatura : a.piazzamento! - b.piazzamento!),
+    );
+    metti(
+      q('.classifica'),
+      ordine
+        .map((g) => {
+          const prossimo = v.avversario?.avversario === g.indice;
+          return `<button class="avversario${prossimo ? ' prossimo' : ''}${g.indice === IO ? ' io' : ''}${g.vivo ? '' : ' fuori'}" data-giocatore="${g.indice}" aria-label="${g.nome}${prossimo ? ', prossimo avversario' : ''}">
+            ${P.ritrattoTondo(g.nome, slug(g.nome))}${g.vivo && g.armatura ? `<span class="corazza">${g.armatura}</span>` : ''}<span class="vita">${g.vivo ? g.salute : `${g.piazzamento}°`}</span></button>`;
+        })
+        .join(''),
+    );
+  }
+
+  function disegna() {
+    v = posto.vista();
+    mosse = posto.mosse();
+    const io = v.io;
+    disegnaClassifica();
+
+    metti(q('.oste'), `${P.ritrattoTondo('Il Lanternone', 'il-lanternone')}${simbolo('livello', io.livello, 'alto')}`);
+    const costo = (n: number) => `<span class="prezzo">${simbolo('moneta', n)}</span>`;
+    const potenzia = q<HTMLButtonElement>('[data-azione=potenzia]');
+    metti(potenzia, io.livello >= 6 ? 'Al massimo' : `Potenzia${costo(io.costoPotenzia)}`);
+    potenzia.disabled = !puo('potenzia');
+    const ricambia = q<HTMLButtonElement>('[data-azione=ricambia]');
+    metti(ricambia, `Ricambia${costo(COSTO_RICAMBIO)}`);
+    ricambia.disabled = !puo('ricambia');
+    const congela = q<HTMLButtonElement>('[data-azione=congela]');
+    metti(congela, io.congelata ? 'Scongela' : 'Congela');
+    congela.disabled = !puo('congela');
+    congela.classList.toggle('premuto', io.congelata);
+
+    const vendita = q('.vendita');
+    vendita.classList.toggle('gelata', io.congelata);
+    metti(
+      vendita,
+      io.taverna
+        .map((n, i) =>
+          n
+            ? `<div class="pezzo${puo('compra', (m) => m.posto === i) ? ' attivo' : ''}" data-presa="vendita" data-i="${i}">${P.creatura(P.stampata(n))}</div>`
+            : '<div class="vuoto"></div>',
+        )
+        .join('') +
+        (io.magia
+          ? `<div class="pezzo incanto${puo('compraMagia') ? ' attivo' : ''}" data-presa="magia">${P.magia(io.magia)}</div>`
+          : '<div class="vuoto incanto"></div>'),
+    );
+
+    metti(
+      q('.campo'),
+      io.campo
+        .map((c, i) => {
+          const bersaglio = mira && puo('potere', (m) => m.bersaglio === i);
+          return `<div class="pezzo${bersaglio ? ' bersaglio' : ''}${lampi.has(c.id) ? ' lampo' : ''}" data-presa="campo" data-i="${i}" data-id="${c.id}">${P.creatura(c)}</div>`;
+        })
+        .join('') || '<p class="invito">Trascina qui le creature dalla mano</p>',
+    );
+
+    metti(
+      q('.mano'),
+      io.mano
+        .map((c, i) => {
+          const usabile = c.tipo === 'creatura' ? puo('gioca', (m) => m.mano === i) : puo('lancia', (m) => m.mano === i);
+          return `<div class="pezzo${usabile ? ' attivo' : ''}" data-presa="mano" data-i="${i}">${c.tipo === 'creatura' ? P.creatura(c.creatura) : P.magia(c.nome)}</div>`;
+        })
+        .join(''),
+    );
+
+    metti(q('.mio-eroe'), P.eroe(io.eroe, io.salute, io.armatura));
+    const e = P.DEF_EROI.get(io.eroe)!;
+    const potere = q<HTMLButtonElement>('.potere');
+    potere.setAttribute('aria-label', `Potere dell'eroe: ${e.potere}`);
+    const passivo = e.costo === null;
+    metti(potere, passivo ? '<span>Passivo</span>' : `<span>${io.potereUsato ? 'Usato' : 'Potere'}</span>${simbolo('moneta', e.costo!, 'alto-destra')}`);
+    potere.classList.toggle('spento', !passivo && !puo('potere'));
+    potere.classList.toggle('attivo', puo('potere'));
+    potere.classList.toggle('mira', mira);
+
+    metti(q('.monete'), `${simbolo('moneta', io.monete)}<span>monete</span>`);
+    q('.tempo span').textContent = `Turno ${v.turno}`;
+    q<HTMLButtonElement>('[data-azione=fine]').disabled = !puo('finito');
+    lampi = new Set();
+
+    if (io.scelta && (sopra === 'niente' || sopra === 'scelta')) mostraScelta();
+    else if (!io.scelta && sopra === 'scelta') chiudiVelo();
+  }
+
+  // ——— Ciò che copre il tavolo ———
+  function copri(tipo: typeof sopra, html: string, classe = '') {
+    sopra = tipo;
+    velo.className = `velo ${classe}`;
+    velo.innerHTML = html;
+    velo.hidden = false;
+  }
+  function chiudiVelo() {
+    sopra = 'niente';
+    velo.hidden = true;
+    velo.innerHTML = '';
+    if (v.io.scelta) mostraScelta();
+  }
+
+  const bottone = (azione: string, testo: string) => `<button class="tasto" data-azione="${azione}" style="${stileTasto('menu')}">${testo}</button>`;
+
+  function mostraScelta() {
+    const s = v.io.scelta!;
+    const titolo = s.tipo === 'ricompensa' ? 'Premio della dorata: scegline una' : 'Lanterna dei Desideri: scegline una';
+    if (sceltaNascosta) {
+      copri('scelta', bottone('mostra', 'Mostra la scelta'), 'nascosta');
+      return;
+    }
+    copri(
+      'scelta',
+      `<h2>${titolo}</h2><div class="offerte">${s.opzioni
+        .map((n, i) => `<button class="offerta" data-scegli="${i}" aria-label="Scegli ${n}">${P.cartaCreatura(P.stampata(n))}</button>`)
+        .join('')}</div>${bottone('nascondi', 'Nascondi')}`,
+    );
+  }
+
+  function mostraCarta(html: string, riquadri: string) {
+    if (!libero()) return;
+    apertaDa = performance.now();
+    copri('carta', `${html}${riquadri ? `<div class="spiega">${riquadri}</div>` : ''}<p class="chiudi">Tocca per chiudere</p>`, 'esame');
+  }
+
+  function esamina(f: Fonte) {
+    const io = v.io;
+    const creatura = (c: Creatura) => mostraCarta(P.cartaCreatura(c), P.spiegazioni(P.testoCreatura(c), c));
+    const incanto = (n: string) => mostraCarta(P.cartaMagia(n), P.spiegazioni(P.DEF_MAGIE.get(n)!.testo));
+    if (f.da === 'vendita' && io.taverna[f.i]) creatura(P.stampata(io.taverna[f.i]!));
+    else if (f.da === 'campo' && io.campo[f.i]) creatura(io.campo[f.i]!);
+    else if (f.da === 'mano') {
+      const c = io.mano[f.i];
+      if (c?.tipo === 'creatura') creatura(c.creatura);
+      else if (c) incanto(c.nome);
+    } else if (f.da === 'magia' && io.magia) incanto(io.magia);
+    else if (f.da === 'eroe' || f.da === 'potere') {
+      const e = P.DEF_EROI.get(io.eroe)!;
+      mostraCarta(P.cartaEroe(io.eroe), `<p><b>${e.potere}</b>${e.costo === null ? ' (sempre attivo)' : ` (costo ${e.costo}, una volta a turno)`}: ${e.testo}</p>${P.spiegazioni(e.testo)}`);
+    } else if (f.da === 'oste')
+      mostraCarta(
+        `<div class="scheda"><h2>Il Lanternone</h2><p>L'oste della taverna.</p><p>La tua taverna è al livello <b>${io.livello}</b>.</p></div>`,
+        '<p><b>Potenzia</b>: sale di livello e offre creature più forti.</p><p><b>Ricambia</b>: cambia le carte in vendita.</p><p><b>Congela</b>: le tiene per il turno dopo.</p>',
+      );
+  }
+
+  function esaminaGiocatore(i: number) {
+    const g = v.giocatori[i]!;
+    const prossimo = v.avversario?.avversario === i;
+    mostraCarta(
+      `<div class="scheda">${P.eroe(g.eroe, g.salute, g.armatura)}<h2>${g.nome}${i === IO ? ' (tu)' : ''}</h2>
+        <p>Salute ${g.salute} · Armatura ${g.armatura} · Taverna ${g.livello}</p>
+        ${g.vivo ? (prossimo ? `<p class="rosso">Il tuo prossimo avversario${v.avversario!.fantasma ? ' (fantasma)' : ''}</p>` : '') : `<p>Eliminato: ${g.piazzamento}° posto</p>`}</div>`,
+      `<p><b>${P.DEF_EROI.get(g.eroe)!.potere}</b>: ${P.DEF_EROI.get(g.eroe)!.testo}</p>`,
+    );
+  }
+
+  // ——— Mosse ———
+  function fai(mossa: Mossa) {
+    const turno = v.turno;
+    const eventi = posto.muovi(mossa);
+    const nuova = posto.vista();
+    for (const e of eventi) {
+      if (e.tipo === 'dorata') avvisa(`Tripla! ${e.carta} è diventata dorata: è nella tua mano.`);
+      else if (e.tipo === 'perde') avvisa(`Mano piena: ${e.carta} è persa.`);
+      else if (e.tipo === 'monete' && e.g === IO) avvisa(`+${e.quante} monete`);
+      else if (e.tipo === 'armatura' && e.g === IO) avvisa(`+${e.quanta} armatura`);
+      else if (e.tipo === 'potenziata' && nuova.turno === turno) lampi.add(e.id);
+    }
+    if (nuova.turno !== turno || nuova.finita) riepilogo(turno, eventi);
+    else disegna();
+  }
+
+  function prova(mossa: Mossa | undefined, perche: string) {
+    if (mossa) fai(mossa);
+    else if (perche) avvisa(perche);
+  }
+  const trova = <T extends Mossa['tipo']>(tipo: T, filtro: (m: Extract<Mossa, { tipo: T }>) => boolean = () => true) =>
+    mosse.find((m): m is Extract<Mossa, { tipo: T }> => m.tipo === tipo && filtro(m as Extract<Mossa, { tipo: T }>));
+
+  // ——— Fine turno: riepilogo dello scontro ———
+  let autoAvanti = 0;
+  function riepilogo(turno: number, eventi: Evento[]) {
+    annullaTrascinamento();
+    mira = false;
+    sceltaNascosta = false;
+    const scontro = eventi
+      .flatMap((e) => (e.tipo === 'scontro' ? [e.scontro] : []))
+      .find((s: Scontro) => s.giocatori.includes(IO) && (!s.fantasma || s.giocatori[0] === IO));
+    disegna();
+    const dopo = v.io;
+    const eliminati = eventi.flatMap((e) => (e.tipo === 'eliminato' ? [`${nomeGiocatore(e.g)} (${e.piazzamento}° posto)`] : []));
+    let corpo = '';
+    if (scontro) {
+      const lato = scontro.giocatori[0] === IO ? 0 : 1;
+      const altro = scontro.giocatori[lato === 0 ? 1 : 0];
+      const g = v.giocatori[altro]!;
+      const nome = scontro.fantasma ? `il fantasma di ${g.nome}` : g.nome;
+      const esito = scontro.vincitore === null ? 'Pareggio' : scontro.vincitore === lato ? 'Hai vinto!' : 'Hai perso';
+      const danni =
+        scontro.vincitore === null
+          ? 'Nessuno subisce danni.'
+          : scontro.vincitore !== lato
+            ? `Subisci <b>${scontro.danno}</b> danni.`
+            : scontro.fantasma
+              ? 'Il fantasma non subisce danni.'
+              : `Infliggi <b>${scontro.danno}</b> danni.`;
+      corpo = `<div class="sfida">${P.eroe(dopo.eroe)}<span>contro</span>${P.eroe(g.eroe)}</div>
+        <h2 class="${esito === 'Hai perso' ? 'rosso' : ''}">${esito}</h2>
+        <p>Contro ${nome}. ${danni}</p>
+        <p>La tua salute: ${Math.max(0, dopo.salute)} · armatura: ${dopo.armatura}</p>`;
+    }
+    if (eliminati.length) corpo += `<p>Eliminati: ${eliminati.join(', ')}.</p>`;
+    let secondi = 8;
+    const finita = v.finita || !dopo.vivo;
+    copri('riepilogo', `<div class="scheda larga"><p>Turno ${turno}</p>${corpo}${bottone('avanti', finita ? 'Vedi il risultato' : `Continua (${secondi})`)}</div>`);
+    clearInterval(autoAvanti);
+    if (!finita)
+      autoAvanti = window.setInterval(() => {
+        if (fermo()) return;
+        if (--secondi <= 0) avanti();
+        else {
+          const b = velo.querySelector('[data-azione=avanti]');
+          if (b) b.textContent = `Continua (${secondi})`;
+        }
+      }, 1000);
+  }
+
+  function avanti() {
+    clearInterval(autoAvanti);
+    if (v.finita || !v.io.vivo) {
+      const p = v.io.piazzamento!;
+      copri(
+        'fine',
+        `<div class="scheda larga">${P.eroe(v.io.eroe)}<h2>${p === 1 ? 'Hai vinto la partita!' : `Sei arrivato ${p}°`}</h2>
+          <p>Partita finita al turno ${v.turno}.</p><div class="fila">${bottone('ancora', 'Gioca ancora')}${bottone('menu', 'Menu')}</div></div>`,
+      );
+      return;
+    }
+    chiudiVelo();
+    nuovoTempo();
+    disegna();
+  }
+
+  // ——— Tempo ———
+  let restano = 0;
+  let ultimo = performance.now();
+  const verticale = matchMedia('(orientation: portrait) and (pointer: coarse)');
+  const fermo = () => document.hidden || verticale.matches;
+  function nuovoTempo() {
+    restano = secondiDelTurno(v.turno);
+    scriviTempo();
+  }
+  function scriviTempo() {
+    const s = Math.max(0, Math.ceil(restano));
+    q('.tempo b').textContent = String(s);
+    const poco = s <= ULTIMI;
+    palco.classList.toggle('poco-tempo', poco);
+    const miccia = q('.miccia');
+    miccia.hidden = !poco;
+    if (poco) miccia.style.setProperty('--resta', String(Math.max(0, restano) / ULTIMI));
+  }
+  const orologio = window.setInterval(() => {
+    const ora = performance.now();
+    const passato = (ora - ultimo) / 1000;
+    ultimo = ora;
+    if (fermo() || sopra === 'riepilogo' || sopra === 'fine' || sopra === 'esci' || v.finita || !v.io.vivo) return;
+    restano -= passato;
+    scriviTempo();
+    if (restano <= 0) scaduto();
+  }, 100);
+
+  /** Allo scadere le scelte aperte si risolvono a caso, poi il turno si chiude. */
+  function scaduto() {
+    annullaTrascinamento();
+    mira = false;
+    if (sopra !== 'niente') {
+      sopra = 'niente';
+      velo.hidden = true;
+    }
+    for (;;) {
+      mosse = posto.mosse();
+      const scelte = mosse.filter((m) => m.tipo === 'scegli');
+      if (!scelte.length) break;
+      posto.muovi(scelte[Math.floor(Math.random() * scelte.length)]!);
+    }
+    v = posto.vista();
+    mosse = posto.mosse();
+    const fine = trova('finito');
+    if (fine) fai(fine);
+  }
+
+  // ——— Dito e mouse ———
+  let presa: { f: Fonte; el: HTMLElement; id: number; x: number; y: number; ombra?: HTMLElement; dx: number; dy: number } | null = null;
+
+  function annullaTrascinamento() {
+    presa?.ombra?.remove();
+    presa?.el.classList.remove('presa');
+    presa = null;
+    palco.classList.remove('trascina-vendita', 'trascina-campo', 'trascina-mano');
+    q('.inserisci').hidden = true;
+    radice.querySelectorAll('.sotto').forEach((e) => e.classList.remove('sotto'));
+    radice.querySelectorAll('.campo .mirino').forEach((e) => e.classList.remove('mirino'));
+  }
+
+  const punto = (ev: PointerEvent) => {
+    const b = palco.getBoundingClientRect();
+    return { x: (ev.clientX - b.left) / scala, y: (ev.clientY - b.top) / scala };
+  };
+  const creature = () => [...radice.querySelectorAll<HTMLElement>('.campo .pezzo')];
+  const sottoIlDito = (p: { x: number; y: number }) =>
+    creature().findIndex((el) => {
+      const r = rett(el);
+      return p.x >= r.x && p.x <= r.x + r.l && p.y >= r.y - 6 && p.y <= r.y + r.a + 6;
+    });
+  /** Il posto in cui finirebbe la creatura lasciata a questa altezza del campo. */
+  const postoDa = (x: number, esclusa = -1) =>
+    creature().filter((el, i) => {
+      const r = rett(el);
+      return i !== esclusa && r.x + r.l / 2 < x;
+    }).length;
+
+  /** Cosa succede se lascio qui ciò che sto trascinando. */
+  function meta(f: Fonte, p: { x: number; y: number }): { mossa?: Mossa; perche: string } {
+    const io = v.io;
+    const vendita = rett(q('.vendita'));
+    const campo = rett(q('.campo'));
+    const basso = rett(q('.basso'));
+    const niente = { perche: '' };
+    if (io.scelta) return { perche: 'Prima scegli la creatura.' };
+    const mano = io.mano.length >= MAX_MANO ? 'La mano è piena.' : '';
+    if (f.da === 'vendita' || f.da === 'magia') {
+      if (p.y < vendita.y + vendita.a) return niente;
+      if (f.da === 'magia') return { mossa: trova('compraMagia'), perche: mano || 'Non hai abbastanza monete.' };
+      const k = 'i' in f ? f.i : -1;
+      return { mossa: trova('compra', (m) => m.posto === k), perche: mano || (io.monete < COSTO_CREATURA ? 'Non hai abbastanza monete.' : '') };
+    }
+    if (f.da === 'campo') {
+      if (p.y < campo.y - 6) return { mossa: trova('vendi', (m) => m.posto === f.i), perche: '' };
+      if (p.y > basso.y + 12) return niente;
+      const a = postoDa(p.x, f.i);
+      return { mossa: trova('sposta', (m) => m.da === f.i && m.a === a), perche: '' };
+    }
+    if (f.da === 'mano') {
+      const c = io.mano[f.i];
+      if (!c || p.y > basso.y + 4) return niente;
+      if (c.tipo === 'creatura') {
+        if (p.y < vendita.y + vendita.a / 2) return niente;
+        const dove = postoDa(p.x);
+        return { mossa: trova('gioca', (m) => m.mano === f.i && m.posto === dove), perche: io.campo.length >= MAX_CAMPO ? 'Il campo è pieno.' : '' };
+      }
+      const lanci = mosse.filter((m) => m.tipo === 'lancia' && m.mano === f.i) as Extract<Mossa, { tipo: 'lancia' }>[];
+      if (lanci.some((m) => m.bersaglio === undefined)) return { mossa: lanci[0], perche: '' };
+      const i = sottoIlDito(p);
+      return { mossa: lanci.find((m) => m.bersaglio === i), perche: lanci.length ? 'Lascia la magia sopra una tua creatura.' : 'Non c’è un bersaglio adatto per questa magia.' };
+    }
+    if (f.da === 'potere') {
+      const i = sottoIlDito(p);
+      return { mossa: trova('potere', (m) => m.bersaglio === i), perche: '' };
+    }
+    return niente;
+  }
+
+  const miraPotere = () => mosse.some((m) => m.tipo === 'potere' && m.bersaglio !== undefined);
+
+  function segui(ev: PointerEvent) {
+    if (!presa) return;
+    const p = punto(ev);
+    const o = presa.ombra!;
+    o.style.left = `${p.x - presa.dx}px`;
+    o.style.top = `${p.y - presa.dy}px`;
+    const { mossa } = meta(presa.f, p);
+    const segno = q('.inserisci');
+    segno.hidden = true;
+    radice.querySelectorAll('.campo .mirino').forEach((e) => e.classList.remove('mirino'));
+    q('.zona-vendi').classList.toggle('sotto', mossa?.tipo === 'vendi');
+    q('.mano').classList.toggle('sotto', mossa?.tipo === 'compra' || mossa?.tipo === 'compraMagia');
+    if (mossa?.tipo === 'gioca' || mossa?.tipo === 'sposta') {
+      const altre = creature().filter((_, i) => !(mossa.tipo === 'sposta' && i === mossa.da));
+      const k = mossa.tipo === 'gioca' ? mossa.posto : mossa.a;
+      const campo = rett(q('.campo'));
+      const r = altre[k] ? rett(altre[k]!) : altre.length ? rett(altre[altre.length - 1]!) : null;
+      segno.style.left = `${r ? (altre[k] ? r.x - 4 : r.x + r.l + 1) : campo.x + campo.l / 2 - 1}px`;
+      segno.style.top = `${campo.y + 6}px`;
+      segno.style.height = `${campo.a - 12}px`;
+      segno.hidden = false;
+    } else if ((mossa?.tipo === 'lancia' || mossa?.tipo === 'potere') && mossa.bersaglio !== undefined)
+      creature()[mossa.bersaglio]?.classList.add('mirino');
+  }
+
+  radice.addEventListener('pointerdown', (ev) => {
+    if (presa || ev.button !== 0 || !libero()) return;
+    const el = (ev.target as Element).closest<HTMLElement>('[data-presa]');
+    if (!el) return;
+    const da = el.dataset.presa as Fonte['da'];
+    const f = (da === 'vendita' || da === 'mano' || da === 'campo' ? { da, i: Number(el.dataset.i) } : { da }) as Fonte;
+    presa = { f, el, id: ev.pointerId, x: ev.clientX, y: ev.clientY, dx: 0, dy: 0 };
+    radice.setPointerCapture(ev.pointerId);
+  });
+  radice.addEventListener('pointermove', (ev) => {
+    if (!presa || ev.pointerId !== presa.id) return;
+    if (!presa.ombra) {
+      const { f, el } = presa;
+      if (Math.hypot(ev.clientX - presa.x, ev.clientY - presa.y) < SOGLIA) return;
+      if (f.da === 'eroe' || f.da === 'oste' || (f.da === 'potere' && !miraPotere())) return;
+      const r = rett(el);
+      const o = el.cloneNode(true) as HTMLElement;
+      o.classList.add('ombra');
+      o.classList.remove('presa', 'lampo');
+      o.removeAttribute('data-presa');
+      Object.assign(o.style, { width: `${r.l}px`, height: `${r.a}px`, margin: '0' });
+      presa.dx = r.l / 2;
+      presa.dy = r.a / 2;
+      palco.append(o);
+      presa.ombra = o;
+      el.classList.add('presa');
+      palco.classList.add(`trascina-${f.da === 'campo' ? 'campo' : f.da === 'mano' ? 'mano' : 'vendita'}`);
+    }
+    segui(ev);
+  });
+  radice.addEventListener('pointerup', (ev) => {
+    if (!presa || ev.pointerId !== presa.id) return;
+    const { f, ombra, x, y } = presa;
+    const p = punto(ev);
+    annullaTrascinamento();
+    if (ombra) {
+      const { mossa, perche } = meta(f, p);
+      prova(mossa, perche);
+    } else if (Math.hypot(ev.clientX - x, ev.clientY - y) < SOGLIA * 2) tocco(f);
+  });
+  radice.addEventListener('pointercancel', annullaTrascinamento);
+  // Senza questo, dopo un trascinamento veloce col dito il browser può ignorare il tocco successivo.
+  radice.addEventListener('touchmove', (ev) => ev.preventDefault(), { passive: false });
+  radice.addEventListener('contextmenu', (ev) => {
+    ev.preventDefault();
+    const el = (ev.target as Element).closest<HTMLElement>('[data-presa]');
+    if (!el || presa || !libero()) return;
+    const da = el.dataset.presa as Fonte['da'];
+    esamina({ da, i: Number(el.dataset.i) } as Fonte);
+  });
+  radice.addEventListener('dragstart', (ev) => ev.preventDefault());
+
+  function tocco(f: Fonte) {
+    if (mira) {
+      mira = false;
+      const i = f.da === 'campo' ? f.i : -1;
+      const m = trova('potere', (x) => x.bersaglio === i);
+      if (m) fai(m);
+      else disegna();
+      return;
+    }
+    if (f.da === 'potere') {
+      if (miraPotere()) {
+        mira = true;
+        avvisa('Tocca una tua creatura.');
+        disegna();
+        return;
+      }
+      const m = trova('potere');
+      if (m) return fai(m);
+    }
+    esamina(f);
+  }
+
+  radice.addEventListener('click', (ev) => {
+    const t = ev.target as Element;
+    if (sopra === 'carta') {
+      // Il clic che ha appena aperto la carta non la richiude.
+      if (performance.now() - apertaDa > 250) chiudiVelo();
+      return;
+    }
+    const scelta = t.closest<HTMLElement>('[data-scegli]');
+    if (scelta) {
+      const m = trova('scegli', (x) => x.opzione === Number(scelta.dataset.scegli));
+      sopra = 'niente';
+      velo.hidden = true;
+      if (m) fai(m);
+      return;
+    }
+    const g = t.closest<HTMLElement>('[data-giocatore]');
+    if (g && libero()) return esaminaGiocatore(Number(g.dataset.giocatore));
+    const b = t.closest<HTMLButtonElement>('[data-azione]');
+    if (!b || b.disabled) return;
+    const azione = b.dataset.azione!;
+    if (azione === 'potenzia' || azione === 'ricambia' || azione === 'congela') {
+      mira = false;
+      const m = trova(azione);
+      if (m) fai(m);
+    } else if (azione === 'fine') {
+      const m = trova('finito');
+      if (m) fai(m);
+    } else if (azione === 'nascondi' || azione === 'mostra') {
+      sceltaNascosta = azione === 'nascondi';
+      mostraScelta();
+    } else if (azione === 'avanti') avanti();
+    else if (azione === 'esci') {
+      if (sopra !== 'niente' && sopra !== 'scelta') return;
+      copri('esci', `<div class="scheda larga"><h2>Abbandonare la partita?</h2><p>La partita andrà persa.</p><div class="fila">${bottone('resta', 'Continua a giocare')}${bottone('menu', 'Abbandona')}</div></div>`);
+    } else if (azione === 'resta') chiudiVelo();
+    else if (azione === 'menu') uscite.menu();
+    else if (azione === 'ancora') uscite.ancora();
+  });
+
+  nuovoTempo();
+  disegna();
+
+  return () => {
+    clearInterval(orologio);
+    clearInterval(autoAvanti);
+    clearTimeout(timerAvviso);
+    osserva.disconnect();
+  };
+}

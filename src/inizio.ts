@@ -12,7 +12,7 @@ const VOCI: [keyof typeof ICONE, string][] = [
 
 type InvitoInstalla = Event & { prompt(): Promise<void> };
 
-export function paginaIniziale(scena: HTMLElement, versione: string): void {
+export function paginaIniziale(scena: HTMLElement, versione: string, gioca: () => void): void {
   const bottone = ([id, testo]: (typeof VOCI)[number]) =>
     `<button class="tasto b" style="${stileTasto('menu')}" data-voce="${id}">${icona(id)}<span>${testo}</span></button>`;
 
@@ -78,7 +78,7 @@ export function paginaIniziale(scena: HTMLElement, versione: string): void {
   scena.addEventListener('click', (ev) => {
     const b = (ev.target as Element).closest<HTMLElement>('button');
     if (!b || riquadro.contains(b)) return;
-    if (b.id === 'gioca') avvisa('La Battaglia non è ancora pronta: arriverà presto.');
+    if (b.id === 'gioca') gioca();
     else if (b.dataset.apri === 'installa') installa();
     else if (b.dataset.apri === 'crediti') crediti();
     else avvisa('Arriverà più avanti.');

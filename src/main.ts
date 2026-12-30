@@ -5,8 +5,10 @@ import './immagini.css';
 import './stile.css';
 import { tieniAggiornato } from './aggiornamento';
 import { paginaIniziale } from './inizio';
+import { battaglia } from './tavolo/battaglia';
 
 declare const __VERSIONE__: string;
 
-paginaIniziale(document.querySelector<HTMLElement>('#scena')!, __VERSIONE__);
+const scena = document.querySelector<HTMLElement>('#scena')!;
+paginaIniziale(scena, __VERSIONE__, battaglia(scena));
 if (import.meta.env.PROD) tieniAggiornato();

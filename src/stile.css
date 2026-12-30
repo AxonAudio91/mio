@@ -119,3 +119,8 @@ dialog .b { --h: 48px; display: flex; margin: 12px auto 0; width: 200px; }
 }
 @keyframes gira { 0%, 20% { rotate: 0deg; } 60%, 100% { rotate: -90deg; } }
 @media (prefers-reduced-motion: reduce) { .telefono { animation: none; rotate: -90deg; } }
+/* La Battaglia copre tutto lo schermo; in verticale resta l'avviso di girare il telefono. */
+#scena[hidden] { display: none; }
+@media (orientation: portrait) and (pointer: coarse) {
+  #battaglia { visibility: hidden; }
+}

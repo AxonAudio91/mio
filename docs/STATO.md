@@ -10,8 +10,8 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 30/12/2
 | 4B-1 | Pagina dei prompt per le immagini IA | approvato |
 | 3 | Base web installabile, licenze, pubblicazione di prova | approvato |
 | 4 | Motore della Battaglia con test | approvato |
-| 4B-2 | Montaggio delle immagini IA nella grafica | da provare |
-| 5 | Tavolo di reclutamento | da fare |
+| 4B-2 | Montaggio delle immagini IA nella grafica | approvato |
+| 5 | Tavolo di reclutamento | da provare |
 | 6 | Combattimento animato | da fare |
 | 7 | Partita contro 7 avversari del computer | da fare |
 | 8 | Effetti, suoni, menu, ricerca avversari | da fare |
@@ -96,9 +96,11 @@ Per il compito 5: la ricarica automatica va rimandata durante una partita; il ta
 
 Aprire la pagina di prova dal telefono, toccare «Simula una partita», aprire qualche turno e un «Colpo per colpo» e controllare che il racconto si capisca. Con «Rivedi» e lo stesso numero torna la stessa partita.
 
-## Compito 4B-2: da provare
+## Compito 4B-2: approvato
 
-Le immagini IA sono montate. Pagina da provare: **https://axonaudio91.github.io/mio/galleria.html** (anche dal tasto «Galleria» nella pagina iniziale).
+Approvato dall'utente il 30/12/2026. Le immagini restano come sono, compresa Ricetta Segreta; la somiglianza della carta grande va bene; nessun permesso di riuso delle immagini IA.
+
+Pagina: **https://axonaudio91.github.io/mio/galleria.html** (anche dal tasto «Galleria» nella pagina iniziale).
 
 - Controllo dei file: 76 immagini nuove, le 3 della prova (i file `riferimento-…`) e i 2 scenari. Nessuna mancante, doppia o sbagliata. Gli originali non sono stati modificati.
 - Versioni leggere in `public/immagini` (91 file, circa 2 MB). Gli originali restano sul Mac, non nella repository.
@@ -107,9 +109,28 @@ Le immagini IA sono montate. Pagina da provare: **https://axonaudio91.github.io/
 
 Da segnalare:
 
-- **Ricetta Segreta**: il sigillo di ceralacca ha una stella a sei punte con piccoli segni, che può sembrare un simbolo religioso o una scritta. Consigliato rifarla (prompt in [immagini-ia/LEGGIMI.md](../immagini-ia/LEGGIMI.md)).
+- **Ricetta Segreta**: il sigillo di ceralacca ha una stella a sei punte con piccoli segni, che può sembrare un simbolo religioso o una scritta. L'utente ha deciso di tenerla così.
 - **Dama Rosalinda** e **Cervo Fiorito**: nell'originale il busto finisce con un taglio netto. Ingranditi e spostati per nasconderlo; rifarli è facoltativo.
 - **Scritte**: nessuna lettera o numero trovato nelle immagini.
 - **Somiglianze con il gioco di riferimento**: nessun personaggio, disegno o icona riconoscibile come suo. L'impostazione è però simile per le scelte già approvate: cornici ovali, scudo per la Provocazione, involucro per lo Scudo, attacco in basso a sinistra e salute in basso a destra, carta con ovale in alto, nastro del nome e riquadro del testo (la più vicina).
 
 Per chi sviluppa: `python3 strumenti/immagini.py CARTELLA_ORIGINALI [CARTELLA_CONTROLLO]` rifà tutte le versioni leggere (Pillow, numpy, scipy, opencv). Per il compito 5: i pezzi si montano con `src/immagini.ts` e `src/immagini.css`.
+
+## Compito 5: da provare
+
+Si prova dal gioco: **https://axonaudio91.github.io/mio/**, tasto «Gioca».
+
+- Scelta tra tutti gli 8 eroi, poi il tavolo contro 7 avversari del computer.
+- Si compra, si vende, si gioca e si riordina trascinando (dito o mouse). Un tocco (o il tasto destro) apre la carta grande con le parole chiave.
+- Magie, potere dell'eroe, triple e dorate, premio e «scegline una» (si può nascondere per guardare il campo).
+- Tempo a scadenza, rosso con la miccia negli ultimi 10 secondi. Allo scadere le scelte aperte si risolvono a caso.
+- A fine turno un riepilogo (vincitore e danni). Il combattimento animato è il compito 6.
+- Durante una partita la ricarica automatica aspetta il ritorno alla pagina iniziale.
+
+Provato: `npm test`; `npm run prova` (schermi da 740x360 a 1440x900 senza sovrapposizioni, trascinamenti col mouse, tempo scaduto, ricarica rimandata); 25 partite intere giocate in automatico con dito e mouse, senza errori. Non ancora provato su un telefono vero.
+
+Limiti: la partita non si salva (chiudendo la pagina si perde); niente suoni; l'eroe eliminato vede il proprio piazzamento e non il resto della partita.
+
+Pubblicazione: quella di «Compito 4 approvato» era fallita perché una prova delle partite aveva superato i 5 secondi sul computer di GitHub, più lento. Il tempo massimo delle prove è ora di 60 secondi.
+
+Per chi sviluppa: `src/tavolo/` (`arbitro.ts` crea la partita e muove gli avversari; `tavolo.ts` la conosce solo tramite vista, mosse valide, muovi ed eventi del giocatore). Per il compito 6: gli eventi dello scontro arrivano a `riepilogo()` in `tavolo.ts`.

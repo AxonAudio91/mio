@@ -57,5 +57,6 @@ export default defineConfig({
     }),
   ],
   build: { rollupOptions: { input: ['index.html', 'prova-motore.html', 'galleria.html'] } },
-  test: { include: ['test/**/*.test.ts'] },
+  // Le prove che simulano molte partite sono lente sul computer di pubblicazione: 5 secondi non bastano.
+  test: { include: ['test/**/*.test.ts'], testTimeout: 60_000 },
 });
