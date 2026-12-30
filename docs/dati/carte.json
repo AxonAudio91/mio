@@ -1,0 +1,770 @@
+{
+ "mondo": [
+  "In fondo al Bosco delle Due Lune c'è una taverna, Il Paiolo Storto. La riconosci perché il camino fuma di azzurro e il tetto pende sempre dalla parte sbagliata.",
+  "Una notte di doppia luna piena la cuoca Ottavia lasciò la zuppa sul davanzale. Le due lune ci caddero dentro, riflesse. Al mattino il pane scappava, il formaggio aveva opinioni e il gufo sul tetto chiedeva il menù.",
+  "Da allora arrivano tutti: chi per la zuppa, chi per il fuoco, chi per i portafogli altrui. Per non distruggere i mobili, l'oste Lanternone ha fissato una regola: le risse si fanno a squadre, nel cerchio di rune, e chi perde paga da bere.",
+  "Ogni sera otto avventori si sfidano. Vince chi resta in piedi all'ultimo giro e si prende il Mestolo d'Argento, fino alla sera dopo."
+ ],
+ "fazioni": [
+  {
+   "id": "dispensa",
+   "nome": "La Dispensa Ribelle",
+   "motto": "Più ne rompi, più ne arrivano.",
+   "gioco": "Sacrificio e rimpiazzi: le creature, morendo, lasciano Briciole, danni e sorprese.",
+   "storia": "Pane, pentole e formaggi svegliati dalla zuppa di luna. Non vogliono più essere mangiati: vogliono un posto a tavola."
+  },
+  {
+   "id": "muschio",
+   "nome": "Il Popolo del Muschio",
+   "motto": "Con calma, ma si cresce.",
+   "gioco": "Crescita: bonus permanenti a ogni turno. Deboli all'inizio, enormi alla fine.",
+   "storia": "Bestie e piante del bosco. Vengono alla taverna per la compagnia e per il calore, e portano terra ovunque."
+  },
+  {
+   "id": "lanterne",
+   "nome": "La Guardia delle Lanterne",
+   "motto": "Di qui non si passa.",
+   "gioco": "Difesa: Provocazione e Scudi. La posizione sul campo conta molto.",
+   "storia": "Armature vuote, candele e lampioni che sorvegliano la strada di notte. Prendono tutto molto sul serio."
+  },
+  {
+   "id": "gazze",
+   "nome": "La Banda delle Gazze",
+   "motto": "Era tuo? Che peccato.",
+   "gioco": "Monete e magie: guadagni di più, lanci più magie e rubi forza al nemico.",
+   "storia": "Ladri, contabili e maghetti che tengono il conto dei debiti di tutti, tranne dei propri."
+  }
+ ],
+ "eroi": [
+  {
+   "id": "ottavia",
+   "nome": "Ottavia Mestolo",
+   "carattere": "Cuoca della taverna: brusca, generosa, assaggia tutto.",
+   "potere": "Mestolata",
+   "costo": 1,
+   "armatura": 10,
+   "testo": "La tua creatura più a sinistra ottiene +1 salute, poi quella più a destra ottiene +1 attacco.",
+   "visivo": "Cuoca robusta e sorridente, cuffia bianca storta, grembiule blu notte, grande mestolo d'argento alzato.",
+   "verde": false
+  },
+  {
+   "id": "baldovino",
+   "nome": "Baldovino il Gufo",
+   "carattere": "Astronomo smemorato: legge il futuro, ma dimentica il presente.",
+   "potere": "Oroscopo",
+   "costo": 1,
+   "armatura": 12,
+   "testo": "Ricambia la taverna: almeno una creatura offerta è del tuo livello taverna.",
+   "visivo": "Gufo anziano color ardesia, occhialini tondi, mantello con stelle d'argento, cannocchiale di ottone.",
+   "verde": false
+  },
+  {
+   "id": "rosalinda",
+   "nome": "Dama Rosalinda",
+   "carattere": "Principessa rimasta rana per scelta. Elegante e permalosa.",
+   "potere": "Sottosopra",
+   "costo": 1,
+   "armatura": 14,
+   "testo": "Scegli una tua creatura con almeno 1 attacco: scambia il suo attacco con la sua salute.",
+   "visivo": "Rana verde in abito da corte blu, diadema sottile, ventaglio aperto, aria altezzosa.",
+   "verde": true
+  },
+  {
+   "id": "grufolo",
+   "nome": "Sergente Grufolo",
+   "carattere": "Cinghiale veterano. Urla anche quando sussurra.",
+   "potere": "Alla carica!",
+   "costo": null,
+   "armatura": 8,
+   "testo": "Inizio scontro: la tua creatura più a sinistra ottiene attacco pari al tuo livello taverna.",
+   "visivo": "Cinghiale bruno con zanne, elmo ammaccato, mantellina rossa, corno da battaglia.",
+   "verde": false
+  },
+  {
+   "id": "baffetto",
+   "nome": "Conte Baffetto",
+   "carattere": "Gatto nobile e squattrinato, sempre pronto a una puntata.",
+   "potere": "Testa o croce",
+   "costo": 1,
+   "armatura": 12,
+   "testo": "Lancia una moneta. Testa: ottieni 2 monete. Croce: una tua creatura a caso ottiene +2/+2.",
+   "visivo": "Gatto nero con baffi arricciati, cappello a tesa larga con piuma, lancia una moneta d'oro.",
+   "verde": false
+  },
+  {
+   "id": "tappo",
+   "nome": "Nonno Tappo",
+   "carattere": "Birraio minuscolo. La sua cantina non finisce mai.",
+   "potere": "Dalla cantina",
+   "costo": 2,
+   "armatura": 10,
+   "testo": "Aggiungi alla mano una magia a caso del tuo livello taverna o più basso.",
+   "visivo": "Nano anziano, barba bianca legata con uno spago, botticella sulla schiena, chiave di ferro.",
+   "verde": false
+  },
+  {
+   "id": "gisella",
+   "nome": "Ser Gisella Latta",
+   "carattere": "Cavaliera con un'armatura fatta di pentole. Ne va fierissima.",
+   "potere": "Pentole addosso",
+   "costo": null,
+   "armatura": 6,
+   "testo": "Ogni volta che potenzi la taverna, ottieni 4 armatura.",
+   "visivo": "Giovane cavaliera con armatura di pentole di rame, coperchio per scudo, colino per elmo.",
+   "verde": false
+  },
+  {
+   "id": "nebbia",
+   "nome": "Nebbia la Straniera",
+   "carattere": "Paga sempre. Prima o poi. Nessuno ha visto il suo viso.",
+   "potere": "Conto in sospeso",
+   "costo": null,
+   "armatura": 14,
+   "testo": "Dopo uno scontro perso, nel turno successivo hai 1 moneta in più.",
+   "visivo": "Figura incappucciata grigio-azzurra, occhi luminosi nell'ombra, nebbia ai piedi, borsellino tintinnante.",
+   "verde": false
+  }
+ ],
+ "creature": [
+  {
+   "nome": "Pagnotta Scappata",
+   "fazione": "dispensa",
+   "livello": 1,
+   "attacco": 2,
+   "salute": 1,
+   "abilita": [],
+   "testo": "Commiato: evoca una Briciola 1/1.",
+   "dorata": "Commiato: evoca una Briciola 2/2.",
+   "visivo": "Pagnotta rotonda con gambette e occhi spaventati, lascia una scia di briciole.",
+   "verde": false
+  },
+  {
+   "nome": "Cucchiaino Audace",
+   "fazione": "dispensa",
+   "livello": 1,
+   "attacco": 2,
+   "salute": 2,
+   "abilita": [],
+   "testo": "Inizio scontro: se hai un'altra creatura della Dispensa, ottiene +1 attacco.",
+   "dorata": "Inizio scontro: se hai un'altra creatura della Dispensa, ottiene +2 attacco.",
+   "visivo": "Cucchiaino d'argento con faccia fiera, mantellino rosso ricavato da un tovagliolo.",
+   "verde": false
+  },
+  {
+   "nome": "Riccio Muschiato",
+   "fazione": "muschio",
+   "livello": 1,
+   "attacco": 1,
+   "salute": 3,
+   "abilita": [],
+   "testo": "Fine turno: ottiene +1 attacco.",
+   "dorata": "Fine turno: ottiene +2 attacco.",
+   "visivo": "Riccio con muschio verde e piccoli funghi sulla schiena, nasino all'insù.",
+   "verde": true
+  },
+  {
+   "nome": "Lumachina Paziente",
+   "fazione": "muschio",
+   "livello": 1,
+   "attacco": 1,
+   "salute": 2,
+   "abilita": [],
+   "testo": "Arrivo: un'altra tua creatura del Muschio a caso ottiene +1/+1.",
+   "dorata": "Arrivo: un'altra tua creatura del Muschio a caso ottiene +2/+2.",
+   "visivo": "Lumaca con guscio a spirale coperto di foglioline verdi, sorriso sereno.",
+   "verde": true
+  },
+  {
+   "nome": "Topo Lanternaio",
+   "fazione": "lanterne",
+   "livello": 1,
+   "attacco": 2,
+   "salute": 2,
+   "abilita": [
+    "Provocazione"
+   ],
+   "testo": "Provocazione.",
+   "dorata": "Uguale: raddoppiano solo attacco e salute.",
+   "visivo": "Topo incappucciato con mestolo e lanterna azzurra (quello della prova 1B).",
+   "verde": false
+  },
+  {
+   "nome": "Candelina Coraggiosa",
+   "fazione": "lanterne",
+   "livello": 1,
+   "attacco": 1,
+   "salute": 1,
+   "abilita": [
+    "Rinascita"
+   ],
+   "testo": "Rinascita.",
+   "dorata": "Uguale: raddoppiano solo attacco e salute.",
+   "visivo": "Mozzicone di candela con occhi decisi, fiammella azzurra, stuzzicadenti come lancia.",
+   "verde": false
+  },
+  {
+   "nome": "Volpe Contabile",
+   "fazione": "gazze",
+   "livello": 1,
+   "attacco": 2,
+   "salute": 2,
+   "abilita": [],
+   "testo": "Arrivo: se in questo turno hai già ricambiato, ottieni 1 moneta.",
+   "dorata": "Arrivo: se in questo turno hai già ricambiato, ottieni 2 monete.",
+   "visivo": "Volpe con occhialini a mezzaluna, penna d'oca e registro sotto il braccio.",
+   "verde": false
+  },
+  {
+   "nome": "Gazza Ladruncola",
+   "fazione": "gazze",
+   "livello": 1,
+   "attacco": 2,
+   "salute": 1,
+   "abilita": [],
+   "testo": "Inizio scontro: ruba 1 attacco a una creatura nemica a caso.",
+   "dorata": "Inizio scontro: ruba 2 attacco a una creatura nemica a caso.",
+   "visivo": "Gazza bianca e nera con un anello d'oro nel becco e sguardo furbo.",
+   "verde": false
+  },
+  {
+   "nome": "Teiera Borbottona",
+   "fazione": "dispensa",
+   "livello": 2,
+   "attacco": 1,
+   "salute": 4,
+   "abilita": [],
+   "testo": "Commiato: infligge 2 danni a una creatura nemica a caso.",
+   "dorata": "Commiato: infligge 4 danni a una creatura nemica a caso.",
+   "visivo": "Teiera di porcellana blu con broncio, vapore che esce dal beccuccio.",
+   "verde": false
+  },
+  {
+   "nome": "Cesto di Panini",
+   "fazione": "dispensa",
+   "livello": 2,
+   "attacco": 2,
+   "salute": 2,
+   "abilita": [],
+   "testo": "Commiato: evoca 2 Briciole 1/1.",
+   "dorata": "Commiato: evoca 2 Briciole 2/2.",
+   "visivo": "Cesto di vimini con tre panini dagli occhi vispi che si affacciano.",
+   "verde": false
+  },
+  {
+   "nome": "Fungo Brontolone",
+   "fazione": "muschio",
+   "livello": 2,
+   "attacco": 3,
+   "salute": 3,
+   "abilita": [],
+   "testo": "Fine turno: la creatura alla sua destra ottiene +1 salute.",
+   "dorata": "Fine turno: la creatura alla sua destra ottiene +2 salute.",
+   "visivo": "Fungo grasso con cappello viola a puntini chiari, sopracciglia aggrottate, braccia conserte.",
+   "verde": false
+  },
+  {
+   "nome": "Talpa Giardiniera",
+   "fazione": "muschio",
+   "livello": 2,
+   "attacco": 2,
+   "salute": 3,
+   "abilita": [],
+   "testo": "Arrivo: le creature vicine ottengono +1/+1.",
+   "dorata": "Arrivo: le creature vicine ottengono +2/+2.",
+   "visivo": "Talpa con cappello di paglia, annaffiatoio di latta e germogli verdi.",
+   "verde": true
+  },
+  {
+   "nome": "Guardiana di Ghisa",
+   "fazione": "lanterne",
+   "livello": 2,
+   "attacco": 2,
+   "salute": 4,
+   "abilita": [
+    "Provocazione"
+   ],
+   "testo": "Provocazione. Commiato: la creatura alla sua destra ottiene +1/+1.",
+   "dorata": "Provocazione. Commiato: la creatura alla sua destra ottiene +2/+2.",
+   "visivo": "Statua di ghisa a forma di stufa con elmo, scudo tondo e brace accesa nella pancia.",
+   "verde": false
+  },
+  {
+   "nome": "Falena di Vetro",
+   "fazione": "lanterne",
+   "livello": 2,
+   "attacco": 2,
+   "salute": 2,
+   "abilita": [
+    "Scudo"
+   ],
+   "testo": "Scudo. Quando perde lo Scudo, ottiene +2 attacco.",
+   "dorata": "Scudo. Quando perde lo Scudo, ottiene +4 attacco.",
+   "visivo": "Grande falena con ali di vetro azzurro e ambra, antenne d'argento.",
+   "verde": false
+  },
+  {
+   "nome": "Furetto Borsaiolo",
+   "fazione": "gazze",
+   "livello": 2,
+   "attacco": 3,
+   "salute": 2,
+   "abilita": [],
+   "testo": "Commiato: nel prossimo turno hai 1 moneta in più.",
+   "dorata": "Commiato: nel prossimo turno hai 2 monete in più.",
+   "visivo": "Furetto con mascherina nera e un borsellino più grande di lui.",
+   "verde": false
+  },
+  {
+   "nome": "Apprendista Stregato",
+   "fazione": "avventori",
+   "livello": 2,
+   "attacco": 2,
+   "salute": 3,
+   "abilita": [],
+   "testo": "Dopo che lanci una magia, ottiene +1/+1.",
+   "dorata": "Dopo che lanci una magia, ottiene +2/+2.",
+   "visivo": "Ragazzino con cappello da mago troppo grande, bacchetta che scintilla, capelli dritti.",
+   "verde": false
+  },
+  {
+   "nome": "Formaggio Stagionato",
+   "fazione": "dispensa",
+   "livello": 3,
+   "attacco": 1,
+   "salute": 4,
+   "abilita": [
+    "Veleno"
+   ],
+   "testo": "Veleno.",
+   "dorata": "Uguale: raddoppiano solo attacco e salute.",
+   "visivo": "Forma di formaggio con muffa azzurra, ghigno e odore visibile a volute gialle.",
+   "verde": false
+  },
+  {
+   "nome": "Paiolo Vagante",
+   "fazione": "dispensa",
+   "livello": 3,
+   "attacco": 3,
+   "salute": 4,
+   "abilita": [],
+   "testo": "Quando muore una tua Briciola, ottiene +2/+2.",
+   "dorata": "Quando muore una tua Briciola, ottiene +4/+4.",
+   "visivo": "Paiolo di ferro su tre zampe, coperchio a cappello, bolle luminose.",
+   "verde": false
+  },
+  {
+   "nome": "Cervo Fiorito",
+   "fazione": "muschio",
+   "livello": 3,
+   "attacco": 3,
+   "salute": 4,
+   "abilita": [],
+   "testo": "Fine turno: un'altra tua creatura a caso ottiene +1/+2.",
+   "dorata": "Fine turno: un'altra tua creatura a caso ottiene +2/+4.",
+   "visivo": "Cervo giovane con corna ramificate piene di fiori bianchi e foglie verdi.",
+   "verde": true
+  },
+  {
+   "nome": "Armatura Vuota",
+   "fazione": "lanterne",
+   "livello": 3,
+   "attacco": 3,
+   "salute": 5,
+   "abilita": [],
+   "testo": "Inizio scontro: la creatura alla sua sinistra ottiene Scudo.",
+   "dorata": "Inizio scontro: le creature vicine ottengono Scudo.",
+   "visivo": "Armatura d'argento senza nessuno dentro, luce azzurra nella visiera.",
+   "verde": false
+  },
+  {
+   "nome": "Campanaro di Ottone",
+   "fazione": "lanterne",
+   "livello": 3,
+   "attacco": 3,
+   "salute": 3,
+   "abilita": [],
+   "testo": "Commiato: evoca 2 Moccoli 1/1 con Provocazione.",
+   "dorata": "Commiato: evoca 2 Moccoli 2/2 con Provocazione.",
+   "visivo": "Omino di ottone con una campana per cappello e due candele in mano.",
+   "verde": false
+  },
+  {
+   "nome": "Corvo Scrivano",
+   "fazione": "gazze",
+   "livello": 3,
+   "attacco": 3,
+   "salute": 3,
+   "abilita": [],
+   "testo": "Arrivo: aggiungi alla mano una magia a caso di livello 1 o 2.",
+   "dorata": "Arrivo: aggiungi alla mano 2 magie a caso di livello 1 o 2.",
+   "visivo": "Corvo con occhiali, piuma intinta nell'inchiostro e pergamena svolazzante.",
+   "verde": false
+  },
+  {
+   "nome": "Gatta Strozzina",
+   "fazione": "gazze",
+   "livello": 3,
+   "attacco": 4,
+   "salute": 3,
+   "abilita": [],
+   "testo": "Fine turno: se ti resta almeno 1 moneta, ottiene +2/+2.",
+   "dorata": "Fine turno: se ti resta almeno 1 moneta, ottiene +4/+4.",
+   "visivo": "Gatta rossa con scialle viola che conta monete con un artiglio.",
+   "verde": false
+  },
+  {
+   "nome": "Oca da Guardia",
+   "fazione": "avventori",
+   "livello": 3,
+   "attacco": 3,
+   "salute": 6,
+   "abilita": [
+    "Provocazione"
+   ],
+   "testo": "Provocazione.",
+   "dorata": "Uguale: raddoppiano solo attacco e salute.",
+   "visivo": "Oca bianca furiosa, ali aperte, collare con borchie e un piccolo elmo.",
+   "verde": false
+  },
+  {
+   "nome": "Torta a Sorpresa",
+   "fazione": "dispensa",
+   "livello": 4,
+   "attacco": 3,
+   "salute": 5,
+   "abilita": [],
+   "testo": "Commiato: evoca 3 Briciole 1/1.",
+   "dorata": "Commiato: evoca 3 Briciole 2/2.",
+   "visivo": "Torta a tre piani con candeline, bocca nascosta tra gli strati di crema.",
+   "verde": false
+  },
+  {
+   "nome": "Tasso Erborista",
+   "fazione": "muschio",
+   "livello": 4,
+   "attacco": 3,
+   "salute": 5,
+   "abilita": [],
+   "testo": "Fine turno: ottiene +1/+1 per ogni altra tua creatura del Muschio.",
+   "dorata": "Fine turno: ottiene +2/+2 per ogni altra tua creatura del Muschio.",
+   "visivo": "Tasso con bisaccia di erbe verdi, mortaio di pietra e foglie tra il pelo.",
+   "verde": true
+  },
+  {
+   "nome": "Orso Sonnacchioso",
+   "fazione": "muschio",
+   "livello": 4,
+   "attacco": 4,
+   "salute": 7,
+   "abilita": [
+    "Provocazione"
+   ],
+   "testo": "Provocazione. Fine turno: ottiene +2 salute.",
+   "dorata": "Provocazione. Fine turno: ottiene +4 salute.",
+   "visivo": "Grande orso bruno con berretto da notte blu e cuscino sotto il braccio.",
+   "verde": false
+  },
+  {
+   "nome": "Sentinella del Faro",
+   "fazione": "lanterne",
+   "livello": 4,
+   "attacco": 4,
+   "salute": 5,
+   "abilita": [],
+   "testo": "Inizio scontro: le tue altre creature con Provocazione ottengono +2/+3.",
+   "dorata": "Inizio scontro: le tue altre creature con Provocazione ottengono +4/+6.",
+   "visivo": "Guardiano alto con testa a lanterna di faro e alabarda d'argento.",
+   "verde": false
+  },
+  {
+   "nome": "Procione Alchimista",
+   "fazione": "gazze",
+   "livello": 4,
+   "attacco": 4,
+   "salute": 4,
+   "abilita": [],
+   "testo": "Quando una tua magia dà attacco o salute a una creatura, dà in più +1/+1.",
+   "dorata": "Quando una tua magia dà attacco o salute a una creatura, dà in più +2/+2.",
+   "visivo": "Procione con grembiule di cuoio, ampolle colorate (ambra e blu) e guanti.",
+   "verde": false
+  },
+  {
+   "nome": "Gazza Spadaccina",
+   "fazione": "gazze",
+   "livello": 4,
+   "attacco": 4,
+   "salute": 4,
+   "abilita": [
+    "Doppio attacco"
+   ],
+   "testo": "Doppio attacco. Inizio scontro: +1 attacco per ogni magia lanciata in questo turno.",
+   "dorata": "Doppio attacco. Inizio scontro: +2 attacco per ogni magia lanciata in questo turno.",
+   "visivo": "Gazza in farsetto rosso con due stiletti d'argento e piuma sul cappello.",
+   "verde": false
+  },
+  {
+   "nome": "Menestrello Stonato",
+   "fazione": "avventori",
+   "livello": 4,
+   "attacco": 3,
+   "salute": 5,
+   "abilita": [],
+   "testo": "Fine turno: una tua creatura di ogni fazione ottiene +1/+1.",
+   "dorata": "Fine turno: una tua creatura di ogni fazione ottiene +2/+2.",
+   "visivo": "Menestrello allampanato con liuto a cui saltano le corde e note storte in aria.",
+   "verde": false
+  },
+  {
+   "nome": "Gran Calderone",
+   "fazione": "dispensa",
+   "livello": 5,
+   "attacco": 5,
+   "salute": 6,
+   "abilita": [],
+   "testo": "Ogni creatura che evochi ottiene +2/+2.",
+   "dorata": "Ogni creatura che evochi ottiene +4/+4.",
+   "visivo": "Enorme calderone di rame con faccia bonaria, zuppa azzurra che trabocca.",
+   "verde": false
+  },
+  {
+   "nome": "Vecchia Quercia Ciarliera",
+   "fazione": "muschio",
+   "livello": 5,
+   "attacco": 5,
+   "salute": 7,
+   "abilita": [],
+   "testo": "Arrivo: le tue altre creature del Muschio ottengono +2/+3.",
+   "dorata": "Arrivo: le tue altre creature del Muschio ottengono +4/+6.",
+   "visivo": "Quercia antica con volto nella corteccia, chioma verde, un nido tra i rami.",
+   "verde": true
+  },
+  {
+   "nome": "Lampionaio Gigante",
+   "fazione": "lanterne",
+   "livello": 5,
+   "attacco": 5,
+   "salute": 7,
+   "abilita": [],
+   "testo": "Inizio scontro: le tue 2 creature più a sinistra ottengono Scudo.",
+   "dorata": "Inizio scontro: le tue 4 creature più a sinistra ottengono Scudo.",
+   "visivo": "Gigante gentile con un lampione come bastone e lanterne appese alla cintura.",
+   "verde": false
+  },
+  {
+   "nome": "Baronessa Cornacchia",
+   "fazione": "gazze",
+   "livello": 5,
+   "attacco": 5,
+   "salute": 5,
+   "abilita": [],
+   "testo": "Dopo che lanci una magia, le tue creature delle Gazze ottengono +2/+1.",
+   "dorata": "Dopo che lanci una magia, le tue creature delle Gazze ottengono +4/+2.",
+   "visivo": "Cornacchia nobile con abito nero e argento, monocolo e ventaglio di piume.",
+   "verde": false
+  },
+  {
+   "nome": "Drago da Salotto",
+   "fazione": "avventori",
+   "livello": 5,
+   "attacco": 6,
+   "salute": 6,
+   "abilita": [],
+   "testo": "Inizio scontro: infligge 3 danni alla creatura nemica con più salute.",
+   "dorata": "Inizio scontro: infligge 6 danni alla creatura nemica con più salute.",
+   "visivo": "Draghetto paffuto viola su una poltrona, pantofole e tazza, sbuffo di fuoco.",
+   "verde": false
+  },
+  {
+   "nome": "Sua Maestà la Credenza",
+   "fazione": "dispensa",
+   "livello": 6,
+   "attacco": 6,
+   "salute": 8,
+   "abilita": [],
+   "testo": "Commiato: evoca Briciole 4/4 finché hai posto.",
+   "dorata": "Commiato: evoca Briciole 8/8 finché hai posto.",
+   "visivo": "Credenza monumentale di legno scuro con corona, ante spalancate come una bocca, piatti volanti.",
+   "verde": false
+  },
+  {
+   "nome": "Grande Rospo Lunare",
+   "fazione": "muschio",
+   "livello": 6,
+   "attacco": 7,
+   "salute": 9,
+   "abilita": [],
+   "testo": "Fine turno: le tue altre creature del Muschio ottengono +3/+3.",
+   "dorata": "Fine turno: le tue altre creature del Muschio ottengono +6/+6.",
+   "visivo": "Rospo colossale verde con falce di luna sulla fronte, seduto su una ninfea.",
+   "verde": true
+  },
+  {
+   "nome": "Faro Errante",
+   "fazione": "lanterne",
+   "livello": 6,
+   "attacco": 6,
+   "salute": 9,
+   "abilita": [
+    "Provocazione"
+   ],
+   "testo": "Provocazione. Commiato: le tue altre creature ottengono Scudo.",
+   "dorata": "Provocazione. Commiato: le tue altre creature ottengono Scudo e +4/+4.",
+   "visivo": "Torre di faro che cammina su zampe di pietra, fascio di luce azzurra.",
+   "verde": false
+  },
+  {
+   "nome": "Re dei Borsaioli",
+   "fazione": "gazze",
+   "livello": 6,
+   "attacco": 7,
+   "salute": 8,
+   "abilita": [
+    "Doppio attacco"
+   ],
+   "testo": "Doppio attacco. Inizio scontro: ruba 5 attacco alla creatura nemica con più attacco.",
+   "dorata": "Doppio attacco. Inizio scontro: ruba 10 attacco alla creatura nemica con più attacco.",
+   "visivo": "Ermellino con corona storta e mantello pieno di tasche e refurtiva.",
+   "verde": false
+  }
+ ],
+ "gettoni": [
+  {
+   "nome": "Briciola",
+   "fazione": "dispensa",
+   "livello": 1,
+   "attacco": 1,
+   "salute": 1,
+   "abilita": [],
+   "visivo": "Pezzetto di pane con due occhi e piedini.",
+   "verde": false
+  },
+  {
+   "nome": "Moccolo",
+   "fazione": "lanterne",
+   "livello": 1,
+   "attacco": 1,
+   "salute": 1,
+   "abilita": [
+    "Provocazione"
+   ],
+   "visivo": "Candelina minuscola con elmo-ditale e fiammella ambra.",
+   "verde": false
+  }
+ ],
+ "magie": [
+  {
+   "nome": "Zuppa Bollente",
+   "livello": 1,
+   "costo": 2,
+   "testo": "Scegli una tua creatura: ottiene +3 attacco e +1 salute.",
+   "visivo": "Ciotola di coccio fumante, zuppa rosso-ambra che ribolle a forma di fiamma.",
+   "verde": false
+  },
+  {
+   "nome": "Pane di Ieri",
+   "livello": 1,
+   "costo": 1,
+   "testo": "2 tue creature diverse a caso ottengono +1/+1.",
+   "visivo": "Due fette di pane raffermo su un tagliere, scintilla azzurra.",
+   "verde": false
+  },
+  {
+   "nome": "Campanella di Servizio",
+   "livello": 2,
+   "costo": 1,
+   "testo": "Ricambia la taverna: offre solo creature della fazione che hai di più in campo.",
+   "visivo": "Campanella d'argento che suona, onde di luce intorno.",
+   "verde": false
+  },
+  {
+   "nome": "Coperchio di Rame",
+   "livello": 3,
+   "costo": 3,
+   "testo": "Scegli una tua creatura: ottiene Scudo.",
+   "visivo": "Coperchio di rame lucido tenuto come scudo, riflesso di due lune.",
+   "verde": false
+  },
+  {
+   "nome": "Brindisi",
+   "livello": 3,
+   "costo": 3,
+   "testo": "Per ogni fazione che hai in campo, una tua creatura di quella fazione ottiene +2/+2.",
+   "visivo": "Quattro boccali che si toccano, schizzi luminosi di sidro.",
+   "verde": false
+  },
+  {
+   "nome": "Lanterna dei Desideri",
+   "livello": 4,
+   "costo": 4,
+   "testo": "Scegli 1 creatura tra 3 del tuo livello taverna e aggiungila alla mano.",
+   "visivo": "Lanterna d'argento con tre fiammelle di colori diversi (ambra, azzurra, viola).",
+   "verde": false
+  },
+  {
+   "nome": "Lievito di Luna",
+   "livello": 5,
+   "costo": 4,
+   "testo": "Scegli una tua creatura: raddoppia la sua salute.",
+   "visivo": "Vasetto di vetro con impasto luminoso che gonfia, falce di luna sull'etichetta.",
+   "verde": false
+  },
+  {
+   "nome": "Ricetta Segreta",
+   "livello": 6,
+   "costo": 5,
+   "testo": "Scegli una tua creatura non dorata: aggiungi alla mano una sua copia nuova.",
+   "visivo": "Pergamena arrotolata con sigillo di ceralacca, fumo di spezie che disegna una figura.",
+   "verde": false
+  }
+ ],
+ "locandiere": {
+  "nome": "Il Lanternone",
+  "testo": "L'oste: una grande lanterna con braccia di ottone e grembiule. Non si gioca, serve ai tavoli.",
+  "visivo": "Golem a forma di lanterna panciuta, fiamma ambra come viso, braccia di ottone, grembiule blu, vassoio.",
+  "verde": false
+ },
+ "nomi": [
+  [
+   "Mestolune",
+   "Mestolo più lune: inventato, corto, facile da cercare."
+  ],
+  [
+   "Il Paiolo Storto",
+   "Il nome della taverna: caldo e buffo."
+  ],
+  [
+   "Zuppa di Lune",
+   "L'origine della magia: fiabesco."
+  ],
+  [
+   "Baruffe al Chiaro di Luna",
+   "Dice subito che si litiga; un po' lungo."
+  ],
+  [
+   "Lanterne e Mestoli",
+   "Magia e cucina insieme."
+  ]
+ ],
+ "caratteri": [
+  [
+   "Metamorphous",
+   "metamorphous",
+   "Quello attuale: la «u» sembra una «v»."
+  ],
+  [
+   "MedievalSharp",
+   "medievalsharp",
+   "Punte sottili, vicine ai cristalli dello stile. Consigliato."
+  ],
+  [
+   "Berkshire Swash",
+   "berkshire-swash",
+   "Il più robusto e leggibile in piccolo, meno magico."
+  ],
+  [
+   "Fondamento",
+   "fondamento",
+   "Calligrafia leggera, da libro antico."
+  ]
+ ]
+}

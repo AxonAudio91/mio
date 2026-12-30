@@ -19,10 +19,15 @@
 | 30/12/2026 | Prova 1B approvata | Il topo si riconosce in piccolo, la cornice si capisce come Provocazione, gli aspetti del pulsante si distinguono |
 | 30/12/2026 | Le cornici della serie hanno la stessa dimensione dell'immagine e l'ovale nella stessa posizione; fondo verde, o magenta per i soggetti verdi | Le creature si allineano sempre allo stesso modo e lo sfondo si toglie bene |
 
+| 30/12/2026 | Compito 2: 4 fazioni (Dispensa, Muschio, Lanterne, Gazze) più Avventori senza fazione; 8 eroi, 40 creature, 8 magie, 2 gettoni | Proposta del Costruttore, da provare |
+| 30/12/2026 | Regole: una sola coda degli effetti e segno "ha già attaccato"; Veleno vale una volta per scontro | Il motore non deve avere casi ambigui. Da provare |
+| 30/12/2026 | Costo dei livelli taverna 5 e 6: 11 e 11 | Ricontrollato su più fonti |
+| 30/12/2026 | Testi e numeri delle carte stanno in `docs/dati/carte.json` | Un solo punto da cui nascono documenti, pagina e motore |
+
 ## Da decidere
 
 - Licenza delle immagini IA: la MIT può coprire il codice, ma sulle immagini generate i diritti d'autore sono incerti (compito 3).
-- Carattere dei titoli: in Metamorphous la "u" sembra una "v". Tenerlo o cambiarlo.
-- Se nelle carte dorate raddoppia anche l'effetto scritto, oltre ad attacco e salute. Nelle proposte raddoppiano solo i valori base e il testo resta uguale (compito 2).
-- L'effetto della magia "Zuppa Bollente" e del potere "Mestolata" (compito 2).
-- Fazioni e livelli delle creature: quelli visibili nelle proposte sono di esempio (compito 2).
+- Nome del gioco: cinque proposte, consigliato Mestolune (compito 2).
+- Carattere dei titoli: consigliato MedievalSharp al posto di Metamorphous (compito 2).
+- Dorate: consigliato raddoppiare anche i numeri scritti nell'effetto; le carte sono scritte così (compito 2).
+- "Mestolata": costo 1, +1 salute alla creatura più a sinistra e +1 attacco a quella più a destra (compito 2).

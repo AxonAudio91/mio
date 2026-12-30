@@ -39,3 +39,13 @@ Tutti con licenza [SIL Open Font License 1.1](https://openfontlicense.org), cont
 | Grenze | B, cifre | 2019, The Grenze Project Authors | `@fontsource/grenze` 6.0.1 |
 | Philosopher | C, testi | 2011, The Philosopher Project Authors | `@fontsource/philosopher` 6.0.1 |
 | Metamorphous | C, titoli | 2011-2012, Sorkin Type Co | `@fontsource/metamorphous` 6.0.0 |
+
+## Caratteri in prova per i titoli (compito 2)
+
+Usati solo nella pagina `documento/index.html`, con Philosopher e Metamorphous. Licenza SIL OFL 1.1, controllata il 30/12/2026 nel file `LICENSE` di ogni pacchetto.
+
+| Carattere | Copyright | Pacchetto |
+|---|---|---|
+| MedievalSharp | 2011, wmk69 | `@fontsource/medievalsharp` 6.0.0 |
+| Berkshire Swash | 2012, Brian J. Bonislawsky (Astigmatic) | `@fontsource/berkshire-swash` 6.0.0 |
+| Fondamento | 2011, Brian J. Bonislawsky (Astigmatic) | `@fontsource/fondamento` 6.0.0 |
