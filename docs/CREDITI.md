@@ -2,6 +2,19 @@
 
 Licenze controllate alla fonte il 30/12/2026.
 
+## Immagini generate con IA
+
+Strumento: **app Gemini di Google, versione gratuita**. Usato per `prova-ia/originali` (pulsante, cornice Provocazione, topo con il mestolo) e per le versioni ritagliate dentro `prova-ia/index.html`. I file originali portano le credenziali di contenuto (C2PA) e la filigrana invisibile SynthID di Google.
+
+Condizioni controllate:
+
+- [Termini di servizio Google](https://policies.google.com/terms?hl=it) (in vigore dal 30/07/2026): Google non rivendica la proprietà dei contenuti generati. Vietato far credere che siano opera umana e usarli per addestrare altri modelli.
+- [Norme sull'uso vietato dell'IA generativa](https://policies.google.com/terms/generative-ai/use-policy?hl=it) (17/12/2024): tra l'altro vietano di violare diritti d'autore e altri diritti altrui.
+
+Cosa ne segue per il gioco: si possono usare, dichiarando che sono fatte con l'IA. Le condizioni non danno garanzie che un'immagine sia unica o protetta da diritto d'autore.
+
+Limiti: la versione gratuita ha un tetto di immagini che cambia nel tempo. Alcuni utenti segnalano sul forum di Google una decina di immagini o meno ogni 5 ore: per la serie 4B conviene prevedere più giorni.
+
 ## Disegni
 
 Creature, personaggi, taverne, cornici, carte, distintivi, legni e pergamena sono disegni originali fatti per questo progetto (`proposte/sorgenti`). Nessun disegno di altri giochi.

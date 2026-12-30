@@ -4,10 +4,12 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 30/12/2
 
 | N. | Compito | Stato |
 |---|---|---|
-| 1 | Proposte grafiche | da provare |
+| 1 | Proposte grafiche | approvato |
+| 1B | Prova grafica con IA (pulsante, cornice Provocazione, creatura) | da provare |
 | 2 | Documento di gioco: nome, regole, mondo, 8 eroi, 40 creature | da fare |
 | 3 | Base web installabile, licenze, pubblicazione di prova | da fare |
 | 4 | Motore della Battaglia con test | da fare |
+| 4B | Serie completa delle immagini IA (dopo l'approvazione di 1B e del compito 2) | da fare |
 | 5 | Tavolo di reclutamento | da fare |
 | 6 | Combattimento animato | da fare |
 | 7 | Partita contro 7 avversari del computer | da fare |
@@ -24,8 +26,12 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 30/12/2
 
 I compiti grandi verranno divisi dall'Architetto.
 
-## Compito 1: cosa si aspetta
+## Compito 1: approvato
 
-La scelta dello stile fra A, B e C, o di una combinazione. Le proposte sono in `proposte/index.html`.
+Scelto lo stile C, Notte Incantata.
 
-Provato in automatico nel browser Chrome, con dito e mouse simulati, a 844x390, 740x360, 1280x720, 1920x1080, 1024x768 e in verticale con "Gira" a 390x844 e 360x740. Da provare su telefoni veri, soprattutto iPhone.
+## Compito 1B: cosa si aspetta
+
+L'approvazione dell'utente dopo aver guardato `prova-ia/index.html` sul telefono. Finché non c'è, la serie 4B non parte.
+
+Provato in automatico nel browser Chrome a 390x844, 360x740 e 740x360, senza errori. Da provare su un telefono vero.

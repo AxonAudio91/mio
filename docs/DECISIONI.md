@@ -8,10 +8,18 @@
 | 30/12/2026 | Il gioco ha il suo set completo di carte. Le carte degli amici sono in più ed entrano con il voto | Il gioco deve funzionare da solo fin dall'inizio |
 | 30/12/2026 | Solo servizi gratuiti, controllando i limiti al momento dell'uso | Il progetto non è in vendita e i limiti cambiano |
 | 30/12/2026 | Licenza del codice proposta: MIT, da applicare nel compito 3 | Semplice e adatta a un progetto open source |
+| 30/12/2026 | Stile grafico: C, Notte Incantata | Scelto dall'utente dopo aver visto le tre proposte |
+| 30/12/2026 | Si fanno con l'IA anche: pulsanti (Gioca, menu, Potenzia, Ricambia, Congela, potere dell'eroe); cornici (normale, Provocazione, Scudo, dorata); carte grandi normale e dorata; simboli di attacco, salute, armatura, livello, monete; fondi di tavolo e menu; creature e personaggi | Interfaccia e illustrazioni con la stessa qualità |
+| 30/12/2026 | Nelle immagini niente scritte né numeri; sfondo trasparente o tinta unita (le illustrazioni possono avere uno sfondo semplice) | Testi e numeri li aggiunge il gioco e devono poter cambiare |
+| 30/12/2026 | Vista frontale, stessa direzione della luce, stessi materiali | I pezzi devono sembrare di uno stesso gioco |
+| 30/12/2026 | Pulsanti con centro libero, allargabili senza deformarsi; si genera solo l'aspetto normale, premuto e non disponibile li ricava il Costruttore | Meno immagini da generare e risultato coerente |
+| 30/12/2026 | Provocazione, Scudo e dorata si riconoscono dalla forma | Si leggono anche senza distinguere i colori |
+| 30/12/2026 | Tutto originale | Niente materiale di altri giochi |
+| 30/12/2026 | La serie completa di immagini (4B) parte solo dopo l'approvazione della prova 1B | Prima si controlla la qualità su pochi pezzi |
 
 ## Da decidere
 
-- Lo stile grafico: A, B o C (compito 1).
+- Licenza delle immagini IA: la MIT può coprire il codice, ma sulle immagini generate i diritti d'autore sono incerti (compito 3).
 - Se nelle carte dorate raddoppia anche l'effetto scritto, oltre ad attacco e salute. Nelle proposte raddoppiano solo i valori base e il testo resta uguale (compito 2).
 - L'effetto della magia "Zuppa Bollente" e del potere "Mestolata" (compito 2).
 - Fazioni e livelli delle creature: quelli visibili nelle proposte sono di esempio (compito 2).

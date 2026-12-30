@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prova grafica IA</title>
+<!-- Immagini generate con IA Google; tavolo, distintivi e caratteri (SIL OFL 1.1) dalla proposta C. Vedi docs/CREDITI.md -->
+<style>
+%%CARATTERI%%
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{background:#141228}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#141228 url(%%TAVOLO%%) center/cover}
+body{color:#e6f1ff;font:16px/1.4 'Philosopher',Georgia,serif;padding:16px max(12px,env(safe-area-inset-right)) 40px max(12px,env(safe-area-inset-left));-webkit-user-select:none;user-select:none}
+body.chiaro{color:#14162e}body.chiaro::before{background:#eef0f4}
+body.rosa::before{background:#d6337f}
+main{max-width:720px;margin:0 auto;display:grid;gap:28px;text-align:center}
+h1,h2{font-family:'Metamorphous',serif;font-weight:400}
+h1{font-size:22px}h2{font-size:17px;margin-bottom:12px}
+.riga{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:12px}
+.nota{display:block;font-size:13px;margin-top:4px}
+img{display:block;pointer-events:none}
+
+/* pulsante: le due estremità restano intatte, si allunga solo il centro */
+.b{--h:56px;--s:calc(var(--h) / %%PH%%);height:var(--h);min-width:120px;display:flex;align-items:center;justify-content:center;position:relative;border:0 solid transparent;border-width:0 calc(185 * var(--s));border-image:url(%%PULSANTE%%) 0 185 fill / 1 / 0 stretch;background:none;color:#eaf6ff;font:400 18px/1 'Metamorphous',serif;text-shadow:0 0 8px #3fa8ff,0 1px 2px #000;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.b span{margin:0 calc(-90 * var(--s))}
+.b.largo{width:min(100%,300px);--h:64px;font-size:22px}
+.b:active,.b.premuto{transform:translateY(2px) scale(.97);filter:brightness(.72) saturate(1.25)}
+.b:disabled{filter:grayscale(.9) brightness(.62);opacity:.8;color:#c9ccd4;text-shadow:0 1px 2px #000;transform:none;cursor:default}
+
+/* creatura nella cornice */
+.pezzo{position:relative;width:var(--w);aspect-ratio:%%CW%%/%%CH%%;flex:none}
+.pezzo>img{width:100%;height:100%;filter:drop-shadow(0 4px 4px #0009)}
+.n{position:absolute;display:grid;place-items:center;width:calc(var(--w) * .36);height:calc(var(--w) * .36);background:center/100% 100% no-repeat;font:700 calc(var(--w) * .23)/1 'Philosopher',serif;color:#fff;-webkit-text-stroke:max(3px,calc(var(--w) * .045)) #050722;paint-order:stroke fill}
+.att{left:-3%;bottom:2%;background-image:url(%%ATT%%)}
+.sal{right:-3%;bottom:2%;background-image:url(%%SAL%%)}
+.liv{left:-3%;top:-2%;background-image:url(%%LIV%%);width:calc(var(--w) * .3);height:calc(var(--w) * .3);font-size:max(12px,calc(var(--w) * .18))}
+.fila{display:flex;justify-content:center;gap:6px}
+.scelta{display:flex;justify-content:center;gap:8px}
+.scelta button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #7fb0e8;background:#070a2ccc;color:#e6f1ff;font:16px 'Philosopher',serif}
+.scelta [aria-pressed=true]{background:#8ff4ff;color:#070a2c}
+</style>
+</head>
+<body>
+<main>
+<h1>Prova grafica con IA</h1>
+
+<section>
+<h2>Pulsante: tre aspetti</h2>
+<div class="riga">
+<div><button class="b"><span>Gioca</span></button><span class="nota">normale (toccalo)</span></div>
+<div><button class="b premuto"><span>Gioca</span></button><span class="nota">premuto</span></div>
+<div><button class="b" disabled><span>Gioca</span></button><span class="nota">non disponibile</span></div>
+</div>
+</section>
+
+<section>
+<h2>Pulsante: due larghezze</h2>
+<div class="riga"><button class="b"><span>Congela</span></button></div>
+<div class="riga" style="margin-top:12px"><button class="b largo"><span>Potenzia la taverna</span></button></div>
+</section>
+
+<section>
+<h2>Creatura con Provocazione</h2>
+<div class="riga"><div class="pezzo" style="--w:min(240px,70vw)"><img src="%%PEZZO%%" alt="Topo incappucciato con un mestolo, dentro la cornice a scudo"><b class="n att">2</b><b class="n sal">4</b><b class="n liv">2</b></div></div>
+</section>
+
+<section>
+<h2>Grandezza da telefono</h2>
+<div class="fila" id="fila"></div>
+<span class="nota">quattro creature affiancate, larghe quanto nel gioco</span>
+</section>
+
+<section>
+<h2>La cornice da sola</h2>
+<div class="riga"><div class="pezzo" style="--w:150px"><img src="%%CORNICE%%" alt="Cornice Provocazione vuota"></div></div>
+</section>
+
+<section>
+<h2>Controlla i bordi: cambia il fondo</h2>
+<div class="scelta"><button data-f="" aria-pressed="true">Tavolo</button><button data-f="chiaro" aria-pressed="false">Chiaro</button><button data-f="rosa" aria-pressed="false">Rosa</button></div>
+</section>
+</main>
+<script>
+const fila=document.getElementById('fila'),base=document.querySelector('.pezzo[style*="240px"]');
+[[2,4,2],[3,3,1],[5,6,3],[12,10,5]].forEach(([a,s,l])=>{const p=base.cloneNode(true);p.style.setProperty('--w','78px');p.querySelector('.att').textContent=a;p.querySelector('.sal').textContent=s;p.querySelector('.liv').textContent=l;fila.append(p)});
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{document.body.className=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+</script>
+</body>
+</html>

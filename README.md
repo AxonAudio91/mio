@@ -8,18 +8,19 @@ La modalità principale è la Battaglia a 8 giocatori: si reclutano creature in 
 
 ## A che punto siamo
 
-Compito 1 di 17: tre proposte grafiche da provare per scegliere lo stile. Non c'è ancora un gioco da giocare.
+Lo stile è scelto: **Notte Incantata**. In prova le prime immagini fatte con l'IA (compito 1B). Non c'è ancora un gioco da giocare.
 
-- Proposte: [`proposte/index.html`](proposte/index.html). Una sola pagina, da aprire nel browser.
+- Prova grafica con IA: [`prova-ia/index.html`](prova-ia/index.html)
+- Le tre proposte iniziali: [`proposte/index.html`](proposte/index.html)
 
 ## Documenti
 
-- [docs/STATO.md](docs/STATO.md): i 17 compiti e il loro stato
+- [docs/STATO.md](docs/STATO.md): i compiti e il loro stato
 - [docs/DECISIONI.md](docs/DECISIONI.md): le scelte fatte, con data e motivo
-- [docs/STILE.md](docs/STILE.md): le tre proposte e le regole grafiche comuni
+- [docs/STILE.md](docs/STILE.md): lo stile Notte Incantata
 - [docs/REGOLE_BATTAGLIA.md](docs/REGOLE_BATTAGLIA.md): bozza delle regole
 - [docs/RIFERIMENTO_VIDEO.md](docs/RIFERIMENTO_VIDEO.md): descrizione del video di riferimento
-- [docs/CREDITI.md](docs/CREDITI.md): caratteri e icone di altri autori, con le licenze
+- [docs/CREDITI.md](docs/CREDITI.md): immagini IA, caratteri e icone, con le condizioni
 - [CLAUDE.md](CLAUDE.md): istruzioni per le chat Costruttore
 
 ## Licenza
