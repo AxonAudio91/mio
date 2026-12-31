@@ -66,6 +66,7 @@
 | 31/12/2026 | La partita si salva sul dispositivo a ogni mossa; lo scontro è deciso e salvato prima di vederlo; il tempo del turno non riparte da capo (scelta del Costruttore) | Non si può rifare uno scontro chiudendo il gioco |
 | 31/12/2026 | Chi si arrende prende il posto più basso ancora libero e la sua squadra diventa il fantasma (scelta del Costruttore) | Si comporta come un'eliminazione |
 | 31/12/2026 | Menu in partita: Opzioni, Resa, Esci e salva, Torna alla partita. Aprendolo il tempo si ferma (scelta del Costruttore: il documento sul video non descrive il menu) | Richiesta del compito 7 |
+| 31/12/2026 | Furetto Borsaiolo 2/2, Cucchiaino Audace 2/3, Lumachina Paziente 2/2, armatura di Ottavia 13 e di Rosalinda 17 | Approvato dall'utente dopo le simulazioni |
 
 ## Da decidere
 

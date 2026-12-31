@@ -314,7 +314,7 @@ describe('creature di livello 5 e 6', () => {
   carta('Grande Rospo Lunare', 'Fine turno: le altre del Muschio', (fa, d) => {
     const fila = alFineTurno([fa(), c('Lumachina Paziente'), muta(1, 1)]);
     expect(numeri(fila[0]!)).toEqual(d ? [14, 18] : [7, 9]);
-    expect(numeri(fila[1]!)).toEqual(d ? [5, 6] : [3, 4]);
+    expect(numeri(fila[1]!)).toEqual(d ? [6, 6] : [4, 4]);
     expect(numeri(fila[2]!)).toEqual([1, 1]);
   });
 

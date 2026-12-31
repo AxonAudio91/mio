@@ -1,8 +1,8 @@
 # Bilanciamento
 
-## Compito 7: avversari nuovi (31/12/2026) — proposta in attesa del sì
+## Compito 7: avversari nuovi (31/12/2026)
 
-**Nessuna carta è stata cambiata.** Giocano gli avversari Difficile, che seguono triple e combinazioni.
+**Le cinque correzioni consigliate sono state approvate dall'utente il 31/12/2026 e sono nelle carte.** Nelle tabelle «oggi» vuol dire prima delle correzioni. Giocano gli avversari Difficile, che seguono triple e combinazioni.
 
 ### Con le carte di oggi (20.000 partite, 0 errori)
 
@@ -42,11 +42,11 @@ Provate tutte insieme, 8.000 partite con gli stessi numeri di partenza. La colon
 | Baronessa Cornacchia: da +2/+1 a +1/+1 | 3,69 (molto forte) | 3,77 | no: cambia poco |
 | Faro Errante: salute da 9 a 7 | 3,49 (molto forte) | 3,45 | no: non serve |
 
-Con tutte le correzioni le fazioni restano tra 4,40 e 4,56.
+Con le cinque correzioni applicate (8.000 partite) le fazioni stanno tra 4,44 e 4,59: Muschio 4,44, Lanterne 4,48, Gazze 4,49, Dispensa 4,59.
 
 Restano da studiare Faro Errante, Baronessa Cornacchia (forti) e Teiera Borbottona (debole). Gli effetti vanno ricontrollati dopo le partite tra persone.
 
-Per rifare la prova: `npm run bilancia -- 8000 --solo=carte --prova=furetto,cucchiaino,lumachina,ottavia,rosalinda`.
+Per rifare i conti: `npm run bilancia -- 20000`.
 
 **La proposta del compito 4C è stata approvata dall'utente il 30/12/2026 ed è applicata alle carte.** Nelle tabelle, «oggi» vuol dire prima delle modifiche. Più in fondo ci sono le prime simulazioni, fatte con le carte vecchie.
 

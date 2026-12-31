@@ -11,7 +11,7 @@ Tutti hanno 30 salute.
 Cuoca della taverna: brusca, generosa, assaggia tutto.
 
 - **Mestolata** (costo 1): La tua creatura più a sinistra ottiene +1 salute, poi quella più a destra ottiene +1 attacco.
-- Armatura: 10
+- Armatura: 13
 - Immagine: Cuoca robusta e sorridente, cuffia bianca storta, grembiule blu notte, grande mestolo d'argento alzato.
 
 ### Baldovino il Gufo
@@ -27,7 +27,7 @@ Astronomo smemorato: legge il futuro, ma dimentica il presente.
 Principessa rimasta rana per scelta. Elegante e permalosa.
 
 - **Sottosopra** (costo 1): Scegli una tua creatura con almeno 1 attacco: scambia il suo attacco con la sua salute, poi ottiene +1 salute.
-- Armatura: 14
+- Armatura: 17
 - Immagine: Rana verde in abito da corte blu, diadema sottile, ventaglio aperto, aria altezzosa. **Soggetto verde: sfondo magenta.**
 
 ### Sergente Grufolo
@@ -84,7 +84,7 @@ La Dispensa Ribelle · 2/1 (dorata 4/2) · abilità: solo effetto scritto
 
 #### Cucchiaino Audace
 
-La Dispensa Ribelle · 2/2 (dorata 4/4) · abilità: solo effetto scritto
+La Dispensa Ribelle · 2/3 (dorata 4/6) · abilità: solo effetto scritto
 
 - Carta: Inizio scontro: se hai un'altra creatura della Dispensa, ottiene +2 attacco.
 - Dorata: Inizio scontro: se hai un'altra creatura della Dispensa, ottiene +4 attacco.
@@ -100,7 +100,7 @@ Il Popolo del Muschio · 1/2 (dorata 2/4) · abilità: solo effetto scritto
 
 #### Lumachina Paziente
 
-Il Popolo del Muschio · 1/2 (dorata 2/4) · abilità: solo effetto scritto
+Il Popolo del Muschio · 2/2 (dorata 4/4) · abilità: solo effetto scritto
 
 - Carta: Arrivo: un'altra tua creatura del Muschio a caso ottiene +1/+1.
 - Dorata: Arrivo: un'altra tua creatura del Muschio a caso ottiene +2/+2.
@@ -190,7 +190,7 @@ La Guardia delle Lanterne · 2/2 (dorata 4/4) · abilità: Scudo
 
 #### Furetto Borsaiolo
 
-La Banda delle Gazze · 3/2 (dorata 6/4) · abilità: solo effetto scritto
+La Banda delle Gazze · 2/2 (dorata 4/4) · abilità: solo effetto scritto
 
 - Carta: Commiato: nel prossimo turno hai 1 moneta in più.
 - Dorata: Commiato: nel prossimo turno hai 2 monete in più.

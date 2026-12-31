@@ -184,7 +184,7 @@ Dal gioco: **https://axonaudio91.github.io/mio/**, tasto «Gioca».
 
 Un solo giocatore che gioca come Normale, contro sette avversari (2.000 partite): contro Facile vince sempre, contro Normale arriva in media 4,53, contro Difficile 6,70.
 
-Bilanciamento con gli avversari nuovi e proposta in attesa: [BILANCIAMENTO.md](BILANCIAMENTO.md).
+Bilanciamento con gli avversari nuovi, con cinque correzioni alle carte approvate e applicate: [BILANCIAMENTO.md](BILANCIAMENTO.md).
 
 Sono misure tra avversari automatici: quanto sia difficile per una persona si vede solo giocando.
 

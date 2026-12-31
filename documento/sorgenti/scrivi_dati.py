@@ -11,9 +11,9 @@ fazioni = [
 
 # id, nome, carattere, potere, costo (None = passivo), armatura, testo potere, descrizione visiva, verde
 E = [
- ("ottavia","Ottavia Mestolo","Cuoca della taverna: brusca, generosa, assaggia tutto.","Mestolata",1,10,"La tua creatura più a sinistra ottiene +1 salute, poi quella più a destra ottiene +1 attacco.","Cuoca robusta e sorridente, cuffia bianca storta, grembiule blu notte, grande mestolo d'argento alzato.",False),
+ ("ottavia","Ottavia Mestolo","Cuoca della taverna: brusca, generosa, assaggia tutto.","Mestolata",1,13,"La tua creatura più a sinistra ottiene +1 salute, poi quella più a destra ottiene +1 attacco.","Cuoca robusta e sorridente, cuffia bianca storta, grembiule blu notte, grande mestolo d'argento alzato.",False),
  ("baldovino","Baldovino il Gufo","Astronomo smemorato: legge il futuro, ma dimentica il presente.","Oroscopo",1,12,"Ricambia la taverna: almeno una creatura offerta è del tuo livello taverna.","Gufo anziano color ardesia, occhialini tondi, mantello con stelle d'argento, cannocchiale di ottone.",False),
- ("rosalinda","Dama Rosalinda","Principessa rimasta rana per scelta. Elegante e permalosa.","Sottosopra",1,14,"Scegli una tua creatura con almeno 1 attacco: scambia il suo attacco con la sua salute, poi ottiene +1 salute.","Rana verde in abito da corte blu, diadema sottile, ventaglio aperto, aria altezzosa.",True),
+ ("rosalinda","Dama Rosalinda","Principessa rimasta rana per scelta. Elegante e permalosa.","Sottosopra",1,17,"Scegli una tua creatura con almeno 1 attacco: scambia il suo attacco con la sua salute, poi ottiene +1 salute.","Rana verde in abito da corte blu, diadema sottile, ventaglio aperto, aria altezzosa.",True),
  ("grufolo","Sergente Grufolo","Cinghiale veterano. Urla anche quando sussurra.","Alla carica!",None,8,"Inizio scontro: la tua creatura più a sinistra ottiene attacco pari al tuo livello taverna.","Cinghiale bruno con zanne, elmo ammaccato, mantellina rossa, corno da battaglia.",False),
  ("baffetto","Conte Baffetto","Gatto nobile e squattrinato, sempre pronto a una puntata.","Testa o croce",1,12,"Lancia una moneta. Testa: ottieni 2 monete. Croce: una tua creatura a caso ottiene +2/+2.","Gatto nero con baffi arricciati, cappello a tesa larga con piuma, lancia una moneta d'oro.",False),
  ("tappo","Nonno Tappo","Birraio minuscolo. La sua cantina non finisce mai.","Dalla cantina",2,10,"Aggiungi alla mano una magia a caso del tuo livello taverna o più basso.","Nano anziano, barba bianca legata con uno spago, botticella sulla schiena, chiave di ferro.",False),
@@ -27,9 +27,9 @@ SOLO="Uguale: raddoppiano solo attacco e salute."
 C=[
 # 1
 ("Pagnotta Scappata","dispensa",1,2,1,[],"Commiato: evoca una Briciola 2/2.","Commiato: evoca una Briciola 4/4.","Pagnotta rotonda con gambette e occhi spaventati, lascia una scia di briciole.",False),
-("Cucchiaino Audace","dispensa",1,2,2,[],"Inizio scontro: se hai un'altra creatura della Dispensa, ottiene +2 attacco.","Inizio scontro: se hai un'altra creatura della Dispensa, ottiene +4 attacco.","Cucchiaino d'argento con faccia fiera, mantellino rosso ricavato da un tovagliolo.",False),
+("Cucchiaino Audace","dispensa",1,2,3,[],"Inizio scontro: se hai un'altra creatura della Dispensa, ottiene +2 attacco.","Inizio scontro: se hai un'altra creatura della Dispensa, ottiene +4 attacco.","Cucchiaino d'argento con faccia fiera, mantellino rosso ricavato da un tovagliolo.",False),
 ("Riccio Muschiato","muschio",1,1,2,[],"Fine turno: ottiene +1 attacco.","Fine turno: ottiene +2 attacco.","Riccio con muschio verde e piccoli funghi sulla schiena, nasino all'insù.",True),
-("Lumachina Paziente","muschio",1,1,2,[],"Arrivo: un'altra tua creatura del Muschio a caso ottiene +1/+1.","Arrivo: un'altra tua creatura del Muschio a caso ottiene +2/+2.","Lumaca con guscio a spirale coperto di foglioline verdi, sorriso sereno.",True),
+("Lumachina Paziente","muschio",1,2,2,[],"Arrivo: un'altra tua creatura del Muschio a caso ottiene +1/+1.","Arrivo: un'altra tua creatura del Muschio a caso ottiene +2/+2.","Lumaca con guscio a spirale coperto di foglioline verdi, sorriso sereno.",True),
 ("Topo Lanternaio","lanterne",1,2,2,["Provocazione"],"Provocazione.",SOLO,"Topo incappucciato con mestolo e lanterna azzurra (quello della prova 1B).",False),
 ("Candelina Coraggiosa","lanterne",1,2,1,["Rinascita"],"Rinascita.",SOLO,"Mozzicone di candela con occhi decisi, fiammella azzurra, stuzzicadenti come lancia.",False),
 ("Volpe Contabile","gazze",1,2,2,[],"Arrivo: se in questo turno hai già ricambiato, ottieni 1 moneta.","Arrivo: se in questo turno hai già ricambiato, ottieni 2 monete.","Volpe con occhialini a mezzaluna, penna d'oca e registro sotto il braccio.",False),
@@ -41,7 +41,7 @@ C=[
 ("Talpa Giardiniera","muschio",2,2,3,[],"Arrivo: le creature vicine ottengono +1/+1.","Arrivo: le creature vicine ottengono +2/+2.","Talpa con cappello di paglia, annaffiatoio di latta e germogli verdi.",True),
 ("Guardiana di Ghisa","lanterne",2,2,4,["Provocazione"],"Provocazione. Commiato: la creatura alla sua destra ottiene +2/+2.","Provocazione. Commiato: la creatura alla sua destra ottiene +4/+4.","Statua di ghisa a forma di stufa con elmo, scudo tondo e brace accesa nella pancia.",False),
 ("Falena di Vetro","lanterne",2,2,2,["Scudo"],"Scudo. Quando perde lo Scudo, ottiene +2 attacco.","Scudo. Quando perde lo Scudo, ottiene +4 attacco.","Grande falena con ali di vetro azzurro e ambra, antenne d'argento.",False),
-("Furetto Borsaiolo","gazze",2,3,2,[],"Commiato: nel prossimo turno hai 1 moneta in più.","Commiato: nel prossimo turno hai 2 monete in più.","Furetto con mascherina nera e un borsellino più grande di lui.",False),
+("Furetto Borsaiolo","gazze",2,2,2,[],"Commiato: nel prossimo turno hai 1 moneta in più.","Commiato: nel prossimo turno hai 2 monete in più.","Furetto con mascherina nera e un borsellino più grande di lui.",False),
 ("Apprendista Stregato","avventori",2,2,3,[],"Dopo che lanci una magia, ottiene +1/+1.","Dopo che lanci una magia, ottiene +2/+2.","Ragazzino con cappello da mago troppo grande, bacchetta che scintilla, capelli dritti.",False),
 # 3
 ("Formaggio Stagionato","dispensa",3,1,4,["Veleno"],"Veleno.",SOLO,"Forma di formaggio con muffa azzurra, ghigno e odore visibile a volute gialle.",False),
