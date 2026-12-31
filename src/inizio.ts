@@ -4,6 +4,8 @@ import { ISTRUZIONI, sistema, type Sistema } from './dispositivo';
 import { icona, type ICONE } from './icone';
 import { immagine, stileTasto } from './immagini';
 import { NOME } from './nome';
+import { apriAmici } from './online/amici';
+import { SERVER } from './online/conto';
 import { applicaRidotti, ascoltaPannello, pannelloAudio } from './pannello-audio';
 import { difficoltaScelta, NOMI_DIFFICOLTA, scegliDifficolta } from './tavolo/opzioni';
 import { adatta } from './tavolo/scala';
@@ -40,7 +42,12 @@ export function paginaIniziale(scena: HTMLElement, versione: string, crea: (torn
           ${MODI.map((m) => inArrivo(m)).join('')}
         </nav>
         <nav class="barra">
-          ${IN_BASSO.map(([i, t]) => `<button class="voce piccola" data-arrivo="${t}" aria-label="${t}, in arrivo">${icona(i!)}<span>${t}</span><small>in arrivo</small></button>`).join('')}
+          ${IN_BASSO.map(([i, t]) =>
+            // «Amici» si accende quando la pubblicazione ha un server da indicare.
+            i === 'amici' && SERVER
+              ? `<button class="voce piccola" data-apri="amici">${icona(i)}<span>${t}</span></button>`
+              : `<button class="voce piccola" data-arrivo="${t}" aria-label="${t}, in arrivo">${icona(i!)}<span>${t}</span><small>in arrivo</small></button>`,
+          ).join('')}
           <button class="voce piccola" data-apri="opzioni">${icona('opzioni')}<span>Opzioni</span></button>
           <button class="voce piccola" data-apri="installa"><span>Installa</span></button>
           <button class="voce piccola" data-apri="crediti"><span>Crediti</span></button>
@@ -142,6 +149,12 @@ export function paginaIniziale(scena: HTMLElement, versione: string, crea: (torn
         <a href="${base}licenze/philosopher-OFL.txt" target="_blank">testo 2</a>.</p>
       <p>Codice con licenza <a href="${base}licenze/codice-MIT.txt" target="_blank">MIT</a>.</p>`);
 
+  const amici = () => {
+    apri('<div class="amici"></div>');
+    const chiudi = apriAmici(riquadro.querySelector<HTMLElement>('.amici')!);
+    riquadro.addEventListener('close', chiudi, { once: true });
+  };
+
   ascoltaPannello(scena);
   applicaRidotti();
   scena.addEventListener('click', (ev) => {
@@ -155,6 +168,7 @@ export function paginaIniziale(scena: HTMLElement, versione: string, crea: (torn
     else if (b.classList.contains('riprendi')) gioco.riprendi();
     else if (b.dataset.vai) mostra(b.dataset.vai as 'principale' | 'battaglia');
     else if (b.dataset.apri === 'installa') installa();
+    else if (b.dataset.apri === 'amici') amici();
     else if (b.dataset.apri === 'crediti') crediti();
     else if (b.dataset.apri === 'opzioni') apri(`<h2>Opzioni</h2>${pannelloAudio()}`);
     else if (b.dataset.arrivo) avvisa(`${b.dataset.arrivo}: arriverà più avanti.`);

@@ -16,7 +16,7 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 31/12/2
 | 7 | Partita contro 7 avversari del computer | approvato |
 | 8 | Effetti, suoni, menu, ricerca avversari | approvato |
 | 8B | Effetti e suoni propri per ogni carta | approvato |
-| 9A | Accesso e amici | in corso |
+| 9A | Accesso e amici | da provare |
 | 5B | Ritocco del tavolo | da fare |
 | 9B | Partite online | da fare |
 | 10 | Più eroi, creature, fazioni, bilanciamento | da fare |
@@ -283,3 +283,11 @@ Difetto segnalato dall'utente: spostando una creatura verso destra veniva vendut
 
 Per chi sviluppa: la regola sta in `src/tavolo/rilascio.ts`.
 
+
+## Compito 9A: accesso e amici (31/12/2026, da provare)
+
+Fatto: server su Cloudflare (`server/`), finestra «Amici» con invito, soprannome, codice di recupero, lista con chi è collegato, inviti e rimozione riservati al proprietario; pubblicazione automatica; prove. Dettagli in `docs/SERVER.md`.
+
+Da fare dall'utente, una volta: account Cloudflare e i tre segreti del repository (vedi `docs/SERVER.md`), poi Actions → «Pubblica il gioco» → Run workflow. Finché mancano, «Amici» resta «in arrivo». La pubblicazione vera su Cloudflare non è ancora stata provata: le prove usano il server acceso in locale.
+
+Non compreso: partite online (9B).

@@ -5,9 +5,11 @@ import './immagini.css';
 import './stile.css';
 import './tavolo/tavolo.css';
 import './effetti.css';
+import './online/amici.css';
 import { tieniAggiornato } from './aggiornamento';
 import { avviaAudio, suona } from './audio/audio';
 import { paginaIniziale } from './inizio';
+import { avviaPresenza } from './online/presenza';
 import { battaglia } from './tavolo/battaglia';
 
 declare const __VERSIONE__: string;
@@ -24,4 +26,5 @@ document.addEventListener(
   true,
 );
 paginaIniziale(scena, __VERSIONE__, battaglia(scena));
+avviaPresenza();
 if (import.meta.env.PROD) tieniAggiornato();

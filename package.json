@@ -9,23 +9,26 @@
   },
   "scripts": {
     "dev": "vite",
-    "controlla": "tsc --noEmit",
+    "controlla": "tsc --noEmit && tsc --noEmit -p server",
+    "server": "wrangler dev -c server/wrangler.jsonc",
     "test": "vitest run",
     "build": "npm run controlla && vite build",
     "anteprima": "vite preview",
     "icone": "python3 strumenti/icone.py",
-    "prova": "python3 strumenti/prova.py",
+    "prova": "python3 strumenti/prova.py && python3 strumenti/prova-amici.py",
     "partite": "python3 strumenti/partite.py",
     "bilancia": "node strumenti/bilancia.mjs"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261229.1",
     "@types/node": "^26.6.12",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2",
     "workbox-build": "^7.4.1",
-    "workbox-window": "^7.4.1"
+    "workbox-window": "^7.4.1",
+    "wrangler": "^4.177.0"
   },
   "dependencies": {
     "@fontsource/medievalsharp": "^6.0.0",

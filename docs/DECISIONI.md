@@ -84,9 +84,13 @@
 | 31/12/2026 | Gli effetti di «Fine turno» si mostrano per circa un secondo prima dello scontro, saltabili (scelta del Costruttore) | Senza pausa quelle 8 abilità non si vedrebbero |
 | 31/12/2026 | Compito 8B approvato | Deciso dall'utente |
 | 31/12/2026 | Il compito 9 si divide in 9A (account e amici) e 9B (partite online). Ordine: 9A, 5B, 9B | Deciso dall'utente |
-| 31/12/2026 | Server: Cloudflare Workers con Durable Objects, piano gratuito (scelta proposta, da confermare con il controllo dei limiti nel 9A) | GitHub Pages ospita solo la pagina |
+| 31/12/2026 | Server: Cloudflare Workers con Durable Objects, piano gratuito (limiti e condizioni controllati nel 9A: bastano, senza carta) | GitHub Pages ospita solo la pagina |
 | 31/12/2026 | Si vende solo rilasciando la creatura sopra l'oste, in una zona segnata; altrove non succede nulla | Richiesta dell'utente: un movimento orizzontale non deve mai vendere |
+| 31/12/2026 | Tutti i giocatori invitati sono amici tra loro: nessuna richiesta di amicizia (scelta del Costruttore) | È un gruppo chiuso, su invito |
+| 31/12/2026 | Un solo dispositivo per giocatore; il recupero scollega il vecchio e cambia il codice (scelta del Costruttore) | Un telefono perso non resta collegato |
+| 31/12/2026 | Invito di 12 caratteri, una volta sola, 14 giorni; al massimo 50 giocatori (scelta del Costruttore) | Limita abusi e consumo del piano gratuito |
+| 31/12/2026 | Il proprietario entra con una chiave tenuta nei segreti del repository (scelta del Costruttore) | Nessuna password nel codice o in chat |
 
 ## Da decidere
 
-- Database degli account e delle partite online: GitHub Pages ospita solo la pagina (compito 9).
+- Partite online (9B): quanti giocatori veri, posti vuoti al computer, tempo dei turni, chi si scollega.

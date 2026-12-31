@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "lib": ["ES2022"], "types": ["@cloudflare/workers-types"] },
+  "include": ["src", "../src/motore", "../src/dati/carte.ts", "../src/online/protocollo.ts"]
+}

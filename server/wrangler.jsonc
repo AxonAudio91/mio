@@ -1,0 +1,14 @@
+// Il server del gioco su Cloudflare (piano gratuito). Lo pubblica .github/workflows/pubblica.yml.
+// La chiave del proprietario è un segreto: non va scritta qui né altrove nella repository.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "gioco-server",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "vars": { "ORIGINE_GIOCO": "https://axonaudio91.github.io" },
+  "durable_objects": { "bindings": [{ "name": "REGISTRO", "class_name": "Registro" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Registro"] }]
+}
