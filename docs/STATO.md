@@ -215,3 +215,8 @@ Provato: `npm test`; `npm run prova` (menu e ricerca su più schermi; audio che 
 Limiti: **non provato su un iPhone o un telefono vero**; i suoni non sono stati giudicati a orecchio da nessuno. Su iPhone, con il tasto del silenzioso attivo il gioco non si sente (scelta voluta).
 
 Per chi sviluppa: `src/audio/audio.ts`, `src/tavolo/effetti.ts`, `src/tavolo/attesa.ts`, `src/inizio.ts`, `src/effetti.css`. `python3 strumenti/suoni.py CARTELLA_KENNEY` rifà suoni e musiche.
+
+### Richiesto, non ancora iniziato (31/12/2026)
+
+Effetti e suoni per ogni carta, in base a fazione e potere, con una scena propria per circa dieci carte forti. L'utente ha detto di sì alla proposta. Nessun codice scritto. Regole e carte non devono cambiare.
+
