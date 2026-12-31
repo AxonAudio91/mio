@@ -23,7 +23,7 @@ Autori Lorc e Delapouite, [CC BY 3.0](https://creativecommons.org/licenses/by/3.
 
 ## Musiche fatte con Suno: non riutilizzabili
 
-I file `public/suoni/musica-*.mp3` sono fatti con il piano gratuito di [Suno](https://suno.com/terms), che ne resta proprietario (controllo il 31/12/2026). Sono qui solo per questo gioco, senza guadagno. **Non sono coperti dalla MIT, il progetto non può concedere e non concede a nessuno il permesso di copiarli o riusarli.** Dettaglio in [CREDITI.md](CREDITI.md).
+I file `public/suoni/musica-*.mp3` sono fatti, con due account di due persone (l’utente e un suo amico, d’accordo sulla pubblicazione), con il piano gratuito di [Suno](https://suno.com/terms), che ne resta proprietario (controllo il 31/12/2026). Sono qui solo per questo gioco, senza guadagno. **Non sono coperti dalla MIT, il progetto non può concedere e non concede a nessuno il permesso di copiarli o riusarli.** Dettaglio in [CREDITI.md](CREDITI.md).
 
 ## Suoni
 

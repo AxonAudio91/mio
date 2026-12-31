@@ -34,7 +34,7 @@ In `public/suoni`, rifatti da `strumenti/suoni.py`. Licenze controllate il 31/12
 | [RPG Audio](https://kenney.nl/assets/rpg-audio) | pagina ufficiale e `License.txt` del pacchetto |
 | [Casino Audio](https://kenney.nl/assets/casino-audio) | pagina ufficiale e `License.txt` |
 | [Interface Sounds](https://kenney.nl/assets/interface-sounds) | pagina ufficiale e `License.txt` |
-| [Impact Sounds](https://kenney.nl/assets/impact-sounds) | solo `License.txt` del pacchetto: la pagina non si è potuta aprire |
+| [Impact Sounds](https://kenney.nl/assets/impact-sounds) | `License.txt` del pacchetto; testo della pagina ufficiale riletto il 31/12/2026 tramite un motore di ricerca (CC0, 130 file), perché il sito non permette l'apertura automatica |
 
 I file vengono dalla copia su GitHub [ETdoFresh/kenney.nl](https://github.com/ETdoFresh/kenney.nl) (versione `45df48c`, 17/07/2020), non dal sito di Kenney, che non era raggiungibile per il download. Ogni pacchetto ha il suo `License.txt`.
 
@@ -42,7 +42,7 @@ I file vengono dalla copia su GitHub [ETdoFresh/kenney.nl](https://github.com/ET
 
 ### Musiche (Suno, piano gratuito): materiale non riutilizzabile da altri
 
-Fatte dall'utente con [Suno](https://suno.com) il 31/12/2026. **Non sono coperte dalla licenza MIT e nessuno può riusarle.**
+Fatte con [Suno](https://suno.com) il 31/12/2026, con due account di due persone diverse: l'utente e un suo amico. Secondo quanto dichiarato dall'utente, l'amico è d'accordo sulla pubblicazione. **Non sono coperte dalla licenza MIT e nessuno può riusarle.**
 
 | File | Titolo su Suno | Dove suona |
 |---|---|---|

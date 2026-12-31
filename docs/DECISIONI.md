@@ -75,6 +75,10 @@
 | 31/12/2026 | Audio di gusto medievale notturno, con una musica a parte per lo scontro, e attacchi più vistosi | Richiesta dell'utente dopo la prima prova |
 | 31/12/2026 | Le musiche fatte con Suno si pubblicano solo dopo una risposta di Suno che lo consenta; intanto restano quelle di prima | Scelta dell'utente |
 | 31/12/2026 | Cambio di scelta: le musiche di Suno si pubblicano senza aspettare una risposta di Suno, sapendo che le condizioni non lo permettono né lo vietano in modo esplicito. Non sono riutilizzabili da altri. Limite dei suoni nelle prove portato a 2,5 MB | Scelta dell'utente: il gioco non è a scopo di lucro |
+| 31/12/2026 | Compito 8 approvato | Deciso dall'utente |
+| 31/12/2026 | Gli effetti e i suoni per singola carta diventano il compito 8B | Deciso dall'utente |
+| 31/12/2026 | Su iPhone il gioco continua a rispettare il tasto del silenzioso | Confermato dall'utente |
+| 31/12/2026 | Le musiche vengono da due account Suno di due persone diverse, l'utente e un suo amico, che è d'accordo sulla pubblicazione | Dichiarato dall'utente |
 
 ## Da decidere
 

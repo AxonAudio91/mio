@@ -14,7 +14,8 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 31/12/2
 | 5 | Tavolo di reclutamento | approvato |
 | 6 | Combattimento animato | approvato |
 | 7 | Partita contro 7 avversari del computer | approvato |
-| 8 | Effetti, suoni, menu, ricerca avversari | da provare |
+| 8 | Effetti, suoni, menu, ricerca avversari | approvato |
+| 8B | Effetti e suoni propri per ogni carta | in corso |
 | 9 | Accesso, amici, partite online | da fare |
 | 10 | Più eroi, creature, fazioni, bilanciamento | da fare |
 | 11 | Missioni e classifica | da fare |
@@ -198,7 +199,7 @@ Per chi sviluppa: avversari in `src/motore/bot/`, salvataggio in `src/tavolo/sal
 
 Aggiunta chiesta dall'utente dopo il compito 7. Tocca una carta (tavolo, scontro, premio per la dorata, Galleria): in basso al centro c'è la fazione, «Avventore» o «Magia», con forma e simbolo diversi. Controllato in automatico che non copra testo né numeri su tutte le carte, normali e dorate. In una seconda passata è diventata una placchetta di metallo con smalti spenti.
 
-## Compito 8: da provare
+## Compito 8: approvato dall'utente il 31/12/2026
 
 Dal gioco: **https://axonaudio91.github.io/mio/**.
 
@@ -216,17 +217,14 @@ Limiti: **non provato su un iPhone o un telefono vero**; i suoni non sono stati 
 
 Per chi sviluppa: `src/audio/audio.ts`, `src/tavolo/effetti.ts`, `src/tavolo/attesa.ts`, `src/inizio.ts`, `src/effetti.css`. `python3 strumenti/suoni.py CARTELLA_KENNEY` rifà i suoni.
 
-### Richiesto, non ancora iniziato (31/12/2026)
-
-Effetti e suoni per ogni carta, in base a fazione e potere, con una scena propria per circa dieci carte forti. L'utente ha detto di sì alla proposta. Nessun codice scritto. Regole e carte non devono cambiare.
-
+Gli effetti per singola carta sono diventati il compito 8B.
 
 ### Musiche di Suno (31/12/2026)
 
-Menu, taverna e scontro hanno le musiche fatte dall'utente con Suno, al posto di quelle composte dal Costruttore. Di ogni brano suona un giro di 73-84 secondi richiuso su se stesso, tutti allo stesso volume. I suoni pesano circa 2,4 MB in tutto (prima 1,1) e funzionano senza rete.
+Menu, taverna e scontro hanno le musiche fatte con Suno dall'utente e da un suo amico (due account), al posto di quelle composte dal Costruttore. Di ogni brano suona un giro di 73-84 secondi richiuso su se stesso, tutti allo stesso volume. I suoni pesano circa 2,4 MB in tutto (prima 1,1) e funzionano senza rete.
 
 Le condizioni di Suno ammettono l'uso in un progetto personale senza guadagno, ma non dicono se i file si possono mettere in una repository pubblica. L'utente, avvisato, il 31/12/2026 ha deciso di pubblicarle. Dettaglio in [CREDITI.md](CREDITI.md).
 
-Provato con `npm test` e `npm run prova`; non ancora ascoltato sul telefono. Il compito 8 resta «da provare».
+Provato con `npm test` e `npm run prova`; non ancora ascoltato sul telefono. Il compito 8 è approvato.
 
 Per chi sviluppa: `python3 strumenti/musiche.py CARTELLA_ORIGINALI` rifà i tre file e stampa le durate da copiare in `src/audio/audio.ts`.
