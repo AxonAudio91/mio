@@ -27,6 +27,19 @@
 .carta .testo { left: 16%; width: 68%; top: 68%; height: 23%; font: max(12px, 5.6cqi)/1.25 Philosopher, Georgia, serif; overflow: hidden; }
 .carta .nome.lungo { font-size: max(11px, 5.2cqi); }
 
+/* Targhetta della fazione: sul bordo basso, tra i due numeri e sotto il testo. Il bordo colorato è il
+   fondo dell'elemento, l'interno blu è il ::before: tutti e due prendono la stessa forma. */
+.carta .targa { position: absolute; left: 50%; bottom: 0; translate: -50% 0; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 4px; height: max(18px, 7.4cqi); padding: 0 12px; font: 700 max(12px, 5cqi)/1 Philosopher, Georgia, serif; white-space: nowrap; background: var(--tinta); clip-path: var(--forma); isolation: isolate; }
+.carta .targa::before { content: ''; position: absolute; inset: 2px; z-index: -1; background: #0a0e3c; clip-path: var(--forma); }
+.carta .targa svg { width: 1.1em; height: 1.1em; flex: none; fill: none; stroke: var(--tinta); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+/* Dispensa: pagnotta. Muschio: foglia. Lanterne: punte. Gazze: coda di rondine. Avventori: angoli tagliati. Magia: cristallo. */
+.targa.dispensa { --tinta: #f0b354; --forma: inset(0 round 999px 999px 4px 4px); }
+.targa.muschio { --tinta: #86d672; --forma: inset(0 round 999px 3px); }
+.targa.lanterne { --tinta: #7ff0ff; --forma: polygon(9px 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 9px 100%, 0 50%); }
+.targa.gazze { --tinta: #c9a6ff; --forma: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%, 8px 50%); }
+.targa.avventori { --tinta: #cfd8ee; --forma: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px); }
+.targa.magia { --tinta: #ff9bd2; --forma: polygon(0 50%, 8px 22%, 16px 0, calc(100% - 16px) 0, calc(100% - 8px) 22%, 100% 50%, calc(100% - 8px) 78%, calc(100% - 16px) 100%, 16px 100%, 8px 78%); }
+
 /* Pulsanti: le due estremità restano intere, si allunga solo il centro. */
 .tasto {
   --h: 52px;

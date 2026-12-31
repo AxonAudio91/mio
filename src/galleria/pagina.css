@@ -13,6 +13,8 @@ h2 { margin: 22px 0 10px; font-size: 20px; }
 .magie .voce { width: 162px; }
 .magie .carta { --largo: 160px; }
 .magie .carta .testo { font-size: 10px; }
+/* La targhetta sta solo sulla carta grande, non su quelle piccole della griglia. */
+.voce .carta .targa { display: none; }
 .grandi .griglia { --largo: 150px; }
 .grandi .magie .voce { width: 242px; }
 .grandi .magie .carta { --largo: 240px; }

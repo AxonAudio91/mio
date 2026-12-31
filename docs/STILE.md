@@ -11,6 +11,7 @@ Scelto il 30/12/2026 (era la proposta C). Bosco notturno e magia: legno quasi ne
 | Attacco | rombo d'ambra, in basso a sinistra |
 | Salute | cuore di rubino, in basso a destra |
 | Livello | esagono di cristallo azzurro, in alto a sinistra |
+| Targhetta (solo carta grande) | in basso al centro, blu scuro con bordo colorato. Dispensa: pagnotta, ambra. Muschio: foglia, verde. Lanterne: a punte, azzurro. Gazze: coda di rondine, viola. Avventore: angoli tagliati, argento. Magia: cristallo, rosa |
 | Pulsanti | lastra blu scura con angoli tagliati, bordo azzurro, filo d'argento e piccole gemme |
 | Gioca | cerchio di luce |
 | Potere dell'eroe | pulsante tondo: eccezione approvata alla forma dei pulsanti |

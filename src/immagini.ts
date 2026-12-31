@@ -56,7 +56,24 @@ export interface Carta {
   salute?: number;
   livello?: number;
   costo?: number;
+  /** La targhetta in basso: la fazione della creatura, oppure «magia». Gli eroi non ne hanno. */
+  targa?: string;
 }
+
+// Ogni targhetta ha parola, simbolo e forma propri (la forma è in immagini.css): non basta il colore.
+const TARGHE: Record<string, [string, string]> = {
+  dispensa: ['Dispensa', 'M2 16c0-6 4-10 10-10s10 4 10 10v3H2zM7 9l2 4M12 8l1 5M17 9l0 4'],
+  muschio: ['Muschio', 'M3 21C3 9 10 3 21 3c0 12-6 18-15 16l-1 3zM6 18 15 9'],
+  lanterne: ['Lanterne', 'M9 4V2h6v2zM7 5h10l-2 3H9zM8 9h8v9H8zM7 19h10v3H7z'],
+  gazze: ['Gazze', 'M21 3C11 3 5 10 5 18l-2 3 3-1c9 0 15-6 15-17zM6 19 16 8'],
+  avventori: ['Avventore', 'M5 6h11v15H5zM16 9h3a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-3'],
+  magia: ['Magia', 'M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'],
+};
+
+const targa = (tipo: string): string => {
+  const [parola, disegno] = TARGHE[tipo]!;
+  return `<span class="targa ${tipo}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${disegno}"/></svg>${parola}</span>`;
+};
 
 export const carta = (c: Carta): string => `<span class="carta">
   ${ritratto(slug(c.nome), geometria.carte.ovale, 1.12)}
@@ -67,6 +84,7 @@ export const carta = (c: Carta): string => `<span class="carta">
   ${c.costo === undefined ? '' : simbolo('moneta', c.costo, 'alto-destra')}
   ${c.attacco === undefined ? '' : simbolo('attacco', c.attacco, 'sinistra')}
   ${c.salute === undefined ? '' : simbolo('salute', c.salute, 'destra')}
+  ${c.targa ? targa(c.targa) : ''}
 </span>`;
 
 const FETTE: Record<'menu' | 'potenzia' | 'ricambia' | 'congela', number> = { menu: 62, potenzia: 122, ricambia: 130, congela: 96 };

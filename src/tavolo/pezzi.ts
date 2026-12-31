@@ -93,13 +93,14 @@ export const cartaCreatura = (c: Creatura): string =>
       attacco: c.attacco,
       salute: c.salute,
       livello: DEF_CREATURE.get(c.carta)!.livello,
+      targa: DEF_CREATURE.get(c.carta)!.fazione,
     }),
     c,
   ).replaceAll(' loading="lazy"', '');
 
 export const cartaMagia = (nome: string): string => {
   const m = DEF_MAGIE.get(nome)!;
-  return carta({ nome, testo: m.testo, livello: m.livello, costo: m.costo }).replaceAll(' loading="lazy"', '');
+  return carta({ nome, testo: m.testo, livello: m.livello, costo: m.costo, targa: 'magia' }).replaceAll(' loading="lazy"', '');
 };
 
 export const cartaEroe = (id: string): string => {

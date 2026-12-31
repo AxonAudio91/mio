@@ -25,7 +25,7 @@ function creatura(c: (typeof CARTE.creature)[number] | (typeof CARTE.gettoni)[nu
   const oro = dorate && 'dorata' in c;
   const numeri = { nome: c.nome, livello: c.livello, attacco: c.attacco * (oro ? 2 : 1), salute: c.salute * (oro ? 2 : 1) };
   const testo = 'testo' in c ? (oro ? (c.dorata as string) : (c.testo as string)) : '';
-  return voce(pedina({ ...numeri, cornice: cornicePer(c.abilita, oro) }), c.nome, carta({ ...numeri, testo, dorata: oro }));
+  return voce(pedina({ ...numeri, cornice: cornicePer(c.abilita, oro) }), c.nome, carta({ ...numeri, testo, dorata: oro, targa: c.fazione }));
 }
 
 function interfaccia(): string {
@@ -59,7 +59,7 @@ function disegna() {
     sezione(`Creature di livello ${l}`, CARTE.creature.filter((c) => c.livello === l).map(creatura)));
 
   const magie = CARTE.magie.map((m) => {
-    const c = carta({ nome: m.nome, testo: m.testo, livello: m.livello, costo: m.costo });
+    const c = carta({ nome: m.nome, testo: m.testo, livello: m.livello, costo: m.costo, targa: 'magia' });
     return voce(c, m.nome, c);
   });
 

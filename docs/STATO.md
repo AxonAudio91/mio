@@ -193,3 +193,7 @@ Provato: `npm test`; `npm run prova` (menu, ripresa, resa e finale su schermi da
 Limiti: niente suoni né online; la partita salvata resta solo sul dispositivo e sul browser usati.
 
 Per chi sviluppa: avversari in `src/motore/bot/`, salvataggio in `src/tavolo/salvataggio.ts` (alzare `FORMATO` se cambia la forma dei dati salvati).
+
+## Targhetta della fazione sulla carta grande: da provare
+
+Aggiunta chiesta dall'utente dopo il compito 7. Tocca una carta (tavolo, scontro, premio per la dorata, Galleria): in basso al centro c'è la fazione, «Avventore» o «Magia», con forma e simbolo diversi. Controllato in automatico che non copra testo né numeri su tutte le carte, normali e dorate. Non provato su un telefono vero.
