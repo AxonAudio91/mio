@@ -220,3 +220,7 @@ Per chi sviluppa: `src/audio/audio.ts`, `src/tavolo/effetti.ts`, `src/tavolo/att
 
 Effetti e suoni per ogni carta, in base a fazione e potere, con una scena propria per circa dieci carte forti. L'utente ha detto di sì alla proposta. Nessun codice scritto. Regole e carte non devono cambiare.
 
+
+### Musiche di Suno: pronte, non pubblicate (31/12/2026)
+
+L'utente ha consegnato tre musiche fatte con Suno (piano gratuito). Sono montate e provate, ma **non sono nella repository**: le condizioni di Suno ammettono l'uso in un progetto personale senza guadagno, ma non dicono se i file si possono mettere in una repository pubblica. Si aspetta la scelta dell'utente. Il gioco pubblicato ha ancora le musiche di prima. Il compito 8 resta «da provare».
