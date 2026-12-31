@@ -47,6 +47,8 @@ export interface Giocatore {
   scelta: Scelta | null;
   finito: boolean;
   ultimoAvversario: number | null;
+  /** La squadra con cui è uscito (le carte tornano nella riserva, questa resta da mostrare). */
+  squadraFinale?: Creatura[];
 }
 
 /** Ciò che serve per combattere: il campo di un giocatore (o del fantasma). */

@@ -220,6 +220,7 @@ Dove le regole non dicevano, vale la soluzione più semplice.
 | Magia o ricompensa con la mano piena | È persa; una creatura torna nella riserva |
 | Danno contemporaneo di un attacco | Si applica prima all'attaccante: il suo "quando perde lo Scudo" entra in coda per primo |
 | Fantasma | Usa anche il potere "Inizio scontro" del suo eroe. Le monete che guadagnerebbe non contano |
+| Resa | Si può in ogni momento finché si è in gioco. Si prende il posto più basso libero; le carte tornano nella riserva e la squadra combatte come fantasma. Le coppie del turno si rifanno |
 | Cosa vede un giocatore | Tutto il proprio. Degli altri: nome, eroe, salute, armatura, livello taverna e piazzamento. Per intero solo il proprio scontro |
 
 ## Fonti dei numeri

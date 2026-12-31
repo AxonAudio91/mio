@@ -2,7 +2,7 @@ import '@fontsource/medievalsharp/latin-400.css';
 import '@fontsource/philosopher/latin-400.css';
 import '@fontsource/philosopher/latin-700.css';
 import './pagina.css';
-import { giocaPartita } from '../motore/bot';
+import { giocaPartita } from '../motore/bot/indice';
 import { racconta, type Racconto } from './racconto';
 
 const testo = (tag: string, contenuto: string, classe = '') => {

@@ -1,6 +1,11 @@
-// Il passaggio tra pagina iniziale, scelta dell'eroe e tavolo.
+// Il passaggio tra pagina iniziale, scelta dell'eroe e tavolo, compresa la partita salvata.
 import { partitaInCorso } from '../aggiornamento';
-import { partitaControIlComputer } from './arbitro';
+import { immagine, stileTasto } from '../immagini';
+import { arbitro, nuovoStato, type Stato } from './arbitro';
+import { NOMI_DIFFICOLTA } from './opzioni';
+import { DEF_EROI } from './pezzi';
+import { cancella, custode, leggi, type Salvataggio } from './salvataggio';
+import { adatta } from './scala';
 import { sceltaEroe } from './scelta-eroe';
 import { apriTavolo } from './tavolo';
 import './tavolo.css';
@@ -11,6 +16,7 @@ export function battaglia(scena: HTMLElement): () => void {
     let chiudi: () => void = () => {};
     const nuovaRadice = () => {
       chiudi();
+      chiudi = () => {};
       radice?.remove();
       radice = document.createElement('div');
       radice.id = 'battaglia';
@@ -19,26 +25,124 @@ export function battaglia(scena: HTMLElement): () => void {
     };
     const menu = () => {
       chiudi();
+      chiudi = () => {};
       radice.remove();
       scena.hidden = false;
       partitaInCorso(false);
     };
+
+    /** Un riquadro con una domanda, prima del tavolo. */
+    const domanda = (titolo: string, testo: string, tasti: [string, () => void][]) => {
+      const dove = nuovaRadice();
+      dove.innerHTML = `
+        <img class="quadro scuro" src="${immagine('fondi/tavolo')}" alt="">
+        <div class="palco scelta-eroe domanda"><div class="scheda larga" role="dialog" aria-label="${titolo}"><h2>${titolo}</h2><p>${testo}</p>
+          <div class="fila">${tasti.map(([t], i) => `<button class="tasto" data-i="${i}" style="${stileTasto('menu')}">${t}</button>`).join('')}</div></div></div>`;
+      chiudi = adatta(dove, dove.querySelector('.palco')!);
+      dove.querySelector('.fila')!.addEventListener('click', (ev) => {
+        const b = (ev.target as Element).closest<HTMLElement>('[data-i]');
+        if (b) tasti[Number(b.dataset.i)]![1]();
+      });
+    };
+
+    const tavolo = (stato: Stato, salvati: Salvataggio | null) => {
+      const guardiano = custode(salvati);
+      let orologio = () => salvati?.tempo ?? null;
+      let avvisato = false;
+      const scrivi = () => {
+        const prima = orologio();
+        // Dopo un cambio di turno il tempo vecchio non vale più.
+        if (!guardiano.scrivi(stato, prima?.turno === stato.partita.turno ? prima : null) && !avvisato) {
+          avvisato = true;
+          const avviso = radice.querySelector('.avviso');
+          if (avviso) {
+            avviso.textContent = 'Attenzione: questo dispositivo non permette di salvare la partita.';
+            avviso.classList.add('su');
+          }
+        }
+      };
+      const posto = arbitro(stato, () => guardiano.attuale() && scrivi());
+      const uscendo = () => guardiano.attuale() && scrivi();
+      const nascosta = () => document.visibilityState === 'hidden' && uscendo();
+      const smonta = apriTavolo(
+        nuovaRadice(),
+        posto,
+        {
+          menu: (chiudiPartita) => {
+            if (chiudiPartita) guardiano.cancella();
+            else uscendo();
+            menu();
+          },
+          ancora: () => {
+            guardiano.cancella();
+            scegli();
+          },
+        },
+        {
+          restano: salvati?.tempo && salvati.tempo.turno === stato.partita.turno ? salvati.tempo.restano : salvati ? Infinity : undefined,
+          orologio: (leggiOra) => (orologio = leggiOra),
+          attuale: () => guardiano.attuale(),
+        },
+      );
+      addEventListener('pagehide', uscendo);
+      document.addEventListener('visibilitychange', nascosta);
+      chiudi = () => {
+        removeEventListener('pagehide', uscendo);
+        document.removeEventListener('visibilitychange', nascosta);
+        smonta();
+      };
+      scrivi();
+    };
+
     const scegli = () => {
       // Con «?partita=123» nell'indirizzo torna sempre la stessa partita (utile per le prove).
       const chiesto = Number(new URLSearchParams(location.search).get('partita'));
       const seme = chiesto || crypto.getRandomValues(new Uint32Array(1))[0]!;
-      chiudi = sceltaEroe(
-        nuovaRadice(),
-        seme,
-        (eroe) => {
-          const posto = partitaControIlComputer(eroe, seme);
-          chiudi = apriTavolo(nuovaRadice(), posto, { menu, ancora: scegli });
-        },
-        menu,
-      );
+      const dove = nuovaRadice();
+      chiudi = sceltaEroe(dove, seme, (eroe, difficolta) => tavolo(nuovoStato(eroe, seme, difficolta), null), menu);
     };
+
+    const riprendi = () => {
+      const lettura = leggi();
+      if (lettura.tipo === 'niente') return scegli();
+      if (lettura.tipo === 'rotta')
+        return domanda('La partita salvata non si può recuperare', 'Forse il gioco è stato aggiornato, o i dati si sono rovinati. Puoi cominciarne una nuova.', [
+          ['Menu', menu],
+          [
+            'Nuova partita',
+            () => {
+              cancella();
+              scegli();
+            },
+          ],
+        ]);
+      const { dati } = lettura;
+      const { partita, difficolta } = dati.stato;
+      const io = partita.giocatori[0]!;
+      // Se per il giocatore è già finita si va dritti al risultato.
+      if (partita.finita || !io.vivo) return tavolo(dati.stato, dati);
+      domanda('Hai una partita in corso', `${DEF_EROI.get(io.eroe)!.nome} · turno ${partita.turno} · ${NOMI_DIFFICOLTA[difficolta]}`, [
+        ['Menu', menu],
+        [
+          'Abbandona',
+          () =>
+            domanda('Abbandonare la partita?', 'La partita andrà persa.', [
+              ['Annulla', riprendi],
+              [
+                'Sì, abbandona',
+                () => {
+                  cancella();
+                  scegli();
+                },
+              ],
+            ]),
+        ],
+        ['Continua', () => tavolo(dati.stato, dati)],
+      ]);
+    };
+
     partitaInCorso(true);
     scena.hidden = true;
-    scegli();
+    riprendi();
   };
 }

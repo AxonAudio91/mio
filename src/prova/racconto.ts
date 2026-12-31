@@ -1,5 +1,5 @@
 // Racconta in italiano una partita già giocata, turno per turno.
-import type { PartitaGiocata } from '../motore/bot';
+import type { PartitaGiocata } from '../motore/bot/indice';
 import { EROI, MAGIE } from '../motore/carte';
 import type { Creatura, Scontro } from '../motore/tipi';
 

@@ -6,19 +6,33 @@ import type { Creatura, Evento, Mossa, Scontro } from '../motore/tipi';
 import type { Vista } from '../motore/vista';
 import { animaScontro, mostraArrivo, type Regia } from './animazione';
 import { IO, type Posto } from './arbitro';
+import { NOMI_DIFFICOLTA, scegliVelocita, VELOCITA, velocitaScelta } from './opzioni';
 import * as P from './pezzi';
+import { adatta } from './scala';
 
 const ULTIMI = 10;
 const SOGLIA = 9; // pixel di spostamento oltre i quali il tocco diventa trascinamento
 
 type Fonte = { da: 'vendita' | 'mano' | 'campo'; i: number } | { da: 'magia' | 'potere' | 'eroe' | 'oste' };
 
+type Sopra = 'niente' | 'carta' | 'scelta' | 'scontro' | 'menu' | 'fine';
+
 export interface Uscite {
-  menu(): void;
+  /** Torna alla pagina iniziale. `chiudiPartita`: non c'è più nulla da riprendere. */
+  menu(chiudiPartita?: boolean): void;
   ancora(): void;
 }
 
-export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): () => void {
+export interface Ripresa {
+  /** Secondi rimasti nel turno, per una partita ripresa. */
+  restano?: number;
+  /** Il tavolo dice all'esterno quanti secondi restano, per salvarli. */
+  orologio?: (leggi: () => { turno: number; restano: number }) => void;
+  /** Falso se la partita è andata avanti in un'altra finestra. */
+  attuale?: () => boolean;
+}
+
+export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ripresa: Ripresa = {}): () => void {
   radice.innerHTML = `
     <img class="quadro" src="${immagine('fondi/tavolo')}" alt="">
     <div class="palco">
@@ -42,7 +56,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): (
         </div>
       </div>
       <aside class="destra-tavolo">
-        <button class="esci" data-azione="esci">Esci</button>
+        <button class="esci" data-azione="pausa" aria-haspopup="dialog">Menu</button>
         <div class="tempo" role="timer"><b></b><span></span></div>
         <button class="tasto fine" data-azione="fine" style="${stileTasto('menu')}">Fine turno</button>
         <div class="monete"></div>
@@ -66,7 +80,9 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): (
   let mosse: Mossa[] = posto.mosse();
   let scala = 1;
   /** Cosa copre il tavolo adesso. */
-  let sopra: 'niente' | 'carta' | 'scelta' | 'scontro' | 'esci' | 'fine' = 'niente';
+  let sopra: Sopra = 'niente';
+  /** Cosa c'era sotto il menu. */
+  let sotto = 'niente' as Sopra;
   /** Lo scontro in corso, se c'è. */
   let regia: Regia | null = null;
   let sceltaNascosta = false;
@@ -84,19 +100,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): (
   };
 
   // ——— Misure: il disegno parte da 740x360 e si ingrandisce in proporzione ———
-  const misura = () => {
-    const stile = getComputedStyle(radice);
-    const l = radice.clientWidth - parseFloat(stile.paddingLeft) - parseFloat(stile.paddingRight);
-    const a = radice.clientHeight - parseFloat(stile.paddingTop) - parseFloat(stile.paddingBottom);
-    if (l <= 0 || a <= 0) return;
-    scala = Math.min(l / 740, a / 360);
-    palco.style.width = `${l / scala}px`;
-    palco.style.height = `${a / scala}px`;
-    palco.style.transform = `scale(${scala})`;
-  };
-  const osserva = new ResizeObserver(misura);
-  osserva.observe(radice);
-  misura();
+  const smettiDiMisurare = adatta(radice, palco, (s) => (scala = s));
 
   /** Da coordinate dello schermo a coordinate del disegno. */
   const rett = (el: Element) => {
@@ -283,9 +287,34 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): (
   }
 
   // ——— Mosse ———
+  /** Fa qualcosa sulla partita; se non si può, lo dice e si ferma. */
+  function prudente<T>(azione: () => T): T | undefined {
+    if (ripresa.attuale && !ripresa.attuale()) {
+      blocca('La partita è andata avanti in un’altra finestra.', 'Chiudi questa e continua dall’altra, oppure riaprila da «Gioca».');
+      return undefined;
+    }
+    try {
+      return azione();
+    } catch (errore) {
+      console.error(errore);
+      blocca('Qualcosa è andato storto.', 'Torna alla pagina iniziale e riapri la partita da «Gioca».');
+      return undefined;
+    }
+  }
+
+  function blocca(titolo: string, testo: string) {
+    regia?.chiudi();
+    regia = null;
+    clearTimeout(cronaca);
+    annullaTrascinamento();
+    copri('menu', `<div class="scheda larga"><h2>${titolo}</h2><p>${testo}</p><div class="fila">${bottone('menu', 'Menu')}</div></div>`);
+    palco.classList.add('bloccato');
+  }
+
   function fai(mossa: Mossa) {
     const prima = v;
-    const eventi = posto.muovi(mossa);
+    const eventi = prudente(() => posto.muovi(mossa));
+    if (!eventi) return;
     const nuova = posto.vista();
     const turnoNuovo = nuova.turno !== prima.turno || nuova.finita;
     let arrivo: number | null = null;
@@ -312,13 +341,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): (
     mosse.find((m): m is Extract<Mossa, { tipo: T }> => m.tipo === tipo && filtro(m as Extract<Mossa, { tipo: T }>));
 
   // ——— Fine turno: lo scontro animato ———
-  const VELOCITA = [1, 2, 3];
-  let velocita = 1;
-  try {
-    velocita = Number(localStorage.getItem('velocita-scontro')) || 1;
-  } catch {
-    // Senza memoria del browser si riparte dalla velocità normale.
-  }
+  let velocita = velocitaScelta();
   const scriviVelocita = () => (q('[data-azione=velocita]').textContent = `Velocità ×${velocita}`);
 
   function combattimento(prima: Vista, eventi: Evento[]) {
@@ -360,7 +383,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): (
           ? { salute: colpo.salute, armatura: colpo.armatura, eliminato: eventi.some((e) => e.tipo === 'eliminato' && e.g === perde) }
           : null,
       velocita: () => velocita,
-      fermo: () => fermo() || sopra === 'esci',
+      fermo: () => fermo() || sopra === 'menu',
       colpito: () => {
         v = posto.vista();
         disegnaClassifica();
@@ -383,15 +406,28 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): (
     if (v.finita || !v.io.vivo) risultato();
   }
 
-  // ——— Fine partita: il mio posto, e per chi è fuori il resto della partita ———
+  // ——— Fine partita: il mio posto e la mia squadra; per chi è fuori, il resto della partita ———
   function risultato() {
+    clearTimeout(cronaca);
+    v = posto.vista();
     const p = v.io.piazzamento!;
-    const vincitore = v.finita && v.vincitore !== IO ? `<p>Vince ${nomeGiocatore(v.vincitore!)}.</p>` : '';
+    const uscita = posto.uscita();
+    const squadra = v.io.squadraFinale ?? v.io.campo;
+    const vincitore = v.finita && v.vincitore !== IO ? ` Vince ${nomeGiocatore(v.vincitore!)}.` : '';
+    const quando = !uscita
+      ? `Partita vinta al turno ${v.turno}.`
+      : uscita.arreso
+        ? `Ti sei arreso al turno ${uscita.turno}.`
+        : `Sei uscito al turno ${uscita.turno}.`;
     copri(
       'fine',
-      `<div class="scheda larga">${P.eroe(v.io.eroe)}<h2>${p === 1 ? 'Hai vinto la partita!' : `Sei arrivato ${p}°`}</h2>
-        ${v.finita ? `<p>Partita finita al turno ${v.turno}.</p>${vincitore}` : `<p>Sei fuori al turno ${v.turno - 1}. La partita continua senza di te.</p>`}
-        <div class="fila">${v.finita ? '' : bottone('guarda', 'Guarda chi vince')}${bottone('ancora', 'Gioca ancora')}${bottone('menu', 'Menu')}</div></div>`,
+      `<div class="scheda finale">
+        <div class="campione">${P.eroe(v.io.eroe)}<div><h2>${p === 1 ? 'Hai vinto la partita!' : `Sei arrivato ${p}°`}</h2>
+        <p>${quando}${vincitore} Avversari: ${NOMI_DIFFICOLTA[posto.difficolta]}.</p></div></div>
+        <div class="squadra" aria-label="La tua squadra finale">${
+          squadra.map((c) => `<span class="posto">${P.creatura(c)}</span>`).join('') || '<p>Nessuna creatura in campo.</p>'
+        }</div>
+        <div class="fila">${v.finita ? '' : bottone('guarda', 'Guarda chi vince')}${bottone('ancora', 'Gioca ancora')}${bottone('chiudi', 'Menu')}</div></div>`,
     );
   }
 
@@ -403,7 +439,9 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): (
     let eventi: Evento[] = [];
     do {
       turno = v.turno;
-      eventi = posto.prosegui();
+      const nuovi = prudente(() => posto.prosegui());
+      if (!nuovi) return;
+      eventi = nuovi;
       v = posto.vista();
     } while (finoInFondo && !v.finita);
     disegnaClassifica();
@@ -426,8 +464,8 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): (
         ${fuori.length ? `<p class="rosso">Eliminati: ${fuori.join(', ')}</p>` : ''}
         <div class="fila">${
           campione
-            ? `${bottone('ancora', 'Gioca ancora')}${bottone('menu', 'Menu')}`
-            : `${bottone('guarda', 'Avanti')}${bottone('allafine', 'Vai alla fine')}${bottone('menu', 'Menu')}`
+            ? `${bottone('mia', 'La mia squadra')}${bottone('ancora', 'Gioca ancora')}${bottone('chiudi', 'Menu')}`
+            : `${bottone('guarda', 'Avanti')}${bottone('allafine', 'Vai alla fine')}${bottone('mia', 'La mia squadra')}`
         }</div></div>`,
     );
     if (!v.finita) {
@@ -441,8 +479,10 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): (
   let ultimo = performance.now();
   const verticale = matchMedia('(orientation: portrait) and (pointer: coarse)');
   const fermo = () => document.hidden || verticale.matches;
-  function nuovoTempo() {
-    restano = secondiDelTurno(v.turno);
+  function nuovoTempo(rimasti?: number) {
+    const intero = secondiDelTurno(v.turno);
+    // A una partita ripresa restano almeno pochi secondi per guardare il tavolo.
+    restano = rimasti === undefined ? intero : Math.min(intero, Math.max(3, rimasti));
     scriviTempo();
   }
   function scriviTempo() {
@@ -458,9 +498,11 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): (
     const ora = performance.now();
     const passato = (ora - ultimo) / 1000;
     ultimo = ora;
-    if (fermo() || sopra === 'scontro' || sopra === 'fine' || sopra === 'esci' || regia || v.finita || !v.io.vivo) return;
+    if (fermo() || sopra === 'scontro' || sopra === 'fine' || sopra === 'menu' || regia || v.finita || !v.io.vivo) return;
+    const secondo = Math.ceil(restano);
     restano -= passato;
     scriviTempo();
+    if (Math.ceil(restano) !== secondo && restano > 0) posto.salva();
     if (restano <= 0) scaduto();
   }, 100);
 
@@ -476,7 +518,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): (
       mosse = posto.mosse();
       const scelte = mosse.filter((m) => m.tipo === 'scegli');
       if (!scelte.length) break;
-      posto.muovi(scelte[Math.floor(Math.random() * scelte.length)]!);
+      if (!prudente(() => posto.muovi(scelte[Math.floor(Math.random() * scelte.length)]!))) return;
     }
     v = posto.vista();
     mosse = posto.mosse();
@@ -656,6 +698,64 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): (
     esamina(f);
   }
 
+  // ——— Il menu di partita ———
+  const scheda = (titolo: string, corpo: string, classe = '') => `<div class="scheda menu ${classe}" role="dialog" aria-label="${titolo}"><h2>${titolo}</h2>${corpo}</div>`;
+  const inGioco = () => posto.vista().io.vivo && !posto.vista().finita;
+
+  function menuPartita() {
+    copri(
+      'menu',
+      scheda('Menu', `${bottone('opzioni', 'Opzioni')}${inGioco() ? bottone('resa', 'Resa') : ''}${bottone('menu', 'Esci e salva')}${bottone('resta', 'Torna alla partita')}`),
+    );
+  }
+
+  function menuOpzioni() {
+    const intero = document.fullscreenEnabled
+      ? `<p>Schermo</p>${bottone('schermo', document.fullscreenElement ? 'Esci da schermo intero' : 'Schermo intero')}`
+      : '';
+    copri(
+      'menu',
+      scheda(
+        'Opzioni',
+        `<p>Velocità degli scontri</p><div class="fila">${VELOCITA.map(
+          (n) => `<button class="scelta" data-azione="ritmo" data-ritmo="${n}" aria-pressed="${n === velocita}">×${n}</button>`,
+        ).join('')}</div>${intero}<p class="nota">Difficoltà di questa partita: ${NOMI_DIFFICOLTA[posto.difficolta]}. Si sceglie prima di cominciare.</p>${bottone('pausa-indietro', 'Indietro')}`,
+      ),
+    );
+  }
+
+  function chiediResa() {
+    const posizione = posto.vista().giocatori.filter((g) => g.vivo).length;
+    copri('menu', scheda('Arrendersi?', `<p>La partita finisce qui e arrivi ${posizione}°.</p>${bottone('arrendo', 'Mi arrendo')}${bottone('pausa-indietro', 'Annulla')}`));
+  }
+
+  function resa() {
+    if (!prudente(() => posto.arrendi())) return;
+    regia?.chiudi();
+    regia = null;
+    q('.arena').hidden = true;
+    q('.arena').innerHTML = '';
+    palco.classList.remove('in-scontro');
+    sopra = 'niente';
+    disegna();
+    risultato();
+  }
+
+  function apriMenu() {
+    if (sopra === 'menu' || sopra === 'carta' || sopra === 'fine') return;
+    annullaTrascinamento();
+    mira = false;
+    sotto = sopra;
+    menuPartita();
+  }
+
+  function chiudiMenu() {
+    velo.hidden = true;
+    velo.innerHTML = '';
+    sopra = sotto === 'scontro' && regia ? 'scontro' : 'niente';
+    if (!regia && v.io.scelta) mostraScelta();
+  }
+
   radice.addEventListener('click', (ev) => {
     const t = ev.target as Element;
     if (sopra === 'carta') {
@@ -688,31 +788,43 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite): (
       mostraScelta();
     } else if (azione === 'velocita') {
       velocita = VELOCITA[(VELOCITA.indexOf(velocita) + 1) % VELOCITA.length]!;
-      try {
-        localStorage.setItem('velocita-scontro', String(velocita));
-      } catch {
-        // Vale comunque per questa partita.
-      }
+      scegliVelocita(velocita);
       scriviVelocita();
     } else if (azione === 'salta') regia?.salta();
     else if (azione === 'guarda') guarda();
     else if (azione === 'allafine') guarda(true);
-    else if (azione === 'esci') {
-      if (sopra !== 'niente' && sopra !== 'scelta' && sopra !== 'scontro') return;
-      copri('esci', `<div class="scheda larga"><h2>Abbandonare la partita?</h2><p>La partita andrà persa.</p><div class="fila">${bottone('resta', 'Continua a giocare')}${bottone('menu', 'Abbandona')}</div></div>`);
-    } else if (azione === 'resta') chiudiVelo();
+    else if (azione === 'mia') risultato();
+    else if (azione === 'pausa') apriMenu();
+    else if (azione === 'resta') chiudiMenu();
+    else if (azione === 'pausa-indietro') menuPartita();
+    else if (azione === 'opzioni') menuOpzioni();
+    else if (azione === 'ritmo') {
+      velocita = Number(b.dataset.ritmo);
+      scegliVelocita(velocita);
+      scriviVelocita();
+      menuOpzioni();
+    } else if (azione === 'schermo') {
+      const cambia = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+      cambia.then(() => sopra === 'menu' && menuOpzioni()).catch(() => avvisa('Questo dispositivo non lo permette.'));
+    } else if (azione === 'resa') chiediResa();
+    else if (azione === 'arrendo') resa();
     else if (azione === 'menu') uscite.menu();
+    else if (azione === 'chiudi') uscite.menu(true);
     else if (azione === 'ancora') uscite.ancora();
   });
 
-  nuovoTempo();
+  // Durante uno scontro il conto è quello del turno finito: non va salvato.
+  ripresa.orologio?.(() => ({ turno: regia ? -1 : v.turno, restano }));
+  nuovoTempo(ripresa.restano);
   disegna();
+  if (v.finita || !v.io.vivo) risultato();
+  else if (ripresa.restano !== undefined) avvisa(`Partita ripresa · turno ${v.turno}`);
 
   return () => {
     clearInterval(orologio);
     regia?.chiudi();
     clearTimeout(cronaca);
     clearTimeout(timerAvviso);
-    osserva.disconnect();
+    smettiDiMisurare();
   };
 }

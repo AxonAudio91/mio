@@ -1,26 +1,13 @@
-// L'avversario automatico: semplice, ma abbastanza sensato da fare partite intere.
-// Guarda solo ciò che un giocatore vedrebbe (la vista) e le mosse valide.
-import { creaCaso, intero, type Caso } from './caso';
-import { CREATURE, MAGIE, fazione, livelloDi } from './carte';
-import { muovi, nuovaPartita, type Impostazioni } from './partita';
-import { mosseValide } from './reclutamento';
-import * as R from './regole';
-import type { Creatura, Evento, Mossa, Partita } from './tipi';
-import { vista, type Vista } from './vista';
-
-export interface Carattere {
-  /** La fazione che preferisce. */
-  fazione: string;
-  /** Una carta che compra ogni volta che può (serve a misurare le carte). */
-  carta?: string;
-  /** Solo per le prove: tiene a destra chi aiuta finché è vivo (Paiolo, Calderone). */
-  sostegniInFondo?: boolean;
-}
+// L'avversario normale: compra le creature più forti, sale di livello al momento giusto e
+// tiene in ordine la squadra in modo semplice.
+import { CREATURE, MAGIE, fazione, livelloDi } from '../carte';
+import * as R from '../regole';
+import type { Creatura, Mossa } from '../tipi';
+import type { Vista } from '../vista';
+import { dado, riordina, type Carattere } from './comune';
 
 /** Turno dal quale il bot vuole essere almeno a quel livello taverna. */
 const SALITA: [number, number][] = [[11, 6], [9, 5], [7, 4], [5, 3], [2, 2]];
-
-const SOSTEGNI = new Set(['Paiolo Vagante', 'Gran Calderone']);
 
 const forza = (c: Creatura, car: Carattere, miei: Creatura[]): number => {
   const simili = miei.filter((x) => x.id !== c.id && fazione(x.carta) === fazione(c.carta)).length;
@@ -46,7 +33,7 @@ function valoreInVendita(nome: string, car: Carattere, miei: Creatura[]): number
   return forza(finta as unknown as Creatura, car, miei) + (uguali === 2 ? 20 : uguali === 1 ? 4 : 0);
 }
 
-export function mossaDelBot(v: Vista, mosse: Mossa[], car: Carattere, caso: Caso): Mossa {
+export function mossaNormale(v: Vista, mosse: Mossa[], car: Carattere): Mossa {
   const g = v.io;
   const inMano = g.mano.flatMap((c) => (c.tipo === 'creatura' ? [c.creatura] : []));
   const miei = [...g.campo, ...inMano];
@@ -89,7 +76,7 @@ export function mossaDelBot(v: Vista, mosse: Mossa[], car: Carattere, caso: Caso
   if (compra) {
     const nome = g.taverna[compra.posto]!;
     const voto = valoreInVendita(nome, car, miei);
-    const soglia = 6 + v.turno + intero(caso, 3);
+    const soglia = 6 + v.turno + Math.floor(dado(v, car, 'soglia' + g.monete) * 3);
     if (miei.length < R.MAX_CAMPO && (miei.length < 5 || voto >= soglia)) return compra;
     if (peggiore && g.campo.length >= R.MAX_CAMPO && voto > forza(peggiore.c, car, miei) + 4)
       return { tipo: 'vendi', posto: peggiore.posto };
@@ -125,47 +112,5 @@ export function mossaDelBot(v: Vista, mosse: Mossa[], car: Carattere, caso: Caso
   const ordine = [...g.campo].sort((a, b) => b.attacco - a.attacco || a.id - b.id);
   const armatura = ordine.findIndex((c) => c.carta === 'Armatura Vuota');
   if (armatura === 0 && ordine.length > 1) ordine.splice(1, 0, ...ordine.splice(0, 1));
-  if (car.sostegniInFondo)
-    ordine.sort((a, b) => Number(SOSTEGNI.has(a.carta)) - Number(SOSTEGNI.has(b.carta)));
-  for (let a = 0; a < ordine.length; a++)
-    if (g.campo[a]!.id !== ordine[a]!.id) return { tipo: 'sposta', da: g.campo.findIndex((c) => c.id === ordine[a]!.id), a };
-  return { tipo: 'finito' };
-}
-
-export interface PartitaGiocata {
-  partita: Partita;
-  eventi: Evento[];
-  mosse: [number, Mossa][];
-  caratteri: Carattere[];
-}
-
-export interface OpzioniSimulazione extends Impostazioni {
-  caratteri?: Carattere[];
-  /** Chiamata dopo ogni mossa (per i controlli). */
-  controlla?: (p: Partita, eventi: Evento[]) => void;
-}
-
-/** Una partita intera tra 8 avversari automatici. */
-export function giocaPartita(o: OpzioniSimulazione): PartitaGiocata {
-  const caso = creaCaso(o.seme ^ 0x5eed);
-  const { partita, eventi } = nuovaPartita(o);
-  const fazioni = ['dispensa', 'muschio', 'lanterne', 'gazze'];
-  const caratteri = o.caratteri ?? partita.giocatori.map(() => ({ fazione: fazioni[intero(caso, fazioni.length)]! }));
-  const mosse: [number, Mossa][] = [];
-  o.controlla?.(partita, eventi);
-  while (!partita.finita) {
-    const turno = partita.turno;
-    for (const g of partita.giocatori) {
-      let passi = 0;
-      while (!partita.finita && partita.turno === turno && g.vivo && !g.finito) {
-        const valide = mosseValide(partita, g.indice);
-        const m = ++passi > 200 ? (valide.find((x) => x.tipo === 'scegli') ?? { tipo: 'finito' as const }) : mossaDelBot(vista(partita, g.indice), valide, caratteri[g.indice]!, caso);
-        mosse.push([g.indice, m]);
-        const nuovi = muovi(partita, g.indice, m);
-        eventi.push(...nuovi);
-        o.controlla?.(partita, nuovi);
-      }
-    }
-  }
-  return { partita, eventi, mosse, caratteri };
+  return riordina(g.campo, ordine) ?? { tipo: 'finito' };
 }

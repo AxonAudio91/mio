@@ -62,6 +62,10 @@
 | 31/12/2026 | Velocità ×1, ×2, ×3, tasto «Salta» e ritmo che sale da solo negli scontri lunghi (scelta del Costruttore) | Gli scontri lunghi non devono annoiare |
 | 31/12/2026 | Scelta iniziale tra 4 eroi a caso (sostituisce la scelta tra tutti gli 8) | Richiesta del compito 6 |
 | 31/12/2026 | Chi è eliminato guarda i risultati turno per turno fino al vincitore, senza scontri animati (scelta del Costruttore) | Degli altri un giocatore conosce solo i risultati |
+| 31/12/2026 | Le tre difficoltà cambiano solo la bravura degli avversari, mai regole, carte o monete (scelta del Costruttore) | Stesse condizioni per tutti |
+| 31/12/2026 | La partita si salva sul dispositivo a ogni mossa; lo scontro è deciso e salvato prima di vederlo; il tempo del turno non riparte da capo (scelta del Costruttore) | Non si può rifare uno scontro chiudendo il gioco |
+| 31/12/2026 | Chi si arrende prende il posto più basso ancora libero e la sua squadra diventa il fantasma (scelta del Costruttore) | Si comporta come un'eliminazione |
+| 31/12/2026 | Menu in partita: Opzioni, Resa, Esci e salva, Torna alla partita. Aprendolo il tempo si ferma (scelta del Costruttore: il documento sul video non descrive il menu) | Richiesta del compito 7 |
 
 ## Da decidere
 

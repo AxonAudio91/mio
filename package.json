@@ -15,6 +15,7 @@
     "anteprima": "vite preview",
     "icone": "python3 strumenti/icone.py",
     "prova": "python3 strumenti/prova.py",
+    "partite": "python3 strumenti/partite.py",
     "bilancia": "node strumenti/bilancia.mjs"
   },
   "devDependencies": {

@@ -203,6 +203,7 @@ function elimina(p: Partita, schierati: Map<number, Schieramento>, eventi: Event
 
 function lasciaLeCarte(p: Partita, g: Giocatore) {
   svuotaTaverna(p, g);
+  g.squadraFinale = g.campo.map((c) => ({ ...c }));
   for (const c of g.campo) rimetti(p.riserva, c.carta, c.copie);
   for (const c of g.mano) if (c.tipo === 'creatura') rimetti(p.riserva, c.creatura.carta, c.creatura.copie);
   for (const nome of g.scelta?.opzioni ?? []) rimetti(p.riserva, nome);
@@ -216,6 +217,29 @@ function finisci(p: Partita, primo: Giocatore, eventi: Evento[]) {
   p.finita = true;
   p.vincitore = primo.indice;
   eventi.push({ tipo: 'fine', vincitore: primo.indice });
+}
+
+/**
+ * Resa: il giocatore esce subito, con il posto più basso tra quelli ancora vivi. Gli altri si
+ * riaccoppiano; il turno si chiude con `muovi` o `scadiTempo`.
+ */
+export function arrendi(p: Partita, i: number): Evento[] {
+  const g = p.giocatori[i];
+  if (!g || !g.vivo || p.finita) return [];
+  const eventi: Evento[] = [];
+  g.vivo = false;
+  g.piazzamento = vivi(p).length + 1;
+  // Il suo campo diventa il fantasma, come per chi è eliminato in uno scontro.
+  p.fantasma = schieramento(g);
+  lasciaLeCarte(p, g);
+  eventi.push({ tipo: 'eliminato', g: i, piazzamento: g.piazzamento });
+  const rimasti = vivi(p);
+  if (rimasti.length <= 1) finisci(p, rimasti[0] ?? g, eventi);
+  else {
+    p.coppie = abbina(p);
+    for (const altro of rimasti) eventi.push({ tipo: 'avversario', g: altro.indice, ...avversarioDi(p, altro.indice)! });
+  }
+  return eventi;
 }
 
 /** Protezione: dopo troppi turni si fa la classifica per salute più armatura. */

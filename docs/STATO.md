@@ -13,7 +13,7 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 31/12/2
 | 4B-2 | Montaggio delle immagini IA nella grafica | approvato |
 | 5 | Tavolo di reclutamento | approvato |
 | 6 | Combattimento animato | approvato |
-| 7 | Partita contro 7 avversari del computer | da fare |
+| 7 | Partita contro 7 avversari del computer | da provare |
 | 8 | Effetti, suoni, menu, ricerca avversari | da fare |
 | 9 | Accesso, amici, partite online | da fare |
 | 10 | Più eroi, creature, fazioni, bilanciamento | da fare |
@@ -160,3 +160,36 @@ Per chi sviluppa: `src/tavolo/regia.ts` (passi presi dagli eventi, senza grafica
 
 Ritocco del 31/12/2026, dopo la richiesta di più fluidità: attacco e colpo all'eroe sono un movimento solo, senza stacchi; l'anello rosso segue chi attacca; spostamenti più morbidi; chi muore sfuma; immagini preparate prima, per non sfarfallare; corretto il salto del tavolo quando viene colpito l'eroe.
 
+## Compito 7: da provare
+
+Dal gioco: **https://axonaudio91.github.io/mio/**, tasto «Gioca».
+
+- **Tre difficoltà**, scelte sotto gli eroi (si ricorda l'ultima; la prima volta è Normale). Cambia solo la bravura: regole, carte, monete e tempo sono uguali, e nessun avversario vede ciò che è nascosto.
+  - Facile: compra d'impulso, potenzia tardi, usa poco il potere, non riordina le creature.
+  - Normale: gioca con ordine, segue una fazione, cerca le triple.
+  - Difficile: sceglie la fazione in base a quello che trova, insegue triple e combinazioni, potenzia al momento giusto, mira con magie e potere, dispone le creature.
+- **Salvataggio**: la partita si salva a ogni mossa. Riaprendo, «Gioca» chiede se continuare o abbandonare. Uno scontro già deciso non si rifà e il tempo del turno non riparte da capo. Se dopo un aggiornamento la partita non si può recuperare, il gioco avvisa. Se si apre in due finestre, quella rimasta indietro si ferma.
+- **Menu in partita** (tasto in alto a destra): Opzioni (velocità degli scontri, schermo intero), Resa con conferma, «Esci e salva», «Torna alla partita». Il video di riferimento, per come è descritto in [RIFERIMENTO_VIDEO.md](RIFERIMENTO_VIDEO.md), non mostra questo menu: la disposizione è una scelta del Costruttore.
+- **Schermata finale**: piazzamento, squadra con cui si è usciti, «Gioca ancora», «Menu» e, se la partita continua, «Guarda chi vince».
+
+### Difficoltà misurate
+
+6.000 partite per riga, quattro avversari di un tipo contro quattro dell'altro (posto medio: più basso è meglio, 4,5 è la parità).
+
+| Sfida | Più forte: posto, vittorie | Più debole: posto, vittorie |
+|---|---|---|
+| Normale contro Facile | 2,60 · 25,0% | 6,40 · 0,0% |
+| Difficile contro Normale | 3,22 · 22,1% | 5,78 · 2,9% |
+| Difficile contro Facile | 2,55 · 25,0% | 6,45 · 0,0% |
+
+Un solo giocatore che gioca come Normale, contro sette avversari (2.000 partite): contro Facile vince sempre, contro Normale arriva in media 4,53, contro Difficile 6,70.
+
+Bilanciamento con gli avversari nuovi e proposta in attesa: [BILANCIAMENTO.md](BILANCIAMENTO.md).
+
+Sono misure tra avversari automatici: quanto sia difficile per una persona si vede solo giocando.
+
+Provato: `npm test`; `npm run prova` (menu, ripresa, resa e finale su schermi da 740x360 a 1440x900); `npm run partite` (cinque partite intere nel browser, da 740x360 a 1440x900, con ricariche a metà). Non provato su un telefono vero.
+
+Limiti: niente suoni né online; la partita salvata resta solo sul dispositivo e sul browser usati.
+
+Per chi sviluppa: avversari in `src/motore/bot/`, salvataggio in `src/tavolo/salvataggio.ts` (alzare `FORMATO` se cambia la forma dei dati salvati).

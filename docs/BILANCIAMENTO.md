@@ -1,5 +1,53 @@
 # Bilanciamento
 
+## Compito 7: avversari nuovi (31/12/2026) — proposta in attesa del sì
+
+**Nessuna carta è stata cambiata.** Giocano gli avversari Difficile, che seguono triple e combinazioni.
+
+### Con le carte di oggi (20.000 partite, 0 errori)
+
+Le quattro fazioni sono equilibrate, tutte nell'obiettivo 4,2–4,8.
+
+| Fazione | Posto medio | Partite vinte |
+|---|---|---|
+| Muschio | 4,46 | 13,2% |
+| Gazze | 4,50 | 13,0% |
+| Lanterne | 4,50 | 12,3% |
+| Dispensa | 4,55 | 11,5% |
+
+Dispensa e Lanterne, che con gli avversari vecchi vincevano di rado, ora vincono quanto le altre.
+
+| Eroe | Posto medio | Partite vinte |
+|---|---|---|
+| Nebbia | 3,93 | 16,7% |
+| Ser Gisella Latta | 4,01 | 14,6% |
+| Conte Baffetto | 4,15 | 13,2% |
+| Nonno Tappo | 4,17 | 20,6% |
+| Sergente Grufolo | 4,82 | 10,0% |
+| Baldovino | 4,87 | 10,9% |
+| Dama Rosalinda | 4,98 | 6,8% |
+| Ottavia | 5,07 | 7,3% |
+
+### Correzioni proposte
+
+Provate tutte insieme, 8.000 partite con gli stessi numeri di partenza. La colonna «Posto» è di chi punta su quella carta o usa quell'eroe (più basso è più forte).
+
+| Correzione | Posto oggi | Posto dopo | Consiglio |
+|---|---|---|---|
+| Furetto Borsaiolo: da 3/2 a 2/2 | 4,01 (troppo forte) | 4,27 | sì |
+| Cucchiaino Audace: da 2/2 a 2/3 | 5,41 (debole) | 5,16 | sì |
+| Lumachina Paziente: da 1/2 a 2/2 | 5,40 (debole) | 5,09 | sì |
+| Ottavia: armatura da 10 a 13 | 5,06 | 4,93 | sì, aiuto piccolo |
+| Dama Rosalinda: armatura da 14 a 17 | 4,96 | 4,85 | sì, aiuto piccolo |
+| Baronessa Cornacchia: da +2/+1 a +1/+1 | 3,69 (molto forte) | 3,77 | no: cambia poco |
+| Faro Errante: salute da 9 a 7 | 3,49 (molto forte) | 3,45 | no: non serve |
+
+Con tutte le correzioni le fazioni restano tra 4,40 e 4,56.
+
+Restano da studiare Faro Errante, Baronessa Cornacchia (forti) e Teiera Borbottona (debole). Gli effetti vanno ricontrollati dopo le partite tra persone.
+
+Per rifare la prova: `npm run bilancia -- 8000 --solo=carte --prova=furetto,cucchiaino,lumachina,ottavia,rosalinda`.
+
 **La proposta del compito 4C è stata approvata dall'utente il 30/12/2026 ed è applicata alle carte.** Nelle tabelle, «oggi» vuol dire prima delle modifiche. Più in fondo ci sono le prime simulazioni, fatte con le carte vecchie.
 
 ## Compito 4C: proposta approvata (30/12/2026)

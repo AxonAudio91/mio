@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CREATURE, fazione } from '../../src/motore/carte';
-import { giocaPartita } from '../../src/motore/bot';
+import { giocaPartita } from '../../src/motore/bot/indice';
 import { abbina, FANTASMA, muovi, nuovaPartita } from '../../src/motore/partita';
 import { COPIE, limiteDanni, MAX_TURNI } from '../../src/motore/regole';
 import { dannoDi } from '../../src/motore/scontro';

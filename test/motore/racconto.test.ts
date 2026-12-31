@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { giocaPartita } from '../../src/motore/bot';
+import { giocaPartita } from '../../src/motore/bot/indice';
 import { racconta } from '../../src/prova/racconto';
 
 describe('racconto della partita', () => {
