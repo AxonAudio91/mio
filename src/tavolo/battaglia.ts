@@ -1,17 +1,19 @@
 // Il passaggio tra pagina iniziale, scelta dell'eroe e tavolo, compresa la partita salvata.
 import { partitaInCorso } from '../aggiornamento';
+import { musica } from '../audio/audio';
 import { immagine, stileTasto } from '../immagini';
+import type { Gioco } from '../inizio';
 import { arbitro, nuovoStato, type Stato } from './arbitro';
-import { NOMI_DIFFICOLTA } from './opzioni';
+import { pronti, ricerca } from './attesa';
+import { difficoltaScelta, NOMI_DIFFICOLTA } from './opzioni';
 import { DEF_EROI } from './pezzi';
 import { cancella, custode, leggi, type Salvataggio } from './salvataggio';
 import { adatta } from './scala';
 import { sceltaEroe } from './scelta-eroe';
 import { apriTavolo } from './tavolo';
-import './tavolo.css';
 
-export function battaglia(scena: HTMLElement): () => void {
-  return () => {
+export function battaglia(scena: HTMLElement): (tornato: () => void) => Gioco {
+  return (tornato) => {
     let radice: HTMLElement;
     let chiudi: () => void = () => {};
     const nuovaRadice = () => {
@@ -28,7 +30,12 @@ export function battaglia(scena: HTMLElement): () => void {
       chiudi = () => {};
       radice.remove();
       scena.hidden = false;
+      tornato();
       partitaInCorso(false);
+    };
+    const entra = () => {
+      partitaInCorso(true);
+      scena.hidden = true;
     };
 
     /** Un riquadro con una domanda, prima del tavolo. */
@@ -91,15 +98,35 @@ export function battaglia(scena: HTMLElement): () => void {
         document.removeEventListener('visibilitychange', nascosta);
         smonta();
       };
+      musica('tavolo');
       scrivi();
     };
 
+    // Ricerca avversari, scelta dell'eroe, «giocatori pronti» e poi il tavolo.
     const scegli = () => {
       // Con «?partita=123» nell'indirizzo torna sempre la stessa partita (utile per le prove).
       const chiesto = Number(new URLSearchParams(location.search).get('partita'));
       const seme = chiesto || crypto.getRandomValues(new Uint32Array(1))[0]!;
+      const difficolta = difficoltaScelta();
+      musica('menu');
+      const scelta = () => {
+        const dove = nuovaRadice();
+        chiudi = sceltaEroe(
+          dove,
+          seme,
+          (eroe) => {
+            const stato = nuovoStato(eroe, seme, difficolta);
+            const { partita } = stato;
+            const coppia = partita.coppie.find((c) => c.includes(0));
+            const altro = partita.giocatori[coppia ? (coppia[0] === 0 ? coppia[1] : coppia[0]) : 1]!;
+            const fermati = nuovaRadice();
+            chiudi = pronti(fermati, eroe, altro, () => tavolo(stato, null));
+          },
+          menu,
+        );
+      };
       const dove = nuovaRadice();
-      chiudi = sceltaEroe(dove, seme, (eroe, difficolta) => tavolo(nuovoStato(eroe, seme, difficolta), null), menu);
+      chiudi = ricerca(dove, difficolta, scelta, menu);
     };
 
     const riprendi = () => {
@@ -141,8 +168,24 @@ export function battaglia(scena: HTMLElement): () => void {
       ]);
     };
 
-    partitaInCorso(true);
-    scena.hidden = true;
-    riprendi();
+    return {
+      gioca() {
+        entra();
+        riprendi();
+      },
+      riprendi() {
+        entra();
+        const lettura = leggi();
+        if (lettura.tipo === 'ok') tavolo(lettura.dati.stato, lettura.dati);
+        else riprendi();
+      },
+      salvata() {
+        const lettura = leggi();
+        if (lettura.tipo === 'niente') return null;
+        if (lettura.tipo === 'rotta') return { testo: 'partita salvata', finita: false };
+        const { partita } = lettura.dati.stato;
+        return { testo: `turno ${partita.turno}`, finita: partita.finita || !partita.giocatori[0]!.vivo };
+      },
+    };
   };
 }

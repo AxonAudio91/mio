@@ -1,5 +1,6 @@
 // Lo scontro animato. Mostra gli eventi del motore nel loro ordine e non decide nulla.
 // Si muovono solo posizione, grandezza e trasparenza, che il telefono disegna senza fatica.
+import { suona, type Suono } from '../audio/audio';
 import { stileTasto } from '../immagini';
 import type { Creatura, EventoScontro, Scontro } from '../motore/tipi';
 import * as P from './pezzi';
@@ -28,6 +29,8 @@ export interface Arena {
   /** Salute e armatura di chi perde dopo il colpo (null se nessuno subisce danni). */
   dopo: { salute: number; armatura: number; eliminato: boolean } | null;
   velocita(): number;
+  /** Effetti ridotti: niente schegge né scosse. */
+  ridotti(): boolean;
   fermo(): boolean;
   /** Il colpo all'eroe è arrivato: si può aggiornare la classifica. */
   colpito(): void;
@@ -76,6 +79,10 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
     if (e.tipo === 'inizio') e.campi.flat().forEach(prepara);
     else if (e.tipo === 'evoca' || e.tipo === 'rinascita') prepara(e.creatura);
   }
+
+  /** Saltando lo scontro i suoni tacciono, per non accavallarsi. */
+  const senti = (nome: Suono, volume = 1, ritmo = 1) => !saltato && suona(nome, volume, ritmo);
+  const vario = () => 0.92 + Math.random() * 0.16;
 
   // ——— Tempo ———
   const passoTempo = () => a.velocita() * fretta(attacchi) * (saltato ? SVELTO : 1);
@@ -204,6 +211,7 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
   const lampo = (punto: { x: number; y: number }, classe: string, ms = 600) =>
     sfuma(sopra(`bagliore ${classe}`, punto, '<i></i>'), [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1)', offset: 0.3 }, { opacity: 0, transform: 'scale(1.5)' }], ms);
   function schegge(punto: { x: number; y: number }, classe: string) {
+    if (a.ridotti()) return;
     for (let k = 0; k < 7; k++) {
       const an = (k / 7) * Math.PI * 2 + 0.4;
       sfuma(
@@ -231,25 +239,30 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
         anima(nodi.get(e.id)!.nodo.firstElementChild!, [{ transform: 'translateX(-6px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(-3px)' }, { transform: 'none' }], 260);
         break;
       case 'scudoPerso':
+        senti('scudo');
         schegge(dove(e.id), 'vetro');
         scritta(dove(e.id), 'Scudo rotto', 'vetro');
         break;
       case 'scudo':
+        senti('evoca', 0.6, 1.4);
         lampo(dove(e.id), 'vetro');
         scritta(dove(e.id), 'Scudo', 'vetro');
         break;
       case 'veleno':
+        senti('veleno');
         lampo(dove(e.id), 'veleno', 800);
         scritta(dove(e.id), 'Veleno', 'veleno');
         break;
       case 'modifica': {
         const segno = (n: number) => (n < 0 ? `−${-n}` : `+${n}`);
         const male = e.attacco < 0 || e.salute < 0;
+        senti('potenziata', 0.8, male ? 0.6 : 1);
         lampo(dove(e.id), male ? 'male' : 'bene');
         scritta(dove(e.id), `${segno(e.attacco)}/${segno(e.salute)}`, male ? 'male' : 'bene');
         break;
       }
       case 'morte':
+        senti('morte', 0.9, vario());
         schegge(dove(e.id), 'cenere');
         break;
     }
@@ -290,7 +303,10 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
           totale,
           { easing: 'linear' },
         );
-        await attendi(450);
+        await attendi(230);
+        senti('carica');
+        await attendi(220);
+        senti('colpo', 1, vario());
         lampo({ x: (att.x + dif.x) / 2, y: (att.y + dif.y) / 2 }, 'urto', 350);
         p.eventi.slice(1).forEach(mostra);
         disegna();
@@ -301,6 +317,7 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
       case 'effetto': {
         let fonte: { x: number; y: number } | null = null;
         if (primo.tipo === 'effetto') {
+          senti('magia', 0.55);
           if (primo.id === null) {
             fonte = doveEroe(primo.lato);
             lampo(fonte, 'magia', 800);
@@ -350,6 +367,7 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
           if (e.tipo === 'evoca' || e.tipo === 'rinascita') {
             const id = e.creatura.id;
             const rinata = e.tipo === 'rinascita';
+            senti(rinata ? 'rinascita' : 'evoca');
             lampo(dove(id), rinata ? 'rinascita' : 'bene', 700);
             if (rinata) scritta(dove(id), 'Rinascita', 'vetro');
             anima(nodi.get(id)!.nodo.firstElementChild!, [{ opacity: 0, transform: 'translateY(-26px) scale(.4)' }, { opacity: 1, transform: 'none' }], 320, { easing: 'cubic-bezier(.3,1.5,.6,1)' });
@@ -368,7 +386,7 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
 
   function monete(eventi: EventoScontro[]) {
     for (const e of eventi)
-      if (e.tipo === 'monete' && e.lato === mio) scritta(doveEroe(mio), `+${e.quante} ${e.quante === 1 ? 'moneta' : 'monete'} al prossimo turno`, 'oro');
+      if (e.tipo === 'monete' && e.lato === mio && senti('monete') !== null) scritta(doveEroe(mio), `+${e.quante} ${e.quante === 1 ? 'moneta' : 'monete'} al prossimo turno`, 'oro');
   }
 
   function cartello(testo: string, ms: number) {
@@ -407,6 +425,7 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
         dardo(dove(x.id), centro, 'oro', 260);
         await attendi(230);
       }
+      senti('tic', 0.9, 0.8 + somma * 0.03);
       somma += x.quanto;
       bollo.textContent = String(somma);
       anima(bollo, [{ transform: 'scale(1.6)' }, { transform: 'none' }], 200);
@@ -436,7 +455,7 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
     await attendi(470);
     bollo.remove();
     colpisciEroe();
-    anima(el, [{ translate: '0 -50%' }, { translate: '7px calc(-50% - 4px)' }, { translate: '-6px calc(-50% + 4px)' }, { translate: '3px calc(-50% - 2px)' }, { translate: '0 -50%' }], 300);
+    if (!a.ridotti()) anima(el, [{ translate: '0 -50%' }, { translate: '7px calc(-50% - 4px)' }, { translate: '-6px calc(-50% + 4px)' }, { translate: '3px calc(-50% - 2px)' }, { translate: '0 -50%' }], 300);
     await attendi(1500);
   }
 
@@ -451,6 +470,9 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
     const nome = nodo.querySelector('.chi')!.outerHTML;
     nodo.innerHTML = P.eroe(chi.id, Math.max(0, a.dopo.salute), a.dopo.armatura) + nome;
     const punto = doveEroe(perdente);
+    // Il colpo all'eroe e l'esito del turno si sentono anche saltando.
+    suona('colpo-eroe');
+    suona(perdente === mio ? 'turno-perso' : 'turno-vinto', 0.8);
     ferita(punto, scontro.danno);
     schegge(punto, 'male');
     if (a.dopo.eliminato) {
@@ -483,6 +505,7 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
   };
 
   disegna();
+  senti('battaglia');
   cartello('Scontro!', 1000);
   anima(zona, [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], 400);
   avvia(async () => {

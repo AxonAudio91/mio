@@ -5,14 +5,21 @@ import { DIFFICOLTA, type Difficolta } from '../motore/indice';
 export const NOMI_DIFFICOLTA: Record<Difficolta, string> = { facile: 'Facile', normale: 'Normale', difficile: 'Difficile' };
 export const VELOCITA = [1, 2, 3];
 
+// Le scelte si tengono anche qui: l'audio le chiede spesso, e senza memoria del browser restano per questa volta.
+const tenute = new Map<string, string | null>();
 const leggi = (chiave: string): string | null => {
+  if (tenute.has(chiave)) return tenute.get(chiave)!;
+  let valore: string | null = null;
   try {
-    return localStorage.getItem(chiave);
+    valore = localStorage.getItem(chiave);
   } catch {
-    return null;
+    // Memoria del browser non disponibile.
   }
+  tenute.set(chiave, valore);
+  return valore;
 };
 const scrivi = (chiave: string, valore: string) => {
+  tenute.set(chiave, valore);
   try {
     localStorage.setItem(chiave, valore);
   } catch {
@@ -31,3 +38,22 @@ export const velocitaScelta = (): number => {
   return VELOCITA.includes(v) ? v : 1;
 };
 export const scegliVelocita = (v: number) => scrivi('velocita-scontro', String(v));
+
+const volume = (chiave: string, diBase: number) => (): number => {
+  const v = leggi(chiave);
+  const n = Number(v);
+  return v !== null && Number.isFinite(n) ? Math.min(100, Math.max(0, n)) : diBase;
+};
+export const volumeMusica = volume('volume-musica', 60);
+export const volumeEffetti = volume('volume-effetti', 80);
+export const scegliVolume = (quale: 'musica' | 'effetti', v: number) => scrivi(`volume-${quale}`, String(v));
+
+export const silenzio = (): boolean => leggi('silenzio') === 'si';
+export const scegliSilenzio = (si: boolean) => scrivi('silenzio', si ? 'si' : 'no');
+
+/** Senza una scelta, vale quella del telefono («riduci movimento»). */
+export const effettiRidotti = (): boolean => {
+  const v = leggi('effetti-ridotti');
+  return v === null ? typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches : v === 'si';
+};
+export const scegliEffettiRidotti = (si: boolean) => scrivi('effetti-ridotti', si ? 'si' : 'no');

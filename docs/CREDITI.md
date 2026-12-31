@@ -23,6 +23,23 @@ Limiti: la versione gratuita ha un tetto di immagini che cambia nel tempo. Alcun
 
 L'icona (mestolo e luna) è disegnata da `strumenti/icone.py`, originale. I disegni provvisori della pagina iniziale sono stati tolti nel 4B-2. Le licenze sono riassunte in [LICENZE_CONTENUTI.md](LICENZE_CONTENUTI.md).
 
+## Suoni e musica (compito 8)
+
+In `public/suoni`, rifatti da `strumenti/suoni.py`. Licenze controllate il 31/12/2026.
+
+**Effetti: Kenney** (kenney.nl), licenza [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (uso libero, citazione non obbligatoria). Modifiche: tagli, miscele, altezza, volume, conversione in MP3 mono.
+
+| Pacchetto | Licenza controllata in |
+|---|---|
+| [RPG Audio](https://kenney.nl/assets/rpg-audio) | pagina ufficiale e `License.txt` del pacchetto |
+| [Casino Audio](https://kenney.nl/assets/casino-audio) | pagina ufficiale e `License.txt` |
+| [Interface Sounds](https://kenney.nl/assets/interface-sounds) | pagina ufficiale e `License.txt` |
+| [Impact Sounds](https://kenney.nl/assets/impact-sounds) | solo `License.txt` del pacchetto: la pagina non si è potuta aprire |
+
+I file vengono dalla copia su GitHub [ETdoFresh/kenney.nl](https://github.com/ETdoFresh/kenney.nl) (versione `45df48c`, 17/07/2020), non dal sito di Kenney, che non era raggiungibile per il download. Ogni pacchetto ha il suo `License.txt`.
+
+**Originali:** le campanelle, le fanfare e le due musiche («La lanterna sul sentiero», «Sera alla taverna») sono note scritte e suoni calcolati in `strumenti/suoni.py`, senza campioni di altri. Seguono la licenza di [LICENZE_CONTENUTI.md](LICENZE_CONTENUTI.md).
+
 ## Strumenti per il codice
 
 Vite, TypeScript, Vitest, vite-plugin-pwa e Workbox: liberi, installati con npm con le versioni fissate in `package-lock.json`. Nel gioco pubblicato entra una piccola parte di Workbox (Google, licenza MIT).

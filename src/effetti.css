@@ -1,0 +1,108 @@
+/* I due menu, la ricerca avversari, le opzioni audio e gli effetti. Misure in pixel del disegno 740x360. */
+
+/* ——— Menu ——— */
+.menu-palco button { font-family: Philosopher, Georgia, serif; }
+.menu-palco section { position: absolute; inset: 0; }
+.menu-palco section[hidden] { display: none; }
+.principale h1 { position: absolute; left: 50%; top: 10px; translate: -50% 0; width: max-content; font-size: 46px; }
+.modi { position: absolute; left: 50%; top: 66px; translate: -50% 0; width: 250px; display: flex; flex-direction: column; align-items: stretch; gap: 5px; }
+.modi .grande { --h: 54px; font: 26px MedievalSharp, serif; }
+.voce { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 46px; min-width: 46px; padding: 2px 10px; border: 1px solid #7fb0e855; border-radius: 16px 4px; background: #070a2cd9; color: #b9c6e6; font-size: 14px; line-height: 1.1; cursor: pointer; }
+.voce small { font-size: 10px; color: #ffd27a; letter-spacing: .04em; text-transform: uppercase; }
+.modi .voce { flex-direction: row; justify-content: space-between; padding: 0 18px; font-size: 16px; }
+.barra { position: absolute; left: 50%; bottom: 18px; translate: -50% 0; display: flex; gap: 8px; }
+.voce.piccola { width: 82px; min-height: 52px; }
+.voce.piccola[data-apri] { color: var(--testo); border-color: #7fb0e8aa; }
+.voce .icona { width: 18px; height: 18px; }
+.principale .versione { position: absolute; left: 8px; bottom: 2px; font-size: 11px; }
+.principale .prove { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.principale .motore { min-height: 44px; justify-content: center; font-size: 13px; }
+
+.vetrina { position: absolute; left: 12px; top: 10px; bottom: 6px; width: 500px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.vetrina h2 { font: 400 28px/1 MedievalSharp, serif; text-shadow: 0 0 .5em #2a55ff, 0 2px 3px #000; }
+.illustrazione { position: relative; width: 450px; height: 222px; overflow: hidden; border: 3px solid var(--riga); border-radius: 120px 120px 26px 26px; background: radial-gradient(ellipse at 50% 40%, #2a3a8a, #070a2c 75%); box-shadow: 0 0 22px #3fa8ff88; }
+.illustrazione img { position: absolute; bottom: 0; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, #0000, #000 18%, #000 82%, #0000); mask-image: linear-gradient(90deg, #0000, #000 18%, #000 82%, #0000); }
+.illustrazione .ala { width: 180px; height: 205px; object-position: center top; filter: brightness(.75); }
+.illustrazione .ala.sx { left: -8px; }
+.illustrazione .ala.dx { right: -8px; }
+.illustrazione .centrale { left: 130px; width: 190px; height: 222px; object-position: center top; }
+.motto { font-size: 14px; text-shadow: 0 0 4px var(--contorno), 0 0 3px var(--contorno); }
+.sotto-vetrina { display: flex; gap: 12px; align-items: center; }
+.sotto-vetrina .voce { width: 120px; }
+.sotto-vetrina .tasto { --h: 46px; min-width: 130px; }
+.lato-gioca { position: absolute; right: 10px; top: 6px; bottom: 6px; width: 204px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 6px 4px; border: 2px solid #7fb0e877; border-radius: 26px 8px; background: #070a2ccc; }
+.riquadri { display: flex; gap: 6px; }
+.riquadri .voce { width: 93px; }
+.etichetta { font-size: 12px; color: #b7c8ee; margin-bottom: -4px; }
+.lato-gioca .difficolta button { min-width: 63px; min-height: 46px; font-size: 13px; }
+#gioca { --lato: 112px; }
+.riprendi { --h: 46px; min-width: 194px; font-size: 13px; }
+.riprendi[hidden] { display: block; visibility: hidden; }
+dialog .audio { margin-top: 6px; }
+
+/* ——— Opzioni audio ——— */
+.audio { display: flex; flex-direction: column; gap: 6px; }
+.cursore { display: grid; grid-template-columns: 62px 1fr 42px; align-items: center; gap: 8px; min-height: 40px; font-size: 14px; }
+.cursore input { width: 100%; min-width: 130px; height: 40px; accent-color: #7ff0ff; touch-action: pan-x; }
+.cursore output { text-align: right; }
+.interruttore { padding: 0 12px; font-family: Philosopher, Georgia, serif; }
+.scheda.menu.opzioni { max-width: 600px; }
+.colonne { display: flex; gap: 22px; align-items: center; }
+.colonne > div:last-child { display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 250px; }
+.colonne > div:last-child .tasto { min-width: 200px; }
+
+/* ——— Ricerca avversari e giocatori pronti ——— */
+.attesa { display: grid; place-items: center; }
+.finestra { display: flex; flex-direction: column; align-items: center; gap: 9px; width: 620px; padding: 12px 18px; border: 3px solid var(--riga); border-radius: 36px 10px; background: #0a0e3cf7; box-shadow: 0 0 30px #3fa8ff66; }
+.finestra h2 { font-size: 24px; color: #8ff4ff; }
+.centro { display: flex; gap: 16px; align-items: center; }
+.rullo { position: relative; width: 390px; height: 140px; display: flex; flex-direction: column; align-items: center; justify-content: space-around; overflow: hidden; border: 3px solid #c8d4f0; border-radius: 18px; background: linear-gradient(#05061f, #1f2470 30%, #2f3a9a 50%, #1f2470 70%, #05061f); color: var(--testo); cursor: pointer; }
+.rullo span { font-size: 13px; opacity: .45; }
+.rullo b { width: 100%; padding: 8px 0; border-block: 2px solid #ffd27a; background: #070a2c99; font: 400 20px/1.2 MedievalSharp, serif; color: #ffe3a0; text-align: center; }
+.rullo i { position: absolute; top: 50%; translate: 0 -50%; border: 13px solid transparent; }
+.rullo i:first-child { left: 0; border-left-color: #ffd27a; }
+.rullo i:last-child { right: 0; border-right-color: #ffd27a; }
+.rullo.trovati b { color: #9dffa9; border-color: #6dff7f; }
+.tempi { width: 160px; padding: 8px; border: 1px solid var(--riga); border-radius: 14px 4px; text-align: center; font-size: 13px; }
+.tempi dt { color: #b7c8ee; font-size: 12px; margin-top: 4px; }
+.consiglio { max-width: 520px; padding: 5px 12px; border-radius: 12px 4px; background: #070a2c; font-size: 14px; text-align: center; }
+.finestra .tasto { --h: 44px; }
+.salta-tutto { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border: 0; background: none; color: var(--testo); cursor: pointer; }
+.salta-tutto .conta { font: 26px MedievalSharp, serif; text-shadow: 0 0 .6em #a864ff, 0 2px 3px #000; }
+.fazioni { font-size: 14px; color: #c9b8ff; }
+.sfida { display: flex; align-items: center; gap: 36px; min-height: 170px; }
+.sfida > span { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.sfida .pedina { --largo: 112px; }
+.sfida em { font: normal 17px MedievalSharp, serif; text-shadow: 0 0 5px #000; }
+.sfida strong { font: 400 34px MedievalSharp, serif; color: #ff6b7d; text-shadow: 0 0 12px #ff3b52; }
+.pronti .sfida .lui, .pronti .sfida strong { opacity: 0; transition: opacity .25s, translate .25s; translate: -30px 0; }
+.pronti.contro .sfida .lui, .pronti.contro .sfida strong { opacity: 1; translate: 0 0; }
+.vai { font-size: 12px; color: #b7c8ee; }
+
+/* ——— Effetti: uno strato che non si può toccare ——— */
+.scintille { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.fx { position: absolute; left: 0; top: 0; width: 0; height: 0; display: grid; place-content: center; place-items: center; }
+.fx > * { grid-area: 1 / 1; }
+.fx.oro { --c: #ffd24a; }
+.fx.ghiaccio { --c: #cdf3ff; }
+.fx.magia { --c: #c58bff; }
+.fx.verde { --c: #6dff7f; }
+.fx.terra { --c: #d9c3a0; }
+.fx.rosso { --c: #ff4a6a; }
+.fx.onda i { width: 76px; height: 76px; border-radius: 50%; border: 3px solid var(--c); box-shadow: 0 0 14px var(--c), inset 0 0 14px var(--c); }
+.fx.onda.terra i { height: 30px; }
+.fx.granello i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+.fx.fiocco i { width: 7px; height: 11px; background: var(--c); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.fx.lastra { place-content: start; place-items: start; }
+.fx.lastra i { display: block; border-radius: 30px; background: radial-gradient(ellipse, transparent 35%, var(--c)); }
+.fx.moneta img { width: 24px; height: 24px; }
+.fx.pezzo-in-volo .pedina { --largo: 70px; }
+.fx.pezzo-in-volo .carta { --largo: 52px; }
+.fx.pezzo-in-volo .nome, .fx.pezzo-in-volo .testo { display: none; }
+.fx.scia i { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(#fff 25%, #ffd24a 55%, #ffd24a00 72%); }
+.fx.striscione span { width: max-content; padding: 5px 22px; border: 2px solid var(--c); border-radius: 24px 6px; background: #070a2cf2; color: #fff; font: 24px MedievalSharp, serif; text-shadow: 0 0 8px var(--c); box-shadow: 0 0 16px var(--c); }
+.fx.raggi i { width: 230px; height: 230px; border-radius: 50%; background: repeating-conic-gradient(#ffd24a88 0 9deg, #ffd24a00 9deg 26deg); -webkit-mask-image: radial-gradient(closest-side, #000 30%, #0000); mask-image: radial-gradient(closest-side, #000 30%, #0000); }
+
+/* Effetti ridotti: nulla lampeggia né trema. */
+.ridotti .lampo, .ridotti .poco-tempo .tempo b, .ridotti .miccia b { animation: none; }
+.ridotti .arrivo i { display: none; }

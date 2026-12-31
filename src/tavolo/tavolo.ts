@@ -1,12 +1,15 @@
 // Il tavolo di reclutamento. Parla con la partita solo tramite `Posto`
 // (vista, mosse valide, muovi e gli eventi che il giocatore può ricevere).
+import { abbassaMusica, suona } from '../audio/audio';
 import { immagine, simbolo, slug, stileTasto } from '../immagini';
 import { COSTO_CREATURA, COSTO_RICAMBIO, MAX_CAMPO, MAX_MANO, secondiDelTurno } from '../motore/regole';
 import type { Creatura, Evento, Mossa, Scontro } from '../motore/tipi';
 import type { Vista } from '../motore/vista';
 import { animaScontro, mostraArrivo, type Regia } from './animazione';
 import { IO, type Posto } from './arbitro';
-import { NOMI_DIFFICOLTA, scegliVelocita, VELOCITA, velocitaScelta } from './opzioni';
+import { ascoltaPannello, pannelloAudio } from '../pannello-audio';
+import { effetti, type Punto } from './effetti';
+import { effettiRidotti, NOMI_DIFFICOLTA, scegliVelocita, VELOCITA, velocitaScelta } from './opzioni';
 import * as P from './pezzi';
 import { adatta } from './scala';
 
@@ -69,6 +72,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
       <div class="arena" hidden></div>
       <div class="miccia" hidden><i></i><b></b></div>
       <div class="inserisci" hidden></div>
+      <div class="scintille" aria-hidden="true"></div>
       <p class="avviso" role="status"></p>
       <div class="velo" hidden></div>
     </div>`;
@@ -107,6 +111,18 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     const b = palco.getBoundingClientRect();
     const r = el.getBoundingClientRect();
     return { x: (r.left - b.left) / scala, y: (r.top - b.top) / scala, l: r.width / scala, a: r.height / scala };
+  };
+
+  // ——— Effetti ———
+  const fx = effetti(q('.scintille'), effettiRidotti);
+  const centro = (el: Element | null | undefined): Punto => {
+    if (!el) return { x: 370, y: 180 };
+    const r = rett(el);
+    return { x: r.x + r.l / 2, y: r.y + r.a / 2 };
+  };
+  /** Un piccolo movimento di un pezzo del tavolo; con gli effetti ridotti non si muove nulla. */
+  const muovi = (el: Element | null | undefined, fotogrammi: Keyframe[], ms: number, ritardo = 0) => {
+    if (!effettiRidotti()) el?.animate(fotogrammi, { duration: ms, delay: ritardo, easing: 'ease-out', fill: 'backwards' });
   };
 
   // ——— Avvisi ———
@@ -311,8 +327,132 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     palco.classList.add('bloccato');
   }
 
+  /** Da dove parte ciò che la mossa sposta: va letto prima di ridisegnare il tavolo. */
+  function origine(mossa: Mossa): { punto: Punto; html: string } {
+    const el =
+      mossa.tipo === 'compra'
+        ? radice.querySelector(`.vendita [data-i="${mossa.posto}"]`)
+        : mossa.tipo === 'compraMagia'
+          ? radice.querySelector('.vendita [data-presa=magia]')
+          : mossa.tipo === 'vendi'
+            ? radice.querySelectorAll('.campo .pezzo')[mossa.posto]
+            : mossa.tipo === 'lancia' || mossa.tipo === 'gioca'
+              ? radice.querySelectorAll('.mano .pezzo')[mossa.mano]
+              : null;
+    return { punto: centro(el), html: el?.querySelector('.pedina, .carta')?.outerHTML ?? '' };
+  }
+
+  /** Suoni ed effetti di una mossa già fatta: non cambiano nulla della partita. */
+  function festeggia(mossa: Mossa, eventi: Evento[], da: { punto: Punto; html: string }) {
+    const io = v.io;
+    const borsa = centro(q('.monete .simbolo'));
+    const pezzi = [...radice.querySelectorAll<HTMLElement>('.campo .pezzo')];
+    const vendita = rett(q('.vendita'));
+    const inMezzo = { x: centro(q('.campo')).x, y: centro(q('.campo')).y - 50 };
+    switch (mossa.tipo) {
+      case 'compra':
+      case 'compraMagia': {
+        suona('compra');
+        const arrivo = [...radice.querySelectorAll('.mano .pezzo')].at(-1);
+        fx.monete(borsa, da.punto, mossa.tipo === 'compra' ? 3 : 1);
+        fx.volo(da.html, da.punto, centro(arrivo), 360, 0, 'volo pezzo-in-volo');
+        muovi(arrivo?.firstElementChild, [{ opacity: 0 }, { opacity: 0, offset: 0.7 }, { opacity: 1 }], 420);
+        break;
+      }
+      case 'vendi':
+        suona('vendi');
+        fx.volo(da.html, da.punto, centro(q('.oste')), 340, 0, 'volo pezzo-in-volo');
+        fx.onda(da.punto, 'oro');
+        fx.monete(da.punto, borsa);
+        break;
+      case 'potenzia': {
+        suona('potenzia');
+        const oste = centro(q('.oste'));
+        fx.raggi(oste, 1000);
+        fx.onda(oste, 'oro', 700);
+        fx.scintille(oste, 'oro', 14, 60);
+        fx.striscione({ x: oste.x, y: oste.y + 62 }, `Taverna livello ${io.livello}`);
+        muovi(q('.oste .simbolo'), [{ scale: '2.2' }, { scale: '1' }], 450);
+        break;
+      }
+      case 'ricambia':
+        suona('ricambia');
+        [...radice.querySelectorAll('.vendita .pezzo')].forEach((p, i) =>
+          muovi(p.firstElementChild, [{ transform: 'rotateY(90deg) translateY(-8px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 260, i * 45),
+        );
+        fx.scintille(centro(q('.vendita')), 'magia', 8, 90);
+        break;
+      case 'congela':
+        suona(io.congelata ? 'congela' : 'scongela');
+        fx.velo(vendita.x, vendita.y, vendita.l, vendita.a, io.congelata ? 'ghiaccio' : 'oro');
+        fx.pioggia(vendita.x, vendita.y, vendita.l, vendita.a, 'ghiaccio', io.congelata ? 26 : 8);
+        break;
+      case 'sposta':
+        suona('tocco');
+        break;
+      case 'gioca': {
+        const e = eventi.find((x) => x.tipo === 'gioca' && x.g === IO);
+        if (e?.tipo !== 'gioca') break;
+        const pezzo = radice.querySelector(`.campo [data-id="${e.id}"]`) ?? pezzi[mossa.posto];
+        const p = centro(pezzo);
+        suona('gioca');
+        muovi(pezzo?.firstElementChild, [{ transform: 'translateY(-12px) scale(1.3)' }, { transform: 'translateY(2px) scale(.96)', offset: 0.7 }, { transform: 'none' }], 280);
+        fx.onda({ x: p.x, y: p.y + 30 }, 'terra');
+        fx.scintille({ x: p.x, y: p.y + 34 }, 'terra', 8, 40);
+        if (e.dorata) {
+          suona('dorata');
+          fx.raggi(p);
+          fx.scintille(p, 'oro', 18, 80);
+          fx.striscione(inMezzo, 'Dorata in campo!');
+        }
+        break;
+      }
+      case 'lancia': {
+        const e = eventi.find((x) => x.tipo === 'lancia' && x.g === IO);
+        const bersaglio = mossa.bersaglio === undefined ? null : pezzi[mossa.bersaglio];
+        const p = bersaglio ? centro(bersaglio) : centro(q('.campo'));
+        suona('magia');
+        fx.volo('<i></i>', da.punto, p, 260, 0, 'volo scia');
+        fx.onda(p, 'magia', 750);
+        fx.scintille(p, 'magia', 16, 70);
+        if (e?.tipo === 'lancia') fx.striscione(inMezzo, e.magia, 'magia', 1000);
+        break;
+      }
+      case 'potere': {
+        const p = mossa.bersaglio === undefined ? centro(q('.potere')) : centro(pezzi[mossa.bersaglio]);
+        suona('magia', 0.8, 1.15);
+        fx.volo('<i></i>', centro(q('.potere')), p, 260, 0, 'volo scia');
+        fx.onda(centro(q('.potere')), 'magia');
+        fx.onda(p, 'magia', 700);
+        fx.scintille(p, 'magia', 10, 50);
+        break;
+      }
+      case 'scegli':
+        suona('evoca');
+        fx.scintille(centro([...radice.querySelectorAll('.mano .pezzo')].at(-1)), 'oro', 12, 40);
+        break;
+    }
+    if (eventi.some((e) => e.tipo === 'potenziata')) {
+      suona('potenziata');
+      for (const e of eventi) if (e.tipo === 'potenziata') fx.scintille(centro(radice.querySelector(`.campo [data-id="${e.id}"]`)), 'verde', 6, 34);
+    }
+    if (mossa.tipo !== 'vendi' && eventi.some((e) => e.tipo === 'monete' && e.g === IO)) suona('monete');
+    const tripla = eventi.find((e) => e.tipo === 'dorata');
+    if (tripla?.tipo === 'dorata') {
+      suona('tripla');
+      const oro = [...radice.querySelectorAll('.mano .pezzo')].at(-1);
+      const p = centro(oro);
+      for (const [i, x] of [vendita.x + 40, inMezzo.x, vendita.x + vendita.l - 40].entries()) fx.volo('<i></i>', { x, y: inMezzo.y }, p, 420, i * 60, 'volo scia');
+      fx.raggi(p);
+      fx.scintille(p, 'oro', 18, 70);
+      fx.striscione(inMezzo, 'Tripla!');
+      muovi(oro?.firstElementChild, [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1.35)', opacity: 1, offset: 0.7 }, { transform: 'none' }], 500, 380);
+    }
+  }
+
   function fai(mossa: Mossa) {
     const prima = v;
+    const da = origine(mossa);
     const eventi = prudente(() => posto.muovi(mossa));
     if (!eventi) return;
     const nuova = posto.vista();
@@ -329,13 +469,17 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     }
     if (turnoNuovo) return combattimento(prima, eventi);
     disegna();
+    festeggia(mossa, eventi, da);
     const pezzo = arrivo === null ? null : radice.querySelector<HTMLElement>(`.campo [data-id="${arrivo}"]`);
     if (pezzo) mostraArrivo(pezzo);
   }
 
   function prova(mossa: Mossa | undefined, perche: string) {
     if (mossa) fai(mossa);
-    else if (perche) avvisa(perche);
+    else if (perche) {
+      suona('no');
+      avvisa(perche);
+    }
   }
   const trova = <T extends Mossa['tipo']>(tipo: T, filtro: (m: Extract<Mossa, { tipo: T }>) => boolean = () => true) =>
     mosse.find((m): m is Extract<Mossa, { tipo: T }> => m.tipo === tipo && filtro(m as Extract<Mossa, { tipo: T }>));
@@ -383,6 +527,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
           ? { salute: colpo.salute, armatura: colpo.armatura, eliminato: eventi.some((e) => e.tipo === 'eliminato' && e.g === perde) }
           : null,
       velocita: () => velocita,
+      ridotti: effettiRidotti,
       fermo: () => fermo() || sopra === 'menu',
       colpito: () => {
         v = posto.vista();
@@ -429,6 +574,27 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
         }</div>
         <div class="fila">${v.finita ? '' : bottone('guarda', 'Guarda chi vince')}${bottone('ancora', 'Gioca ancora')}${bottone('chiudi', 'Menu')}</div></div>`,
     );
+    esito(p);
+  }
+
+  /** Il suono e la festa del mio risultato: una volta sola. */
+  let festeggiato = false;
+  function esito(posto: number) {
+    if (festeggiato) return;
+    festeggiato = true;
+    abbassaMusica(3);
+    if (posto === 1) {
+      suona('vittoria');
+      fx.raggi({ x: 370, y: 180 }, 2600);
+      for (const x of [130, 370, 610]) fx.pioggia(x - 110, -10, 220, 330, 'oro', 18);
+    } else if (posto <= 4) {
+      suona('turno-vinto');
+      fx.pioggia(60, -10, 620, 260, 'oro', 16);
+    } else {
+      suona('sconfitta');
+      fx.velo(-40, -40, 820, 440, 'rosso');
+      fx.pioggia(60, -10, 620, 300, 'rosso', 16);
+    }
   }
 
   let cronaca = 0;
@@ -502,7 +668,10 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     const secondo = Math.ceil(restano);
     restano -= passato;
     scriviTempo();
-    if (Math.ceil(restano) !== secondo && restano > 0) posto.salva();
+    if (Math.ceil(restano) !== secondo && restano > 0) {
+      posto.salva();
+      if (restano <= 5) suona('tic');
+    }
     if (restano <= 0) scaduto();
   }, 100);
 
@@ -666,7 +835,9 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
   });
   radice.addEventListener('pointercancel', annullaTrascinamento);
   // Senza questo, dopo un trascinamento veloce col dito il browser può ignorare il tocco successivo.
-  radice.addEventListener('touchmove', (ev) => ev.preventDefault(), { passive: false });
+  // I cursori del volume invece si devono poter trascinare.
+  radice.addEventListener('touchmove', (ev) => (ev.target as Element).matches('input') || ev.preventDefault(), { passive: false });
+  ascoltaPannello(radice);
   radice.addEventListener('contextmenu', (ev) => {
     ev.preventDefault();
     const el = (ev.target as Element).closest<HTMLElement>('[data-presa]');
@@ -717,9 +888,10 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
       'menu',
       scheda(
         'Opzioni',
-        `<p>Velocità degli scontri</p><div class="fila">${VELOCITA.map(
+        `<div class="colonne">${pannelloAudio()}<div><p>Velocità degli scontri</p><div class="fila">${VELOCITA.map(
           (n) => `<button class="scelta" data-azione="ritmo" data-ritmo="${n}" aria-pressed="${n === velocita}">×${n}</button>`,
-        ).join('')}</div>${intero}<p class="nota">Difficoltà di questa partita: ${NOMI_DIFFICOLTA[posto.difficolta]}. Si sceglie prima di cominciare.</p>${bottone('pausa-indietro', 'Indietro')}`,
+        ).join('')}</div>${intero}<p class="nota">Difficoltà di questa partita: ${NOMI_DIFFICOLTA[posto.difficolta]}. Si sceglie nel menu Battaglia.</p></div></div>${bottone('pausa-indietro', 'Indietro')}`,
+        'opzioni',
       ),
     );
   }

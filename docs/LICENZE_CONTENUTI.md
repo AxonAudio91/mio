@@ -21,6 +21,11 @@ La [licenza MIT](../LICENSE) vale per il **codice** e per i disegni fatti col co
 
 Autori Lorc e Delapouite, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): si usano e si modificano citando l'autore. La citazione è in `CREDITI.md` e nel pulsante «Crediti» del gioco. Modifiche: colore, dimensione, effetti di luce, fondo tolto.
 
+## Suoni e musica
+
+- Effetti presi dai pacchetti di Kenney: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), liberi per tutti (controllo il 31/12/2026, dettaglio in CREDITI.md).
+- Suoni e musiche composti in `strumenti/suoni.py`: il codice che li scrive è MIT, come il resto di `strumenti`; lo stesso vale per i file che ne escono, per le sole parti originali.
+
 ## Caratteri
 
 MedievalSharp e Philosopher (e gli altri delle proposte), [SIL OFL 1.1](https://openfontlicense.org): si possono includere nel gioco insieme al testo della licenza e non si vendono da soli. I testi sono in [licenze](licenze) e in `public/licenze`, pubblicati con il gioco.

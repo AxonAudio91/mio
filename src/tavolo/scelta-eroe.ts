@@ -1,8 +1,6 @@
 // La scelta dell'eroe: ritratti affiancati, potere spiegato al tocco, Conferma.
 import { CARTE } from '../dati/carte';
 import { immagine, stileTasto } from '../immagini';
-import { DIFFICOLTA, type Difficolta } from '../motore/indice';
-import { difficoltaScelta, NOMI_DIFFICOLTA, scegliDifficolta } from './opzioni';
 import { eroe, spiegazioni } from './pezzi';
 import { adatta } from './scala';
 import { creaCaso, mescola } from '../motore/caso';
@@ -14,9 +12,8 @@ export function eroiOfferti(seme: number): (typeof CARTE.eroi)[number][] {
   return mescola(creaCaso(seme ^ 0x0e01), [...CARTE.eroi]).slice(0, EROI_OFFERTI);
 }
 
-export function sceltaEroe(radice: HTMLElement, seme: number, conferma: (id: string, difficolta: Difficolta) => void, indietro: () => void): () => void {
+export function sceltaEroe(radice: HTMLElement, seme: number, conferma: (id: string) => void, indietro: () => void): () => void {
   let scelto = '';
-  let difficolta = difficoltaScelta();
   radice.innerHTML = `
     <img class="quadro scuro" src="${immagine('fondi/tavolo')}" alt="">
     <div class="palco scelta-eroe">
@@ -27,9 +24,6 @@ export function sceltaEroe(radice: HTMLElement, seme: number, conferma: (id: str
       <div class="potere-scelto"><p>Tocca un eroe per leggere il suo potere.</p></div>
       <div class="fila">
         <button class="tasto" data-azione="indietro" style="${stileTasto('menu')}">Indietro</button>
-        <div class="difficolta" role="group" aria-label="Difficoltà degli avversari">${DIFFICOLTA.map(
-          (d) => `<button data-difficolta="${d}" aria-pressed="${d === difficolta}">${NOMI_DIFFICOLTA[d]}</button>`,
-        ).join('')}</div>
         <button class="tasto" data-azione="conferma" style="${stileTasto('menu')}" disabled>Conferma</button>
       </div>
     </div>`;
@@ -51,14 +45,7 @@ export function sceltaEroe(radice: HTMLElement, seme: number, conferma: (id: str
       return;
     }
     const azione = t.closest<HTMLButtonElement>('[data-azione]')?.dataset.azione;
-    const livello = t.closest<HTMLElement>('[data-difficolta]')?.dataset.difficolta as Difficolta | undefined;
-    if (livello) {
-      difficolta = livello;
-      scegliDifficolta(livello);
-      palco.querySelectorAll<HTMLElement>('[data-difficolta]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.difficolta === livello)));
-      return;
-    }
-    if (azione === 'conferma' && scelto) conferma(scelto, difficolta);
+    if (azione === 'conferma' && scelto) conferma(scelto);
     else if (azione === 'indietro') indietro();
   });
   return smetti;

@@ -45,7 +45,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,webp,png,svg,woff2,txt,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,webp,png,svg,mp3,woff2,txt,webmanifest}'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         cleanupOutdatedCaches: true,
         // La pagina di prova e la galleria hanno il loro indirizzo: non vanno sostituite con quella del gioco.

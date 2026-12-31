@@ -14,7 +14,7 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 31/12/2
 | 5 | Tavolo di reclutamento | approvato |
 | 6 | Combattimento animato | approvato |
 | 7 | Partita contro 7 avversari del computer | approvato |
-| 8 | Effetti, suoni, menu, ricerca avversari | da fare |
+| 8 | Effetti, suoni, menu, ricerca avversari | da provare |
 | 9 | Accesso, amici, partite online | da fare |
 | 10 | Più eroi, creature, fazioni, bilanciamento | da fare |
 | 11 | Missioni e classifica | da fare |
@@ -197,3 +197,21 @@ Per chi sviluppa: avversari in `src/motore/bot/`, salvataggio in `src/tavolo/sal
 ## Targhetta della fazione sulla carta grande: approvata dall'utente il 31/12/2026
 
 Aggiunta chiesta dall'utente dopo il compito 7. Tocca una carta (tavolo, scontro, premio per la dorata, Galleria): in basso al centro c'è la fazione, «Avventore» o «Magia», con forma e simbolo diversi. Controllato in automatico che non copra testo né numeri su tutte le carte, normali e dorate. In una seconda passata è diventata una placchetta di metallo con smalti spenti.
+
+## Compito 8: da provare
+
+Dal gioco: **https://axonaudio91.github.io/mio/**.
+
+- **Menu principale** con «Battaglia»; partita classica, avventura, tornei, collezione, missioni e amici sono «in arrivo».
+- **Menu Battaglia**: illustrazione (immagini già nostre), «Gioca» tondo, difficoltà (ora si sceglie qui), «Riprendi» quando c'è una partita salvata.
+- **Ricerca avversari** con rullo di frasi nostre e consigli, poi scelta dell'eroe, «8/8 giocatori pronti» con le fazioni e il primo avversario. Un tocco salta le attese. È solo scena: gli avversari sono del computer, niente online.
+- **Effetti** per comprare, vendere, potenziare, ricambiare, congelare, giocare, tripla, dorata, magie, potere, vittoria, piazzamento alto e sconfitta.
+- **Suoni** per le stesse azioni, per il combattimento e per gli ultimi 5 secondi; **musica** per i menu e per il tavolo.
+- **Opzioni** (nel menu e in partita): volume di musica ed effetti, silenzio, effetti ridotti. Restano salvate. Se il telefono chiede di ridurre il movimento, gli effetti partono ridotti.
+- L'audio parte al primo tocco e si ferma in secondo piano. Funziona senza rete (circa 1 MB in più).
+
+Provato: `npm test`; `npm run prova` (menu e ricerca su più schermi; audio che si accende, si ferma a pagina nascosta e riparte; opzioni ricordate; in silenzio nessun suono; suoni disponibili senza rete; con le stesse mosse la partita è identica con e senza effetti); `npm run partite`. Tutto in un browser di prova su computer.
+
+Limiti: **non provato su un iPhone o un telefono vero**; i suoni non sono stati giudicati a orecchio da nessuno. Su iPhone, con il tasto del silenzioso attivo il gioco non si sente (scelta voluta).
+
+Per chi sviluppa: `src/audio/audio.ts`, `src/tavolo/effetti.ts`, `src/tavolo/attesa.ts`, `src/inizio.ts`, `src/effetti.css`. `python3 strumenti/suoni.py CARTELLA_KENNEY` rifà suoni e musiche.

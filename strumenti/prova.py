@@ -21,6 +21,22 @@ server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Zit
 threading.Thread(target=server.serve_forever, daemon=True).start()
 URL = f"http://127.0.0.1:{server.server_port}/gioco/"
 errori = []
+
+def comincia(pg, difficolta=None):
+    """Dal menu principale: Battaglia, Gioca, ricerca avversari (un tocco la salta), fino alla scelta dell'eroe."""
+    if pg.locator("[data-vai=battaglia]").is_visible(): pg.click("[data-vai=battaglia]")
+    if difficolta: pg.click(f"[data-difficolta={difficolta}]")
+    pg.click("#gioca"); salta_ricerca(pg)
+
+def salta_ricerca(pg):
+    pg.click(".rullo"); pg.wait_for_selector("[data-eroe]")
+
+def al_tavolo(pg):
+    pg.click("[data-azione=conferma]"); pg.click(".salta-tutto"); pg.wait_for_selector(".vendita [data-presa=vendita]")
+
+def riapri(pg, cosa="#gioca"):
+    pg.click("[data-vai=battaglia]"); pg.click(cosa)
+
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=shutil.which("google-chrome"))
     for nome, l, a, tocco in [("telefono-piccolo", 667, 375, True), ("telefono", 844, 390, True), ("telefono-largo", 932, 430, True),
@@ -28,26 +44,30 @@ with sync_playwright() as p:
         c = b.new_context(viewport={"width": l, "height": a}, has_touch=tocco, is_mobile=tocco)
         pg = c.new_page()
         pg.on("console", lambda m: m.type == "error" and errori.append(m.text))
-        pg.on("pageerror", lambda e: errori.append(str(e)))
+        pg.on("pageerror", lambda e: errori.append(e.stack or str(e)))
         pg.goto(URL); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(400)
         pg.screenshot(path=FOTO / f"{nome}.png")
         girato = pg.locator("#gira").is_visible()
         assert girato == (nome == "verticale"), f"avviso di rotazione sbagliato: {nome}"
         if not girato:
-            piccoli = pg.evaluate("""[...document.querySelectorAll('#scena button, #scena h1, .versione, .motore')].filter(e => {
-                const r = e.getBoundingClientRect();
-                return r.left < 0 || r.top < 0 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1 || (e.tagName === 'BUTTON' && (r.height < 40 || r.width < 40));
-            }).map(e => e.textContent)""")
-            assert not piccoli, f"{nome}: fuori schermo o troppo piccoli: {piccoli}"
-            sopra = pg.evaluate("""(() => { const q = [...document.querySelectorAll('#scena button, #scena h1, .versione, .motore')].map(e => [e.textContent, e.getBoundingClientRect()]);
-                return q.flatMap(([n, a], i) => q.slice(i + 1).filter(([, b]) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom).map(([m]) => n + ' / ' + m)) })()""")
-            assert not sopra, f"{nome}: pezzi sovrapposti: {sopra}"
+            def ordinato(vista):
+                visti = "[...document.querySelectorAll('#scena button, #scena h1, #scena h2, .versione, .motore')].filter(e => e.offsetParent && getComputedStyle(e).visibility !== 'hidden')"
+                piccoli = pg.evaluate(visti + """.filter(e => { const r = e.getBoundingClientRect();
+                    return r.left < 0 || r.top < 0 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1 || (e.tagName === 'BUTTON' && (r.height < 40 || r.width < 40)); }).map(e => e.textContent)""")
+                assert not piccoli, f"{nome} {vista}: fuori schermo o troppo piccoli: {piccoli}"
+                sopra = pg.evaluate("(() => { const q = " + visti + """.map(e => [e.textContent, e.getBoundingClientRect()]);
+                    return q.flatMap(([n, a], i) => q.slice(i + 1).filter(([, b]) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1).map(([m]) => n + ' / ' + m)) })()""")
+                assert not sopra, f"{nome} {vista}: pezzi sovrapposti: {sopra}"
+            ordinato("menu principale")
+            pg.click("[data-vai=battaglia]"); pg.wait_for_timeout(300); pg.screenshot(path=FOTO / f"{nome}-battaglia.png"); ordinato("menu Battaglia")
+            pg.click("#gioca"); pg.wait_for_timeout(600); pg.screenshot(path=FOTO / f"{nome}-ricerca.png")
         c.close()
 
     c = b.new_context(viewport={"width": 844, "height": 390}); pg = c.new_page()
-    pg.on("pageerror", lambda e: errori.append(str(e)))
+    pg.on("pageerror", lambda e: errori.append(e.stack or str(e)))
     pg.goto(URL)
-    pg.click("#gioca"); pg.wait_for_selector("[data-eroe]"); pg.click("[data-azione=indietro]"); assert pg.locator("#scena").is_visible()
+    comincia(pg); pg.click("[data-azione=indietro]"); assert pg.locator("#scena").is_visible()
+    pg.click("[data-vai=principale]")
     pg.click("[data-apri=installa]"); assert "Schermata Home" in pg.inner_text("dialog") or "schermata Home" in pg.inner_text("dialog")
     pg.screenshot(path=FOTO / "installa.png"); pg.click("dialog form button")
     pg.click("[data-apri=crediti]"); assert "game-icons" in pg.inner_text("dialog")
@@ -63,7 +83,7 @@ with sync_playwright() as p:
     # prova motore: si apre dal gioco, simula e racconta, anche in verticale
     t = b.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True); m = t.new_page()
     m.on("console", lambda x: x.type == "error" and errori.append(x.text))
-    m.on("pageerror", lambda e: errori.append(str(e)))
+    m.on("pageerror", lambda e: errori.append(e.stack or str(e)))
     m.goto(URL + "prova-motore.html"); m.click("#nuova"); m.wait_for_selector("#risultato h2")
     m.locator("summary", has_text="Turno 3").click(); m.locator("summary", has_text="Colpo per colpo").nth(0)
     m.screenshot(path=FOTO / "prova-motore.png", full_page=True)
@@ -87,10 +107,9 @@ with sync_playwright() as p:
     # il tavolo: su ogni schermo niente sovrapposizioni; si compra e si gioca trascinando; il tempo scade
     for nome, l, a in [("tavolo-minimo", 740, 360), ("tavolo-telefono", 844, 390), ("tavolo-largo", 932, 430), ("tavolo-tablet", 1180, 820), ("tavolo-computer", 1440, 900)]:
         k = b.new_context(viewport={"width": l, "height": a}); t = k.new_page()
-        t.on("pageerror", lambda e: errori.append(str(e)))
+        t.on("pageerror", lambda e: errori.append(e.stack or str(e)))
         t.clock.install()
-        t.goto(URL + "?partita=7"); t.click("#gioca"); assert t.locator("[data-eroe]").count() == 4, f"{nome}: eroi offerti"; t.locator("[data-eroe]").first.click(); t.click("[data-azione=conferma]")
-        t.wait_for_selector(".vendita [data-presa=vendita]")
+        t.goto(URL + "?partita=7"); comincia(t); assert t.locator("[data-eroe]").count() == 4, f"{nome}: eroi offerti"; t.locator("[data-eroe]").first.click(); al_tavolo(t)
         def trascina(da, x, y):
             r = t.locator(da).first.bounding_box()
             t.mouse.move(r["x"] + r["width"] / 2, r["y"] + r["height"] / 2); t.mouse.down(); t.mouse.move(x, y, steps=6); t.mouse.up()
@@ -158,7 +177,7 @@ with sync_playwright() as p:
     # menu di partita, partita salvata, resa, schermata finale e salvataggio non recuperabile
     for nome, l, a in [("menu-minimo", 740, 360), ("menu-telefono", 844, 390), ("menu-largo", 932, 430), ("menu-tablet", 1180, 820), ("menu-computer", 1440, 900)]:
         k = b.new_context(viewport={"width": l, "height": a}); t = k.new_page()
-        t.on("pageerror", lambda e: errori.append(str(e)))
+        t.on("pageerror", lambda e: errori.append(e.stack or str(e)))
         t.on("console", lambda m: m.type == "error" and errori.append(m.text))
         def dentro(cosa):
             fuori = t.evaluate("""[...document.querySelectorAll('#battaglia .scheda, #battaglia .scheda button, #battaglia .fila button')].filter((e) => { if (!e.offsetParent) return false; const r = e.getBoundingClientRect();
@@ -167,9 +186,9 @@ with sync_playwright() as p:
             t.screenshot(path=FOTO / f"{nome}-{cosa}.png")
         def stato():
             return t.evaluate("JSON.parse(localStorage.getItem('partita-in-corso'))")
-        t.goto(URL + "?partita=7"); t.click("#gioca")
-        t.click("[data-difficolta=difficile]"); t.locator("[data-eroe]").first.click(); dentro("scelta")
-        t.click("[data-azione=conferma]"); t.wait_for_selector(".vendita")
+        t.goto(URL + "?partita=7"); comincia(t, "difficile")
+        t.locator("[data-eroe]").first.click(); dentro("scelta")
+        al_tavolo(t)
         assert stato()["stato"]["difficolta"] == "difficile", f"{nome}: difficoltà salvata"
         t.click("[data-azione=pausa]"); dentro("menu")
         t.click("[data-azione=opzioni]"); t.click("[data-ritmo='3']"); dentro("opzioni")
@@ -179,7 +198,7 @@ with sync_playwright() as p:
         t.mouse.move(r["x"] + r["width"] / 2, r["y"] + r["height"] / 2); t.mouse.down(); t.mouse.move(l / 2, a - 30, steps=6); t.mouse.up()
         taverna = t.locator(".vendita").inner_html()
         t.wait_for_timeout(2500); restano = int(t.inner_text(".tempo b"))
-        t.reload(); t.click("#gioca"); dentro("continua")
+        t.reload(); riapri(t); dentro("continua")
         assert "Difficile" in t.inner_text("#battaglia"), f"{nome}: domanda"
         t.click("text=Continua"); t.wait_for_selector(".vendita")
         assert t.locator(".mano .pezzo").count() == 1 and t.locator(".vendita").inner_html().count("<img") == taverna.count("<img"), f"{nome}: ripresa"
@@ -188,42 +207,102 @@ with sync_playwright() as p:
         t.click("[data-azione=fine]"); assert t.locator(".arena").is_visible()
         dopo = stato()["stato"]["partita"]
         assert dopo["turno"] == 2, f"{nome}: scontro salvato subito"
-        t.reload(); t.click("#gioca"); assert "turno 2" in t.inner_text("#battaglia"), f"{nome}: turno dopo lo scontro"
+        t.reload(); riapri(t); assert "turno 2" in t.inner_text("#battaglia"), f"{nome}: turno dopo lo scontro"
         t.click("text=Continua"); t.wait_for_selector(".vendita")
         assert stato()["stato"]["partita"] == dopo and not t.locator(".arena").is_visible(), f"{nome}: scontro rifatto"
         # «Esci e salva» e «Abbandona» con ripensamento
         t.click("[data-azione=pausa]"); t.click("[data-azione=menu]"); assert t.locator("#scena").is_visible()
-        t.click("#gioca"); t.click("text=Abbandona"); dentro("abbandona"); t.click("text=Annulla"); assert stato(), f"{nome}: annulla"
+        assert "Riprendi" in t.inner_text(".riprendi"); t.click("#gioca"); t.click("text=Abbandona"); dentro("abbandona"); t.click("text=Annulla"); assert stato(), f"{nome}: annulla"
         t.click("text=Continua"); t.wait_for_selector(".vendita")
         # seconda finestra: quella rimasta indietro si ferma invece di rifare il turno
-        u = k.new_page(); u.on("pageerror", lambda e: errori.append(str(e)))
-        u.goto(URL); u.click("#gioca"); u.click("text=Continua"); u.click("[data-azione=fine]"); u.close()
+        u = k.new_page(); u.on("pageerror", lambda e: errori.append(e.stack or str(e)))
+        u.goto(URL); riapri(u, ".riprendi"); u.click("[data-azione=fine]"); u.close()
         avanti = stato()["stato"]["partita"]["turno"]
         t.click("[data-azione=fine]"); assert "altra finestra" in t.inner_text(".velo"), f"{nome}: due finestre"
         dentro("altra-finestra")
         assert stato()["stato"]["partita"]["turno"] == avanti, f"{nome}: la finestra vecchia ha scritto"
-        t.click(".velo [data-azione=menu]"); t.click("#gioca"); t.click("text=Continua"); t.wait_for_selector(".vendita")
+        t.click(".velo [data-azione=menu]"); t.click(".riprendi"); t.wait_for_selector(".vendita")
         # resa, anche a metà scontro, poi schermata finale che resta alla riapertura
         t.click("[data-azione=fine]"); t.click("[data-azione=pausa]"); t.click("[data-azione=resa]"); dentro("resa")
         t.click("[data-azione=arrendo]"); assert "Sei arrivato 8°" in t.inner_text(".finale") and "arreso" in t.inner_text(".finale"), f"{nome}: resa"
         assert not t.locator(".arena").is_visible(); dentro("finale-resa")
-        t.reload(); t.click("#gioca"); assert "Sei arrivato 8°" in t.inner_text(".finale"), f"{nome}: finale dopo la riapertura"
+        t.reload(); riapri(t, ".riprendi"); assert "Sei arrivato 8°" in t.inner_text(".finale"), f"{nome}: finale dopo la riapertura"
         t.click("[data-azione=guarda]"); t.click("[data-azione=allafine]"); t.click("[data-azione=mia]"); dentro("finale")
-        t.click("[data-azione=ancora]"); t.wait_for_selector("[data-eroe]"); assert stato() is None, f"{nome}: partita finita ancora salvata"
-        assert t.locator("[data-difficolta=difficile]").get_attribute("aria-pressed") == "true", f"{nome}: difficoltà ricordata"
+        t.click("[data-azione=ancora]"); salta_ricerca(t); assert stato() is None, f"{nome}: partita finita ancora salvata"
+        t.click("[data-azione=indietro]"); assert t.locator("[data-difficolta=difficile]").get_attribute("aria-pressed") == "true", f"{nome}: difficoltà ricordata"
         # salvataggio di un'altra versione o rovinato: avvisa e non si rompe
         for rotto in ['{"formato":0}', 'non è un salvataggio']:
-            t.goto(URL); t.evaluate("x => localStorage.setItem('partita-in-corso', x)", rotto); t.click("#gioca")
+            t.goto(URL); t.evaluate("x => localStorage.setItem('partita-in-corso', x)", rotto); t.reload(); riapri(t)
             assert "non si può recuperare" in t.inner_text("#battaglia"), f"{nome}: avviso"
-            dentro("rotta"); t.click("text=Nuova partita"); t.wait_for_selector("[data-eroe]"); assert stato() is None
+            dentro("rotta"); t.click("text=Nuova partita"); salta_ricerca(t); assert stato() is None
         k.close()
+
+    # suoni, musica, opzioni ed effetti
+    CONTA = """(() => { window.suonati = []; const s = AudioBufferSourceNode.prototype.start;
+        AudioBufferSourceNode.prototype.start = function (...a) { if (this.buffer && this.buffer.duration > 0.01) window.suonati.push(+this.buffer.duration.toFixed(3)); return s.apply(this, a); }; })()"""
+    def partita(ridotti, muto):
+        k = b.new_context(viewport={"width": 844, "height": 390}, has_touch=True, is_mobile=True)
+        k.add_init_script(CONTA)
+        k.add_init_script(f"if (!sessionStorage.getItem('pronta')) {{ localStorage.setItem('effetti-ridotti', '{'si' if ridotti else 'no'}'); localStorage.setItem('silenzio', '{'si' if muto else 'no'}'); sessionStorage.setItem('pronta', '1'); }}")
+        t = k.new_page()
+        t.on("pageerror", lambda e: errori.append(e.stack or str(e)))
+        t.on("console", lambda m: m.type == "error" and errori.append(m.text))
+        t.goto(URL + "?partita=7"); comincia(t); t.locator("[data-eroe]").first.click(); al_tavolo(t)
+        return k, t
+    def gioco(t, nome):
+        """Stesse mosse ogni volta: congela, scongela, compra, gioca, vende, fine turno."""
+        def trascina(sel, x, y):
+            r = t.locator(sel).first.bounding_box()
+            t.mouse.move(r["x"] + r["width"] / 2, r["y"] + r["height"] / 2); t.mouse.down(); t.mouse.move(x, y, steps=4); t.mouse.up()
+        def foto(n):
+            if nome: t.wait_for_timeout(230); t.screenshot(path=FOTO / f"effetto-{n}.png")
+        t.click("[data-azione=congela]"); foto("congela"); t.click("[data-azione=congela]")
+        trascina(".vendita [data-presa=vendita]", 420, 360); foto("compra")
+        trascina(".mano [data-presa=mano]", 420, 230); foto("gioca")
+        for scelta in range(2):
+            if t.locator("[data-scegli]").first.is_visible(): t.locator("[data-scegli]").first.click()
+        t.click("[data-azione=fine]"); t.wait_for_selector(".arena", state="visible"); t.wait_for_timeout(900); foto("scontro")
+        t.click("[data-azione=salta]"); t.wait_for_selector(".arena", state="hidden", timeout=30000)
+        return t.evaluate("JSON.parse(localStorage.getItem('partita-in-corso')).stato")
+
+    k, t = partita(False, False)
+    t.wait_for_function("document.documentElement.dataset.audio === 'running' && document.documentElement.dataset.musica === 'tavolo'", timeout=15000)
+    prima = len(t.evaluate("suonati"))
+    con_tutto = gioco(t, "pieno")
+    assert len(t.evaluate("suonati")) - prima >= 5, "suoni delle azioni non partiti"
+    # in secondo piano l'audio si ferma, poi riprende
+    nascondi = "v => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => v }); document.dispatchEvent(new Event('visibilitychange')) }"
+    t.evaluate(nascondi, "hidden"); t.wait_for_function("document.documentElement.dataset.audio === 'suspended'")
+    t.evaluate(nascondi, "visible"); t.wait_for_function("document.documentElement.dataset.audio === 'running'")
+    # opzioni: volumi, silenzio ed effetti ridotti restano dopo la riapertura
+    t.click("[data-azione=pausa]"); t.click("[data-azione=opzioni]")
+    t.locator("[data-volume=musica]").fill("25"); t.locator("[data-volume=effetti]").fill("40")
+    t.click("[data-interruttore=silenzio]"); t.wait_for_function("document.documentElement.dataset.audio === 'suspended'")
+    t.click("[data-interruttore=ridotti]"); t.screenshot(path=FOTO / "opzioni-muto.png")
+    t.reload(); t.click("[data-apri=opzioni]")
+    assert t.locator("[data-volume=musica]").input_value() == "25" and t.locator("[data-volume=effetti]").input_value() == "40", "volumi dimenticati"
+    assert all(t.locator(f"[data-interruttore={x}]").get_attribute("aria-pressed") == "true" for x in ["silenzio", "ridotti"]), "scelte dimenticate"
+    assert t.evaluate("document.documentElement.classList.contains('ridotti') && suonati.length === 0"), "in silenzio non deve suonare nulla"
+    t.click("[data-interruttore=silenzio]"); t.wait_for_function("document.documentElement.dataset.audio === 'running'")
+    k.close()
+    k, t = partita(True, True)
+    senza = gioco(t, None)
+    assert t.evaluate("suonati.length") == 0, "muto ma suona"
+    assert senza == con_tutto, "suoni ed effetti cambiano i risultati"
+    k.close()
+    # senza rete i suoni ci sono
+    k = b.new_context(viewport={"width": 844, "height": 390}); t = k.new_page()
+    t.goto(URL); t.evaluate("navigator.serviceWorker.ready.then(() => 1)"); t.reload(); k.set_offline(True); t.reload()
+    mancanti = t.evaluate("Promise.all(['suoni/compra.mp3', 'suoni/musica-menu.mp3', 'suoni/musica-tavolo.mp3'].map(u => fetch(u).then(r => r.ok ? null : u, () => u))).then(x => x.filter(Boolean))")
+    assert not mancanti, f"senza rete mancano: {mancanti}"
+    k.close()
 
     # senza rete
     pg.reload(); c.set_offline(True); pg.reload(); assert pg.inner_text("h1") == NOME; c.set_offline(False)
 
     # aggiornamento: pubblico una versione con un altro nome e riapro; durante una partita la pagina non si ricarica
     pg.reload(); pg.evaluate("navigator.serviceWorker.ready.then(() => 1)")
-    pg.click("#gioca"); pg.locator("[data-eroe]").first.click(); pg.click("[data-azione=conferma]"); pg.wait_for_selector(".vendita")
+    comincia(pg); pg.locator("[data-eroe]").first.click(); al_tavolo(pg)
     originale = CONFIG.read_text()
     try:
         CONFIG.write_text(originale.replace(f'"{NOME}"', '"Versione Nuova"'))

@@ -1,34 +1,98 @@
+// Il menu principale e il menu Battaglia.
+import { musica } from './audio/audio';
 import { ISTRUZIONI, sistema, type Sistema } from './dispositivo';
 import { icona, type ICONE } from './icone';
 import { immagine, stileTasto } from './immagini';
 import { NOME } from './nome';
+import { applicaRidotti, ascoltaPannello, pannelloAudio } from './pannello-audio';
+import { difficoltaScelta, NOMI_DIFFICOLTA, scegliDifficolta } from './tavolo/opzioni';
+import { adatta } from './tavolo/scala';
+import { DIFFICOLTA, type Difficolta } from './motore/indice';
 
-const VOCI: [keyof typeof ICONE, string][] = [
-  ['collezione', 'Collezione'],
-  ['missioni', 'Missioni'],
-  ['amici', 'Amici'],
-  ['classifica', 'Classifica'],
-];
+type Voce = [keyof typeof ICONE | null, string];
+const MODI: string[] = ['Partita classica', 'Avventura', 'Tornei'];
+const IN_BASSO: Voce[] = [['collezione', 'Collezione'], ['missioni', 'Missioni'], ['amici', 'Amici']];
+
+export interface Gioco {
+  /** Comincia una partita (se ce n'è una in corso, lo chiede). */
+  gioca(): void;
+  riprendi(): void;
+  /** Cosa dire della partita salvata, o null se non c'è. */
+  salvata(): { testo: string; finita: boolean } | null;
+}
 
 type InvitoInstalla = Event & { prompt(): Promise<void> };
 
-export function paginaIniziale(scena: HTMLElement, versione: string, gioca: () => void): void {
-  const bottone = ([id, testo]: (typeof VOCI)[number]) =>
-    `<button class="tasto b" style="${stileTasto('menu')}" data-voce="${id}">${icona(id)}<span>${testo}</span></button>`;
+export function paginaIniziale(scena: HTMLElement, versione: string, crea: (tornato: () => void) => Gioco): void {
+  const tasto = (attributi: string, testo: string, classe = '') =>
+    `<button class="tasto ${classe}" style="${stileTasto('menu')}" ${attributi}>${testo}</button>`;
+  const inArrivo = (testo: string, classe = '') =>
+    `<button class="voce ${classe}" data-arrivo="${testo}" aria-label="${testo}, in arrivo"><span>${testo}</span><small>in arrivo</small></button>`;
+  const base = import.meta.env.BASE_URL;
 
   scena.innerHTML = `
     <img class="quadro" src="${immagine('fondi/menu')}" alt="">
-    <h1>${NOME}</h1>
-    <nav class="lato sinistra">${VOCI.slice(0, 2).map(bottone).join('')}<button class="tasto b" style="${stileTasto('menu')}" data-apri="installa"><span>Installa</span></button></nav>
-    <button id="gioca" class="tondo" style="${stileTasto('gioca')}">Gioca</button>
-    <nav class="lato destra">${VOCI.slice(2).map(bottone).join('')}<button class="tasto b" style="${stileTasto('menu')}" data-apri="crediti">${icona('opzioni')}<span>Crediti</span></button></nav>
-    <p class="versione">Versione di prova · ${versione}</p>
-    <p class="prove"><a class="motore" href="${import.meta.env.BASE_URL}galleria.html">Galleria</a><a class="motore" href="${import.meta.env.BASE_URL}prova-motore.html">Prova motore</a></p>
+    <div class="palco menu-palco">
+      <section class="principale" aria-label="Menu principale">
+        <h1>${NOME}</h1>
+        <nav class="modi">
+          ${tasto('data-vai="battaglia"', 'Battaglia', 'grande')}
+          ${MODI.map((m) => inArrivo(m)).join('')}
+        </nav>
+        <nav class="barra">
+          ${IN_BASSO.map(([i, t]) => `<button class="voce piccola" data-arrivo="${t}" aria-label="${t}, in arrivo">${icona(i!)}<span>${t}</span><small>in arrivo</small></button>`).join('')}
+          <button class="voce piccola" data-apri="opzioni">${icona('opzioni')}<span>Opzioni</span></button>
+          <button class="voce piccola" data-apri="installa"><span>Installa</span></button>
+          <button class="voce piccola" data-apri="crediti"><span>Crediti</span></button>
+        </nav>
+        <p class="versione">Versione di prova · ${versione}</p>
+        <p class="prove"><a class="motore" href="${base}galleria.html">Galleria</a><a class="motore" href="${base}prova-motore.html">Prova motore</a></p>
+      </section>
+      <section class="battaglia-menu" aria-label="Menu Battaglia" hidden>
+        <div class="vetrina">
+          <h2>Battaglia</h2>
+          <div class="illustrazione" role="img" aria-label="L'oste della taverna tra due combattenti">
+            <img class="ala sx" src="${immagine('arte/gazza-spadaccina')}" alt="">
+            <img class="centrale" src="${immagine('arte/il-lanternone')}" alt="">
+            <img class="ala dx" src="${immagine('arte/sergente-grufolo')}" alt="">
+          </div>
+          <p class="motto">Otto combattenti entrano in taverna. Ne resta uno.</p>
+          <nav class="sotto-vetrina">
+            ${tasto('data-vai="principale"', 'Indietro', 'indietro')}
+            ${inArrivo('Collezione')}${inArrivo('Pacchetti')}
+          </nav>
+        </div>
+        <aside class="lato-gioca">
+          <div class="riquadri">${inArrivo('Classifica')}${inArrivo('Ricompense')}</div>
+          <p class="etichetta">Difficoltà degli avversari</p>
+          <div class="difficolta" role="group" aria-label="Difficoltà degli avversari">${DIFFICOLTA.map(
+            (d) => `<button data-difficolta="${d}" aria-pressed="${d === difficoltaScelta()}">${NOMI_DIFFICOLTA[d]}</button>`,
+          ).join('')}</div>
+          <button id="gioca" class="tondo" style="${stileTasto('gioca')}">Gioca</button>
+          <button class="tasto riprendi" style="${stileTasto('menu')}" hidden></button>
+        </aside>
+      </section>
+    </div>
     <p id="avviso" role="status"></p>
     <dialog id="riquadro"></dialog>`;
 
-  const avviso = scena.querySelector<HTMLElement>('#avviso')!;
-  const riquadro = scena.querySelector<HTMLDialogElement>('#riquadro')!;
+  const q = <T extends HTMLElement = HTMLElement>(s: string) => scena.querySelector<T>(s)!;
+  const palco = q('.palco');
+  adatta(scena, palco);
+  const avviso = q('#avviso');
+  const riquadro = q<HTMLDialogElement>('#riquadro');
+
+  const mostra = (vista: 'principale' | 'battaglia') => {
+    q('.principale').hidden = vista !== 'principale';
+    q('.battaglia-menu').hidden = vista !== 'battaglia';
+    const salvata = gioco.salvata();
+    const riprendi = q('.riprendi');
+    riprendi.hidden = !salvata;
+    if (salvata) riprendi.innerHTML = salvata.finita ? 'Vedi il risultato' : `Riprendi · ${salvata.testo}`;
+    musica('menu');
+  };
+  const gioco = crea(() => mostra('battaglia'));
+
   let timer = 0;
   const avvisa = (testo: string) => {
     avviso.textContent = testo;
@@ -64,10 +128,12 @@ export function paginaIniziale(scena: HTMLElement, versione: string, gioca: () =
     });
   };
 
-  const base = import.meta.env.BASE_URL;
   const crediti = () =>
     apri(`<h2>Crediti</h2>
       <p>Personaggi, creature, sfondi e interfaccia: immagini fatte con l'intelligenza artificiale (Gemini di Google). Icona provvisoria originale.</p>
+      <p>Effetti sonori: pacchetti di <b>Kenney</b> (kenney.nl), licenza
+        <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>, ritoccati e uniti a suoni originali.
+        Musiche «La lanterna sul sentiero» e «Sera alla taverna»: originali, composte per il gioco.</p>
       <p>Icone di <b>Lorc</b> e <b>Delapouite</b> da game-icons.net, licenza
         <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>, ricolorate.</p>
       <p>Caratteri MedievalSharp (wmk69) e Philosopher (The Philosopher Project Authors), licenza SIL OFL 1.1:
@@ -75,12 +141,22 @@ export function paginaIniziale(scena: HTMLElement, versione: string, gioca: () =
         <a href="${base}licenze/philosopher-OFL.txt" target="_blank">testo 2</a>.</p>
       <p>Codice con licenza <a href="${base}licenze/codice-MIT.txt" target="_blank">MIT</a>.</p>`);
 
+  ascoltaPannello(scena);
+  applicaRidotti();
   scena.addEventListener('click', (ev) => {
     const b = (ev.target as Element).closest<HTMLElement>('button');
     if (!b || riquadro.contains(b)) return;
-    if (b.id === 'gioca') gioca();
+    const livello = b.dataset.difficolta as Difficolta | undefined;
+    if (livello) {
+      scegliDifficolta(livello);
+      scena.querySelectorAll<HTMLElement>('[data-difficolta]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    } else if (b.id === 'gioca') gioco.gioca();
+    else if (b.classList.contains('riprendi')) gioco.riprendi();
+    else if (b.dataset.vai) mostra(b.dataset.vai as 'principale' | 'battaglia');
     else if (b.dataset.apri === 'installa') installa();
     else if (b.dataset.apri === 'crediti') crediti();
-    else avvisa('Arriverà più avanti.');
+    else if (b.dataset.apri === 'opzioni') apri(`<h2>Opzioni</h2>${pannelloAudio()}`);
+    else if (b.dataset.arrivo) avvisa(`${b.dataset.arrivo}: arriverà più avanti.`);
   });
+  mostra('principale');
 }

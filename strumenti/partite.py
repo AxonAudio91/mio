@@ -29,8 +29,8 @@ with sync_playwright() as p:
         t.on("pageerror", lambda e: errori.append(str(e)))
         t.on("console", lambda m: m.type == "error" and errori.append(m.text))
         t.clock.install()
-        t.goto(URL + f"?partita={seme}"); t.click("#gioca"); t.locator("[data-eroe]").first.click()
-        t.click(f"[data-difficolta={difficolta}]"); t.click("[data-azione=conferma]"); t.wait_for_selector(".vendita")
+        t.goto(URL + f"?partita={seme}"); t.click("[data-vai=battaglia]"); t.click(f"[data-difficolta={difficolta}]"); t.click("#gioca"); t.click(".rullo")
+        t.locator("[data-eroe]").first.click(); t.click("[data-azione=conferma]"); t.click(".salta-tutto"); t.wait_for_selector(".vendita")
         n = lambda s: t.locator(s).count()
         def trascina(da, y):
             r = t.locator(da).first.bounding_box()
@@ -60,7 +60,7 @@ with sync_playwright() as p:
             fuori = t.evaluate(FUORI); assert not fuori, f"{nome}, turno {turni}: fuori schermo {fuori}"
             if turni in (3, 8):
                 prima = (n(".campo .pezzo"), n(".mano .pezzo"))
-                t.reload(); t.click("#gioca"); t.click("text=Continua"); t.wait_for_selector(".vendita"); ricariche += 1; scegli()
+                t.reload(); t.click("[data-vai=battaglia]"); t.click(".riprendi"); t.wait_for_selector(".vendita"); ricariche += 1; scegli()
                 dopo = (n(".campo .pezzo"), n(".mano .pezzo"))
                 assert prima == dopo, f"{nome}: ripresa diversa {prima} {dopo}"
             if n(".finale"): break
@@ -71,7 +71,7 @@ with sync_playwright() as p:
                     s.stato.partita.giocatori.slice(1).forEach((g) => { if (g.vivo) { g.salute = 1; g.armatura = 0; } });
                     s.stato.partita.giocatori[0].campo.forEach((c) => { c.attacco = 99; c.salute = 99; });
                     localStorage.setItem('partita-in-corso', JSON.stringify(s)); }""")
-                t.click("#gioca"); t.click("text=Continua"); t.wait_for_selector(".vendita"); scegli()
+                t.click("[data-vai=battaglia]"); t.click(".riprendi"); t.wait_for_selector(".vendita"); scegli()
             t.click("[data-azione=fine]"); t.clock.run_for(300)
             if n(".arena") and t.locator(".arena").is_visible():
                 for _ in range(3):

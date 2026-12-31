@@ -68,6 +68,10 @@
 | 31/12/2026 | Menu in partita: Opzioni, Resa, Esci e salva, Torna alla partita. Aprendolo il tempo si ferma (scelta del Costruttore: il documento sul video non descrive il menu) | Richiesta del compito 7 |
 | 31/12/2026 | Furetto Borsaiolo 2/2, Cucchiaino Audace 2/3, Lumachina Paziente 2/2, armatura di Ottavia 13 e di Rosalinda 17 | Approvato dall'utente dopo le simulazioni |
 | 31/12/2026 | Sulla carta grande, normale e dorata, targhetta in basso al centro: «Dispensa», «Muschio», «Lanterne», «Gazze»; «Avventore» per chi non ha fazione; «Magia» per le magie. Ogni targhetta ha forma e simbolo propri oltre al colore. Gli eroi non ne hanno. La scrive il gioco, senza immagini nuove | Richiesta dell'utente: la fazione si riconosce a colpo d'occhio |
+| 31/12/2026 | Menu principale e menu Battaglia; la difficoltà si sceglie nel menu Battaglia (scelta del Costruttore) | Richiesta del compito 8 |
+| 31/12/2026 | Suoni dai pacchetti CC0 di Kenney; musiche e fanfare composte da noi (scelta del Costruttore) | Materiale libero o originale |
+| 31/12/2026 | Su iPhone il gioco rispetta il tasto del silenzioso e non interrompe la musica di altre app (scelta del Costruttore) | Comportamento atteso da un gioco |
+| 31/12/2026 | Volumi iniziali: musica 60%, effetti 80% (scelta del Costruttore) | La musica resta sotto |
 
 ## Da decidere
 

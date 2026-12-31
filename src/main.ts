@@ -3,12 +3,25 @@ import '@fontsource/philosopher/latin-400.css';
 import '@fontsource/philosopher/latin-700.css';
 import './immagini.css';
 import './stile.css';
+import './tavolo/tavolo.css';
+import './effetti.css';
 import { tieniAggiornato } from './aggiornamento';
+import { avviaAudio, suona } from './audio/audio';
 import { paginaIniziale } from './inizio';
 import { battaglia } from './tavolo/battaglia';
 
 declare const __VERSIONE__: string;
 
 const scena = document.querySelector<HTMLElement>('#scena')!;
+avviaAudio();
+// Ogni tasto fa un piccolo scatto, tranne quelli che hanno già il loro suono.
+document.addEventListener(
+  'click',
+  (ev) => {
+    const b = (ev.target as Element).closest<HTMLButtonElement>('button');
+    if (b && !b.disabled && !b.matches('[data-azione=potenzia], [data-azione=ricambia], [data-azione=congela], [data-scegli]')) suona('tocco');
+  },
+  true,
+);
 paginaIniziale(scena, __VERSIONE__, battaglia(scena));
 if (import.meta.env.PROD) tieniAggiornato();
