@@ -194,6 +194,6 @@ Limiti: niente suoni né online; la partita salvata resta solo sul dispositivo e
 
 Per chi sviluppa: avversari in `src/motore/bot/`, salvataggio in `src/tavolo/salvataggio.ts` (alzare `FORMATO` se cambia la forma dei dati salvati).
 
-## Targhetta della fazione sulla carta grande: da provare
+## Targhetta della fazione sulla carta grande: approvata dall'utente il 31/12/2026
 
-Aggiunta chiesta dall'utente dopo il compito 7. Tocca una carta (tavolo, scontro, premio per la dorata, Galleria): in basso al centro c'è la fazione, «Avventore» o «Magia», con forma e simbolo diversi. Controllato in automatico che non copra testo né numeri su tutte le carte, normali e dorate. Non provato su un telefono vero.
+Aggiunta chiesta dall'utente dopo il compito 7. Tocca una carta (tavolo, scontro, premio per la dorata, Galleria): in basso al centro c'è la fazione, «Avventore» o «Magia», con forma e simbolo diversi. Controllato in automatico che non copra testo né numeri su tutte le carte, normali e dorate. In una seconda passata è diventata una placchetta di metallo con smalti spenti.
