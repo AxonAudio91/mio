@@ -14,6 +14,7 @@ import { ascoltaPannello, pannelloAudio } from '../pannello-audio';
 import { effetti, type Punto } from './effetti';
 import { effettiRidotti, NOMI_DIFFICOLTA, scegliVelocita, VELOCITA, velocitaScelta } from './opzioni';
 import * as P from './pezzi';
+import { rilascio } from './rilascio';
 import { adatta } from './scala';
 
 const ULTIMI = 10;
@@ -51,7 +52,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
             <button class="tasto" data-azione="ricambia" style="${stileTasto('ricambia')}"></button>
             <button class="tasto" data-azione="congela" style="${stileTasto('congela')}"></button>
           </div>
-          <div class="zona-vendi">Lascia qui per vendere · +1 moneta</div>
+          <div class="zona-vendi"><b>Vendi</b><span>+1 moneta</span></div>
         </div>
         <div class="riga vendita"></div>
         <div class="riga campo"></div>
@@ -807,7 +808,6 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
   function meta(f: Fonte, p: { x: number; y: number }): { mossa?: Mossa; perche: string } {
     const io = v.io;
     const vendita = rett(q('.vendita'));
-    const campo = rett(q('.campo'));
     const basso = rett(q('.basso'));
     const niente = { perche: '' };
     if (io.scelta) return { perche: 'Prima scegli la creatura.' };
@@ -819,10 +819,19 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
       return { mossa: trova('compra', (m) => m.posto === k), perche: mano || (io.monete < COSTO_CREATURA ? 'Non hai abbastanza monete.' : '') };
     }
     if (f.da === 'campo') {
-      if (p.y < campo.y - 6) return { mossa: trova('vendi', (m) => m.posto === f.i), perche: '' };
-      if (p.y > basso.y + 12) return niente;
-      const a = postoDa(p.x, f.i);
-      return { mossa: trova('sposta', (m) => m.da === f.i && m.a === a), perche: '' };
+      const esito = rilascio(p, {
+        vendita: rett(q('.zona-vendi')),
+        // Anche con il dito un po' alto o basso rispetto alla fila si riordina.
+        alto: vendita.y + vendita.a / 2,
+        basso: basso.y + 30,
+        centri: creature().map((el) => {
+          const r = rett(el);
+          return r.x + r.l / 2;
+        }),
+      });
+      if (esito.tipo === 'vendi') return { mossa: trova('vendi', (m) => m.posto === f.i), perche: '' };
+      if (esito.tipo === 'niente') return niente;
+      return { mossa: trova('sposta', (m) => m.da === f.i && m.a === esito.a), perche: '' };
     }
     if (f.da === 'mano') {
       const c = io.mano[f.i];
@@ -904,12 +913,11 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
   radice.addEventListener('pointerup', (ev) => {
     if (!presa || ev.pointerId !== presa.id) return;
     const { f, ombra, x, y } = presa;
-    const p = punto(ev);
+    // La meta si calcola a trascinamento aperto: la zona di vendita si misura finché è visibile.
+    const lasciata = ombra ? meta(f, punto(ev)) : null;
     annullaTrascinamento();
-    if (ombra) {
-      const { mossa, perche } = meta(f, p);
-      prova(mossa, perche);
-    } else if (Math.hypot(ev.clientX - x, ev.clientY - y) < SOGLIA * 2) tocco(f);
+    if (lasciata) prova(lasciata.mossa, lasciata.perche);
+    else if (Math.hypot(ev.clientX - x, ev.clientY - y) < SOGLIA * 2) tocco(f);
   });
   radice.addEventListener('pointercancel', annullaTrascinamento);
   // Senza questo, dopo un trascinamento veloce col dito il browser può ignorare il tocco successivo.

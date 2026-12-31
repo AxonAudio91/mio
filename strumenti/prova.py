@@ -174,6 +174,58 @@ with sync_playwright() as p:
         t.screenshot(path=FOTO / f"{nome}-vincitore.png")
         k.close()
 
+    # riordino col tocco: ogni posto da ogni posto, nei due versi, anche storto; si vende solo sull'oste
+    nomi = [x["nome"] for x in json.loads((R / "docs/dati/carte.json").read_text())["creature"]]
+    for nome, l, a in [("dito-piccolo", 667, 375), ("dito-telefono", 844, 390)]:
+        k = b.new_context(viewport={"width": l, "height": a}, has_touch=True, is_mobile=True, service_workers="block"); t = k.new_page()
+        t.on("pageerror", lambda e: errori.append(e.stack or str(e)))
+        cdp = k.new_cdp_session(t)
+        t.goto(URL + "?partita=7"); comincia(t); t.locator("[data-eroe]").first.click(); al_tavolo(t)
+        base = t.evaluate("localStorage.getItem('partita-in-corso')")
+        def prepara(n):
+            d = json.loads(base); d["revisione"] += 100
+            d["stato"]["partita"]["giocatori"][0]["campo"] = [
+                {"id": 900 + i, "carta": nomi[i], "attacco": 1, "salute": 1, "dorata": False, "provocazione": False,
+                 "scudo": False, "veleno": False, "rinascita": False, "doppio": False, "copie": 1} for i in range(n)]
+            t.evaluate("d => localStorage.setItem('partita-in-corso', d)", json.dumps(d))
+            t.goto(URL); riapri(t, ".riprendi"); t.wait_for_selector(".campo .pezzo")
+        fila = lambda: t.evaluate("[...document.querySelectorAll('.campo .pezzo')].map((e) => +e.dataset.id - 900)")
+        def centro(sel, i=0):
+            r = t.locator(sel).nth(i).bounding_box(); return r["x"] + r["width"] / 2, r["y"] + r["height"] / 2
+        def dito(tipo, x=0, y=0):
+            cdp.send("Input.dispatchTouchEvent", {"type": tipo, "touchPoints": [] if tipo == "touchEnd" else [{"x": x, "y": y}]})
+        def striscia(da, a_, alza=False):
+            dito("touchStart", *da)
+            for n_ in range(1, 7): dito("touchMove", da[0] + (a_[0] - da[0]) * n_ / 6, da[1] + (a_[1] - da[1]) * n_ / 6)
+            if alza: dito("touchEnd"); t.wait_for_timeout(20)
+        for n in (2, 7):
+            prepara(n)
+            monete = t.inner_text(".monete")
+            attesa = list(range(n))
+            # (dove si prende rispetto al centro, di quanto sale o scende il dito)
+            for presa, storto in [(0, 0), (-30, -25), (0, -45), (10, 30)]:
+                prepara(n); attesa = list(range(n))  # un turno nuovo: il tempo non scade a metà
+                for i in range(n):
+                    for j in range(n):
+                        if i == j: continue
+                        x0, y0 = centro(".campo .pezzo", i); x1, _ = centro(".campo .pezzo", j)
+                        striscia((x0, y0 + presa), (x1, y0 + presa + storto), alza=True)
+                        attesa.insert(j, attesa.pop(i))
+                        assert fila() == attesa, f"{nome}: {n} creature, {i}->{j}, storto {storto}: {fila()} invece di {attesa}"
+            assert t.inner_text(".monete") == monete, f"{nome}: riordinando sono cambiate le monete"
+            # lasciata altrove non succede nulla
+            for punto in [(l * .2, 20), (l * .75, 20), (l / 2, a * .3), (l - 5, a * .15)]:
+                striscia(centro(".campo .pezzo"), punto, alza=True)
+                assert fila() == attesa and not t.locator(".velo").is_visible(), f"{nome}: lasciata in {punto}: {fila()}"
+            # sull'oste si vende, con la zona segnata e accesa
+            assert not t.locator(".zona-vendi").is_visible(), f"{nome}: zona sempre visibile"
+            striscia(centro(".campo .pezzo"), centro(".oste"))
+            assert t.locator(".zona-vendi.sotto").is_visible(), f"{nome}: zona non accesa"
+            t.screenshot(path=FOTO / f"{nome}-{n}-vendita.png")
+            dito("touchEnd"); t.wait_for_timeout(50)
+            assert fila() == attesa[1:], f"{nome}: vendita sull'oste: {fila()}"
+        k.close()
+
     # menu di partita, partita salvata, resa, schermata finale e salvataggio non recuperabile
     for nome, l, a in [("menu-minimo", 740, 360), ("menu-telefono", 844, 390), ("menu-largo", 932, 430), ("menu-tablet", 1180, 820), ("menu-computer", 1440, 900)]:
         k = b.new_context(viewport={"width": l, "height": a}); t = k.new_page()

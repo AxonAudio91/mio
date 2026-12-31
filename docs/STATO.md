@@ -272,3 +272,14 @@ Chiesto dall'utente il 31/12/2026. Solo annotato: niente è stato realizzato.
 - In Battaglia il livello taverna delle creature si mostra con uno stendardo a stelline, non con un numero in alto a sinistra.
 - Il costo resta solo sulle magie e sul potere dell'eroe.
 - Il costo in mana sulle carte esisterà solo nella modalità classica (compito 15).
+
+## Correzione: riordino delle creature (31/12/2026, da provare)
+
+Difetto segnalato dall'utente: spostando una creatura verso destra veniva venduta.
+
+- **Causa:** la vendita scattava ovunque appena il dito saliva di 6 pixel sopra la fila, senza guardare l'oste. Presa nella parte alta, una creatura si vendeva con un movimento di 25 pixel verso l'alto. Con un dito perfettamente orizzontale i due versi funzionavano: che verso destra il dito salga (l'arco del pollice destro) è la spiegazione probabile, non verificata sul telefono dell'utente.
+- **Ora:** si vende solo lasciando la creatura nella zona «Vendi» sopra l'oste; si riordina lasciandola nella fila, anche un po' più in alto o più in basso, nel posto più vicino al dito; altrove non succede nulla.
+- **Provato:** `test/rilascio.test.ts` e `npm run prova`, col tocco simulato su 667x375 e 844x390, con 2 e 7 creature, da ogni posto a ogni posto. Non su un telefono vero.
+
+Per chi sviluppa: la regola sta in `src/tavolo/rilascio.ts`.
+

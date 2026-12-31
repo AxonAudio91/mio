@@ -85,6 +85,7 @@
 | 31/12/2026 | Compito 8B approvato | Deciso dall'utente |
 | 31/12/2026 | Il compito 9 si divide in 9A (account e amici) e 9B (partite online). Ordine: 9A, 5B, 9B | Deciso dall'utente |
 | 31/12/2026 | Server: Cloudflare Workers con Durable Objects, piano gratuito (scelta proposta, da confermare con il controllo dei limiti nel 9A) | GitHub Pages ospita solo la pagina |
+| 31/12/2026 | Si vende solo rilasciando la creatura sopra l'oste, in una zona segnata; altrove non succede nulla | Richiesta dell'utente: un movimento orizzontale non deve mai vendere |
 
 ## Da decidere
 
