@@ -13,7 +13,7 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 31/12/2
 | 4B-2 | Montaggio delle immagini IA nella grafica | approvato |
 | 5 | Tavolo di reclutamento | approvato |
 | 6 | Combattimento animato | approvato |
-| 7 | Partita contro 7 avversari del computer | da provare |
+| 7 | Partita contro 7 avversari del computer | approvato |
 | 8 | Effetti, suoni, menu, ricerca avversari | da fare |
 | 9 | Accesso, amici, partite online | da fare |
 | 10 | Più eroi, creature, fazioni, bilanciamento | da fare |
@@ -160,7 +160,7 @@ Per chi sviluppa: `src/tavolo/regia.ts` (passi presi dagli eventi, senza grafica
 
 Ritocco del 31/12/2026, dopo la richiesta di più fluidità: attacco e colpo all'eroe sono un movimento solo, senza stacchi; l'anello rosso segue chi attacca; spostamenti più morbidi; chi muore sfuma; immagini preparate prima, per non sfarfallare; corretto il salto del tavolo quando viene colpito l'eroe.
 
-## Compito 7: da provare
+## Compito 7: approvato dall'utente il 31/12/2026
 
 Dal gioco: **https://axonaudio91.github.io/mio/**, tasto «Gioca».
 
@@ -188,7 +188,7 @@ Bilanciamento con gli avversari nuovi, con cinque correzioni alle carte approvat
 
 Sono misure tra avversari automatici: quanto sia difficile per una persona si vede solo giocando.
 
-Provato: `npm test`; `npm run prova` (menu, ripresa, resa e finale su schermi da 740x360 a 1440x900); `npm run partite` (cinque partite intere nel browser, da 740x360 a 1440x900, con ricariche a metà). Non provato su un telefono vero.
+Provato: `npm test`; `npm run prova` (menu, ripresa, resa e finale su schermi da 740x360 a 1440x900); `npm run partite` (cinque partite intere nel browser, da 740x360 a 1440x900, con ricariche a metà). Provato dall'utente con esito positivo.
 
 Limiti: niente suoni né online; la partita salvata resta solo sul dispositivo e sul browser usati.
 
