@@ -133,7 +133,8 @@ export function paginaIniziale(scena: HTMLElement, versione: string, crea: (torn
       <p>Personaggi, creature, sfondi e interfaccia: immagini fatte con l'intelligenza artificiale (Gemini di Google). Icona provvisoria originale.</p>
       <p>Effetti sonori: pacchetti di <b>Kenney</b> (kenney.nl), licenza
         <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>, ritoccati e uniti a suoni originali.
-        Musiche «La ronda della luna», «Veglia in taverna» e «Lame al chiaro di luna»: originali, composte per il gioco.</p>
+        Musiche «Notturna alla Taverna», «Merry ale and mirth» e «Sword Song of the Round Table»: fatte con l'IA di
+        <a href="https://suno.com" target="_blank" rel="noopener">Suno</a> (piano gratuito). Non si possono copiare né riusare.</p>
       <p>Icone di <b>Lorc</b> e <b>Delapouite</b> da game-icons.net, licenza
         <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>, ricolorate.</p>
       <p>Caratteri MedievalSharp (wmk69) e Philosopher (The Philosopher Project Authors), licenza SIL OFL 1.1:

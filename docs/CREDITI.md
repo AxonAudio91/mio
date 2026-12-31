@@ -38,7 +38,27 @@ In `public/suoni`, rifatti da `strumenti/suoni.py`. Licenze controllate il 31/12
 
 I file vengono dalla copia su GitHub [ETdoFresh/kenney.nl](https://github.com/ETdoFresh/kenney.nl) (versione `45df48c`, 17/07/2020), non dal sito di Kenney, che non era raggiungibile per il download. Ogni pacchetto ha il suo `License.txt`.
 
-**Originali:** le campanelle, le fanfare e le tre musiche («La ronda della luna», «Veglia in taverna», «Lame al chiaro di luna») sono note scritte e suoni calcolati in `strumenti/suoni.py`, senza campioni di altri. Seguono la licenza di [LICENZE_CONTENUTI.md](LICENZE_CONTENUTI.md).
+**Originali:** le campanelle e le fanfare sono note scritte e suoni calcolati in `strumenti/suoni.py`, senza campioni di altri. Seguono la licenza di [LICENZE_CONTENUTI.md](LICENZE_CONTENUTI.md).
+
+### Musiche (Suno, piano gratuito): materiale non riutilizzabile da altri
+
+Fatte dall'utente con [Suno](https://suno.com) il 31/12/2026. **Non sono coperte dalla licenza MIT e nessuno può riusarle.**
+
+| File | Titolo su Suno | Dove suona |
+|---|---|---|
+| `musica-menu.mp3` | Notturna alla Taverna | menu |
+| `musica-tavolo.mp3` | Merry ale and mirth | taverna |
+| `musica-scontro.mp3` | Sword Song of the Round Table | scontro |
+
+Modifiche fatte con `strumenti/musiche.py`: un giro di 73-84 secondi ritagliato e richiuso su se stesso, volume pareggiato, mono. Le etichette e la copertina del file di Suno restano.
+
+Condizioni controllate il 31/12/2026:
+
+- [Termini di Suno](https://suno.com/terms) (rivisti il 10/08/2026, in vigore dal 03/09/2026): con il piano gratuito il brano si usa solo per scopi leciti, personali e non commerciali; non si ottiene dal sito in modi diversi dal download previsto; non si tolgono filigrane o etichette.
+- [Diritti del piano gratuito](https://help.suno.com/en/articles/9601601): si può usare il brano in un progetto personale che non guadagna.
+- [Proprietà](https://help.suno.com/en/articles/2746945): con il piano gratuito il proprietario dei brani è Suno.
+
+Incerto: nessuna pagina letta permette o vieta di mettere i file in una repository pubblica o su un sito da cui si possono scaricare. Se il gioco guadagnasse qualcosa, queste musiche andrebbero tolte. L'utente, avvisato, il 31/12/2026 ha scelto di pubblicarle. Vanno tolte anche se Suno lo chiede.
 
 ## Strumenti per il codice
 

@@ -9,7 +9,7 @@ test('ogni suono e ogni musica ha il suo file, leggero', () => {
     expect(existsSync(file), file).toBe(true);
     totale += statSync(file).size;
   }
-  expect(totale).toBeLessThan(1_500_000);
+  expect(totale).toBeLessThan(2_500_000);
 });
 
 test('senza audio del dispositivo non succede nulla e non si rompe nulla', () => {

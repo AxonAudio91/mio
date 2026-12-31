@@ -206,23 +206,27 @@ Dal gioco: **https://axonaudio91.github.io/mio/**.
 - **Menu Battaglia**: illustrazione (immagini già nostre), «Gioca» tondo, difficoltà (ora si sceglie qui), «Riprendi» quando c'è una partita salvata.
 - **Ricerca avversari** con rullo di frasi nostre e consigli, poi scelta dell'eroe, «8/8 giocatori pronti» con le fazioni e il primo avversario. Un tocco salta le attese. È solo scena: gli avversari sono del computer, niente online.
 - **Effetti** per comprare, vendere, potenziare, ricambiare, congelare, giocare, tripla, dorata, magie, potere, vittoria, piazzamento alto e sconfitta.
-- **Suoni** per le stesse azioni, per il combattimento e per gli ultimi 5 secondi; **musica** per i menu, per il tavolo e per lo scontro. Ritocco del 31/12, dopo la prima prova: suoni e musiche di gusto medievale notturno (liuto, flauto, ghironda, tamburi, corni, campane, grilli, gufo) e attacchi più spettacolari (fendente, scoppio, faville, scossa, contraccolpo).
+- **Suoni** per le stesse azioni, per il combattimento e per gli ultimi 5 secondi; **musica** per i menu, per il tavolo e per lo scontro. Ritocco del 31/12, dopo la prima prova: suoni e musiche di gusto medievale notturno e attacchi più spettacolari (fendente, scoppio, faville, scossa, contraccolpo).
 - **Opzioni** (nel menu e in partita): volume di musica ed effetti, silenzio, effetti ridotti. Restano salvate. Se il telefono chiede di ridurre il movimento, gli effetti partono ridotti.
-- L'audio parte al primo tocco e si ferma in secondo piano. Funziona senza rete (circa 1 MB in più).
+- L'audio parte al primo tocco e si ferma in secondo piano. Funziona senza rete (circa 2,4 MB in più).
 
 Provato: `npm test`; `npm run prova` (menu e ricerca su più schermi; audio che si accende, si ferma a pagina nascosta e riparte; opzioni ricordate; in silenzio nessun suono; suoni disponibili senza rete; con le stesse mosse la partita è identica con e senza effetti); `npm run partite`. Tutto in un browser di prova su computer.
 
 Limiti: **non provato su un iPhone o un telefono vero**; i suoni non sono stati giudicati a orecchio da nessuno. Su iPhone, con il tasto del silenzioso attivo il gioco non si sente (scelta voluta).
 
-Per chi sviluppa: `src/audio/audio.ts`, `src/tavolo/effetti.ts`, `src/tavolo/attesa.ts`, `src/inizio.ts`, `src/effetti.css`. `python3 strumenti/suoni.py CARTELLA_KENNEY` rifà suoni e musiche.
+Per chi sviluppa: `src/audio/audio.ts`, `src/tavolo/effetti.ts`, `src/tavolo/attesa.ts`, `src/inizio.ts`, `src/effetti.css`. `python3 strumenti/suoni.py CARTELLA_KENNEY` rifà i suoni.
 
 ### Richiesto, non ancora iniziato (31/12/2026)
 
 Effetti e suoni per ogni carta, in base a fazione e potere, con una scena propria per circa dieci carte forti. L'utente ha detto di sì alla proposta. Nessun codice scritto. Regole e carte non devono cambiare.
 
 
-### Musiche di Suno: pronte, non pubblicate (31/12/2026)
+### Musiche di Suno (31/12/2026)
 
-L'utente ha consegnato tre musiche fatte con Suno (piano gratuito). Sono montate e provate, ma **non sono nella repository**: le condizioni di Suno ammettono l'uso in un progetto personale senza guadagno, ma non dicono se i file si possono mettere in una repository pubblica. L'utente ha scelto il 31/12/2026 di **chiedere prima a Suno** (support@suno.com) e di pubblicarle solo dopo la risposta. Il messaggio lo manda lui; fino ad allora non si pubblicano. Il gioco pubblicato ha ancora le musiche di prima. Il compito 8 resta «da provare».
+Menu, taverna e scontro hanno le musiche fatte dall'utente con Suno, al posto di quelle composte dal Costruttore. Di ogni brano suona un giro di 73-84 secondi richiuso su se stesso, tutti allo stesso volume. I suoni pesano circa 2,4 MB in tutto (prima 1,1) e funzionano senza rete.
 
-Se arriva il sì: rimettere i tre file originali (li ha l'utente) e far girare `strumenti/musiche.py`, che stampa le durate da copiare in `src/audio/audio.ts`; aggiornare crediti, licenze, testo «Crediti» nel gioco, togliere la parte musiche da `strumenti/suoni.py` e portare a 2,5 MB il limite in `test/audio.test.ts`.
+Le condizioni di Suno ammettono l'uso in un progetto personale senza guadagno, ma non dicono se i file si possono mettere in una repository pubblica. L'utente, avvisato, il 31/12/2026 ha deciso di pubblicarle. Dettaglio in [CREDITI.md](CREDITI.md).
+
+Provato con `npm test` e `npm run prova`; non ancora ascoltato sul telefono. Il compito 8 resta «da provare».
+
+Per chi sviluppa: `python3 strumenti/musiche.py CARTELLA_ORIGINALI` rifà i tre file e stampa le durate da copiare in `src/audio/audio.ts`.

@@ -21,10 +21,14 @@ La [licenza MIT](../LICENSE) vale per il **codice** e per i disegni fatti col co
 
 Autori Lorc e Delapouite, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): si usano e si modificano citando l'autore. La citazione è in `CREDITI.md` e nel pulsante «Crediti» del gioco. Modifiche: colore, dimensione, effetti di luce, fondo tolto.
 
-## Suoni e musica
+## Musiche fatte con Suno: non riutilizzabili
+
+I file `public/suoni/musica-*.mp3` sono fatti con il piano gratuito di [Suno](https://suno.com/terms), che ne resta proprietario (controllo il 31/12/2026). Sono qui solo per questo gioco, senza guadagno. **Non sono coperti dalla MIT, il progetto non può concedere e non concede a nessuno il permesso di copiarli o riusarli.** Dettaglio in [CREDITI.md](CREDITI.md).
+
+## Suoni
 
 - Effetti presi dai pacchetti di Kenney: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), liberi per tutti (controllo il 31/12/2026, dettaglio in CREDITI.md).
-- Suoni e musiche composti in `strumenti/suoni.py`: il codice che li scrive è MIT, come il resto di `strumenti`; lo stesso vale per i file che ne escono, per le sole parti originali.
+- Suoni composti in `strumenti/suoni.py`: il codice che li scrive è MIT, come il resto di `strumenti`; lo stesso vale per i file che ne escono, per le sole parti originali.
 
 ## Caratteri
 

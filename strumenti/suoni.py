@@ -2,8 +2,8 @@
 
 Uso: python3 strumenti/suoni.py CARTELLA_KENNEY
 CARTELLA_KENNEY contiene i pacchetti CC0 kenney_rpgaudio, kenney_casinoaudio, kenney_impactsounds e
-kenney_interfacesounds (fonti e licenze in docs/CREDITI.md). Gli strumenti d'epoca, le fanfare e le tre musiche sono invece
-calcolate qui, nota per nota: sono originali. Servono numpy e ffmpeg."""
+kenney_interfacesounds (fonti e licenze in docs/CREDITI.md). Gli strumenti d'epoca e le fanfare sono invece
+calcolati qui, nota per nota: sono originali. Le musiche le prepara strumenti/musiche.py. Servono numpy e ffmpeg."""
 import pathlib, subprocess, sys
 import numpy as np
 
@@ -63,13 +63,6 @@ def corda(n, d=1.6, chiara=0.5):
         pezzo = anello = decadi * (anello + np.roll(anello, -1)) / 2
         x[i:i + p] = pezzo[:tot - i]
     return x
-
-def tappeto(note, d):
-    t = tempo(d)
-    x = sum(np.sin(2 * np.pi * nota(n) * s * t + caso.uniform(0, 6)) for n in note for s in (0.997, 1, 1.004))
-    x += 0.25 * sum(np.sin(2 * np.pi * nota(n) * 2 * t) for n in note)
-    a = min(1.2, d / 3)
-    return x * np.minimum(1, t / a) * np.minimum(1, (d - t) / a)
 
 def flauto(n, d):
     t = tempo(d); f = nota(n)
@@ -145,11 +138,6 @@ def gufo():
         return (np.sin(fase) + 0.12 * np.sin(2 * fase)) * np.sin(np.pi * t / d) ** 1.5
     return monta((0, hu(.28, 390), .7), (.5, hu(.16, 370), .6), (.72, hu(.6, 385), 1))
 
-def grilli(d=1.1):
-    t = tempo(d)
-    trillo = (np.sin(2 * np.pi * 34 * t) > 0.2) * ((t % 0.55) < 0.28)
-    return np.sin(2 * np.pi * 4300 * t) * filtro(trillo.astype(float), 0, 200) * np.sin(np.pi * t / d)
-
 def lama(d=0.26):
     """Il sibilo del fendente."""
     t = tempo(d)
@@ -206,87 +194,4 @@ EFFETTI = {
 for nome, (x, volume) in EFFETTI.items():
     scrivi(nome, np.copy(x), volume)
 
-# ——— Musiche ———
-# Sono cicli: ciò che sborda dalla fine rientra dall'inizio (anche l'eco), così non si sente la giuntura.
-# Il file contiene un secondo in più prima e dopo: il gioco ripete solo la parte centrale (MARGINE in audio.ts).
-MARGINE = 1.0
-
-def ciclo(durata, pezzi, coda=2.2, quanto=0.3):
-    n = int(durata * SR); x = np.zeros(n)
-    for r, s, peso in pezzi:
-        s = s / max(1e-9, np.abs(s).max()) * peso
-        i = int(r * SR) % n
-        idx = (i + np.arange(len(s))) % n
-        np.add.at(x, idx, s)
-    t = tempo(coda)
-    stanza = np.zeros(n)
-    stanza[:len(t)] = np.convolve(caso.uniform(-1, 1, len(t)) * np.exp(-t * 3), np.ones(9) / 9, "same")
-    y = np.fft.irfft(np.fft.rfft(x) * np.fft.rfft(stanza), n)
-    x = x + quanto * y / np.abs(y).max() * np.abs(x).max()
-    m = int(MARGINE * SR)
-    return np.concatenate([x[-m:], x, x[:m]])
-
-def musica(nome, x, volume):
-    x = x / np.abs(x).max() * volume
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
-                    "-codec:a", "libmp3lame", "-b:a", "48k", "-map_metadata", "-1", str(FUORI / f"{nome}.mp3")],
-                   input=x.astype(np.float32).tobytes(), check=True)
-    print(f"{nome}: ciclo di {len(x) / SR - 2 * MARGINE:.3f} s")
-
-# Tutto in re dorico, in sei ottavi: liuto, flauto dolce, bordone di ghironda, tamburo a cornice.
-def liutata(t0, note, passo, peso, ordine=(0, 1, 2, 3, 2, 1)):
-    return [(t0 + i * passo, liuto(note[n], 1.7), peso * (1 if i in (0, 3) else .7)) for i, n in enumerate(ordine)]
-
-def frasi(tema, battuta, ottavo, inizio=0):
-    """Ogni frase: (battuta, ottavo di partenza, nota, durata in ottavi)."""
-    return [((inizio + b) * battuta + q * ottavo, n, l * ottavo) for b, q, n, l in tema]
-
-DM, C, F, G, AM = (50, 57, 62, 65), (48, 55, 60, 64), (41, 57, 60, 65), (43, 55, 59, 62), (45, 57, 60, 64)
-TEMA_A = [(0, 0, 74, 3), (0, 3, 77, 2), (0, 5, 79, 1), (1, 0, 81, 6), (2, 0, 79, 2), (2, 2, 77, 1), (2, 3, 76, 3), (3, 0, 74, 6),
-          (4, 0, 69, 3), (4, 3, 72, 3), (5, 0, 74, 4), (5, 4, 76, 2), (6, 0, 77, 3), (6, 3, 76, 2), (6, 5, 72, 1), (7, 0, 74, 6)]
-TEMA_B = [(0, 0, 81, 2), (0, 2, 82, 1), (0, 3, 81, 3), (1, 0, 79, 3), (1, 3, 76, 3), (2, 0, 77, 2), (2, 2, 79, 1), (2, 3, 81, 3),
-          (3, 0, 76, 6), (4, 0, 81, 3), (4, 3, 79, 3), (5, 0, 77, 3), (5, 3, 76, 3), (6, 0, 74, 2), (6, 2, 72, 1), (6, 3, 71, 3), (7, 0, 74, 6)]
-
-# Menu, «La ronda della luna»: notturna e lenta, con grilli, gufo e la campana della torre.
-ott = .36; battuta = 6 * ott
-giro = [DM, DM, C, DM, F, C, G, DM] + [DM, C, F, AM, DM, F, G, DM] + [DM, C, G, DM]
-pezzi = [(0, bordone([38, 45], len(giro) * battuta + 2), .2)]
-for b, acc in enumerate(giro):
-    t0 = b * battuta
-    pezzi.append((t0, tappeto(acc[1:], battuta * 1.3), .07))
-    pezzi += liutata(t0, acc, ott, .34)
-    if b % 4 == 0: pezzi.append((t0, tamburo(62, 1.2), .2))
-pezzi += [(t, flauto(n, d * 1.04), .2) for t, n, d in frasi(TEMA_A, battuta, ott, 4) + frasi(TEMA_B, battuta, ott, 12)]
-pezzi += [(b * battuta, rintocco(62, 5), .16) for b in (0, 10)]
-pezzi += [(b * battuta + 3 * ott, gufo(), .11) for b in (2, 17)]
-pezzi += [(i * 1.9 + .4, grilli(), .022) for i in range(int(len(giro) * battuta / 1.9))]
-musica("musica-menu", ciclo(len(giro) * battuta, pezzi, 2.8, .34), .62)
-
-# Tavolo, «Veglia in taverna»: la stessa terra, con un passo di danza quieto.
-ott = .27; battuta = 6 * ott
-giro = [DM, DM, C, C, DM, F, G, DM] * 3
-pezzi = [(0, bordone([38, 45], len(giro) * battuta + 2), .13)]
-for b, acc in enumerate(giro):
-    t0 = b * battuta
-    pezzi += liutata(t0, acc, ott, .3, (0, 2, 3, 1, 2, 3))
-    pezzi.append((t0, tamburo(70, .8), .3))
-    pezzi.append((t0 + 3 * ott, tamburo(105, .4), .16))
-    if b >= 8: pezzi += [(t0 + q * ott, sonaglio(), .05 if q % 3 else .09) for q in (2, 3, 5)]
-pezzi += [(t, liuto(n, 1.4), .34) for t, n, d in frasi(TEMA_A, battuta, ott, 8)]
-pezzi += [(t, flauto(n - 12, d * 1.04), .17) for t, n, d in frasi(TEMA_B, battuta, ott, 16)]
-pezzi += [(i * 3.1 + 1, grilli(), .013) for i in range(int(len(giro) * battuta / 3.1))]
-musica("musica-tavolo", ciclo(len(giro) * battuta, pezzi, 1.8, .26), .56)
-
-# Scontro, «Lame al chiaro di luna»: tamburi, bordone e corni.
-ott = .19; battuta = 6 * ott
-giro = [DM, DM, C, DM, DM, F, G, DM] * 2
-pezzi = [(0, bordone([38, 45, 50], len(giro) * battuta + 2), .22)]
-for b, acc in enumerate(giro):
-    t0 = b * battuta
-    pezzi += [(t0 + q * ott, tamburo(f, .6), p) for q, f, p in [(0, 58, .65), (2, 90, .25), (3, 66, .5), (5, 100, .28)]]
-    pezzi += [(t0 + q * ott, sonaglio(), .09) for q in (1, 4)]
-    pezzi += [(t0 + q * ott, liuto(acc[n], .7), .26) for q, n in [(0, 0), (1, 1), (2, 2), (3, 3), (4, 2), (5, 1)]]
-    if b % 4 == 0: pezzi.append((t0, corno(acc[0], battuta * 1.6), .2))
-pezzi += [(t, flauto(n, d), .15) for t, n, d in frasi(TEMA_B, battuta, ott, 8)]
-musica("musica-scontro", ciclo(len(giro) * battuta, pezzi, 1.2, .2), .66)
-print(f"{len(EFFETTI)} effetti, {sum(f.stat().st_size for f in FUORI.glob('*.mp3')) // 1024} KB in tutto")
+print(f"{len(EFFETTI)} effetti")

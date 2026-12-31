@@ -28,9 +28,9 @@ Lo stile è scelto: **Notte Incantata**. Approvata la prova con le immagini fatt
 - [docs/CARTE.md](docs/CARTE.md): eroi, creature e magie
 - [docs/SCELTE.md](docs/SCELTE.md): le scelte del compito 2 e il conto delle immagini
 - [docs/RIFERIMENTO_VIDEO.md](docs/RIFERIMENTO_VIDEO.md): descrizione del video di riferimento
-- [docs/CREDITI.md](docs/CREDITI.md): immagini IA, caratteri e icone, con le condizioni
+- [docs/CREDITI.md](docs/CREDITI.md): immagini IA, musiche, caratteri e icone, con le condizioni
 - [CLAUDE.md](CLAUDE.md): istruzioni per le chat Costruttore
 
 ## Licenza
 
-Codice con licenza [MIT](LICENSE). Immagini IA, icone e caratteri: [a parte](docs/LICENZE_CONTENUTI.md).
+Codice con licenza [MIT](LICENSE). Immagini IA, musiche, icone e caratteri: [a parte](docs/LICENZE_CONTENUTI.md). Le musiche non si possono riusare.

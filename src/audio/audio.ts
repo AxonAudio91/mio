@@ -11,8 +11,8 @@ export const SUONI = [
 export type Suono = (typeof SUONI)[number];
 
 export type Brano = 'menu' | 'tavolo' | 'scontro';
-/** La durata di ogni ciclo, in secondi, come li compone strumenti/suoni.py. */
-export const CICLI: Record<Brano, number> = { menu: 20 * 6 * 0.36, tavolo: 24 * 6 * 0.27, scontro: 16 * 6 * 0.19 };
+/** La durata di ogni ciclo, in secondi, come li ritaglia strumenti/musiche.py. */
+export const CICLI: Record<Brano, number> = { menu: 75.469594, tavolo: 73.269906, scontro: 84.061594 };
 /** Il file ha un secondo in più prima e dopo il ciclo: così la giuntura non si sente. */
 const MARGINE = 1;
 const PAUSA_MINIMA = 0.05;
