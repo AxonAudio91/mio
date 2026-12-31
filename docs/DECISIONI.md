@@ -79,6 +79,9 @@
 | 31/12/2026 | Gli effetti e i suoni per singola carta diventano il compito 8B | Deciso dall'utente |
 | 31/12/2026 | Su iPhone il gioco continua a rispettare il tasto del silenzioso | Confermato dall'utente |
 | 31/12/2026 | Le musiche vengono da due account Suno di due persone diverse, l'utente e un suo amico, che è d'accordo sulla pubblicazione | Dichiarato dall'utente |
+| 31/12/2026 | Suoni delle carte calcolati dal gioco e disegni degli effetti fatti per il progetto, senza file di altri (scelta del Costruttore) | Originali e senza peso in più da scaricare |
+| 31/12/2026 | Scene proprie per le 9 creature di livello 5 e 6 e per la Torta a Sorpresa (scelta del Costruttore) | Sono le carte più forti |
+| 31/12/2026 | Gli effetti di «Fine turno» si mostrano per circa un secondo prima dello scontro, saltabili (scelta del Costruttore) | Senza pausa quelle 8 abilità non si vedrebbero |
 
 ## Da decidere
 

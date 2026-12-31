@@ -1,6 +1,9 @@
 // Lo scontro animato. Mostra gli eventi del motore nel loro ordine e non decide nulla.
 // Si muovono solo posizione, grandezza e trasparenza, che il telefono disegna senza fatica.
 import { musica, suona, type Suono } from '../audio/audio';
+import { effettoCarta, scenaCarta, voloCarta, type ScenaAperta } from '../carte-effetti/disegna';
+import { SCENE } from '../carte-effetti/schede';
+import { preparaCarte, suonaCarta, type Momento } from '../carte-effetti/suoni';
 import { stileTasto } from '../immagini';
 import type { Creatura, EventoScontro, Scontro } from '../motore/tipi';
 import * as P from './pezzi';
@@ -121,6 +124,30 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
   };
   const anima = (nodo: Element, fotogrammi: Keyframe[], ms: number, opzioni: KeyframeAnimationOptions = {}) =>
     nodo.animate(fotogrammi, { duration: durata(ms), easing: 'ease-out', ...opzioni });
+
+  // ——— Le carte: effetto e suono propri ———
+  const modo = () => ({ ridotti: a.ridotti(), ritmo: passoTempo() });
+  const diCarta = (punto: { x: number; y: number }, nome: string, momento: Exclude<Momento, 'scena'>, volume = 1) => {
+    if (saltato) return;
+    effettoCarta(effetti, punto, nome, momento, modo());
+    suonaCarta(nome, momento, volume);
+  };
+  /** La carta di cui si sta risolvendo l'effetto. */
+  let fonteCorrente = '';
+  let scena: ScenaAperta | null = null;
+  const sceneViste = new Set<number>();
+  /** La scena di una carta forte: una volta per creatura in ogni scontro. */
+  async function mostraScena(id: number, nome: string) {
+    if (saltato || sceneViste.has(id) || !SCENE[nome]?.nelloScontro) return;
+    sceneViste.add(id);
+    scena = scenaCarta(el.parentElement!, nome, modo());
+    if (!scena) return;
+    suonaCarta(nome, 'scena');
+    while (scena.aperta()) await attendi(50);
+  }
+  preparaCarte(
+    scontro.eventi.flatMap((e) => (e.tipo === 'inizio' ? e.campi.flat().map((c) => c.carta) : e.tipo === 'evoca' ? [e.creatura.carta] : [])),
+  );
 
   // ——— Creature ———
   const nodi = new Map<number, { nodo: HTMLElement; forma: string; x: number; y: number }>();
@@ -284,20 +311,23 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
         scritta(dove(e.id), 'Scudo', 'vetro');
         break;
       case 'veleno':
-        senti('veleno');
+        senti('veleno', 0.7);
+        diCarta(dove(e.id), trova(campi, e.da)!.u.carta, 'abilita');
         lampo(dove(e.id), 'veleno', 800);
         scritta(dove(e.id), 'Veleno', 'veleno');
         break;
       case 'modifica': {
         const segno = (n: number) => (n < 0 ? `−${-n}` : `+${n}`);
         const male = e.attacco < 0 || e.salute < 0;
-        senti('potenziata', 0.8, male ? 0.6 : 1);
+        senti('potenziata', 0.6, male ? 0.6 : 1);
+        reagisce(e.id, e.attacco, e.salute);
         lampo(dove(e.id), male ? 'male' : 'bene');
         scritta(dove(e.id), `${segno(e.attacco)}/${segno(e.salute)}`, male ? 'male' : 'bene');
         break;
       }
       case 'morte':
-        senti('morte', 0.9, vario());
+        senti('morte', 0.55, vario());
+        diCarta(dove(e.id), trova(campi, e.id)!.u.carta, 'morte');
         schegge(dove(e.id), 'cenere');
         if (!a.ridotti())
           sfuma(sopra('spirito', dove(e.id), '<i></i>'), [{ opacity: 0, transform: 'translateY(10px) scale(.6)' }, { opacity: 0.9, offset: 0.2 }, { opacity: 0, transform: 'translateY(-60px) scale(1.2)' }], 800);
@@ -305,9 +335,24 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
     }
   }
 
+  /** Le abilità che il motore non annuncia: il Paiolo che ribolle, il Calderone che ingrassa chi arriva. */
+  function reagisce(id: number, attacco: number, salute: number) {
+    const x = trova(campi, id)!;
+    if (x.u.carta === 'Paiolo Vagante' && attacco > 0 && salute > 0 && fonteCorrente !== 'Guardiana di Ghisa' && fonteCorrente !== 'Faro Errante')
+      diCarta(dove(id), x.u.carta, 'abilita');
+  }
+  function calderone(id: number) {
+    const x = trova(campi, id)!;
+    const cuoco = campi[x.lato].find((u) => u.carta === 'Gran Calderone' && !u.morta && u.id !== id);
+    if (!cuoco || saltato) return;
+    diCarta(dove(cuoco.id), cuoco.carta, 'abilita');
+    voloCarta(effetti, dove(cuoco.id), dove(id), cuoco.carta, modo());
+  }
+
   async function passo(k: number) {
     const p = elenco[k]!;
     const primo = p.eventi[0]!;
+    fonteCorrente = primo.tipo === 'effetto' && primo.id !== null ? primo.nome : '';
     switch (p.tipo) {
       case 'attacco': {
         if (primo.tipo !== 'attacco') break;
@@ -320,6 +365,7 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
         att.nodo.classList.add('attacca');
         if (chi.doppio) scritta(dove(primo.da), secondo ? 'Secondo colpo' : 'Doppio attacco', 'oro');
         if (trova(campi, primo.bersaglio)!.u.provocazione) {
+          diCarta(dove(primo.bersaglio), trova(campi, primo.bersaglio)!.u.carta, 'abilita', 0.7);
           lampo(dove(primo.bersaglio), 'vetro', 500);
           scritta(dove(primo.bersaglio), 'Provocazione');
         }
@@ -350,6 +396,7 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
         const angolo = Math.atan2(dif.y - att.y, dif.x - att.x);
         lampo(impatto, 'urto', 350);
         fendente(impatto, angolo, forte ? 1.5 : 1.1);
+        diCarta(impatto, chi.carta, 'attacco');
         scoppio(impatto, forte ? 1.5 : 1);
         scossa(forte ? 9 : 4);
         // Chi è colpito arretra.
@@ -363,10 +410,12 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
       }
       case 'effetto': {
         let fonte: { x: number; y: number } | null = null;
+        let carta = '';
         if (primo.tipo === 'effetto') {
-          senti('magia', 0.55);
           if (primo.id === null) {
             fonte = doveEroe(primo.lato);
+            carta = primo.nome;
+            diCarta(fonte, carta, 'abilita');
             lampo(fonte, 'magia', 800);
             sfuma(
               sopra('cartellino grande', { x: 0, y: 0 }, `<span>${primo.nome}</span>`),
@@ -381,6 +430,9 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
               lampo(fonte, x.u.morta ? 'commiato' : 'magia', 700);
               scritta(fonte, nome, x.u.morta ? 'commiato' : 'oro');
               anima(nodi.get(primo.id)!.nodo.firstElementChild!, [{ transform: 'none' }, { transform: 'scale(1.16)' }, { transform: 'none' }], 380);
+              carta = x.u.carta;
+              await mostraScena(primo.id, carta);
+              diCarta(fonte, carta, 'abilita');
             }
           }
           await attendi(300);
@@ -388,7 +440,10 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
         const conseguenze = primo.tipo === 'effetto' ? p.eventi.slice(1) : p.eventi;
         const colpiti = conseguenze.flatMap((e) => ('id' in e && typeof e.id === 'number' && nodi.has(e.id) ? [e.id] : []));
         if (fonte && colpiti.length) {
-          for (const id of new Set(colpiti)) dardo(fonte, dove(id), 'magia');
+          for (const id of new Set(colpiti)) {
+            dardo(fonte, dove(id), 'magia');
+            if (!saltato) voloCarta(effetti, fonte, dove(id), carta, modo());
+          }
           await attendi(260);
         }
         conseguenze.forEach(mostra);
@@ -411,10 +466,12 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
         for (const e of p.eventi) {
           mostra(e);
           disegna();
+          if (e.tipo === 'modifica') calderone(e.id);
           if (e.tipo === 'evoca' || e.tipo === 'rinascita') {
             const id = e.creatura.id;
             const rinata = e.tipo === 'rinascita';
-            senti(rinata ? 'rinascita' : 'evoca');
+            senti(rinata ? 'rinascita' : 'evoca', 0.6);
+            diCarta(dove(id), e.creatura.carta, rinata ? 'abilita' : 'ingresso', 0.7);
             lampo(dove(id), rinata ? 'rinascita' : 'bene', 700);
             if (rinata) scritta(dove(id), 'Rinascita', 'vetro');
             anima(nodi.get(id)!.nodo.firstElementChild!, [{ opacity: 0, transform: 'translateY(-26px) scale(.4)' }, { opacity: 1, transform: 'none' }], 320, { easing: 'cubic-bezier(.3,1.5,.6,1)' });
@@ -569,6 +626,7 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
     timer.forEach(clearTimeout);
     timer.clear();
     el.getAnimations({ subtree: true }).forEach((x) => x.cancel());
+    scena?.chiudi();
   };
 
   return {

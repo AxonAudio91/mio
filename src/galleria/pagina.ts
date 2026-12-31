@@ -4,6 +4,8 @@ import '@fontsource/philosopher/latin-400.css';
 import '@fontsource/philosopher/latin-700.css';
 import '../immagini.css';
 import './pagina.css';
+import { avviaAudio } from '../audio/audio';
+import { apriProva } from './prova-effetto';
 import { CARTE } from '../dati/carte';
 import { carta, cornicePer, immagine, pedina, simbolo, stileTasto, type Cornice, type Pulsante, type Simbolo } from '../immagini';
 
@@ -11,10 +13,13 @@ const dove = document.querySelector<HTMLElement>('#galleria')!;
 const riquadro = document.querySelector<HTMLDialogElement>('#riquadro')!;
 let dorate = false;
 let grandi: string[] = [];
+/** Per ogni voce, la carta di cui si può provare l'effetto. */
+let prove: (string | null)[] = [];
 
 /** Una voce toccabile: il pezzo piccolo e, al tocco, quello grande. */
-const voce = (piccolo: string, nome: string, grande: string): string => {
+const voce = (piccolo: string, nome: string, grande: string, effetto: string | null = nome): string => {
   grandi.push(grande);
+  prove.push(effetto);
   return `<button class="voce" data-grande="${grandi.length - 1}">${piccolo}<span>${nome}</span></button>`;
 };
 
@@ -48,12 +53,13 @@ function interfaccia(): string {
 
 function disegna() {
   grandi = [];
+  prove = [];
   const eroi = CARTE.eroi.map((e) => {
     const p = { nome: e.nome, cornice: (dorate ? 'dorata' : 'normale') as Cornice, armatura: e.armatura };
-    return voce(pedina(p), e.nome, carta({ nome: e.nome, testo: `${e.potere}: ${e.testo}`, costo: e.costo ?? undefined, dorata: dorate }));
+    return voce(pedina(p), e.nome, carta({ nome: e.nome, testo: `${e.potere}: ${e.testo}`, costo: e.costo ?? undefined, dorata: dorate }), e.potere);
   });
   const oste = CARTE.locandiere;
-  eroi.push(voce(pedina({ nome: oste.nome, cornice: 'normale' }), oste.nome, carta({ nome: oste.nome, testo: oste.testo })));
+  eroi.push(voce(pedina({ nome: oste.nome, cornice: 'normale' }), oste.nome, carta({ nome: oste.nome, testo: oste.testo }), null));
 
   const livelli = [1, 2, 3, 4, 5, 6].map((l) =>
     sezione(`Creature di livello ${l}`, CARTE.creature.filter((c) => c.livello === l).map(creatura)));
@@ -76,7 +82,10 @@ function disegna() {
 dove.addEventListener('click', (ev) => {
   const v = (ev.target as Element).closest<HTMLElement>('.voce');
   if (!v) return;
-  riquadro.innerHTML = `${grandi[Number(v.dataset.grande)]}<form method="dialog"><button class="tasto" style="${stileTasto('menu')}">Chiudi</button></form>`;
+  const i = Number(v.dataset.grande);
+  const effetto = prove[i];
+  riquadro.innerHTML = `${grandi[i]}<form method="dialog">${effetto ? `<button type="button" class="tasto" data-prova style="${stileTasto('menu')}">Prova effetto</button>` : ''}<button class="tasto" style="${stileTasto('menu')}">Chiudi</button></form>`;
+  riquadro.querySelector('[data-prova]')?.addEventListener('click', () => apriProva(riquadro, effetto!, v.querySelector('.pedina, .carta')!.outerHTML));
   riquadro.showModal();
 });
 riquadro.addEventListener('click', (ev) => {
@@ -89,4 +98,5 @@ document.querySelector<HTMLInputElement>('#dorate')!.addEventListener('change', 
 document.querySelector<HTMLInputElement>('#grandi')!.addEventListener('change', (ev) => {
   document.body.classList.toggle('grandi', (ev.target as HTMLInputElement).checked);
 });
+avviaAudio();
 disegna();

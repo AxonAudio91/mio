@@ -1,6 +1,7 @@
 // L'audio del gioco: effetti e musica con Web Audio. Non decide nulla della partita e non fa mai
 // aspettare un comando: se un suono non è pronto o il dispositivo non lo permette, si va avanti.
 import { silenzio, volumeEffetti, volumeMusica } from '../tavolo/opzioni';
+import { FREQUENZA, sintetizza, type Ricetta } from './sintesi';
 
 export const SUONI = [
   'tocco', 'no', 'tic', 'rullo',
@@ -25,7 +26,7 @@ let uscitaMusica: GainNode;
 let uscitaEffetti: GainNode;
 const pronti = new Map<string, AudioBuffer>();
 const inArrivo = new Map<string, Promise<AudioBuffer | null>>();
-const ultimo = new Map<Suono, number>();
+const ultimo = new Map<string, number>();
 let voci = 0;
 let voluto: Brano | null = null;
 let suonando: { brano: Brano; fonte: AudioBufferSourceNode; volume: GainNode } | null = null;
@@ -123,15 +124,55 @@ export function volumi(): void {
 }
 
 export function suona(nome: Suono, volume = 1, velocita = 1): void {
-  if (!ctx || ctx.state !== 'running' || silenzio() || volumeEffetti() === 0) return;
+  if (!udibile()) return;
   const buffer = pronti.get(nome);
   if (!buffer) return void carica(nome);
-  const ora = ctx.currentTime;
+  emetti(nome, buffer, volume, velocita);
+}
+
+const udibile = () => ctx !== null && ctx.state === 'running' && !silenzio() && volumeEffetti() > 0;
+
+/** I suoni delle carte non sono file: si calcolano la prima volta e poi restano pronti. */
+const calcolati = new Map<string, AudioBuffer>();
+function calcolato(chiave: string, ricetta: Ricetta): AudioBuffer | null {
+  let b = calcolati.get(chiave);
+  if (b || !ctx) return b ?? null;
+  try {
+    const dati = sintetizza(ricetta);
+    b = ctx.createBuffer(1, dati.length, FREQUENZA);
+    b.getChannelData(0).set(dati);
+  } catch {
+    return null;
+  }
+  calcolati.set(chiave, b);
+  return b;
+}
+
+/** Calcola in anticipo, un suono alla volta, per non pesare nel momento in cui serve. */
+export function preparaSuoni(elenco: [string, Ricetta][]): void {
+  const resto = [...elenco];
+  const uno = () => {
+    const x = resto.shift();
+    if (!x || !ctx) return;
+    calcolato(x[0], x[1]);
+    setTimeout(uno, 16);
+  };
+  setTimeout(uno, 0);
+}
+
+export function suonaRicetta(chiave: string, ricetta: Ricetta, volume = 1, velocita = 1): void {
+  if (!udibile()) return;
+  const buffer = calcolato(chiave, ricetta);
+  if (buffer) emetti(chiave, buffer, volume, velocita);
+}
+
+function emetti(nome: string, buffer: AudioBuffer, volume: number, velocita: number): void {
+  const ora = ctx!.currentTime;
   if (voci >= VOCI_INSIEME || ora - (ultimo.get(nome) ?? -1) < PAUSA_MINIMA) return;
   ultimo.set(nome, ora);
   try {
-    const fonte = ctx.createBufferSource();
-    const forza = ctx.createGain();
+    const fonte = ctx!.createBufferSource();
+    const forza = ctx!.createGain();
     fonte.buffer = buffer;
     fonte.playbackRate.value = velocita;
     forza.gain.value = volume;

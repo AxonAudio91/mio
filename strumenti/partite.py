@@ -72,7 +72,7 @@ with sync_playwright() as p:
                     s.stato.partita.giocatori[0].campo.forEach((c) => { c.attacco = 99; c.salute = 99; });
                     localStorage.setItem('partita-in-corso', JSON.stringify(s)); }""")
                 t.click("[data-vai=battaglia]"); t.click(".riprendi"); t.wait_for_selector(".vendita"); scegli()
-            t.click("[data-azione=fine]"); t.clock.run_for(300)
+            t.click("[data-azione=fine]"); t.clock.run_for(1500)  # anche gli effetti di fine turno
             if n(".arena") and t.locator(".arena").is_visible():
                 for _ in range(3):
                     if t.locator("[data-azione=salta]").is_visible(): t.click("[data-azione=salta]"); t.clock.run_for(300)

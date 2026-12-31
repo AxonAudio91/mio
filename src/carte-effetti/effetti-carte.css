@@ -1,0 +1,83 @@
+/* Effetti delle singole carte e scene delle carte forti. Misure in pixel del disegno 740x360.
+   Si animano solo posizione, grandezza e trasparenza. */
+.ce { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.ce-al-centro { left: 50%; top: 45%; }
+.ce > i, .ce > b { position: absolute; left: 0; top: 0; display: block; opacity: 0; }
+.ce-pezzo svg { display: block; width: 100%; height: 100%; overflow: visible; fill: var(--c); stroke: #050722; stroke-width: 1.4; }
+.ce-pezzo.chiaro svg { fill: var(--cc); }
+.ce-pezzo.spento svg { fill: #8b90a8; }
+.ce-pezzo.spento.chiaro svg { fill: var(--c); }
+
+/* Il marchio della fazione: cambia forma, non solo colore. */
+.ce-marchio { width: 86px; height: 86px; margin: -43px; }
+.ce-marchio.dispensa { border: 6px dashed var(--c); border-radius: 50%; }
+.ce-marchio.muschio { border: 4px solid var(--c); border-radius: 62% 38% 55% 45% / 45% 60% 40% 55%; box-shadow: inset 0 0 0 4px #4fbf6a55; }
+.ce-marchio.lanterne { background: repeating-conic-gradient(#e2f6ffcc 0 6deg, #4aa8ff00 6deg 45deg); border-radius: 50%; -webkit-mask-image: radial-gradient(closest-side, #000 45%, #0000); mask-image: radial-gradient(closest-side, #000 45%, #0000); }
+.ce-marchio.gazze { width: 62px; height: 62px; margin: -31px; border: 4px double var(--cc); box-shadow: 0 0 12px var(--c); }
+.ce-marchio.avventori { border: 5px dotted var(--cc); border-radius: 50%; }
+
+/* ——— Le scene ——— */
+.ce-scena { position: absolute; inset: -60px; z-index: 8; overflow: hidden; display: block; pointer-events: auto; cursor: pointer; background: radial-gradient(ellipse at 50% 45%, #1a1f5cd9, #03041af2 72%); color: #fff; text-align: center; animation: ce-scena var(--durata) both; }
+.ce-ritratto { position: absolute; left: 50%; top: calc(50% - 26px); width: 156px; height: 196px; margin: -98px 0 0 -78px; border-radius: 50%; overflow: hidden; border: 4px solid var(--cc); box-shadow: 0 0 34px var(--c), 0 0 12px var(--c); animation: ce-ritratto var(--durata) cubic-bezier(.3,1.4,.5,1) both; }
+.ce-ritratto img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.ce-scena strong, .ce-scena em, .ce-scena small { position: absolute; left: 0; right: 0; text-shadow: 0 0 10px #000, 0 2px 3px #000; z-index: 2; }
+.ce-ombra { position: absolute; left: 0; right: 0; top: calc(50% + 70px); height: 90px; z-index: 1; background: linear-gradient(#03041a00, #03041ad9 30%, #03041ad9 70%, #03041a00); }
+.ce-scena strong { top: calc(50% + 76px); font: 400 30px MedievalSharp, serif; text-shadow: 0 0 14px var(--c), 0 2px 3px #000; }
+.ce-scena em { top: calc(50% + 112px); font: italic 17px Philosopher, Georgia, serif; color: var(--cc); }
+.ce-scena small { top: calc(50% + 138px); font: 12px Philosopher, Georgia, serif; color: #b7c8ee; }
+@keyframes ce-scena { 0% { opacity: 0 } 10%, 86% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes ce-ritratto { 0% { transform: scale(.3) } 25% { transform: scale(1) } 100% { transform: scale(1.07) } }
+
+/* L'elemento proprio di ogni scena: nove disegni della carta disposti in modi diversi. */
+.ce-quadro { position: absolute; left: 50%; top: calc(50% - 26px); width: 0; height: 0; z-index: 1; }
+.ce-quadro i { position: absolute; width: 34px; height: 34px; margin: -17px; display: block; animation: var(--durata) ease-out both; }
+.ce-quadro svg { width: 100%; height: 100%; fill: var(--cc); stroke: #050722; stroke-width: 1; }
+/* Credenza: due ante che si aprono e i piatti che volano fuori. */
+.ante::before, .ante::after { content: ''; position: absolute; top: 0; bottom: 0; width: 50%; z-index: 3; background: repeating-linear-gradient(90deg, #3a2114 0 26px, #2a170d 26px 30px); border-inline: 6px solid #c9913f; animation: ce-anta var(--durata) ease-in-out both; }
+.ante::before { left: 0; --verso: -104%; }
+.ante::after { right: 0; --verso: 104%; }
+@keyframes ce-anta { 0%, 12% { transform: none } 40%, 100% { transform: translateX(var(--verso)) } }
+.ante .ce-quadro i { animation-name: ce-fuori; }
+@keyframes ce-fuori { 0%, 25% { transform: none; opacity: 0 } 40% { opacity: 1 } 100% { transform: rotate(calc(var(--k) * 40deg)) translateX(260px) rotate(200deg); opacity: 0 } }
+/* Rospo: una grande luna che sorge dietro di lui. */
+.luna-piena::before { content: ''; position: absolute; left: 50%; top: calc(50% - 26px); width: 300px; height: 300px; margin: -150px; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #fffdf0, #cfe8ff 45%, #7fb0e8 62%, #7fb0e800 71%); animation: ce-sorge var(--durata) ease-out both; }
+@keyframes ce-sorge { 0% { transform: translateY(190px) scale(.6); opacity: 0 } 55%, 100% { transform: none; opacity: .85 } }
+.luna-piena .ce-quadro i { animation-name: ce-ninfea; }
+@keyframes ce-ninfea { 0% { transform: translate(calc((var(--k) - 4) * 30px), 130px) scale(.3); opacity: 0 } 40% { opacity: 1 } 100% { transform: translate(calc((var(--k) - 4) * 58px), 118px) scale(1); opacity: 0 } }
+/* Faro Errante: un fascio di luce che gira. */
+.fascio::before { content: ''; position: absolute; left: 50%; top: calc(50% - 26px); width: 900px; height: 900px; margin: -450px; border-radius: 50%; background: conic-gradient(#e2f6ffcc 0 16deg, #e2f6ff00 30deg 180deg, #e2f6ffcc 180deg 196deg, #e2f6ff00 210deg); -webkit-mask-image: radial-gradient(closest-side, #000 20%, #0000); mask-image: radial-gradient(closest-side, #000 20%, #0000); animation: ce-fascio var(--durata) linear both; }
+@keyframes ce-fascio { from { transform: rotate(-90deg) } to { transform: rotate(130deg) } }
+.fascio .ce-quadro i { animation-name: ce-ripara; }
+@keyframes ce-ripara { 0% { transform: rotate(calc(var(--k) * 40deg)) translateY(-270px); opacity: 0 } 45%, 80% { transform: rotate(calc(var(--k) * 40deg)) translateY(-128px); opacity: 1 } 100% { transform: rotate(calc(var(--k) * 40deg)) translateY(-138px); opacity: 0 } }
+/* Re dei Borsaioli: il bottino arriva da tutte le parti e finisce nelle sue tasche. */
+.bottino .ce-quadro i { animation-name: ce-arraffa; animation-delay: calc(var(--k) * var(--durata) * .04); }
+@keyframes ce-arraffa { 0% { transform: rotate(calc(var(--k) * 40deg)) translateX(330px) rotate(0deg); opacity: 0 } 20% { opacity: 1 } 65% { transform: rotate(calc(var(--k) * 40deg)) translateX(30px) rotate(540deg); opacity: 1 } 70%, 100% { transform: scale(.2); opacity: 0 } }
+/* Calderone: la zuppa sale e le bolle scoppiano. */
+.zuppa::before { content: ''; position: absolute; left: -10%; right: -10%; bottom: 0; height: 46%; border-radius: 50% 50% 0 0 / 60px 60px 0 0; background: linear-gradient(#8fe8ffcc, #1f6f9acc); animation: ce-zuppa var(--durata) ease-out both; }
+@keyframes ce-zuppa { 0% { transform: translateY(100%) } 45% { transform: translateY(22%) } 70% { transform: translateY(32%) } 100% { transform: translateY(18%) } }
+.zuppa .ce-quadro i { animation-name: ce-bolla; animation-delay: calc(var(--k) * var(--durata) * .05); }
+@keyframes ce-bolla { 0% { transform: translate(calc((var(--k) - 4) * 52px), 190px) scale(.4); opacity: 0 } 30% { opacity: 1 } 100% { transform: translate(calc((var(--k) - 4) * 60px), -90px) scale(1.2); opacity: 0 } }
+/* Quercia: gli anelli del tronco, come in un racconto. */
+.cerchi::before, .cerchi .ce-quadro::before { content: ''; position: absolute; left: 50%; top: calc(50% - 26px); width: 230px; height: 230px; margin: -115px; border-radius: 48% 52% 46% 54%; border: 5px solid #8a6a3a; box-shadow: 0 0 0 16px #00000000, 0 0 0 20px #8a6a3a99, 0 0 0 38px #00000000, 0 0 0 42px #8a6a3a55; animation: ce-anelli var(--durata) ease-out both; }
+.cerchi .ce-quadro::before { content: ''; left: 0; top: 0; animation-delay: calc(var(--durata) * .2); border-color: #4fbf6a; }
+@keyframes ce-anelli { 0% { transform: scale(.4); opacity: 0 } 30% { opacity: 1 } 100% { transform: scale(1.6); opacity: 0 } }
+.cerchi .ce-quadro i { animation-name: ce-foglie; }
+@keyframes ce-foglie { 0% { transform: rotate(calc(var(--k) * 40deg)) translateY(-40px); opacity: 0 } 35% { opacity: 1 } 100% { transform: rotate(calc(var(--k) * 40deg + 110deg)) translateY(-175px) rotate(200deg); opacity: 0 } }
+/* Lampionaio: i lampioni si accendono uno dopo l'altro. */
+.lampioni .ce-quadro i { width: 46px; height: 46px; margin: -23px; animation-name: ce-accendi; animation-delay: calc(var(--k) * var(--durata) * .06); }
+.lampioni .ce-quadro i::before { content: ''; position: absolute; inset: -22px; border-radius: 50%; background: radial-gradient(#ffe6a0cc, #ffd24a00 68%); z-index: -1; }
+@keyframes ce-accendi { 0% { transform: translate(calc((var(--k) - 4) * 66px), calc((var(--k) - 4) * (var(--k) - 4) * -7px + 100px)) scale(.4); opacity: 0 } 18%, 100% { transform: translate(calc((var(--k) - 4) * 66px), calc((var(--k) - 4) * (var(--k) - 4) * -7px + 100px)) scale(1); opacity: 1 } }
+/* Baronessa: un ventaglio di piume che si apre. */
+.ventaglio .ce-quadro i { width: 40px; height: 120px; margin: -120px -20px 0; transform-origin: 50% 100%; animation-name: ce-ventaglio; }
+@keyframes ce-ventaglio { 0% { transform: translateY(50px) rotate(0deg) scale(.4); opacity: 0 } 45%, 85% { transform: translateY(50px) rotate(calc((var(--k) - 4) * 24deg)) translateY(-62px); opacity: 1 } 100% { transform: translateY(50px) rotate(calc((var(--k) - 4) * 27deg)) translateY(-70px); opacity: 0 } }
+/* Drago: una vampata che attraversa tutto. */
+.vampata::before { content: ''; position: absolute; top: 24%; bottom: 24%; left: 0; width: 100%; border-radius: 0 50% 50% 0; background: linear-gradient(90deg, #ff3b1a00, #ff7a1acc 40%, #ffd24aee 75%, #fff6c800); animation: ce-vampa var(--durata) ease-in both; }
+@keyframes ce-vampa { 0%, 30% { transform: translateX(-105%) scaleY(.4) } 75% { transform: none; opacity: 1 } 100% { transform: translateX(45%) scaleY(1.3); opacity: 0 } }
+.vampata .ce-quadro i { animation-name: ce-brace; }
+@keyframes ce-brace { 0%, 35% { transform: translate(-200px, calc((var(--k) - 4) * 20px)) scale(.3); opacity: 0 } 55% { opacity: 1 } 100% { transform: translate(320px, calc((var(--k) - 4) * 40px)) scale(1.3) rotate(120deg); opacity: 0 } }
+/* Torta: coriandoli. */
+.coriandoli .ce-quadro i { animation-name: ce-coriandolo; animation-delay: calc(var(--durata) * .2); }
+@keyframes ce-coriandolo { 0% { transform: none; opacity: 0 } 15% { opacity: 1 } 55% { transform: translate(calc((var(--k) - 4) * 62px), -130px) rotate(220deg); opacity: 1 } 100% { transform: translate(calc((var(--k) - 4) * 78px), 170px) rotate(520deg); opacity: 0 } }
+
+.ce-scena.ferma .ce-ritratto { animation: none; }
+.ce-scena.ferma::before { display: none; }

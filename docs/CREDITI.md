@@ -40,6 +40,8 @@ I file vengono dalla copia su GitHub [ETdoFresh/kenney.nl](https://github.com/ET
 
 **Originali:** le campanelle e le fanfare sono note scritte e suoni calcolati in `strumenti/suoni.py`, senza campioni di altri. Seguono la licenza di [LICENZE_CONTENUTI.md](LICENZE_CONTENUTI.md).
 
+**Effetti e suoni delle singole carte (compito 8B): originali.** I disegni (`src/carte-effetti/forme.ts`) sono fatti per questo progetto; i suoni sono calcolati dal gioco (`src/audio/sintesi.ts` e `src/carte-effetti/schede.ts`), senza campioni né registrazioni di altri. Il codice è sotto MIT.
+
 ### Musiche (Suno, piano gratuito): materiale non riutilizzabile da altri
 
 Fatte con [Suno](https://suno.com) il 31/12/2026, con due account di due persone diverse: l'utente e un suo amico. Secondo quanto dichiarato dall'utente, l'amico è d'accordo sulla pubblicazione. **Non sono coperte dalla licenza MIT e nessuno può riusarle.**

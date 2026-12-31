@@ -15,7 +15,7 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 31/12/2
 | 6 | Combattimento animato | approvato |
 | 7 | Partita contro 7 avversari del computer | approvato |
 | 8 | Effetti, suoni, menu, ricerca avversari | approvato |
-| 8B | Effetti e suoni propri per ogni carta | in corso |
+| 8B | Effetti e suoni propri per ogni carta | da provare |
 | 9 | Accesso, amici, partite online | da fare |
 | 10 | Più eroi, creature, fazioni, bilanciamento | da fare |
 | 11 | Missioni e classifica | da fare |
@@ -228,3 +228,20 @@ Le condizioni di Suno ammettono l'uso in un progetto personale senza guadagno, m
 Provato con `npm test` e `npm run prova`; non ancora ascoltato sul telefono. Il compito 8 è approvato.
 
 Per chi sviluppa: `python3 strumenti/musiche.py CARTELLA_ORIGINALI` rifà i tre file e stampa le durate da copiare in `src/audio/audio.ts`.
+
+## Compito 8B: da provare (31/12/2026)
+
+Dal gioco: **https://axonaudio91.github.io/mio/** e **galleria.html** (tocca una carta, poi «Prova effetto»).
+
+- **Stile di fazione**, riconoscibile da forma, colore e suono d'apertura: Dispensa (arancio, anello tratteggiato, pentolino), Muschio (verde, anello irregolare, legnetto), Lanterne (azzurro, raggi, campanella), Gazze (prugna, rombo, monetine), Avventori (peltro, anello a punti, liuto).
+- **40 creature e 2 gettoni**: ingresso in campo, attacco, abilità e morte con disegni e suono propri (la morte è la voce della carta, più bassa e lenta). **8 magie e 8 poteri** (attivi e passivi) con un effetto e un suono ciascuno.
+- **10 scene** di circa un secondo e mezzo, un tocco le salta: Sua Maestà la Credenza, Grande Rospo Lunare, Faro Errante, Re dei Borsaioli, Gran Calderone, Vecchia Quercia Ciarliera, Lampionaio Gigante, Baronessa Cornacchia, Drago da Salotto, Torta a Sorpresa. Partono quando le giochi; nello scontro, una volta per creatura, quelle di Credenza, Faro, Re, Lampionaio, Drago e Torta.
+- **Fine turno**: i bonus di «Fine turno» ora si vedono sul tavolo, circa un secondo (meno a ×2 e ×3), prima dello scontro. Un tocco passa subito.
+- Valgono velocità degli scontri (per scontro e fine turno), Salta, effetti ridotti e volumi.
+- Regole e carte non sono cambiate.
+
+Provato: `npm test` (ogni carta ha scheda e suoni propri, udibili, brevi e senza distorsione); `npm run prova`; `npm run partite`; in un browser su computer, le 58 voci di «Prova effetto», le scene, una partita con carte forti in campo, Salta ed effetti ridotti. Con il processore rallentato 4 volte lo scontro più pieno resta intorno a 60 fotogrammi al secondo, con qualche scatto isolato.
+
+Limiti: non provato su un telefono vero; **i suoni non sono stati ascoltati da nessuno**, i versi degli animali sono sintetici e vanno giudicati a orecchio. «Ingresso» per gli eroi non c'è: hanno solo il potere.
+
+Per chi sviluppa: schede in `src/carte-effetti/schede.ts` (una riga per carta), disegni in `forme.ts`, suoni calcolati nel gioco da `src/audio/sintesi.ts` (nessun file da scaricare).

@@ -1,6 +1,9 @@
 // Il tavolo di reclutamento. Parla con la partita solo tramite `Posto`
 // (vista, mosse valide, muovi e gli eventi che il giocatore può ricevere).
 import { abbassaMusica, suona } from '../audio/audio';
+import { effettoCarta, scenaCarta, voloCarta, type ScenaAperta } from '../carte-effetti/disegna';
+import { CREATURE as SCHEDE, MAGIE as SCHEDE_MAGIE, POTERI as SCHEDE_POTERI, SCENE } from '../carte-effetti/schede';
+import { preparaCarte, suonaCarta, type Momento } from '../carte-effetti/suoni';
 import { immagine, simbolo, slug, stileTasto } from '../immagini';
 import { COSTO_CREATURA, COSTO_RICAMBIO, MAX_CAMPO, MAX_MANO, secondiDelTurno } from '../motore/regole';
 import type { Creatura, Evento, Mossa, Scontro } from '../motore/tipi';
@@ -124,6 +127,44 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
   const muovi = (el: Element | null | undefined, fotogrammi: Keyframe[], ms: number, ritardo = 0) => {
     if (!effettiRidotti()) el?.animate(fotogrammi, { duration: ms, delay: ritardo, easing: 'ease-out', fill: 'backwards' });
   };
+
+  // ——— Le carte: effetto e suono propri ———
+  let scena: ScenaAperta | null = null;
+  let attese: number[] = [];
+  /** Fa qualcosa fra un momento; uscendo dal tavolo o passando allo scontro si annulla. */
+  const poi = (ms: number, fa: () => void) => attese.push(window.setTimeout(fa, ms));
+  const lasciaPerdere = () => {
+    attese.forEach(clearTimeout);
+    attese = [];
+    scena?.chiudi();
+  };
+  const diCarta = (punto: Punto, nome: string, momento: Exclude<Momento, 'scena'>, volume = 1) => {
+    effettoCarta(q('.scintille'), punto, nome, momento, { ridotti: effettiRidotti() });
+    suonaCarta(nome, momento, volume);
+  };
+  const pezzoInCampo = (id: number) => radice.querySelector(`.campo [data-id="${id}"]`);
+
+  /** Le creature potenziate: si vede da quale carta arriva il bonus. `giocata` è quella appena scesa. */
+  function potenziamenti(eventi: Evento[], giocata?: { id: number; carta: string }) {
+    const perFonte = new Map<string, number[]>();
+    for (const e of eventi) if (e.tipo === 'potenziata' && e.g === IO) perFonte.set(e.fonte, [...(perFonte.get(e.fonte) ?? []), e.id]);
+    // Gli arrivi senza bonus (monete, magie in mano) mostrano comunque l'abilità.
+    if (giocata && !perFonte.has(giocata.carta) && eventi.some((e) => (e.tipo === 'monete' || e.tipo === 'riceve') && e.g === IO)) perFonte.set(giocata.carta, []);
+    let giro = 0;
+    for (const [fonte, ids] of perFonte) {
+      const bersagli = [...new Set(ids)];
+      if (SCHEDE[fonte]) {
+        const chi = giocata?.carta === fonte ? giocata.id : v.io.campo.find((c) => c.carta === fonte)?.id;
+        const da = centro(chi === undefined ? null : pezzoInCampo(chi));
+        poi((giocata ? 320 : 120) + giro * 220, () => {
+          diCarta(da, fonte, 'abilita');
+          for (const id of bersagli) if (id !== chi) voloCarta(q('.scintille'), da, centro(pezzoInCampo(id)), fonte, { ridotti: effettiRidotti() });
+        });
+      } else if (SCHEDE_MAGIE[fonte] || SCHEDE_POTERI[fonte])
+        bersagli.forEach((id, i) => poi(260 + i * 90, () => effettoCarta(q('.scintille'), centro(pezzoInCampo(id)), fonte, 'abilita', { ridotti: effettiRidotti() })));
+      giro++;
+    }
+  }
 
   // ——— Avvisi ———
   let timerAvviso = 0;
@@ -321,6 +362,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
   function blocca(titolo: string, testo: string) {
     regia?.chiudi();
     regia = null;
+    lasciaPerdere();
     clearTimeout(cronaca);
     annullaTrascinamento();
     copri('menu', `<div class="scheda larga"><h2>${titolo}</h2><p>${testo}</p><div class="fila">${bottone('menu', 'Menu')}</div></div>`);
@@ -399,6 +441,12 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
         muovi(pezzo?.firstElementChild, [{ transform: 'translateY(-12px) scale(1.3)' }, { transform: 'translateY(2px) scale(.96)', offset: 0.7 }, { transform: 'none' }], 280);
         fx.onda({ x: p.x, y: p.y + 30 }, 'terra');
         fx.scintille({ x: p.x, y: p.y + 34 }, 'terra', 8, 40);
+        diCarta(p, e.carta, 'ingresso');
+        if (SCENE[e.carta]) {
+          scena = scenaCarta(palco, e.carta, { ridotti: effettiRidotti() });
+          suonaCarta(e.carta, 'scena');
+        }
+        potenziamenti(eventi, e);
         if (e.dorata) {
           suona('dorata');
           fx.raggi(p);
@@ -411,20 +459,21 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
         const e = eventi.find((x) => x.tipo === 'lancia' && x.g === IO);
         const bersaglio = mossa.bersaglio === undefined ? null : pezzi[mossa.bersaglio];
         const p = bersaglio ? centro(bersaglio) : centro(q('.campo'));
-        suona('magia');
         fx.volo('<i></i>', da.punto, p, 260, 0, 'volo scia');
         fx.onda(p, 'magia', 750);
-        fx.scintille(p, 'magia', 16, 70);
-        if (e?.tipo === 'lancia') fx.striscione(inMezzo, e.magia, 'magia', 1000);
+        fx.scintille(p, 'magia', 8, 70);
+        if (e?.tipo === 'lancia') {
+          diCarta(p, e.magia, 'abilita');
+          fx.striscione(inMezzo, e.magia, 'magia', 1000);
+        }
         break;
       }
       case 'potere': {
         const p = mossa.bersaglio === undefined ? centro(q('.potere')) : centro(pezzi[mossa.bersaglio]);
-        suona('magia', 0.8, 1.15);
         fx.volo('<i></i>', centro(q('.potere')), p, 260, 0, 'volo scia');
         fx.onda(centro(q('.potere')), 'magia');
         fx.onda(p, 'magia', 700);
-        fx.scintille(p, 'magia', 10, 50);
+        diCarta(p, P.DEF_EROI.get(io.eroe)!.potere, 'abilita');
         break;
       }
       case 'scegli':
@@ -432,8 +481,10 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
         fx.scintille(centro([...radice.querySelectorAll('.mano .pezzo')].at(-1)), 'oro', 12, 40);
         break;
     }
+    if (mossa.tipo !== 'gioca') potenziamenti(eventi);
+    if (eventi.some((e) => e.tipo === 'armatura' && e.g === IO)) diCarta(centro(q('.mio-eroe')), 'Pentole addosso', 'abilita');
     if (eventi.some((e) => e.tipo === 'potenziata')) {
-      suona('potenziata');
+      suona('potenziata', 0.5);
       for (const e of eventi) if (e.tipo === 'potenziata') fx.scintille(centro(radice.querySelector(`.campo [data-id="${e.id}"]`)), 'verde', 6, 34);
     }
     if (mossa.tipo !== 'vendi' && eventi.some((e) => e.tipo === 'monete' && e.g === IO)) suona('monete');
@@ -467,11 +518,35 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
       else if (e.tipo === 'potenziata') lampi.add(e.id);
       else if (e.tipo === 'gioca' && e.g === IO && P.testoCreatura(P.stampata(e.carta)).startsWith('Arrivo')) arrivo = e.id;
     }
-    if (turnoNuovo) return combattimento(prima, eventi);
+    if (turnoNuovo) return chiudiTurno(prima, eventi);
     disegna();
     festeggia(mossa, eventi, da);
     const pezzo = arrivo === null ? null : radice.querySelector<HTMLElement>(`.campo [data-id="${arrivo}"]`);
     if (pezzo) mostraArrivo(pezzo);
+  }
+
+  /** Gli effetti di «Fine turno» si vedono sul tavolo, per un attimo, prima dello scontro. Un tocco li salta. */
+  let contoInSospeso = false;
+  function chiudiTurno(prima: Vista, eventi: Evento[]) {
+    lasciaPerdere();
+    contoInSospeso = v.io.eroe === 'nebbia' && eventi.some((e) => e.tipo === 'dannoEroe' && e.g === IO);
+    if (!eventi.some((e) => e.tipo === 'potenziata' && e.g === IO)) return combattimento(prima, eventi);
+    annullaTrascinamento();
+    mira = false;
+    velo.hidden = true;
+    sopra = 'scontro';
+    const tenda = document.createElement('button');
+    tenda.className = 'salta-fine-turno';
+    tenda.setAttribute('aria-label', 'Salta gli effetti di fine turno');
+    palco.append(tenda);
+    potenziamenti(eventi);
+    const avanti = () => {
+      tenda.remove();
+      lasciaPerdere();
+      combattimento(prima, eventi);
+    };
+    tenda.addEventListener('click', avanti);
+    poi(1150 / velocita, avanti);
   }
 
   function prova(mossa: Mossa | undefined, perche: string) {
@@ -548,6 +623,9 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     sopra = 'niente';
     nuovoTempo();
     disegna();
+    preparaCarte([...v.io.campo.map((c) => c.carta), ...v.io.taverna.flatMap((n) => n ?? [])]);
+    if (contoInSospeso && v.io.vivo) diCarta(centro(q('.mio-eroe')), 'Conto in sospeso', 'abilita');
+    contoInSospeso = false;
     if (v.finita || !v.io.vivo) risultato();
   }
 
@@ -664,7 +742,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     const ora = performance.now();
     const passato = (ora - ultimo) / 1000;
     ultimo = ora;
-    if (fermo() || sopra === 'scontro' || sopra === 'fine' || sopra === 'menu' || regia || v.finita || !v.io.vivo) return;
+    if (fermo() || scena?.aperta() || sopra === 'scontro' || sopra === 'fine' || sopra === 'menu' || regia || v.finita || !v.io.vivo) return;
     const secondo = Math.ceil(restano);
     restano -= passato;
     scriviTempo();
@@ -995,6 +1073,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
   return () => {
     clearInterval(orologio);
     regia?.chiudi();
+    lasciaPerdere();
     clearTimeout(cronaca);
     clearTimeout(timerAvviso);
     smettiDiMisurare();

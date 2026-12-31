@@ -41,6 +41,10 @@ Titoli e pulsanti: **MedievalSharp** (le prime proposte e la prova 1B usavano Me
 - Il nome del gioco sta in un solo punto del codice e non è mai disegnato dentro le illustrazioni.
 - Testi e numeri li scrive sempre il gioco, mai le immagini.
 
+## Effetti delle carte
+
+Ogni fazione ha colore, marchio e suono d'apertura propri (il marchio cambia forma, non solo colore): Dispensa arancio e anello tratteggiato; Muschio verde e anello irregolare; Lanterne azzurro e raggi; Gazze prugna e rombo; Avventori peltro e anello a punti. Si muovono solo posizione, grandezza e trasparenza. Le scene durano circa 1,5 secondi e un tocco le chiude.
+
 ## Immagini IA
 
 L'elenco di cosa si genera e le regole per le richieste sono in [DECISIONI.md](DECISIONI.md). Dalla prova 1B:
