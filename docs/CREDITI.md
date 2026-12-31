@@ -38,7 +38,7 @@ In `public/suoni`, rifatti da `strumenti/suoni.py`. Licenze controllate il 31/12
 
 I file vengono dalla copia su GitHub [ETdoFresh/kenney.nl](https://github.com/ETdoFresh/kenney.nl) (versione `45df48c`, 17/07/2020), non dal sito di Kenney, che non era raggiungibile per il download. Ogni pacchetto ha il suo `License.txt`.
 
-**Originali:** le campanelle, le fanfare e le due musiche («La lanterna sul sentiero», «Sera alla taverna») sono note scritte e suoni calcolati in `strumenti/suoni.py`, senza campioni di altri. Seguono la licenza di [LICENZE_CONTENUTI.md](LICENZE_CONTENUTI.md).
+**Originali:** le campanelle, le fanfare e le tre musiche («La ronda della luna», «Veglia in taverna», «Lame al chiaro di luna») sono note scritte e suoni calcolati in `strumenti/suoni.py`, senza campioni di altri. Seguono la licenza di [LICENZE_CONTENUTI.md](LICENZE_CONTENUTI.md).
 
 ## Strumenti per il codice
 

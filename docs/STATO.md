@@ -206,7 +206,7 @@ Dal gioco: **https://axonaudio91.github.io/mio/**.
 - **Menu Battaglia**: illustrazione (immagini già nostre), «Gioca» tondo, difficoltà (ora si sceglie qui), «Riprendi» quando c'è una partita salvata.
 - **Ricerca avversari** con rullo di frasi nostre e consigli, poi scelta dell'eroe, «8/8 giocatori pronti» con le fazioni e il primo avversario. Un tocco salta le attese. È solo scena: gli avversari sono del computer, niente online.
 - **Effetti** per comprare, vendere, potenziare, ricambiare, congelare, giocare, tripla, dorata, magie, potere, vittoria, piazzamento alto e sconfitta.
-- **Suoni** per le stesse azioni, per il combattimento e per gli ultimi 5 secondi; **musica** per i menu e per il tavolo.
+- **Suoni** per le stesse azioni, per il combattimento e per gli ultimi 5 secondi; **musica** per i menu, per il tavolo e per lo scontro. Ritocco del 31/12, dopo la prima prova: suoni e musiche di gusto medievale notturno (liuto, flauto, ghironda, tamburi, corni, campane, grilli, gufo) e attacchi più spettacolari (fendente, scoppio, faville, scossa, contraccolpo).
 - **Opzioni** (nel menu e in partita): volume di musica ed effetti, silenzio, effetti ridotti. Restano salvate. Se il telefono chiede di ridurre il movimento, gli effetti partono ridotti.
 - L'audio parte al primo tocco e si ferma in secondo piano. Funziona senza rete (circa 1 MB in più).
 

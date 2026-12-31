@@ -261,8 +261,11 @@ with sync_playwright() as p:
         trascina(".mano [data-presa=mano]", 420, 230); foto("gioca")
         for scelta in range(2):
             if t.locator("[data-scegli]").first.is_visible(): t.locator("[data-scegli]").first.click()
-        t.click("[data-azione=fine]"); t.wait_for_selector(".arena", state="visible"); t.wait_for_timeout(900); foto("scontro")
+        t.click("[data-azione=fine]"); t.wait_for_selector(".arena", state="visible")
+        if nome: t.wait_for_function("document.documentElement.dataset.musica === 'scontro'", timeout=8000)
+        t.wait_for_timeout(900); foto("scontro")
         t.click("[data-azione=salta]"); t.wait_for_selector(".arena", state="hidden", timeout=30000)
+        if nome: t.wait_for_function("document.documentElement.dataset.musica === 'tavolo'", timeout=8000)
         return t.evaluate("JSON.parse(localStorage.getItem('partita-in-corso')).stato")
 
     k, t = partita(False, False)
@@ -293,7 +296,7 @@ with sync_playwright() as p:
     # senza rete i suoni ci sono
     k = b.new_context(viewport={"width": 844, "height": 390}); t = k.new_page()
     t.goto(URL); t.evaluate("navigator.serviceWorker.ready.then(() => 1)"); t.reload(); k.set_offline(True); t.reload()
-    mancanti = t.evaluate("Promise.all(['suoni/compra.mp3', 'suoni/musica-menu.mp3', 'suoni/musica-tavolo.mp3'].map(u => fetch(u).then(r => r.ok ? null : u, () => u))).then(x => x.filter(Boolean))")
+    mancanti = t.evaluate("Promise.all(['suoni/compra.mp3', 'suoni/musica-menu.mp3', 'suoni/musica-tavolo.mp3', 'suoni/musica-scontro.mp3', 'suoni/colpo-forte.mp3'].map(u => fetch(u).then(r => r.ok ? null : u, () => u))).then(x => x.filter(Boolean))")
     assert not mancanti, f"senza rete mancano: {mancanti}"
     k.close()
 

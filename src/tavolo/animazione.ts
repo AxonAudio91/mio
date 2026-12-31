@@ -1,6 +1,6 @@
 // Lo scontro animato. Mostra gli eventi del motore nel loro ordine e non decide nulla.
 // Si muovono solo posizione, grandezza e trasparenza, che il telefono disegna senza fatica.
-import { suona, type Suono } from '../audio/audio';
+import { musica, suona, type Suono } from '../audio/audio';
 import { stileTasto } from '../immagini';
 import type { Creatura, EventoScontro, Scontro } from '../motore/tipi';
 import * as P from './pezzi';
@@ -221,6 +221,41 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
       );
     }
   }
+  // ——— Il peso dei colpi ———
+  /** La scossa dell'arena, tanto più forte quanto pesa il colpo. */
+  const scossa = (forza: number) => {
+    if (a.ridotti()) return;
+    const f = (x: number, y: number) => ({ translate: `${x * forza}px calc(-50% + ${y * forza}px)` });
+    anima(el, [{ translate: '0 -50%' }, f(1, -0.6), f(-0.8, 0.6), f(0.5, -0.3), f(-0.25, 0.15), { translate: '0 -50%' }], 320);
+  };
+  /** Lo scoppio di un impatto: bagliore a stella, onda d'urto e faville. */
+  function scoppio(punto: { x: number; y: number }, grande: number) {
+    if (a.ridotti()) return;
+    sfuma(sopra('stella', punto, '<i></i>'), [{ opacity: 1, transform: 'scale(.2) rotate(0deg)' }, { opacity: 1, transform: `scale(${grande}) rotate(25deg)`, offset: 0.35 }, { opacity: 0, transform: `scale(${grande * 1.2}) rotate(45deg)` }], 320);
+    sfuma(sopra('urto-onda', punto, '<i></i>'), [{ opacity: 1, transform: 'scale(.2)' }, { opacity: 0, transform: `scale(${grande * 1.9})` }], 420);
+    const quante = Math.round(10 * grande);
+    for (let k = 0; k < quante; k++) {
+      const an = (k / quante) * Math.PI * 2 + Math.random() * 0.7;
+      const r = (40 + Math.random() * 55) * grande;
+      const giro = `rotate(${an}rad)`;
+      sfuma(
+        sopra('favilla', punto, '<i></i>'),
+        [{ opacity: 1, transform: `${giro} translateX(6px) scaleX(1.6)` }, { opacity: 0, transform: `${giro} translateX(${r}px) scaleX(.3)` }],
+        260 + Math.random() * 260,
+      );
+    }
+  }
+  /** La traccia della lama, di traverso rispetto alla direzione del colpo. */
+  function fendente(punto: { x: number; y: number }, angolo: number, grande: number) {
+    if (a.ridotti()) return;
+    const giro = `rotate(${angolo + 1.1}rad) scale(${grande})`;
+    sfuma(
+      sopra('fendente', punto, '<i></i>'),
+      [{ opacity: 0, transform: `${giro} translateX(-40px) scaleX(.1)` }, { opacity: 1, transform: `${giro} scaleX(1.15)`, offset: 0.3 }, { opacity: 0, transform: `${giro} translateX(34px) scaleX(.5) scaleY(.2)` }],
+      300,
+    );
+  }
+
   /** Una scintilla che vola da un punto all'altro. */
   function dardo(da: { x: number; y: number }, a2: { x: number; y: number }, classe: string, ms = 320) {
     sfuma(
@@ -264,6 +299,8 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
       case 'morte':
         senti('morte', 0.9, vario());
         schegge(dove(e.id), 'cenere');
+        if (!a.ridotti())
+          sfuma(sopra('spirito', dove(e.id), '<i></i>'), [{ opacity: 0, transform: 'translateY(10px) scale(.6)' }, { opacity: 0.9, offset: 0.2 }, { opacity: 0, transform: 'translateY(-60px) scale(1.2)' }], 800);
         break;
     }
   }
@@ -305,9 +342,19 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
         );
         await attendi(230);
         senti('carica');
+        const forte = chi.attacco >= 6;
+        const impatto = { x: att.x + (dif.x - att.x) * 0.82, y: att.y + (dif.y - att.y) * 0.72 };
+        if (!a.ridotti()) for (const ritardo of [40, 90, 140]) window.setTimeout(() => att.nodo.isConnected && !saltato && dardo(att, impatto, 'oro', 140), durata(ritardo));
         await attendi(220);
-        senti('colpo', 1, vario());
-        lampo({ x: (att.x + dif.x) / 2, y: (att.y + dif.y) / 2 }, 'urto', 350);
+        senti(forte ? 'colpo-forte' : 'colpo', 1, vario());
+        const angolo = Math.atan2(dif.y - att.y, dif.x - att.x);
+        lampo(impatto, 'urto', 350);
+        fendente(impatto, angolo, forte ? 1.5 : 1.1);
+        scoppio(impatto, forte ? 1.5 : 1);
+        scossa(forte ? 9 : 4);
+        // Chi è colpito arretra.
+        if (!a.ridotti())
+          anima(dif.nodo.firstElementChild!, [{ translate: '0 0' }, { translate: `${Math.cos(angolo) * 16}px ${Math.sin(angolo) * 16}px`, offset: 0.3 }, { translate: '0 0' }], 320);
         p.eventi.slice(1).forEach(mostra);
         disegna();
         await attendi(totale - 450 + 60);
@@ -455,7 +502,8 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
     await attendi(470);
     bollo.remove();
     colpisciEroe();
-    if (!a.ridotti()) anima(el, [{ translate: '0 -50%' }, { translate: '7px calc(-50% - 4px)' }, { translate: '-6px calc(-50% + 4px)' }, { translate: '3px calc(-50% - 2px)' }, { translate: '0 -50%' }], 300);
+    scoppio(meta, 2);
+    scossa(13);
     await attendi(1500);
   }
 
@@ -488,6 +536,7 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
       fatti = k + 1;
     }
     await finale();
+    musica('tavolo');
     cartello('Reclutamento', 800);
     await attendi(650);
     a.finito();
@@ -499,12 +548,14 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
         // Un errore nel disegno non deve bloccare la partita.
         console.error(e);
         a.colpito();
+        musica('tavolo');
         a.finito();
       }
     });
   };
 
   disegna();
+  musica('scontro');
   senti('battaglia');
   cartello('Scontro!', 1000);
   anima(zona, [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], 400);
@@ -526,6 +577,7 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
       chiudi();
       if (saltato || colpito) {
         colpisciEroe();
+        musica('tavolo');
         a.finito();
         return;
       }
@@ -542,7 +594,10 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
       disegna();
       avvia(() => corri(fatti));
     },
-    chiudi,
+    chiudi() {
+      chiudi();
+      musica('tavolo');
+    },
   };
 }
 

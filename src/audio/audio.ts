@@ -5,14 +5,14 @@ import { silenzio, volumeEffetti, volumeMusica } from '../tavolo/opzioni';
 export const SUONI = [
   'tocco', 'no', 'tic', 'rullo',
   'compra', 'vendi', 'monete', 'potenzia', 'ricambia', 'congela', 'scongela', 'gioca', 'potenziata', 'tripla', 'dorata', 'magia',
-  'battaglia', 'carica', 'colpo', 'scudo', 'veleno', 'morte', 'evoca', 'rinascita', 'colpo-eroe',
+  'battaglia', 'carica', 'colpo', 'colpo-forte', 'scudo', 'veleno', 'morte', 'evoca', 'rinascita', 'colpo-eroe',
   'turno-vinto', 'turno-perso', 'vittoria', 'sconfitta',
 ] as const;
 export type Suono = (typeof SUONI)[number];
 
-export type Brano = 'menu' | 'tavolo';
+export type Brano = 'menu' | 'tavolo' | 'scontro';
 /** La durata di ogni ciclo, in secondi, come li compone strumenti/suoni.py. */
-export const CICLI: Record<Brano, number> = { menu: (16 * 3 * 60) / 76, tavolo: (16 * 4 * 60) / 92 };
+export const CICLI: Record<Brano, number> = { menu: 20 * 6 * 0.36, tavolo: 24 * 6 * 0.27, scontro: 16 * 6 * 0.19 };
 /** Il file ha un secondo in più prima e dopo il ciclo: così la giuntura non si sente. */
 const MARGINE = 1;
 const PAUSA_MINIMA = 0.05;
@@ -150,6 +150,8 @@ export function suona(nome: Suono, volume = 1, velocita = 1): void {
 /** Sceglie la musica; parte appena il dispositivo lo permette. */
 export function musica(brano: Brano): void {
   voluto = brano;
+  // La musica dello scontro si prepara appena si arriva al tavolo.
+  if (brano === 'tavolo' && ctx) void carica('musica-scontro');
   suonaMusica();
 }
 

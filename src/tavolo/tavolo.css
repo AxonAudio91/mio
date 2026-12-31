@@ -255,6 +255,12 @@
 .bagliore.magia i { --tinta: #ffd27add; }
 .bagliore.rinascita i { --tinta: #d8f6ffee; width: 66px; height: 170px; background: radial-gradient(closest-side, #fff, var(--tinta) 40%, #7ff0ff00); }
 .bagliore.urto i { width: 80px; height: 80px; background: radial-gradient(closest-side, #fff, #ffd27acc 40%, #ff4a1a00); }
+.stella i { width: 110px; height: 110px; background: radial-gradient(closest-side, #fff 25%, #ffe27a 55%, #ff7a1a); clip-path: polygon(50% 0, 57% 36%, 85% 15%, 66% 45%, 100% 50%, 66% 57%, 85% 85%, 56% 66%, 50% 100%, 43% 64%, 15% 85%, 35% 56%, 0 50%, 34% 43%, 15% 15%, 44% 35%); }
+.urto-onda i { width: 80px; height: 80px; border-radius: 50%; border: 4px solid #ffe3a0; box-shadow: 0 0 16px #ff9a3a, inset 0 0 12px #ff9a3a; }
+.favilla i { width: 12px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #ff7a1a00, #ffd24a, #fff); box-shadow: 0 0 6px #ffb13a; }
+.fendente i { width: 150px; height: 20px; background: linear-gradient(90deg, #7ff0ff00, #bff6ff 35%, #fff 70%, #7ff0ff00); clip-path: polygon(0 50%, 55% 0, 100% 50%, 55% 72%); filter: drop-shadow(0 0 6px #7ff0ff); }
+.spirito i { width: 26px; height: 40px; border-radius: 50% 50% 40% 40%; background: radial-gradient(closest-side, #fff, #b48cff 55%, #b48cff00); }
+.attacca .pedina { filter: drop-shadow(0 0 9px #ffc04a); }
 .scheggia i { width: 9px; height: 15px; background: #d8f6ff; clip-path: polygon(50% 0, 100% 70%, 20% 100%); }
 .scheggia.cenere i { background: #8c86a8; }
 .scheggia.male i { background: #ff4a6a; }

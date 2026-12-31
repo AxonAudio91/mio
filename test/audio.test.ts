@@ -4,12 +4,12 @@ import { SUONI, suona } from '../src/audio/audio';
 
 test('ogni suono e ogni musica ha il suo file, leggero', () => {
   let totale = 0;
-  for (const nome of [...SUONI, 'musica-menu', 'musica-tavolo']) {
+  for (const nome of [...SUONI, 'musica-menu', 'musica-tavolo', 'musica-scontro']) {
     const file = `public/suoni/${nome}.mp3`;
     expect(existsSync(file), file).toBe(true);
     totale += statSync(file).size;
   }
-  expect(totale).toBeLessThan(1_200_000);
+  expect(totale).toBeLessThan(1_500_000);
 });
 
 test('senza audio del dispositivo non succede nulla e non si rompe nulla', () => {

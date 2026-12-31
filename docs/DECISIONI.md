@@ -72,6 +72,7 @@
 | 31/12/2026 | Suoni dai pacchetti CC0 di Kenney; musiche e fanfare composte da noi (scelta del Costruttore) | Materiale libero o originale |
 | 31/12/2026 | Su iPhone il gioco rispetta il tasto del silenzioso e non interrompe la musica di altre app (scelta del Costruttore) | Comportamento atteso da un gioco |
 | 31/12/2026 | Volumi iniziali: musica 60%, effetti 80% (scelta del Costruttore) | La musica resta sotto |
+| 31/12/2026 | Audio di gusto medievale notturno, con una musica a parte per lo scontro, e attacchi più vistosi | Richiesta dell'utente dopo la prima prova |
 
 ## Da decidere
 
