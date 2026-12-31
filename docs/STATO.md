@@ -15,7 +15,7 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 31/12/2
 | 6 | Combattimento animato | approvato |
 | 7 | Partita contro 7 avversari del computer | approvato |
 | 8 | Effetti, suoni, menu, ricerca avversari | approvato |
-| 8B | Effetti e suoni propri per ogni carta | da provare |
+| 8B | Effetti e suoni propri per ogni carta | approvato |
 | 9 | Accesso, amici, partite online | da fare |
 | 10 | Più eroi, creature, fazioni, bilanciamento | da fare |
 | 11 | Missioni e classifica | da fare |
@@ -229,7 +229,7 @@ Provato con `npm test` e `npm run prova`; non ancora ascoltato sul telefono. Il 
 
 Per chi sviluppa: `python3 strumenti/musiche.py CARTELLA_ORIGINALI` rifà i tre file e stampa le durate da copiare in `src/audio/audio.ts`.
 
-## Compito 8B: da provare (31/12/2026)
+## Compito 8B: approvato dall'utente il 31/12/2026
 
 Dal gioco: **https://axonaudio91.github.io/mio/** e **galleria.html** (tocca una carta, poi «Prova effetto»).
 
@@ -242,6 +242,8 @@ Dal gioco: **https://axonaudio91.github.io/mio/** e **galleria.html** (tocca una
 
 Provato: `npm test` (ogni carta ha scheda e suoni propri, udibili, brevi e senza distorsione); `npm run prova`; `npm run partite`; in un browser su computer, le 58 voci di «Prova effetto», le scene, una partita con carte forti in campo, Salta ed effetti ridotti. Con il processore rallentato 4 volte lo scontro più pieno resta intorno a 60 fotogrammi al secondo, con qualche scatto isolato.
 
-Limiti: non provato su un telefono vero; **i suoni non sono stati ascoltati da nessuno**, i versi degli animali sono sintetici e vanno giudicati a orecchio. «Ingresso» per gli eroi non c'è: hanno solo il potere.
+L'utente ha provato e ha risposto «tutti ok», senza modifiche richieste.
+
+Nota: «Ingresso» per gli eroi non c'è: hanno solo il potere.
 
 Per chi sviluppa: schede in `src/carte-effetti/schede.ts` (una riga per carta), disegni in `forme.ts`, suoni calcolati nel gioco da `src/audio/sintesi.ts` (nessun file da scaricare).
