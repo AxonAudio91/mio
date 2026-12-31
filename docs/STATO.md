@@ -223,4 +223,6 @@ Effetti e suoni per ogni carta, in base a fazione e potere, con una scena propri
 
 ### Musiche di Suno: pronte, non pubblicate (31/12/2026)
 
-L'utente ha consegnato tre musiche fatte con Suno (piano gratuito). Sono montate e provate, ma **non sono nella repository**: le condizioni di Suno ammettono l'uso in un progetto personale senza guadagno, ma non dicono se i file si possono mettere in una repository pubblica. Si aspetta la scelta dell'utente. Il gioco pubblicato ha ancora le musiche di prima. Il compito 8 resta «da provare».
+L'utente ha consegnato tre musiche fatte con Suno (piano gratuito). Sono montate e provate, ma **non sono nella repository**: le condizioni di Suno ammettono l'uso in un progetto personale senza guadagno, ma non dicono se i file si possono mettere in una repository pubblica. L'utente ha scelto il 31/12/2026 di **chiedere prima a Suno** (support@suno.com) e di pubblicarle solo dopo la risposta. Il messaggio lo manda lui; fino ad allora non si pubblicano. Il gioco pubblicato ha ancora le musiche di prima. Il compito 8 resta «da provare».
+
+Se arriva il sì: rimettere i tre file originali (li ha l'utente) e far girare `strumenti/musiche.py`, che stampa le durate da copiare in `src/audio/audio.ts`; aggiornare crediti, licenze, testo «Crediti» nel gioco, togliere la parte musiche da `strumenti/suoni.py` e portare a 2,5 MB il limite in `test/audio.test.ts`.

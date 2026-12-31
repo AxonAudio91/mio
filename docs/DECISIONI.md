@@ -73,6 +73,7 @@
 | 31/12/2026 | Su iPhone il gioco rispetta il tasto del silenzioso e non interrompe la musica di altre app (scelta del Costruttore) | Comportamento atteso da un gioco |
 | 31/12/2026 | Volumi iniziali: musica 60%, effetti 80% (scelta del Costruttore) | La musica resta sotto |
 | 31/12/2026 | Audio di gusto medievale notturno, con una musica a parte per lo scontro, e attacchi più vistosi | Richiesta dell'utente dopo la prima prova |
+| 31/12/2026 | Le musiche fatte con Suno si pubblicano solo dopo una risposta di Suno che lo consenta; intanto restano quelle di prima | Scelta dell'utente |
 
 ## Da decidere
 
