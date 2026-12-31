@@ -82,6 +82,9 @@
 | 31/12/2026 | Suoni delle carte calcolati dal gioco e disegni degli effetti fatti per il progetto, senza file di altri (scelta del Costruttore) | Originali e senza peso in più da scaricare |
 | 31/12/2026 | Scene proprie per le 9 creature di livello 5 e 6 e per la Torta a Sorpresa (scelta del Costruttore) | Sono le carte più forti |
 | 31/12/2026 | Gli effetti di «Fine turno» si mostrano per circa un secondo prima dello scontro, saltabili (scelta del Costruttore) | Senza pausa quelle 8 abilità non si vedrebbero |
+| 31/12/2026 | Compito 8B approvato | Deciso dall'utente |
+| 31/12/2026 | Il compito 9 si divide in 9A (account e amici) e 9B (partite online). Ordine: 9A, 5B, 9B | Deciso dall'utente |
+| 31/12/2026 | Server: Cloudflare Workers con Durable Objects, piano gratuito (scelta proposta, da confermare con il controllo dei limiti nel 9A) | GitHub Pages ospita solo la pagina |
 
 ## Da decidere
 

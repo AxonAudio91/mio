@@ -16,7 +16,9 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 31/12/2
 | 7 | Partita contro 7 avversari del computer | approvato |
 | 8 | Effetti, suoni, menu, ricerca avversari | approvato |
 | 8B | Effetti e suoni propri per ogni carta | approvato |
-| 9 | Accesso, amici, partite online | da fare |
+| 9A | Accesso e amici | in corso |
+| 5B | Ritocco del tavolo | da fare |
+| 9B | Partite online | da fare |
 | 10 | Più eroi, creature, fazioni, bilanciamento | da fare |
 | 11 | Missioni e classifica | da fare |
 | 12 | Editor delle carte e votazioni con limiti di forza | da fare |
@@ -26,7 +28,7 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 31/12/2
 | 16 | Collezione, pacchetti senza soldi veri, scambi | da fare |
 | 17 | Rifiniture e guida | da fare |
 
-I compiti grandi verranno divisi dall'Architetto. La tabella è nell'ordine di lavoro: 4B-1, 3, 4, 4B-2, 5.
+I compiti grandi verranno divisi dall'Architetto. La tabella è nell'ordine di lavoro. Il 31/12/2026 il compito 9 è stato diviso in 9A (account e amici) e 9B (partite online); ordine: 9A, 5B, 9B.
 
 ## Compito 1: approvato
 
@@ -247,3 +249,26 @@ L'utente ha provato e ha risposto «tutti ok», senza modifiche richieste.
 Nota: «Ingresso» per gli eroi non c'è: hanno solo il potere.
 
 Per chi sviluppa: schede in `src/carte-effetti/schede.ts` (una riga per carta), disegni in `forme.ts`, suoni calcolati nel gioco da `src/audio/sintesi.ts` (nessun file da scaricare).
+
+## Compito 5B: ritocco del tavolo (da fare)
+
+Chiesto dall'utente il 31/12/2026. Solo annotato: niente è stato realizzato.
+
+**Locanda**
+
+- Nicchia in legno in alto al centro, con l'oste ben visibile e il livello della taverna accanto.
+- Tasti a forma di stendardo col costo in cima: Potenzia a sinistra, Ricambia e Congela a destra.
+- Disposti come nel gioco di riferimento, ma con disegni e materiali nostri.
+
+**Carte in mano**
+
+- Sporgono dal bordo in basso.
+- Toccandole si sollevano e si ingrandiscono sopra la mano, con bordo luminoso se si possono giocare.
+- Trascinandole si giocano.
+- Come nel video di riferimento.
+
+**Livello e costo**
+
+- In Battaglia il livello taverna delle creature si mostra con uno stendardo a stelline, non con un numero in alto a sinistra.
+- Il costo resta solo sulle magie e sul potere dell'eroe.
+- Il costo in mana sulle carte esisterà solo nella modalità classica (compito 15).
