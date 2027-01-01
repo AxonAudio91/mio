@@ -273,7 +273,7 @@ Chiesto dall'utente il 31/12/2026. Solo annotato: niente è stato realizzato.
 - Il costo resta solo sulle magie e sul potere dell'eroe.
 - Il costo in mana sulle carte esisterà solo nella modalità classica (compito 15).
 
-## Correzione: riordino delle creature (31/12/2026, da provare)
+## Correzione: riordino delle creature (approvata dall'utente il 01/01/2027)
 
 Difetto segnalato dall'utente: spostando una creatura verso destra veniva venduta.
 
