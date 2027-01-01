@@ -276,7 +276,7 @@ with sync_playwright() as p:
             assert not fuori, f"{nome}: carta {i}, fuori schermo: {fuori}"
             assert t.evaluate("[...document.querySelectorAll('.sollevata .testo')].every((e) => e.scrollHeight <= e.clientHeight + 1)"), f"{nome}: testo tagliato, carta {i}"
             if i == 0:
-                assert t.locator(".sollevata .spiega p").count() >= 5 and t.locator(".sollevata .simbolo[aria-label^=moneta]").count() == 0, f"{nome}: parole chiave o costo"
+                assert t.locator(".sollevata .spiega p").count() >= 4 and t.locator(".sollevata .simbolo[aria-label^=moneta]").count() == 0, f"{nome}: parole chiave o costo"
                 t.screenshot(path=FOTO / f"{nome}-sollevata.png")
         t.touchscreen.tap(*punto(9)); assert su.count() == 0, f"{nome}: secondo tocco, resta su"
         t.touchscreen.tap(*punto(3)); t.wait_for_timeout(250); t.touchscreen.tap(l * .2, a * .5); assert su.count() == 0, f"{nome}: tocco fuori, resta su"

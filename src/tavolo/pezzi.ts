@@ -121,6 +121,7 @@ export const cartaEroe = (id: string): string => {
   return carta({ nome: e.nome, testo: `${e.potere}: ${e.testo}`, costo: e.costo ?? undefined }).replaceAll(' loading="lazy"', '');
 };
 
+// I poteri speciali: nel riquadro si spiegano solo questi, senza ripetere il testo della carta.
 const PAROLE: [string, string][] = [
   ['Provocazione', 'I nemici che attaccano devono scegliere una creatura con Provocazione.'],
   ['Scudo', 'Il primo danno che riceve viene annullato, poi lo Scudo sparisce.'],
@@ -130,11 +131,12 @@ const PAROLE: [string, string][] = [
   ['Arrivo', 'Succede quando la giochi dalla mano.'],
   ['Commiato', 'Succede quando muore in uno scontro. Vendere non è morire.'],
   ['Inizio scontro', 'Succede una volta, prima del primo attacco.'],
-  ['Fine turno', 'Succede quando finisce il reclutamento.'],
-  ['evoc', 'Evocare: mettere in campo una creatura senza giocarla dalla mano. Serve un posto libero.'],
 ];
 
-/** I riquadri che spiegano le parole chiave di una carta. */
+/** La targa delle spiegazioni, da passare a chi contiene i riquadri. */
+export const stileTarga = `--targa:url(${immagine('tavolo/targa')});--gemma:url(${immagine('tavolo/targa-gemma')})`;
+
+/** I riquadri dei poteri speciali di una carta: vuoto se non ne ha. */
 export function spiegazioni(testo: string, c?: Creatura): string {
   const attive = new Set<string>();
   if (c) {
@@ -144,11 +146,9 @@ export function spiegazioni(testo: string, c?: Creatura): string {
     if (c.rinascita) attive.add('Rinascita');
     if (c.doppio) attive.add('Doppio attacco');
   }
-  const riquadri = PAROLE.filter(([p]) => attive.has(p) || new RegExp(p === 'Scudo' ? 'Scudo' : p, p === 'evoc' ? 'i' : '').test(testo)).map(
-    ([p, s]) => (p === 'evoc' ? `<p>${s.replace('Evocare:', '<b>Evocare</b>:')}</p>` : `<p><b>${p}</b>: ${s}</p>`),
-  );
-  if (c?.dorata) riquadri.push('<p><b>Dorata</b>: tre copie unite. Quando la giochi scegli una creatura in premio.</p>');
-  return riquadri.join('');
+  return PAROLE.filter(([p]) => attive.has(p) || testo.includes(p))
+    .map(([p, s]) => `<p><b>${p}</b>: ${s}</p>`)
+    .join('');
 }
 
 export const testoCreatura = testoDi;

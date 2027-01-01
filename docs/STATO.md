@@ -334,6 +334,18 @@ Provato: `npm test`, `npm run build`, `python3 strumenti/prova.py`, scontri veri
 
 Per chi sviluppa: `python3 strumenti/suoni-scontro.py CARTELLA_KENNEY CARTELLA_VCSL` rifà suoni di prova e del gioco; le varianti sono in `VARIANTI` (`src/audio/audio.ts`). La pagina di prova resta (`src/scontro-prova/`), si può togliere dopo l'approvazione.
 
+## Targa delle spiegazioni (da provare)
+
+Chiesta dall'utente il 01/01/2027, fuori dai compiti numerati.
+
+- La targa disegnata dall'utente (Gemini) fa da riquadro delle spiegazioni accanto alla carta grande (dalla mano, dal campo, in vendita, magie, eroe) e negli altri riquadri uguali: oste, potere degli avversari, scelta dell'eroe. Una targa per potere: gli angoli e la gemma non si deformano, la treccia si ripete. Oltre due, su due colonne.
+- Accanto alle carte si spiegano solo Provocazione, Scudo, Veleno, Rinascita, Doppio attacco, Arrivo, Commiato e Inizio scontro. Tolti «Fine turno», «Evocare» e «Dorata»; il potere dell'eroe non si ripete più. Senza poteri speciali non c'è riquadro.
+- Il riquadro dell'oste (Potenzia, Ricambia, Congela) e quello del potere di un avversario tengono il loro testo: non c'è una carta che lo dica.
+
+Provato: `npm test`, `npm run build`, `python3 strumenti/prova.py`, schermate a 844x390 e 667x375. Non provato su un telefono vero.
+
+Per chi sviluppa: `python3 strumenti/targa.py targa.jpg` rifà `public/immagini/tavolo/targa.webp` e `targa-gemma.webp`.
+
 ## Compito 10: sei categorie nuove (da fare)
 
 Chiesto dall'utente il 01/01/2027. Solo annotato, non realizzato.

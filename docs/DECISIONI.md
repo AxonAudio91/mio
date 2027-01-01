@@ -103,6 +103,8 @@
 | 01/01/2027 | 8C: suoni dello scontro legnosi, non metallici, e senza fronzoli (il «colpo di scudo» è di scudo di legno) | Detto dall'utente dopo la prima prova |
 | 01/01/2027 | 8C: suono A «Legno secco» e movimento «Semplice» | Scelta dell'utente sulla pagina di prova («Mi piace A»; il movimento è quello proposto di base) |
 | 01/01/2027 | Attacco, morte ed evocazione senza le voci delle singole carte (scelta del Costruttore) | Coprivano i colpi di legno |
+| 01/01/2027 | Riquadri delle spiegazioni con la targa dell'utente; solo i poteri speciali, niente «Fine turno», niente testo ripetuto | Richiesta dell'utente |
+| 01/01/2027 | Fuori dall'elenco dell'utente anche «Evocare» e «Dorata» (scelta del Costruttore) | Non sono tra i poteri elencati |
 
 ## Da decidere
 

@@ -21,6 +21,8 @@ Limiti: la versione gratuita ha un tetto di immagini che cambia nel tempo. Alcun
 
 `public/immagini/locanda` e `public/immagini/tavolo` contengono immagini (fondo del tavolo tagliato in fasce, tasto Menu, quadrante del tempo, tasto Fine turno, stendardi, stellina, scudo, segno della vita, cornici dei ritratti, zona di vendita, tre segni) generate dall'utente il 01/01/2027 con la stessa app e alle stesse condizioni, montate con `strumenti/locanda.py`, `strumenti/fondo-tavolo.py` e `strumenti/tasti-tavolo.py`: fondo verde o magenta tolto, ritagli, sfumature ai bordi dei tagli e riduzione in WebP.
 
+`public/immagini/tavolo/targa.webp` e `targa-gemma.webp`: targa delle spiegazioni, generata dall'utente con Gemini il 01/01/2027 alle stesse condizioni, montata con `strumenti/targa.py` (fondo verde tolto, ritagli, riduzione in WebP).
+
 ## Icona (compito 3)
 
 L'icona (mestolo e luna) è disegnata da `strumenti/icone.py`, originale. I disegni provvisori della pagina iniziale sono stati tolti nel 4B-2. Le licenze sono riassunte in [LICENZE_CONTENUTI.md](LICENZE_CONTENUTI.md).

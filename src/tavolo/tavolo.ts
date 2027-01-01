@@ -20,7 +20,7 @@ import { rilascio } from './rilascio';
 import { adatta } from './scala';
 
 const ULTIMI = 10;
-const TANTE = 3; // oltre, le spiegazioni vanno su due colonne
+const TANTE = 2; // oltre, le spiegazioni vanno su due colonne
 const SOGLIA = 9; // pixel di spostamento oltre i quali il tocco diventa trascinamento
 
 type Fonte = { da: 'vendita' | 'mano' | 'campo'; i: number } | { da: 'magia' | 'potere' | 'eroe' | 'oste' };
@@ -323,7 +323,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     ultimo = performance.now();
   }
 
-  const riquadro = (html: string) => `<div class="spiega${html.split('<p>').length - 1 > TANTE ? ' tante' : ''}">${html}</div>`;
+  const riquadro = (html: string) => `<div class="spiega${html.split('<p>').length - 1 > TANTE ? ' tante' : ''}" style="${P.stileTarga}">${html}</div>`;
 
   // ——— La carta sollevata dalla mano: grande, con le parole chiave; da lì si può anche trascinare ———
   let alzata: number | null = null;
@@ -408,7 +408,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     else if (f.da === 'magia' && io.magia) incanto(io.magia);
     else if (f.da === 'eroe' || f.da === 'potere') {
       const e = P.DEF_EROI.get(io.eroe)!;
-      mostraCarta(P.cartaEroe(io.eroe), `<p><b>${e.potere}</b>${e.costo === null ? ' (sempre attivo)' : ` (costo ${e.costo}, una volta a turno)`}: ${e.testo}</p>${P.spiegazioni(e.testo)}`);
+      mostraCarta(P.cartaEroe(io.eroe), P.spiegazioni(e.testo));
     } else if (f.da === 'oste')
       mostraCarta(
         `<div class="scheda"><h2>Il Lanternone</h2><p>L'oste della taverna.</p><p>La tua taverna è al livello <b>${io.livello}</b>.</p></div>`,

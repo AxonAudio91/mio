@@ -1,7 +1,7 @@
 // La scelta dell'eroe: ritratti affiancati, potere spiegato al tocco, Conferma.
 import { CARTE } from '../dati/carte';
 import { immagine, stileTasto } from '../immagini';
-import { eroe, spiegazioni } from './pezzi';
+import { eroe, spiegazioni, stileTarga } from './pezzi';
 import { adatta } from './scala';
 import { creaCaso, mescola } from '../motore/caso';
 import { SALUTE_EROE } from '../motore/regole';
@@ -41,7 +41,7 @@ export function sceltaEroe(radice: HTMLElement, seme: number, conferma: (id: str
       palco.querySelector('.potere-scelto')!.innerHTML = `
         <h2>${e.nome}</h2>
         <p><b>${e.potere}</b> · ${e.costo === null ? 'sempre attivo' : `costo ${e.costo}`} · armatura ${e.armatura}</p>
-        <p>${e.testo}</p>${spiegazioni(e.testo)}`;
+        <p>${e.testo}</p>${spiegazioni(e.testo) && `<div class="spiega" style="${stileTarga}">${spiegazioni(e.testo)}</div>`}`;
       palco.querySelector<HTMLButtonElement>('[data-azione=conferma]')!.disabled = false;
       return;
     }
