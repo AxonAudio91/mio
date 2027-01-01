@@ -19,7 +19,7 @@ Limiti: la versione gratuita ha un tetto di immagini che cambia nel tempo. Alcun
 
 `public/immagini` contiene le versioni ritagliate e ridotte di 81 immagini generate il 30/12/2026 dall'utente con la stessa app e alle stesse condizioni: le 76 della serie, le 3 della prova e i 2 scenari. I prompt sono in `immagini-ia`. Modifiche fatte con `strumenti/immagini.py`: fondo verde o magenta tolto, scenario dietro i soggetti, cornici allineate, aspetti premuto e spento dei pulsanti, riduzione in WebP. Nel ridurle si perdono le credenziali di contenuto (C2PA) dei file originali; la dichiarazione che sono fatte con l'IA è nei Crediti del gioco.
 
-`public/immagini/locanda` e `public/immagini/tavolo` contengono immagini (fondo del tavolo tagliato in fasce, tasto Menu, quadrante del tempo, stendardi, stellina, scudo, segno della vita, cornici dei ritratti, zona di vendita, tre segni) generate dall'utente il 01/01/2027 con la stessa app e alle stesse condizioni, montate con `strumenti/locanda.py`, `strumenti/fondo-tavolo.py` e `strumenti/tasti-tavolo.py`: fondo verde o magenta tolto, ritagli, sfumature ai bordi dei tagli e riduzione in WebP.
+`public/immagini/locanda` e `public/immagini/tavolo` contengono immagini (fondo del tavolo tagliato in fasce, tasto Menu, quadrante del tempo, tasto Fine turno, stendardi, stellina, scudo, segno della vita, cornici dei ritratti, zona di vendita, tre segni) generate dall'utente il 01/01/2027 con la stessa app e alle stesse condizioni, montate con `strumenti/locanda.py`, `strumenti/fondo-tavolo.py` e `strumenti/tasti-tavolo.py`: fondo verde o magenta tolto, ritagli, sfumature ai bordi dei tagli e riduzione in WebP.
 
 ## Icona (compito 3)
 

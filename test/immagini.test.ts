@@ -18,7 +18,7 @@ describe('immagini', () => {
       ...['menu', 'potenzia', 'ricambia', 'congela', 'gioca', 'potere'].flatMap((n) => ['normale', 'premuto', 'spento'].map((s) => `pulsanti/${n}-${s}`)),
       ...['scudo', 'vita', 'cornice-eroe', 'cornice-classifica', 'cornice-prossimo', 'zona-vendi', 'veleno', 'rinascita', 'doppio'].map((n) => `tavolo/${n}`),
       ...['alto', 'basso'].flatMap((f) => ['sx', 'centro', 'dx', 'riempi'].map((n) => `tavolo/${f}-${n}`)),
-      ...['mezzo', 'muro-sx', 'muro-dx', 'tasto-menu', 'quadrante-tempo'].map((n) => `tavolo/${n}`),
+      ...['mezzo', 'muro-sx', 'muro-dx', 'tasto-menu', 'quadrante-tempo', 'tasto-fine-turno'].map((n) => `tavolo/${n}`),
       ...['potenzia', 'ricambia', 'congela', 'livello', 'stella'].map((n) => `locanda/${n}`),
       'carte/normale', 'carte/dorata', 'fondi/tavolo', 'fondi/menu',
     ];

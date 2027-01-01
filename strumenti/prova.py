@@ -359,6 +359,34 @@ with sync_playwright() as p:
             dentro("rotta"); t.click("text=Nuova partita"); salta_ricerca(t); assert stato() is None
         k.close()
 
+    # durante gli attacchi, miei e avversari, il tavolo non si sposta (la scossa dei colpi è di pochi punti)
+    SORVEGLIA = """(() => { const m = window.misura = { massimo: 0, miei: 0, loro: 0 }; let base = null; const visti = new WeakMap();
+        const passo = () => { const a = document.querySelector('.arena');
+            if (a && a.getClientRects().length) { const q = a.getBoundingClientRect(); base ||= [q.left, q.top];
+                m.massimo = Math.max(m.massimo, Math.abs(q.left - base[0]), Math.abs(q.top - base[1]));
+                for (const n of a.querySelectorAll('.lottatore')) { const c = n.classList.contains('attacca');
+                    if (c && !visti.get(n)) m[n.getBoundingClientRect().top - q.top > q.height * .4 ? 'miei' : 'loro']++;
+                    visti.set(n, c); } }
+            requestAnimationFrame(passo); };
+        requestAnimationFrame(passo); })()"""
+    for l, h in ((844, 390), (667, 375)):
+        k = b.new_context(viewport={"width": l, "height": h}, has_touch=True, is_mobile=True, service_workers="block")
+        k.add_init_script("localStorage.setItem('tutorial', 'fatto')")
+        t = k.new_page(); t.on("pageerror", lambda e: errori.append(e.stack or str(e)))
+        t.goto(URL + "?partita=7"); comincia(t); t.locator("[data-eroe]").first.click(); al_tavolo(t)
+        semplici = [c for c in json.loads((R / "docs/dati/carte.json").read_text())["creature"] if not c.get("abilita")]
+        salvata = json.loads(t.evaluate("localStorage.getItem('partita-in-corso')")); salvata["revisione"] += 100
+        for n, g in enumerate(salvata["stato"]["partita"]["giocatori"]):
+            g["campo"] = [{"id": 900 + n * 10 + i, "carta": semplici[i]["nome"], "attacco": 2, "salute": 9, "dorata": False, "provocazione": False,
+                           "scudo": False, "veleno": False, "rinascita": False, "doppio": False, "copie": 1} for i in range(4)]
+        t.evaluate("d => localStorage.setItem('partita-in-corso', d)", json.dumps(salvata))
+        t.goto(URL); t.click("[data-vai=battaglia]"); t.click(".riprendi"); t.wait_for_selector("[data-azione=fine]"); t.evaluate(SORVEGLIA)
+        t.click("[data-azione=fine]"); t.wait_for_selector(".arena", state="visible"); t.wait_for_selector(".arena", state="hidden", timeout=90000)
+        m = t.evaluate("window.misura")
+        assert m["miei"] >= 3 and m["loro"] >= 3, f"{l}x{h}: pochi attacchi osservati {m}"
+        assert m["massimo"] < 25, f"{l}x{h}: il tavolo si sposta durante gli attacchi {m}"
+        k.close()
+
     # suoni, musica, opzioni ed effetti
     CONTA = """(() => { window.suonati = []; const s = AudioBufferSourceNode.prototype.start;
         AudioBufferSourceNode.prototype.start = function (...a) { if (this.buffer && this.buffer.duration > 0.01) window.suonati.push(+this.buffer.duration.toFixed(3)); return s.apply(this, a); }; })()"""

@@ -252,8 +252,9 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
   /** La scossa dell'arena, tanto più forte quanto pesa il colpo. */
   const scossa = (forza: number) => {
     if (a.ridotti()) return;
-    const f = (x: number, y: number) => ({ translate: `${x * forza}px calc(-50% + ${y * forza}px)` });
-    anima(el, [{ translate: '0 -50%' }, f(1, -0.6), f(-0.8, 0.6), f(0.5, -0.3), f(-0.25, 0.15), { translate: '0 -50%' }], 320);
+    // Solo piccoli scostamenti attorno al posto che il tavolo ha già: l'arena non va ricentrata qui.
+    const f = (x: number, y: number) => ({ translate: `${x * forza}px ${y * forza}px` });
+    anima(el, [{ translate: '0 0' }, f(1, -0.6), f(-0.8, 0.6), f(0.5, -0.3), f(-0.25, 0.15), { translate: '0 0' }], 320);
   };
   /** Lo scoppio di un impatto: bagliore a stella, onda d'urto e faville. */
   function scoppio(punto: { x: number; y: number }, grande: number) {
@@ -322,7 +323,8 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
         senti('potenziata', 0.6, male ? 0.6 : 1);
         reagisce(e.id, e.attacco, e.salute);
         lampo(dove(e.id), male ? 'male' : 'bene');
-        scritta(dove(e.id), `${segno(e.attacco)}/${segno(e.salute)}`, male ? 'male' : 'bene');
+        // Il bonus compare sulla parte bassa della creatura: sopra c'è il nome di ciò che l'ha dato.
+        scritta({ x: dove(e.id).x, y: dove(e.id).y + 58 }, `${segno(e.attacco)}/${segno(e.salute)}`, male ? 'male' : 'bene');
         break;
       }
       case 'morte':

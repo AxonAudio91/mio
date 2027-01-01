@@ -18,8 +18,9 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 01/01/2
 | 8B | Effetti e suoni propri per ogni carta | approvato |
 | 9A | Accesso e amici | approvato |
 | 5B | Ritocco del tavolo | da provare |
+| 8C | Suoni e scontri più seri | da fare |
 | 9B | Partite online | da fare |
-| 10 | Più eroi, creature, fazioni, bilanciamento | da fare |
+| 10 | Più eroi, creature, fazioni (sei categorie nuove), bilanciamento | da fare |
 | 11 | Missioni e classifica | da fare |
 | 12 | Editor delle carte e votazioni con limiti di forza | da fare |
 | 13 | Tornei | da fare |
@@ -28,7 +29,7 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 01/01/2
 | 16 | Collezione, pacchetti senza soldi veri, scambi | da fare |
 | 17 | Rifiniture e guida | da fare |
 
-I compiti grandi verranno divisi dall'Architetto. La tabella è nell'ordine di lavoro. Il 31/12/2026 il compito 9 è stato diviso in 9A (account e amici) e 9B (partite online); ordine: 9A, 5B, 9B.
+I compiti grandi verranno divisi dall'Architetto. La tabella è nell'ordine di lavoro. Il 31/12/2026 il compito 9 è stato diviso in 9A (account e amici) e 9B (partite online); ordine: 9A, 5B, 9B. Il 01/01/2027 l'utente ha aggiunto l'8C, da fare prima del 9B: ordine 9A, 5B, 8C, 9B.
 
 ## Compito 1: approvato
 
@@ -275,7 +276,9 @@ Da sapere:
 - In mano si vede solo la parte alta delle carte: attacco e salute si leggono sollevandole.
 - Sulle dorate in campo lo stendardo copre in parte la corona; il bordo sagomato resta.
 - Con 7 o più carte in mano le carte si stringono molto (l'eroe resta sulla sua nicchia); toccandole si leggono come prima.
-- «Fine turno» ha ancora il disegno vecchio.
+- «Fine turno» ha il disegno nuovo dell'utente (montato il 01/01/2027).
+- Nello scontro il bonus (per esempio +2/+0) compare in basso sulla creatura e non copre più «Inizio scontro».
+- Corretto il difetto del 01/01/2027 (video dell'utente, iPhone): a ogni colpo lo scontro saltava in su di metà schermo. Era la scossa dei colpi, che ricentrava il tavolo come nella vecchia disposizione. Riprodotto e ricontrollato con il motore di Safari su computer (WebKit); `npm run prova` ora controlla che durante gli attacchi, miei e avversari, il tavolo resti fermo.
 - La Galleria mostra ancora i vecchi pulsanti Potenzia, Ricambia e Congela, non più usati sul tavolo.
 ### Disegni
 
@@ -314,3 +317,22 @@ Fatto: server su Cloudflare (`server/`), finestra «Amici» con invito, sopranno
 Da fare dall'utente, una volta: account Cloudflare e i tre segreti del repository (vedi `docs/SERVER.md`), poi Actions → «Pubblica il gioco» → Run workflow. Finché mancano, «Amici» resta «in arrivo». Il 01/01/2027 l'utente ha creato account e segreti: server e gioco pubblicati con successo. Provato dall'utente: funziona.
 
 Non compreso: partite online (9B).
+
+## Compito 8C: suoni e scontri più seri (da fare, prima del 9B)
+
+Chiesto dall'utente il 01/01/2027. Solo annotato, non realizzato.
+
+- Suoni meno da cartone animato.
+- Negli scontri: colpo di scudo contro scudo e sibilo di spade.
+- Animazioni di attacco più belle e con più peso.
+- Solo suoni liberi, annotati in `docs/CREDITI.md`.
+- Prima alcuni suoni di prova da far ascoltare all'utente.
+
+## Compito 10: sei categorie nuove (da fare)
+
+Chiesto dall'utente il 01/01/2027. Solo annotato, non realizzato.
+
+- Zannaferro (orchi da guerra), Figli della Mezzanotte, Spaccamonti (giganti di roccia), Megere della Palude, Vermi di Brace, Stirpe del Gelo.
+- Niente non morti e niente nomi del gioco di riferimento.
+- In ogni partita si sorteggiano 5 categorie; gli Avventori ci sono sempre.
+- Nomi e carte li approva l'utente; le immagini le genera lui con Gemini.

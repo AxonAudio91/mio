@@ -76,7 +76,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
       <aside class="destra-tavolo">
         <button class="esci" data-azione="pausa" aria-haspopup="dialog" style="--disegno:url(${immagine('tavolo/tasto-menu')})">Menu</button>
         <div class="tempo" role="timer" style="--disegno:url(${immagine('tavolo/quadrante-tempo')})"><b></b><span></span></div>
-        <button class="tasto fine" data-azione="fine" style="${stileTasto('menu')}">Fine turno</button>
+        <button class="fine" data-azione="fine" style="--disegno:url(${immagine('tavolo/tasto-fine-turno')})">Fine turno</button>
         <div class="monete"></div>
       </aside>
       <div class="sollevata" hidden></div>
