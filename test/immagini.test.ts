@@ -16,6 +16,7 @@ describe('immagini', () => {
       ...['normale', 'provocazione', 'scudo', 'dorata', 'dorata-provocazione'].map((n) => `cornici/${n}`),
       ...['attacco', 'salute', 'armatura', 'livello', 'moneta'].map((n) => `simboli/${n}`),
       ...['menu', 'potenzia', 'ricambia', 'congela', 'gioca', 'potere'].flatMap((n) => ['normale', 'premuto', 'spento'].map((s) => `pulsanti/${n}-${s}`)),
+      ...['scudo', 'vita', 'cornice-eroe', 'cornice-classifica', 'cornice-prossimo', 'zona-vendi', 'veleno', 'rinascita', 'doppio'].map((n) => `tavolo/${n}`),
       ...['nicchia', 'potenzia', 'ricambia', 'congela', 'livello', 'stella'].map((n) => `locanda/${n}`),
       'carte/normale', 'carte/dorata', 'fondi/tavolo', 'fondi/menu',
     ];

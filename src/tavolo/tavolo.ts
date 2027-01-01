@@ -54,7 +54,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
             <button class="vessillo" data-azione="ricambia"></button>
             <button class="vessillo" data-azione="congela"></button>
           </div>
-          <div class="zona-vendi"><b>Vendi</b><span>+1 moneta</span></div>
+          <div class="zona-vendi" style="--vassoio:url(${immagine('tavolo/zona-vendi')})"><b>Vendi</b><span>+1 moneta</span></div>
         </div>
         <div class="riga vendita"></div>
         <div class="riga campo"></div>
@@ -197,7 +197,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
         .map((g) => {
           const prossimo = v.avversario?.avversario === g.indice;
           return `<button class="avversario${prossimo ? ' prossimo' : ''}${g.indice === IO ? ' io' : ''}${g.vivo ? '' : ' fuori'}" data-giocatore="${g.indice}" aria-label="${g.nome}${prossimo ? ', prossimo avversario' : ''}">
-            ${P.ritrattoTondo(g.nome, slug(g.nome))}</button>`;
+            ${P.ritrattoTondo(g.nome, slug(g.nome))}<img class="cornice" src="${immagine(`tavolo/cornice-${prossimo ? 'prossimo' : 'classifica'}`)}" alt=""></button>`;
         })
         .join(''),
     );

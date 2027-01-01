@@ -134,7 +134,7 @@ function disegna(){
   let n=0;
   for(const v of daFare){const si=!!fatte[v.id];righe[v.id].x.checked=si;righe[v.id].a.classList.toggle('fatta',si);if(si)n++}
   $('conto').textContent=n===daFare.length?'Fatte tutte!':'Ne mancano '+(daFare.length-n)+' su '+daFare.length;
-  $('barra').value=n/daFare.length;
+  $('barra').value=daFare.length?n/daFare.length:1;
   for(const s of $('elenco').children)s.classList.toggle('vuota',!s.querySelector('article:not(.fatta)'));
 }
 function salvaQui(){try{localStorage.setItem(CHIAVE,JSON.stringify(fatte));return true}catch(e){return false}}

@@ -768,7 +768,7 @@
   "n": 86,
   "file": "86-scudo-armatura.png",
   "titolo": "Scudo dell'armatura",
-  "gruppo": "Prova: questi due per primi",
+  "gruppo": "Tavolo nuovo",
   "formato": "1:1",
   "fondo": "verde",
   "riusata": false
@@ -777,7 +777,7 @@
   "n": 87,
   "file": "87-segno-vita.png",
   "titolo": "Segno della vita",
-  "gruppo": "Prova: questi due per primi",
+  "gruppo": "Tavolo nuovo",
   "formato": "1:1",
   "fondo": "verde",
   "riusata": false
@@ -786,7 +786,7 @@
   "n": 88,
   "file": "88-cornice-eroe.png",
   "titolo": "Cornice del ritratto dell'eroe",
-  "gruppo": "Dopo la prova",
+  "gruppo": "Tavolo nuovo",
   "formato": "3:4",
   "fondo": "verde",
   "riusata": false
@@ -795,7 +795,7 @@
   "n": 89,
   "file": "89-cornice-classifica.png",
   "titolo": "Cornice piccola della classifica",
-  "gruppo": "Dopo la prova",
+  "gruppo": "Tavolo nuovo",
   "formato": "1:1",
   "fondo": "verde",
   "riusata": false
@@ -804,7 +804,7 @@
   "n": 90,
   "file": "90-cornice-prossimo.png",
   "titolo": "Cornice del prossimo avversario (rossa)",
-  "gruppo": "Dopo la prova",
+  "gruppo": "Tavolo nuovo",
   "formato": "1:1",
   "fondo": "verde",
   "riusata": false
@@ -813,7 +813,7 @@
   "n": 91,
   "file": "91-zona-vendita.png",
   "titolo": "Zona «Vendi»",
-  "gruppo": "Dopo la prova",
+  "gruppo": "Tavolo nuovo",
   "formato": "2:1",
   "fondo": "verde",
   "riusata": false
@@ -822,7 +822,7 @@
   "n": 92,
   "file": "92-segno-veleno.png",
   "titolo": "Segno Veleno",
-  "gruppo": "Dopo la prova",
+  "gruppo": "Tavolo nuovo",
   "formato": "1:1",
   "fondo": "magenta",
   "riusata": false
@@ -831,7 +831,7 @@
   "n": 93,
   "file": "93-segno-rinascita.png",
   "titolo": "Segno Rinascita",
-  "gruppo": "Dopo la prova",
+  "gruppo": "Tavolo nuovo",
   "formato": "1:1",
   "fondo": "verde",
   "riusata": false
@@ -840,7 +840,7 @@
   "n": 94,
   "file": "94-segno-doppio.png",
   "titolo": "Segno Doppio attacco",
-  "gruppo": "Dopo la prova",
+  "gruppo": "Tavolo nuovo",
   "formato": "1:1",
   "fondo": "verde",
   "riusata": false

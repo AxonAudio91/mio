@@ -10,7 +10,7 @@ Copia privata per l'utente, con il link: https://claude.ai/artifact/E6duRmmuAkmv
 
 ## Tavolo nuovo (5B)
 
-Voci 80–94, senza scritte né numeri (li scrive il gioco). Le 80–85 sono state generate il 01/01/2027 e montate con `python3 strumenti/locanda.py CARTELLA`. **Prova chiesta dall'utente:** scudo (86), segno della vita (87) e uno stendardo (81, già fatto); le altre dopo le sue immagini. La pagina mostra da fare solo le 86–94; le precedenti sono chiuse in fondo (`fatta` in `genera.py`). Il testo dei prompt 80–85 nella pagina è riscritto: quello usato era stato dato in chat.
+Voci 80–94, senza scritte né numeri (li scrive il gioco). Le 80–85 sono state generate il 01/01/2027 e montate con `python3 strumenti/locanda.py CARTELLA`. **Prova chiesta dall'utente:** scudo (86), segno della vita (87) e uno stendardo (81, già fatto); le altre dopo le sue immagini. Il 01/01/2027 l'utente ha generato anche le 86–94, montate: la pagina non ha più nulla da fare, tutto è chiuso in fondo (`fatta` in `genera.py`). Il testo dei prompt 80–85 nella pagina è riscritto: quello usato era stato dato in chat.
 
 ## Aggiunte del 4B-2
 

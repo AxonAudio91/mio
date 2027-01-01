@@ -60,9 +60,9 @@ for x in D['magie']:
 PROVA = ('scudo-armatura', 'segno-vita')
 for file, titolo, formato, rif, testo, fondo in TAVOLO:
     aggiungi('Tavolo nuovo', file, titolo, formato, rif, testo, False, fondo)
-# Le voci fino alla 85 sono già state generate: la pagina le tiene chiuse in fondo e non le conta.
+# Le voci fino alla 94 sono già state generate: la pagina le tiene chiuse in fondo e non le conta.
 for v in voci:
-    v['fatta'] = v['n'] <= 85
+    v['fatta'] = v['n'] <= 94
     if not v['fatta']:
         v['gruppo'] = 'Prova: questi due per primi' if v['id'] in PROVA else 'Dopo la prova'
 gruppi[:] = [g for g in gruppi if g != 'Tavolo nuovo'] + ['Prova: questi due per primi', 'Dopo la prova']

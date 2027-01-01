@@ -1,6 +1,6 @@
 // I pezzi del tavolo: creature, magie, eroi e carte grandi, montati con le immagini IA.
 import { CARTE } from '../dati/carte';
-import { carta, cornicePer, immagine, pedina, simbolo, slug } from '../immagini';
+import { carta, cornicePer, immagine, pedina, slug } from '../immagini';
 import type { Creatura } from '../motore/tipi';
 import { SALUTE_EROE as SALUTE_INIZIALE } from '../motore/regole';
 
@@ -48,11 +48,7 @@ function colora(html: string, c: Creatura): string {
   return html;
 }
 
-const SEGNI: Record<'veleno' | 'rinascita' | 'doppio', [string, string]> = {
-  veleno: ['Veleno', '<path d="M12 2c4 6 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7 7-13z"/>'],
-  rinascita: ['Rinascita', '<path d="M12 4a8 8 0 1 0 8 8h-3a5 5 0 1 1-5-5v4l7-5.5L12 0z"/>'],
-  doppio: ['Doppio attacco', '<path d="M3 18 13 3h4L7 18zM10 21 20 6h4L14 21z"/>'],
-};
+const SEGNI = { veleno: 'Veleno', rinascita: 'Rinascita', doppio: 'Doppio attacco' } as const;
 
 export function creatura(c: Creatura): string {
   const cornice = cornicePer(abilita(c), c.dorata);
@@ -63,7 +59,7 @@ export function creatura(c: Creatura): string {
     html = html.replace('<span class="simbolo', `<img class="cornice" src="${immagine('cornici/scudo')}" alt="Scudo"><span class="simbolo`);
   const segni = (Object.keys(SEGNI) as (keyof typeof SEGNI)[])
     .filter((k) => c[k])
-    .map((k) => `<svg viewBox="0 0 24 24" class="${k}" aria-label="${SEGNI[k][0]}">${SEGNI[k][1]}</svg>`)
+    .map((k) => `<img class="${k}" src="${immagine(`tavolo/${k}`)}" alt="${SEGNI[k]}">`)
     .join('');
   return colora(html, c).replace(/<\/span>$/, `${segni ? `<span class="segni">${segni}</span>` : ''}</span>`);
 }
@@ -77,17 +73,18 @@ export function magia(nome: string): string {
 /** Una carta della mano: la stessa carta grande, in piccolo (nome, testo e targhetta si leggono sollevandola). */
 export const inMano = (html: string): string => html.replace('class="carta"', 'class="carta mini"');
 
-/** Il ritratto di un eroe: sul lato destro l'armatura nello scudo (solo se c'è), sotto la vita. */
+/** Il ritratto di un eroe nella cornice ad arco: a destra l'armatura nello scudo (solo se c'è), sotto la vita. */
 export function eroe(id: string, salute?: number, armatura?: number): string {
   const e = DEF_EROI.get(id)!;
-  let html = pedina({ nome: e.nome, cornice: 'normale' }).replaceAll(' loading="lazy"', '').replace('class="pedina"', 'class="pedina di-eroe"');
-  let numeri = armatura ? simbolo('armatura', armatura, 'destra-sopra') : '';
-  if (salute !== undefined) {
-    const vita = simbolo('salute', salute, 'destra');
-    // La vita persa si vede: numero rosso bordato di chiaro.
-    numeri += salute < SALUTE_INIZIALE ? vita.replace('class="simbolo destra"', 'class="simbolo destra vita-persa"') : vita;
-  }
-  return html.replace(/<\/span>$/, `${numeri}</span>`);
+  const numero = (pezzo: string, classe: string, n: number, nome: string) =>
+    `<span class="simbolo ${classe}" style="background-image:url(${immagine(`tavolo/${pezzo}`)})" aria-label="${nome} ${n}">${n}</span>`;
+  // La vita persa si vede: numero rosso bordato di chiaro.
+  const persa = salute !== undefined && salute < SALUTE_INIZIALE ? ' vita-persa' : '';
+  return `<span class="pedina di-eroe">
+    <span class="arco-eroe"><img src="${immagine(`arte/${slug(e.nome)}`)}" alt=""></span>
+    <img class="cornice" src="${immagine('tavolo/cornice-eroe')}" alt="${e.nome}">
+    ${armatura ? numero('scudo', 'destra-sopra', armatura, 'armatura') : ''}
+    ${salute === undefined ? '' : numero('vita', `destra${persa}`, salute, 'salute')}</span>`;
 }
 
 export const slugEroe = (id: string): string => slug(DEF_EROI.get(id)!.nome);
