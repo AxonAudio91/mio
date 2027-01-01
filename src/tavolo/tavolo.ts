@@ -49,7 +49,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
       <div class="gioco">
         <div class="riga banco">
           <div class="lato-oste sx"><button class="vessillo" data-azione="potenzia"></button></div>
-          <div class="nicchia">${nicchia()}<div class="oste" data-presa="oste"></div></div>
+          <div class="nicchia"><div class="oste" data-presa="oste">${P.ritrattoTondo('Il Lanternone', 'il-lanternone')}</div>${nicchia()}<span class="taverna"></span></div>
           <div class="lato-oste dx">
             <button class="vessillo" data-azione="ricambia"></button>
             <button class="vessillo" data-azione="congela"></button>
@@ -197,7 +197,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
         .map((g) => {
           const prossimo = v.avversario?.avversario === g.indice;
           return `<button class="avversario${prossimo ? ' prossimo' : ''}${g.indice === IO ? ' io' : ''}${g.vivo ? '' : ' fuori'}" data-giocatore="${g.indice}" aria-label="${g.nome}${prossimo ? ', prossimo avversario' : ''}">
-            ${P.ritrattoTondo(g.nome, slug(g.nome))}${g.vivo && g.armatura ? `<span class="corazza">${g.armatura}</span>` : ''}<span class="vita">${g.vivo ? g.salute : `${g.piazzamento}°`}</span></button>`;
+            ${P.ritrattoTondo(g.nome, slug(g.nome))}</button>`;
         })
         .join(''),
     );
@@ -209,17 +209,19 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     const io = v.io;
     disegnaClassifica();
 
-    metti(q('.oste'), `${P.ritrattoTondo('Il Lanternone', 'il-lanternone')}${stendardo(io.livello)}`);
-    const potenzia = q<HTMLButtonElement>('[data-azione=potenzia]');
-    metti(potenzia, io.livello >= 6 ? stendardoLocanda('potenzia', 'Massimo') : stendardoLocanda('potenzia', 'Potenzia', io.costoPotenzia));
-    potenzia.disabled = !puo('potenzia');
-    const ricambia = q<HTMLButtonElement>('[data-azione=ricambia]');
-    metti(ricambia, stendardoLocanda('ricambia', 'Ricambia', COSTO_RICAMBIO));
-    ricambia.disabled = !puo('ricambia');
-    const congela = q<HTMLButtonElement>('[data-azione=congela]');
-    metti(congela, stendardoLocanda('congela', io.congelata ? 'Scongela' : 'Congela', 0));
-    congela.disabled = !puo('congela');
-    congela.classList.toggle('premuto', io.congelata);
+    metti(q('.taverna'), stendardo(io.livello));
+    // Gli stendardi non hanno scritte: il nome del tasto si legge con gli strumenti di accessibilità.
+    const tasto = (azione: 'potenzia' | 'ricambia' | 'congela', nome: string, costo?: number) => {
+      const el = q<HTMLButtonElement>(`[data-azione=${azione}]`);
+      metti(el, stendardoLocanda(azione, costo));
+      el.setAttribute('aria-label', costo === undefined ? nome : `${nome}, costo ${costo}`);
+      el.disabled = !puo(azione);
+      return el;
+    };
+    if (io.livello >= 6) tasto('potenzia', 'Taverna al massimo');
+    else tasto('potenzia', 'Potenzia', io.costoPotenzia);
+    tasto('ricambia', 'Ricambia', COSTO_RICAMBIO);
+    tasto('congela', io.congelata ? 'Scongela' : 'Congela', 0).classList.toggle('premuto', io.congelata);
 
     const vendita = q('.vendita');
     vendita.classList.toggle('gelata', io.congelata);
@@ -452,7 +454,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
         fx.onda(oste, 'oro', 700);
         fx.scintille(oste, 'oro', 14, 60);
         fx.striscione({ x: oste.x, y: oste.y + 62 }, `Taverna livello ${io.livello}`);
-        muovi(q('.oste .stendardo'), [{ scale: '2.2' }, { scale: '1' }], 450);
+        muovi(q('.taverna .stendardo'), [{ scale: '2.2' }, { scale: '1' }], 450);
         break;
       }
       case 'ricambia':

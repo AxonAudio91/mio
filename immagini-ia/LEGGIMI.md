@@ -8,6 +8,10 @@ Copia privata per l'utente, con il link: https://claude.ai/artifact/E6duRmmuAkmv
 - `elenco.json`: numero, nome del file, formato e fondo di ogni immagine (serve al compito 4B-2).
 - Per la chat Costruttore: i prompt stanno in `prompt.py`, l'aspetto in `modello.html`; `python3 genera.py` ricrea la pagina e l'elenco (serve Pillow). I numeri e i nomi dei file non vanno cambiati dopo che l'utente ha iniziato. Se si ripubblica la pagina, va aggiornato lo stesso link: le spunte restano.
 
+## Tavolo nuovo (5B)
+
+Voci 80–94, senza scritte né numeri (li scrive il gioco). Le 80–85 sono state generate il 01/01/2027 e montate con `python3 strumenti/locanda.py CARTELLA`. **Prova chiesta dall'utente:** scudo (86), segno della vita (87) e uno stendardo (81, già fatto); le altre dopo le sue immagini. La pagina mostra da fare solo le 86–94; le precedenti sono chiuse in fondo (`fatta` in `genera.py`). Il testo dei prompt 80–85 nella pagina è riscritto: quello usato era stato dato in chat.
+
 ## Aggiunte del 4B-2
 
 Gli scenari per i fondi magenta non avevano un prompt: eccoli (generati dall'utente il 30/12/2026). File `scenario-bosco` (riferimento: `riferimento-topo`) e `scenario-taverna` (riferimento: l'immagine 21).

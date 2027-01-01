@@ -10,9 +10,11 @@ Scelto il 30/12/2026 (era la proposta C). Bosco notturno e magia: legno quasi ne
 | Cornice ovale | anello di cristallo sfaccettato con legature d'argento |
 | Attacco | rombo d'ambra, in basso a sinistra |
 | Salute | cuore di rubino, in basso a destra |
-| Livello | stendardo blu notte con filo d'argento e tante stelline d'ambra quanto il livello: in cima alle creature, in alto a sinistra sulle carte. Disegnato dal gioco |
+| Livello | stendardo blu notte con filo d'argento e tante stelline d'oro quanto il livello: in cima alle creature, in alto a sinistra sulle carte. Immagini IA |
 | Costo | moneta, solo su magie e potere dell'eroe (sulle magie sotto lo stendardo) |
-| Locanda | nicchia ad arco di legno scuro con intarsi d'argento e cristallo, su una trave; tasti a stendardo appeso con il costo in cima. Disegnati dal gioco |
+| Locanda | nicchia ad arco di legno scuro con intarsi d'argento e cristallo, con l'oste dentro; tasti a stendardo appeso senza parole, con il costo in cima. Immagini IA |
+| Vita e armatura | sui ritratti degli eroi: armatura nello scudo a destra (solo se c'è), vita sotto; vita persa con numero rosso bordato di chiaro |
+| Classifica | colonna di ritratti compatti senza numeri; prossimo avversario in rosso e sporgente. Cornici provvisorie |
 | Mano | carte che sporgono dal bordo in basso; toccata, la carta si solleva grande |
 | Targhetta (solo carta grande) | in basso al centro: placchetta di metallo (argento, oro sulle dorate) con smalto scuro e spento. Dispensa: pagnotta, bronzo. Muschio: foglia, verde salvia. Lanterne: a punte, blu acciaio. Gazze: coda di rondine, prugna. Avventore: angoli tagliati, peltro. Magia: cristallo, malva |
 | Pulsanti | lastra blu scura con angoli tagliati, bordo azzurro, filo d'argento e piccole gemme |

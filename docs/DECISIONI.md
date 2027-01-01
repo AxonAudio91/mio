@@ -90,8 +90,10 @@
 | 31/12/2026 | Un solo dispositivo per giocatore; il recupero scollega il vecchio e cambia il codice (scelta del Costruttore) | Un telefono perso non resta collegato |
 | 31/12/2026 | Invito di 12 caratteri, una volta sola, 14 giorni; al massimo 50 giocatori (scelta del Costruttore) | Limita abusi e consumo del piano gratuito |
 | 31/12/2026 | Il proprietario entra con una chiave tenuta nei segreti del repository (scelta del Costruttore) | Nessuna password nel codice o in chat |
-| 01/01/2027 | Locanda (nicchia e tasti a stendardo) e stendardo del livello disegnati dal gioco, senza immagini IA; al posto delle immagini dei pulsanti Potenzia, Ricambia e Congela sul tavolo (scelta del Costruttore, da confermare) | Forme nuove, nitide a ogni grandezza e senza nulla da scaricare |
 | 01/01/2027 | La carta in mano si solleva con un tocco e resta su finché non si tocca di nuovo; il tempo continua (scelta del Costruttore) | Come nel video di riferimento; si legge e si trascina |
+| 01/01/2027 | **I pezzi grafici nuovi li disegna l'utente con Gemini**: il gioco non li disegna (scudo, segno della vita, cornici dei ritratti, nicchia dell'oste, stendardi e ogni altro pezzo). Quelli disegnati dal gioco sono provvisori. Prima l'elenco e i prompt nella pagina di `immagini-ia`, poi si aspettano le immagini. Numeri e parole li scrive il gioco sopra disegni vuoti | Richiesta dell'utente: i disegni fatti dal gioco non gli piacciono |
+| 01/01/2027 | Nicchia, stendardi e stelline montati dalle immagini dell'utente, più piccoli di circa un quarto nell'aspetto; i tasti senza parole | Richiesta dell'utente: erano troppo grossi |
+| 01/01/2027 | Vita e armatura sui ritratti degli eroi (armatura nello scudo a destra, vita sotto); classifica senza numeri, si leggono toccando | Richiesta dell'utente, sul modello del video di riferimento |
 
 ## Da decidere
 

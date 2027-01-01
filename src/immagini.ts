@@ -29,27 +29,24 @@ const ritratto = (arte: string, [x, y, w, h]: number[], allunga = 1) =>
 export const simbolo = (tipo: Simbolo, numero: number | string, posto = ''): string =>
   `<span class="simbolo ${posto}" style="background-image:url(${immagine(`simboli/${tipo}`)})" aria-label="${tipo} ${numero}">${numero}</span>`;
 
-// Il livello taverna è uno stendardo con tante stelline quanto il livello. Le posizioni (x, y) sono nel riquadro 24x30.
+// Il livello taverna è uno stendardo con tante stelline quanto il livello. Le posizioni (x, y) sono nel riquadro 24x35.
 const STELLE: [number, number][][] = [
-  [[12, 13]],
-  [[7.6, 13], [16.4, 13]],
-  [[12, 8.6], [7.6, 16.4], [16.4, 16.4]],
-  [[7.6, 9], [16.4, 9], [7.6, 17.4], [16.4, 17.4]],
-  [[7.4, 8], [16.6, 8], [12, 13.2], [7.4, 18.4], [16.6, 18.4]],
-  [[7.8, 7.4], [16.2, 7.4], [7.8, 14], [16.2, 14], [7.8, 20.6], [16.2, 20.6]],
+  [[12, 15]],
+  [[8, 15], [16, 15]],
+  [[12, 10.5], [8, 18.5], [16, 18.5]],
+  [[8, 11], [16, 11], [8, 19.5], [16, 19.5]],
+  [[7.7, 9.5], [16.3, 9.5], [12, 15.5], [7.7, 21.5], [16.3, 21.5]],
+  [[8, 9], [16, 9], [8, 16], [16, 16], [8, 23], [16, 23]],
 ];
-const stella = ([x, y]: [number, number], r: number): string =>
-  `M${Array.from({ length: 10 }, (_, i) => {
-    const a = (i * Math.PI) / 5 - Math.PI / 2;
-    const d = i % 2 ? r * 0.48 : r;
-    return `${(x + d * Math.cos(a)).toFixed(1)} ${(y + d * Math.sin(a)).toFixed(1)}`;
-  }).join('L')}Z`;
 
 export const stendardo = (livello: number): string => {
   const n = Math.min(STELLE.length, Math.max(1, livello));
-  const r = n === 1 ? 6.6 : n < 5 ? 4.8 : 4.2;
-  return `<span class="stendardo" aria-label="livello ${livello}"><svg viewBox="0 0 24 30" aria-hidden="true">
-    <path class="drappo" d="M3 3h18v26l-9-5-9 5z"/><path class="asta" d="M1.500 3h21"/><path class="stelle" d="${STELLE[n - 1]!.map((p) => stella(p, r)).join('')}"/></svg></span>`;
+  const lato = n === 1 ? 14 : n < 5 ? 9.2 : 8.4;
+  const stelle = STELLE[n - 1]!
+    .map(([x, y]) => `<image href="${immagine('locanda/stella')}" x="${x - lato / 2}" y="${y - lato / 2}" width="${lato}" height="${lato}"/>`)
+    .join('');
+  return `<span class="stendardo" aria-label="livello ${livello}"><svg viewBox="0 0 24 35" aria-hidden="true">
+    <image href="${immagine('locanda/livello')}" width="24" height="35" preserveAspectRatio="none"/>${stelle}</svg></span>`;
 };
 
 export interface Pedina {

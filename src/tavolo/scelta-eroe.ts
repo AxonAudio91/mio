@@ -4,6 +4,7 @@ import { immagine, stileTasto } from '../immagini';
 import { eroe, spiegazioni } from './pezzi';
 import { adatta } from './scala';
 import { creaCaso, mescola } from '../motore/caso';
+import { SALUTE_EROE } from '../motore/regole';
 
 export const EROI_OFFERTI = 4;
 
@@ -19,7 +20,7 @@ export function sceltaEroe(radice: HTMLElement, seme: number, conferma: (id: str
     <div class="palco scelta-eroe">
       <h1>Scegli il tuo eroe</h1>
       <div class="eroi">${eroiOfferti(seme)
-        .map((e) => `<button class="eroe" data-eroe="${e.id}" aria-label="${e.nome}, armatura ${e.armatura}">${eroe(e.id, undefined, e.armatura)}</button>`)
+        .map((e) => `<button class="eroe" data-eroe="${e.id}" aria-label="${e.nome}, armatura ${e.armatura}">${eroe(e.id, SALUTE_EROE, e.armatura)}</button>`)
         .join('')}</div>
       <div class="potere-scelto"><p>Tocca un eroe per leggere il suo potere.</p></div>
       <div class="fila">

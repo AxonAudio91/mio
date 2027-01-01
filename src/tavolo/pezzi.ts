@@ -2,6 +2,7 @@
 import { CARTE } from '../dati/carte';
 import { carta, cornicePer, immagine, pedina, simbolo, slug } from '../immagini';
 import type { Creatura } from '../motore/tipi';
+import { SALUTE_EROE as SALUTE_INIZIALE } from '../motore/regole';
 
 export const DEF_CREATURE = new Map([...CARTE.creature, ...CARTE.gettoni].map((c) => [c.nome, c]));
 export const DEF_MAGIE = new Map(CARTE.magie.map((m) => [m.nome, m]));
@@ -76,10 +77,17 @@ export function magia(nome: string): string {
 /** Una carta della mano: la stessa carta grande, in piccolo (nome, testo e targhetta si leggono sollevandola). */
 export const inMano = (html: string): string => html.replace('class="carta"', 'class="carta mini"');
 
+/** Il ritratto di un eroe: sul lato destro l'armatura nello scudo (solo se c'è), sotto la vita. */
 export function eroe(id: string, salute?: number, armatura?: number): string {
   const e = DEF_EROI.get(id)!;
-  const html = pedina({ nome: e.nome, cornice: 'normale', salute }).replaceAll(' loading="lazy"', '');
-  return armatura ? html.replace(/<\/span>$/, `${simbolo('armatura', armatura, 'destra-sopra')}</span>`) : html;
+  let html = pedina({ nome: e.nome, cornice: 'normale' }).replaceAll(' loading="lazy"', '').replace('class="pedina"', 'class="pedina di-eroe"');
+  let numeri = armatura ? simbolo('armatura', armatura, 'destra-sopra') : '';
+  if (salute !== undefined) {
+    const vita = simbolo('salute', salute, 'destra');
+    // La vita persa si vede: numero rosso bordato di chiaro.
+    numeri += salute < SALUTE_INIZIALE ? vita.replace('class="simbolo destra"', 'class="simbolo destra vita-persa"') : vita;
+  }
+  return html.replace(/<\/span>$/, `${numeri}</span>`);
 }
 
 export const slugEroe = (id: string): string => slug(DEF_EROI.get(id)!.nome);

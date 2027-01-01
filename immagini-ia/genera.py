@@ -57,8 +57,18 @@ for x in D['gettoni']:
 for x in D['magie']:
     disegno('Magie', 'magia', 'magia', x['nome'], MAGIE[x['nome']], x['verde'])
 
-assert len(voci) == 79 and sum(v['riusata'] for v in voci) == 3
-assert sum(v['fondo'] == 'magenta' for v in voci) == 8
+PROVA = ('scudo-armatura', 'segno-vita')
+for file, titolo, formato, rif, testo, fondo in TAVOLO:
+    aggiungi('Tavolo nuovo', file, titolo, formato, rif, testo, False, fondo)
+# Le voci fino alla 85 sono già state generate: la pagina le tiene chiuse in fondo e non le conta.
+for v in voci:
+    v['fatta'] = v['n'] <= 85
+    if not v['fatta']:
+        v['gruppo'] = 'Prova: questi due per primi' if v['id'] in PROVA else 'Dopo la prova'
+gruppi[:] = [g for g in gruppi if g != 'Tavolo nuovo'] + ['Prova: questi due per primi', 'Dopo la prova']
+
+assert len(voci) == 94 and sum(v['riusata'] for v in voci) == 3
+assert sum(v['fondo'] == 'magenta' for v in voci) == 9
 
 # le tre immagini della prova, da allegare in Gemini
 rifs = {}

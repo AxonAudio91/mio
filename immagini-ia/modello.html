@@ -74,7 +74,7 @@ const el=(tag,cl,testo)=>{const e=document.createElement(tag);if(cl)e.className=
 const CHIAVE='mestolune-immagini-fatte';
 const nomiRif={cornice:'Cornice (prova)',pulsante:'Pulsante (prova)',topo:'Topo (prova)'};
 let fatte={};try{fatte=JSON.parse(localStorage.getItem(CHIAVE))||{}}catch(e){}
-const daFare=voci.filter(v=>!v.riusata);
+const daFare=voci.filter(v=>!v.riusata&&!v.fatta);
 const righe={};let db=null,downloads=null;
 
 async function copia(testo,b){
@@ -99,12 +99,12 @@ for(const [k,r] of Object.entries(rifs)){
 }
 
 for(const g of gruppi){
+  const lista=voci.filter(x=>x.gruppo===g&&!x.fatta&&!x.riusata);if(!lista.length)continue;
   const s=el('section');s.append(el('h2',null,g));
-  for(const v of voci.filter(x=>x.gruppo===g)){
+  for(const v of lista){
     const a=el('article');a.id=v.id;
     a.append(el('div','titolo',v.n+'. '+v.titolo));
     const f=el('div','meta');f.append('File: ',el('span','file',v.file));a.append(f);
-    if(v.riusata){a.classList.add('fatta');a.append(el('div','meta','✓ '+v.nota+' Non va rifatta.'));s.append(a);continue}
     a.append(el('div','meta','Formato '+v.formato+(v.fondo?' · fondo '+v.fondo:'')));
     const all=el('div','meta');
     all.append('Allega: ',el('b',null,v.rif==='carta'?'la carta grande normale appena fatta (n. '+voci.find(x=>x.id==='carta-normale').n+')':nomiRif[v.rif]));
@@ -119,6 +119,16 @@ for(const g of gruppi){
   }
   $('elenco').append(s);
 }
+
+// Quelle già fatte stanno chiuse in fondo: non vanno rifatte (il prompt resta, se una si vuole cambiare).
+const vecchie=voci.filter(v=>v.fatta||v.riusata);
+const chiuse=el('details','box');chiuse.append(el('summary',null,'Già fatte ('+vecchie.length+'): non vanno rifatte'));
+for(const v of vecchie){
+  const d=el('details');d.append(el('summary',null,'✓ '+v.n+'. '+v.titolo),el('div','file',v.file));
+  if(v.prompt){const b=el('button','piccolo','Copia il prompt');b.onclick=()=>copia(v.prompt,b);d.append(el('pre',null,v.prompt),b)}
+  chiuse.append(d);
+}
+$('elenco').append(chiuse);
 
 function disegna(){
   let n=0;

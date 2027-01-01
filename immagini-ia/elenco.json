@@ -709,5 +709,140 @@
   "formato": "3:4",
   "fondo": null,
   "riusata": false
+ },
+ {
+  "n": 80,
+  "file": "80-locanda-nicchia.png",
+  "titolo": "Nicchia dell'oste",
+  "gruppo": "Tavolo nuovo",
+  "formato": "2:1",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 81,
+  "file": "81-stendardo-potenzia.png",
+  "titolo": "Stendardo Potenzia",
+  "gruppo": "Tavolo nuovo",
+  "formato": "3:4",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 82,
+  "file": "82-stendardo-ricambia.png",
+  "titolo": "Stendardo Ricambia",
+  "gruppo": "Tavolo nuovo",
+  "formato": "3:4",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 83,
+  "file": "83-stendardo-congela.png",
+  "titolo": "Stendardo Congela",
+  "gruppo": "Tavolo nuovo",
+  "formato": "3:4",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 84,
+  "file": "84-stendardo-livello.png",
+  "titolo": "Stendardino del livello (vuoto)",
+  "gruppo": "Tavolo nuovo",
+  "formato": "3:4",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 85,
+  "file": "85-stella-livello.png",
+  "titolo": "Stellina del livello",
+  "gruppo": "Tavolo nuovo",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 86,
+  "file": "86-scudo-armatura.png",
+  "titolo": "Scudo dell'armatura",
+  "gruppo": "Prova: questi due per primi",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 87,
+  "file": "87-segno-vita.png",
+  "titolo": "Segno della vita",
+  "gruppo": "Prova: questi due per primi",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 88,
+  "file": "88-cornice-eroe.png",
+  "titolo": "Cornice del ritratto dell'eroe",
+  "gruppo": "Dopo la prova",
+  "formato": "3:4",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 89,
+  "file": "89-cornice-classifica.png",
+  "titolo": "Cornice piccola della classifica",
+  "gruppo": "Dopo la prova",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 90,
+  "file": "90-cornice-prossimo.png",
+  "titolo": "Cornice del prossimo avversario (rossa)",
+  "gruppo": "Dopo la prova",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 91,
+  "file": "91-zona-vendita.png",
+  "titolo": "Zona «Vendi»",
+  "gruppo": "Dopo la prova",
+  "formato": "2:1",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 92,
+  "file": "92-segno-veleno.png",
+  "titolo": "Segno Veleno",
+  "gruppo": "Dopo la prova",
+  "formato": "1:1",
+  "fondo": "magenta",
+  "riusata": false
+ },
+ {
+  "n": 93,
+  "file": "93-segno-rinascita.png",
+  "titolo": "Segno Rinascita",
+  "gruppo": "Dopo la prova",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 94,
+  "file": "94-segno-doppio.png",
+  "titolo": "Segno Doppio attacco",
+  "gruppo": "Dopo la prova",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false
  }
 ]

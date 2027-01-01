@@ -15,56 +15,53 @@
 .palco h2 { font: 400 20px/1.2 MedievalSharp, serif; text-align: center; }
 .palco button { font-family: Philosopher, Georgia, serif; }
 
-.classifica { position: absolute; left: 2px; top: 0; bottom: 0; width: 56px; display: flex; flex-direction: column; justify-content: space-evenly; }
-.avversario { position: relative; width: 54px; height: 42px; border: 0; background: none; cursor: pointer; }
+/* Classifica: ritratti compatti in colonna, senza numeri (nome, vita e armatura si leggono toccando). */
+.classifica { position: absolute; left: 3px; top: 0; bottom: 0; width: 42px; display: flex; flex-direction: column; justify-content: center; gap: 3px; }
+.avversario { position: relative; width: 41px; height: 41px; padding: 0; border: 0; background: none; cursor: pointer; flex: none; }
 .tondino { display: block; width: 38px; height: 38px; margin: 0 auto; border-radius: 50%; overflow: hidden; border: 2px solid var(--riga); background: #0c1040; }
 .tondino img { width: 100%; height: 100%; object-fit: cover; }
-.avversario .vita { position: absolute; right: 0; bottom: -1px; min-width: 22px; padding: 0 3px; border-radius: 8px; background: #7a1030; font: 700 12px/15px Philosopher, serif; color: #fff; border: 1px solid #050722; }
-.avversario .corazza { position: absolute; right: 0; top: -2px; min-width: 18px; padding: 0 2px; border-radius: 4px 4px 9px 9px; background: #55657f; font: 700 12px/14px Philosopher, serif; color: #fff; border: 1px solid #cfe0ff; }
+.avversario .tondino { width: 41px; height: 41px; margin: 0; border-radius: 8px; }
 .avversario.io .tondino { border-color: var(--luce); box-shadow: 0 0 7px var(--luce); }
-.avversario.prossimo .tondino { border: 3px solid #ff3b52; box-shadow: 0 0 9px #ff3b52; }
-.avversario.prossimo::before { content: ''; position: absolute; left: -1px; top: 12px; border: 8px solid transparent; border-left-color: #ff3b52; z-index: 1; }
-.avversario.fuori .tondino { filter: grayscale(1) brightness(.5); }
-.avversario.fuori .vita { background: #333; }
+.avversario.prossimo { translate: 8px 0; }
+.avversario.prossimo .tondino { border: 3px solid #ff3b52; box-shadow: 0 0 10px #ff3b52, 0 0 3px #ff3b52; }
+.avversario.fuori .tondino { filter: grayscale(1) brightness(.45); }
+/* Vita e armatura sui ritratti degli eroi: a destra, lo scudo e sotto il cuore. */
+.pedina.di-eroe .simbolo { width: max(27px, 38cqi); font-size: max(15px, 21cqi); z-index: 1; }
+.pedina.di-eroe .simbolo.destra { left: auto; top: auto; right: -9%; bottom: 1%; }
+.pedina.di-eroe .simbolo.destra-sopra { position: absolute; left: auto; top: auto; right: -9%; bottom: 31%; }
+.pedina.di-eroe .simbolo.vita-persa { color: #e0001b; -webkit-text-stroke: 4px #fff; }
 
 .gioco { position: absolute; left: 62px; right: 108px; top: 1px; bottom: 1px; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; }
 .riga { position: relative; display: flex; justify-content: center; align-items: center; }
 .banco { height: 66px; }
-.lato-oste { flex: 1; display: flex; gap: 6px; }
-.lato-oste.sx { justify-content: flex-end; padding-right: 2px; }
-.lato-oste.dx { justify-content: flex-start; padding-left: 2px; }
-/* La locanda: una trave di legno scuro dietro, la nicchia dell'oste al centro, gli stendardi ai lati. */
-.banco::before { content: ''; position: absolute; left: calc(50% - 198px); width: 396px; top: 0; height: 40px; border: 1px solid #6b7bb0; border-top: 0; border-radius: 0 0 34px 34px; background: repeating-linear-gradient(1deg, #0000 0 6px, #0005 6px 8px, #ffffff0a 8px 11px), linear-gradient(#241a2e, #3a2838 60%, #1a1124); box-shadow: 0 4px 8px #0009, inset 0 -3px 0 #0007; }
-.nicchia { position: relative; width: 124px; height: 66px; flex: none; }
-.nicchia > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 3px 4px #000a); }
-.oste { position: absolute; left: 44px; top: 5px; width: 60px; height: 58px; cursor: pointer; }
-.oste .tondino { width: 60px; height: 58px; margin: 0; border: 2px solid #ffc46b; border-radius: 30px 30px 6px 6px; }
-.oste .stendardo { width: 25px; left: -30px; top: 16px; }
-/* Gli stendardi-tasto: drappo blu notte appeso, col costo in cima. Ciò che si può usare ha il bordo luminoso. */
-.vessillo { position: relative; width: 62px; height: 66px; padding: 0; border: 0; background: none; color: var(--testo); cursor: pointer; }
-.vessillo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 3px var(--luce)) drop-shadow(0 2px 2px #000a); }
-.vessillo .drappo { fill: #1b2766; stroke: #cfdcff; stroke-width: 2; stroke-linejoin: round; }
-.vessillo .piega { fill: #ffffff14; }
-.vessillo .asta { stroke: #e8eefc; stroke-width: 3.5; stroke-linecap: round; }
-.vessillo .segno { fill: none; stroke: #ffd97a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.vessillo .parola { position: absolute; left: -3px; right: -3px; bottom: 11px; font-size: 12px; font-weight: 700; line-height: 1; text-align: center; text-shadow: 0 1px 3px #050722, 0 0 2px #050722; }
-.vessillo > .simbolo { left: 50%; top: -1px; translate: -50% 0; width: 25px; font-size: 13px; pointer-events: none; }
-.vessillo:active svg { filter: brightness(1.4) drop-shadow(0 0 5px var(--luce)); }
-.vessillo:disabled { color: #b9bcc8; cursor: default; }
-.vessillo:disabled svg { filter: grayscale(1) brightness(.75) drop-shadow(0 2px 2px #000a); }
+.lato-oste { flex: 1; display: flex; gap: 8px; align-items: center; }
+.lato-oste.sx { justify-content: flex-end; padding-right: 34px; }
+.lato-oste.dx { justify-content: flex-start; padding-left: 10px; }
+/* La nicchia dell'oste al centro, lo stendardo del livello accanto, gli stendardi-tasto ai lati. */
+.nicchia { position: relative; width: 73px; height: 66px; flex: none; }
+.cornice-nicchia { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 3px 4px #000a); }
+.oste { position: absolute; left: 14%; top: 14%; width: 73%; height: 77%; cursor: pointer; }
+.oste .tondino { width: 100%; height: 100%; margin: 0; border: 0; border-radius: 50% 50% 0 0 / 45% 45% 0 0; }
+.taverna .stendardo { width: 25px; left: -28px; top: 9px; }
+/* Gli stendardi-tasto. Ciò che si può usare ha il bordo luminoso. */
+.vessillo { position: relative; width: 43px; height: 66px; padding: 0; border: 0; background: none; cursor: pointer; }
+.vessillo > img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 3px var(--luce)) drop-shadow(0 2px 2px #000a); }
+.vessillo > .simbolo { left: 50%; top: -1px; translate: -50% 0; width: 22px; font-size: 13px; pointer-events: none; }
+.vessillo:active > img { filter: brightness(1.35) drop-shadow(0 0 5px var(--luce)); }
+.vessillo:disabled { cursor: default; }
+.vessillo:disabled > img { filter: grayscale(1) brightness(.65) drop-shadow(0 2px 2px #000a); }
 .vessillo:disabled > .simbolo { filter: grayscale(.8) brightness(.8); }
-.vessillo.premuto .drappo { fill: #2a7fa6; }
-.vessillo.premuto svg { filter: drop-shadow(0 0 7px #bfeeff) brightness(1.15); }
+.vessillo.premuto > img { filter: brightness(1.4) saturate(1.3) drop-shadow(0 0 7px #bfeeff) drop-shadow(0 0 3px #bfeeff); }
 .vessillo:focus-visible { outline: 3px solid var(--luce); outline-offset: 1px; }
 /* La zona di vendita è sopra la nicchia dell'oste: fuori di qui non si vende. */
-.zona-vendi { position: absolute; left: 50%; top: 0; translate: -50% 0; width: 248px; height: 68px; display: none; justify-content: space-between; align-items: center; padding: 0 5px; border: 3px dashed #ffd27a; border-radius: 10px 10px 34px 34px; background: #2a1606f2; color: #ffe3b0; z-index: 1; }
+.zona-vendi { position: absolute; left: 50%; top: 0; translate: -50% 0; width: 222px; height: 68px; display: none; justify-content: space-between; align-items: center; padding: 0 5px; border: 3px dashed #ffd27a; border-radius: 10px 10px 34px 34px; background: #2a1606f2; color: #ffe3b0; z-index: 1; }
 .zona-vendi b { width: 62px; text-align: center; font-size: 19px; }
 .zona-vendi span { width: 62px; text-align: center; font-size: 13px; line-height: 1.15; }
 /* L'oste resta visibile al centro della zona: è lì che si lascia la creatura. */
-.trascina-campo .oste { z-index: 2; }
+.trascina-campo .nicchia { z-index: 2; }
 .trascina-campo .zona-vendi { display: flex; }
 /* Mentre si trascina restano la nicchia e la zona: gli stendardi si fanno da parte. */
-.trascina-campo .vessillo { opacity: .12; }
+.trascina-campo .vessillo, .trascina-campo .taverna { opacity: .12; }
 .zona-vendi.sotto { background: #a0621aee; border-style: solid; box-shadow: 0 0 16px #ffd27a; }
 
 /* La cornice occupa circa l'80% della sua immagine, il resto è trasparente: il posto di una creatura
@@ -91,11 +88,10 @@
 
 /* Eroe al centro dello schermo, potere accanto, mano in basso a destra. Se la mano cresce,
  * eroe e potere scivolano a sinistra per farle posto. */
-.basso { height: 84px; --mano: min(442px, calc(var(--carte, 0) * 70px + 6px)); --eroe: min(calc(50% - 9px), calc(100% - var(--mano) - 26px)); }
+.basso { height: 84px; --mano: min(442px, calc(var(--carte, 0) * 70px + 6px)); --eroe: min(calc(50% - 9px), calc(100% - var(--mano) - 35px)); }
 .mio-eroe { position: absolute; left: var(--eroe); top: -1px; width: 64px; height: 86px; display: flex; justify-content: center; align-items: center; cursor: pointer; }
 .mio-eroe .pedina { --largo: 76px; flex: none; pointer-events: none; }
-.mio-eroe .simbolo.destra-sopra { right: 4px; bottom: 34px; }
-.potere { z-index: 1; --lato: 58px; position: absolute; left: calc(var(--eroe) + 70px); top: 13px; font-size: 12px !important; }
+.potere { z-index: 1; --lato: 58px; position: absolute; left: calc(var(--eroe) + 79px); top: 13px; font-size: 12px !important; }
 .potere > span:first-child { pointer-events: none; }
 .potere .simbolo { width: 25px; font-size: 13px; right: -4px; top: -6px; pointer-events: none; }
 .potere.spento { background-image: var(--spento); color: #b9bcc8; }
@@ -110,7 +106,7 @@
 .carta.mini .nome, .carta.mini .testo, .carta.mini .targa { display: none; }
 .carta.mini .simbolo { width: 25px; font-size: 13px; right: -3px; top: -3px; }
 .mano .carta.mini, .ombra .carta.mini { --largo: 76px; }
-.mano .carta.mini > .stendardo ~ .simbolo.alto-destra, .ombra .carta.mini > .stendardo ~ .simbolo.alto-destra { left: 1px; top: 24px; }
+.mano .carta.mini > .stendardo ~ .simbolo.alto-destra, .ombra .carta.mini > .stendardo ~ .simbolo.alto-destra { left: 1px; top: 25px; }
 .mano .carta.mini .simbolo, .ombra .carta.mini .simbolo { width: 22px; }
 .carta.mini .simbolo.sinistra { top: auto; right: auto; left: 0; bottom: 0; }
 .mano .carta.mini .simbolo.destra, .ombra .carta.mini .simbolo.destra, .carta.mini .simbolo.destra { top: auto; bottom: 0; }
@@ -223,7 +219,6 @@
 .eroe { border: 0; background: none; cursor: pointer; padding: 3px; border-radius: 45%; }
 .eroe { width: 86px; height: 112px; display: flex; justify-content: center; align-items: center; }
 .eroe .pedina { --largo: 98px; flex: none; pointer-events: none; }
-.eroe .simbolo.destra-sopra { right: 7%; bottom: 6%; }
 .eroe.scelto { box-shadow: 0 0 0 3px var(--luce), 0 0 16px var(--luce); }
 .scelta-eroe .eroi { gap: 26px; }
 .scelta-eroe .fila { align-items: center; gap: 14px; }
@@ -262,9 +257,6 @@
 .eroe-scontro.su { top: 0; }
 .eroe-scontro.giu { bottom: 0; }
 .eroe-scontro .pedina { --largo: 58px; flex: none; }
-.eroe-scontro .pedina .simbolo { width: 27px; font-size: 14px; }
-.eroe-scontro .pedina .simbolo.destra { right: -9px; bottom: 2px; }
-.eroe-scontro .pedina .simbolo.destra-sopra { position: absolute; right: -9px; bottom: 28px; }
 .eroe-scontro .chi { position: absolute; right: calc(100% + 8px); top: 50%; translate: 0 -50%; white-space: nowrap; font: 15px MedievalSharp, serif; text-shadow: 0 0 5px #000, 0 0 2px #000; }
 .eroe-scontro.caduto .pedina { filter: grayscale(1) brightness(.5); rotate: -9deg; }
 .bollo { position: absolute; left: -12px; bottom: 0; display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 4px; border-radius: 16px; border: 2px solid #ffe3a0; background: #a0521a; font-size: 18px; box-shadow: 0 0 10px #ffd27a; }

@@ -187,3 +187,49 @@ def illustrazione(tipo, soggetto, verde):
     else:
         sfondo = "Background: simple, soft and blurred, a moonlit night forest."
     return f"{cosa} Subject: {soggetto} {CROP}{sfondo} {REF_STYLE}{STYLE}"
+
+# ---- tavolo nuovo (compito 5B): (file, titolo, formato, riferimento, testo, fondo) ----
+# Nessun disegno nuovo lo fa il gioco: arrivano tutti da qui, vuoti; numeri e parole li scrive il gioco.
+def _pezzo(testo, fondo="verde"):
+    colore = chroma() if fondo == "verde" else chroma("magenta", "#FF00FF")
+    return f"{testo} {colore} {FRONT} {STYLE}"
+
+_MAT = "Use the attached image only for materials and painting style. "
+_TELA = "Vertical 3:4 image of one hanging banner for a game button: dark blue cloth with a swallowtail bottom edge, hung from a polished silver rod with two small crystal finials, a thin silver hem and a small tassel. "
+_ALTO = "The upper quarter of the cloth is plain, because the game places a cost coin there. "
+
+def _tavolo(file, titolo, formato, rif, testo, fondo="verde"):
+    return (file, titolo, formato, rif, _pezzo(testo, fondo), fondo)
+
+TAVOLO = [
+ _tavolo("locanda-nicchia", "Nicchia dell'oste", "2:1", "cornice",
+   _MAT + "An arched niche for a tavern keeper, seen from the front: a dark wood arch with silver inlays, a blue crystal at the top, slim columns and a low counter shelf at the bottom. The whole inside of the arch is one single empty opening filled with the same flat colour as the background, because the game places the character there."),
+ _tavolo("stendardo-potenzia", "Stendardo Potenzia", "3:4", "cornice",
+   _MAT + _TELA + "In the lower middle a gold emblem of a star with an upward arrow. " + _ALTO),
+ _tavolo("stendardo-ricambia", "Stendardo Ricambia", "3:4", "cornice",
+   _MAT + _TELA + "In the lower middle a gold emblem of two curved arrows chasing each other in a circle. " + _ALTO),
+ _tavolo("stendardo-congela", "Stendardo Congela", "3:4", "cornice",
+   _MAT + _TELA + "In the lower middle a pale ice-blue snowflake emblem. " + _ALTO),
+ _tavolo("stendardo-livello", "Stendardino del livello (vuoto)", "3:4", "cornice",
+   _MAT + "A short empty pennant: dark blue cloth with a swallowtail bottom and a thin silver hem, hung from a small silver rod. Nothing on the cloth, because the game places small stars on it."),
+ _tavolo("stella-livello", "Stellina del livello", "1:1", "cornice",
+   _MAT + "One single bold five-pointed golden star, simple shape that stays readable when tiny."),
+ _tavolo("scudo-armatura", "Scudo dell'armatura", "1:1", "cornice",
+   _MAT + "One heater shield of bright brushed silver steel with a thick, simple rim and a few rivets. The large middle is a smooth, flat, dark slate-blue field, completely empty, because the game writes a big number on it. Bold silhouette that stays readable when very small, filling most of the image."),
+ _tavolo("segno-vita", "Segno della vita", "1:1", "cornice",
+   _MAT + "One large plump drop of deep red ruby, pointed at the top and round at the bottom, in a thick simple silver setting. The large middle is smooth, even and rather dark, completely empty, because the game writes a big number on it. Bold silhouette that stays readable when very small, filling most of the image."),
+ _tavolo("cornice-eroe", "Cornice del ritratto dell'eroe", "3:4", "cornice",
+   _MAT + "A hero portrait frame shaped like a tall arched window: rounded arch on top, flat base, thick rim of dark wood and silver with a few small blue crystals. Narrow on the sides, so that badges can overlap the right edge. The inside is one empty opening filled with the same flat colour as the background."),
+ _tavolo("cornice-classifica", "Cornice piccola della classifica", "1:1", "cornice",
+   _MAT + "A small square portrait frame with slightly rounded corners: a thin, simple rim of polished silver and dark blue, no protruding ornaments, readable when very small. The inside is one large empty opening filled with the same flat colour as the background."),
+ _tavolo("cornice-prossimo", "Cornice del prossimo avversario (rossa)", "1:1", "cornice",
+   _MAT + "A small square portrait frame with slightly rounded corners: a bold rim of glowing ruby red and dark metal with a small pointed tip on the right side, readable when very small. The glow stays inside the outline. The inside is one large empty opening filled with the same flat colour as the background."),
+ _tavolo("zona-vendita", "Zona «Vendi»", "2:1", "cornice",
+   _MAT + "A wide, shallow wooden and silver tray with rounded bottom corners, with a few golden coins only at the far left and far right ends. The wide middle is plain and empty, because the game writes on it."),
+ _tavolo("segno-veleno", "Segno Veleno", "1:1", "cornice",
+   _MAT + "One bold emerald green drop of poison with a tiny silver collar, simple shape readable when tiny.", "magenta"),
+ _tavolo("segno-rinascita", "Segno Rinascita", "1:1", "cornice",
+   _MAT + "One bold pale blue phoenix feather curled into an almost closed circle, simple shape readable when tiny."),
+ _tavolo("segno-doppio", "Segno Doppio attacco", "1:1", "cornice",
+   _MAT + "Two short silver blades crossed in an X with amber handles, simple bold shape readable when tiny."),
+]

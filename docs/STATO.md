@@ -252,11 +252,13 @@ Per chi sviluppa: schede in `src/carte-effetti/schede.ts` (una riga per carta), 
 
 ## Compito 5B: ritocco del tavolo (da provare)
 
-Chiesto dall'utente il 31/12/2026, realizzato il 01/01/2027. Regole e carte non sono cambiate. Nessuna immagine nuova.
+Chiesto dall'utente il 31/12/2026, realizzato e ritoccato il 01/01/2027. Regole e carte non sono cambiate.
 
 Dal gioco: **https://axonaudio91.github.io/mio/**, «Battaglia», «Gioca».
 
-- **Locanda:** nicchia in legno in alto al centro, con l'oste e accanto lo stendardo del livello della taverna. Potenzia a sinistra, Ricambia e Congela a destra, a forma di stendardo col costo in cima.
+- **Locanda:** nicchia in alto al centro con l'oste, accanto lo stendardo del livello della taverna. Potenzia a sinistra, Ricambia e Congela a destra: stendardi senza parole col costo in cima (grigio: non si può; Potenzia grigio senza moneta: livello massimo; Congela acceso: taverna congelata). Disegni dell'utente (Gemini), più piccoli dei precedenti.
+- **Vita e armatura:** sui ritratti degli eroi (tavolo, scontro, scelta, scheda) armatura nello scudo a destra e vita sotto; senza armatura lo scudo non c'è; la vita persa è un numero rosso bordato di chiaro.
+- **Classifica:** colonna di ritratti compatti senza numeri; il prossimo avversario è in rosso e sporge; toccando un ritratto compaiono nome, vita e armatura.
 - **Carte in mano:** sporgono dal bordo in basso. Un tocco solleva la carta grande sopra la mano, con le parole chiave; il bordo è luminoso se si può giocare. Si trascina dalla mano o dalla carta grande. Un altro tocco (sulla carta o altrove) la abbassa.
 - **Livello:** stendardo con le stelline su creature e carte. Il costo resta solo sulle magie (sotto lo stendardo, visibile anche a mano piena) e sul potere dell'eroe.
 - **Vendita:** si vende solo sopra la nicchia dell'oste, nella zona «Vendi»; mentre si trascina gli stendardi si fanno da parte. Il riordino è quello di prima.
@@ -268,8 +270,25 @@ Da sapere:
 - In mano si vede solo la parte alta delle carte: attacco e salute si leggono sollevandole.
 - Sulle dorate in campo lo stendardo copre in parte la corona; il bordo sagomato resta.
 - La Galleria mostra ancora i vecchi pulsanti Potenzia, Ricambia e Congela, non più usati sul tavolo.
+- Scudo e cuore sui ritratti sono quelli già generati con Gemini: provvisori fino ai nuovi. Provvisorie anche le cornici della classifica e la zona «Vendi», disegnate dal gioco, e i segni Veleno, Rinascita e Doppio attacco.
 
-Per chi sviluppa: `src/tavolo/locanda.ts` (nicchia e stendardi-tasto), `stendardo()` in `src/immagini.ts`, carta sollevata (`alza`, `abbassa`) in `tavolo.ts`.
+### Disegni che servono
+
+Pagina dei prompt (link privato in `immagini-ia/LEGGIMI.md`): da fare solo le voci 86–94, le precedenti sono chiuse in fondo. Senza scritte né numeri.
+
+| Voce | Pezzo | Stato |
+|---|---|---|
+| 86 | Scudo dell'armatura | **prova: da generare** |
+| 87 | Segno della vita | **prova: da generare** |
+| 81 | Stendardo Potenzia | generato e montato (terzo pezzo della prova: rifare solo se non piace) |
+| 80, 82–85 | Nicchia, stendardi Ricambia e Congela, stendardino e stellina del livello | generati e montati |
+| 88–90 | Cornici: ritratto dell'eroe, classifica, prossimo avversario | dopo la prova |
+| 91 | Zona «Vendi» | dopo la prova |
+| 92–94 | Segni Veleno, Rinascita, Doppio attacco | dopo la prova |
+
+**In attesa:** le immagini 86 e 87 dall'utente.
+
+Per chi sviluppa: `src/tavolo/locanda.ts` (nicchia e stendardi-tasto), `strumenti/locanda.py` (monta le immagini 80–85), `eroe()` in `pezzi.ts` (vita e armatura), `stendardo()` in `src/immagini.ts`, carta sollevata (`alza`, `abbassa`) in `tavolo.ts`.
 
 ## Correzione: riordino delle creature (approvata dall'utente il 01/01/2027)
 
