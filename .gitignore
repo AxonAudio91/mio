@@ -4,3 +4,4 @@ dist/
 .wrangler/
 .dev.vars
 pubblicazione.log
+__pycache__/
