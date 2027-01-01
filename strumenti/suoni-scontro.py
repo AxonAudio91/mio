@@ -103,57 +103,51 @@ def scrivi(nome, x, volume, spinta=1.6):
                     "-codec:a", "libmp3lame", "-b:a", "80k", "-map_metadata", "-1", str(FUORI / f"{nome}.mp3")],
                    input=x.astype(np.float32).tobytes(), check=True)
 
-# ——— A: scudo contro scudo (legno, ferro della borchia, peso) ———
-for i, (legno, asse, piastra, c, passo) in enumerate([(0, 1, 0, (5, 1), 1.0), (1, 3, 2, (5, 2), .94),
-                                                      (2, 0, 3, (7, 1), 1.05), (4, 2, 4, (5, 1), .9)], 1):
-    x = monta((0, tono(k("impactWood_heavy", legno), .82 * passo), 1),
-              (0, tono(k("impactPlank_medium", asse), .75 * passo), .8),
-              (.004, smorza(tono(k("impactPlate_heavy", piastra), .8 * passo), .09), .75),
-              (0, smorza(tono(ceppo("BrakeDrum2_Hammer1_v2"), .62 * passo), .05), .45),
-              (0, cassa(*c), .85),
-              (.05, k("impactWood_medium", legno), .18))
-    scrivi(f"a-colpo-{i}", stanza(x, .45, .2, i), .97, 2.8)
+# Seconda prova: «più legnosa, senza troppi fronzoli». Solo legno e pelle, niente ferro né squilli.
+strumento = lambda gruppo, nome: leggi(VCSL / STRUCK / gruppo / f"{nome}.wav", .9)
+cajon = lambda colpo, r: strumento("Cajon", f"Cajon_{colpo}_rr{r}")
+tronco = lambda v: strumento("Slit Drum", f"LogDrumLo_MedM_v{v}_rr1_Sum")
+frusta = lambda r: strumento("Slapstick", f"slapstick_rr{r}")
+tamburello = lambda v, r: leggi(VCSL / "Membranophones/Struck Membranophones/Frame Drum" / f"HDrumL_HitMuted_v{v}_rr{r}_Sum.wav", .8)
 
-# ——— B: ferro contro ferro (incudine vera, smorzata) ———
-for i, (h, v, metallo, pugno, passo) in enumerate([(1, 3, 0, 0, .72), (2, 3, 1, 2, .66),
-                                                   (3, 3, 3, 1, .76), (2, 2, 4, 3, .6)], 1):
-    x = monta((0, smorza(tono(incudine(h, v), passo), .13), 1),
-              (0, tono(k("impactMetal_heavy", metallo), .85), .9),
-              (0, tono(k("impactPunch_heavy", pugno), .8), .8),
-              (.002, smorza(tono(ceppo("BrakeDrum2_Hammer3_v2"), passo), .1), .45),
-              (0, cassa(3, 1 + i % 2), .55),
-              (.07, smorza(tono(incudine(h, 1), passo * 1.12), .08), .16))
-    scrivi(f"b-colpo-{i}", stanza(x, .6, .22, 10 + i, 5500), .93)
+# ——— A: legno secco ———
+for i, (asse, legno, c, passo) in enumerate([(0, 1, ("hit1_f", 1), 1.0), (1, 3, ("hit1_f", 2), .93),
+                                             (2, 0, ("hit2_f", 1), 1.06), (4, 2, ("hit2_f", 2), .9)], 1):
+    x = monta((0, tono(k("impactPlank_medium", asse), .9 * passo), 1),
+              (0, tono(k("impactWood_heavy", legno), .95 * passo), .7),
+              (0, smorza(tono(cajon(*c), passo), .06), .7))
+    scrivi(f"a-colpo-{i}", stanza(filtro(x, 150, 5500), .18, .08, i, 2500), .92, 1.8)
 
-# ——— C: cupo e brutale (tanto peso, poco squillo) ———
-for i, (c, legno, pugno, piastra, passo) in enumerate([((7, 1), 0, 0, 1, 1.0), ((7, 2), 3, 1, 0, .93),
-                                                       ((5, 2), 2, 4, 2, 1.06), ((7, 1), 4, 2, 3, .88)], 1):
-    x = monta((0, cassa(*c), 1),
-              (0, tono(k("impactPunch_heavy", pugno), .68 * passo), 1),
-              (0, tono(k("impactWood_heavy", legno), .6 * passo), .8),
-              (0, tono(k("chop", pacco="rpgaudio"), .7 * passo), .5),
-              (.006, filtro(smorza(tono(k("impactPlate_heavy", piastra), .58 * passo), .11), 0, 4000), .65),
-              (0, smorza(tono(ceppo("BrakeDrum1_Hammer_v3"), .55 * passo), .04), .35))
-    scrivi(f"c-colpo-{i}", stanza(x, .75, .28, 20 + i, 2200), .97, 2.2)
+# ——— B: scudo di legno, pieno ———
+for i, (legno, pugno, r, passo) in enumerate([(0, 0, 1, 1.0), (3, 2, 2, .94), (2, 4, 1, 1.06), (4, 1, 2, .9)], 1):
+    x = monta((0, tono(k("impactWood_heavy", legno), .72 * passo), 1),
+              (0, smorza(tono(cajon("hit1_fff", r), .85 * passo), .08), .9),
+              (0, smorza(tono(tamburello(3, r), .9 * passo), .09), .6),
+              (0, tono(k("impactPunch_medium", pugno), .8 * passo), .5))
+    scrivi(f"b-colpo-{i}", stanza(filtro(x, 120, 4500), .25, .12, 10 + i, 2000), .96, 2.4)
 
-# ——— I sibili, tre per versione ———
+# ——— C: legno cupo, come un tronco ———
+for i, (v, legno, cv, passo) in enumerate([(3, 1, (7, 1), 1.0), (2, 4, (5, 1), .93), (3, 0, (5, 2), 1.07), (2, 2, (7, 2), .88)], 1):
+    x = monta((0, smorza(tono(tronco(v), .7 * passo), .07), .75),
+              (0, tono(k("impactWood_heavy", legno), .55 * passo), 1),
+              (0, smorza(cassa(*cv), .12), .75),
+              (0, tono(k("chop", pacco="rpgaudio"), .75 * passo), .35))
+    scrivi(f"c-colpo-{i}", stanza(filtro(x, 100, 3000), .3, .12, 20 + i, 1500), .97, 2.2)
+
+# ——— I sibili: solo aria, brevi ———
 for i in range(1, 4):
     v = [1.0, .9, 1.1][i - 1]
-    scrivi(f"a-sibilo-{i}", sibilo(.26, 500 * v, 3200 * v, 1.6, 30 + i, corpo=.35), .5, 1.0)
-    scrivi(f"b-sibilo-{i}", monta((0, sibilo(.28, 1100 * v, 6500 * v, 2.2, 40 + i, filo=.025), 1),
-                                  (.02, tono(k("drawKnife%d" % i, pacco="rpgaudio"), .9)[: int(.24 * SR)], .22)), .5, 1.0)
-    scrivi(f"c-sibilo-{i}", sibilo(.34, 220 * v, 1600 * v, 1.2, 50 + i, corpo=.5), .6, 1.0)
+    for lettera, da, a, seme in [("a", 450, 2400, 30), ("b", 320, 1800, 40), ("c", 220, 1300, 50)]:
+        scrivi(f"{lettera}-sibilo-{i}", sibilo(.24, da * v, a * v, 1.5, seme + i, corpo=.25), .32, 1.0)
 
-# ——— La caduta di chi muore, una per versione ———
-for lettera, passo, peso, seme in [("a", 1.0, .8, 60), ("b", 1.15, .6, 61), ("c", .8, 1.0, 62)]:
-    x = monta((0, tono(k("impactWood_heavy", 2), .6 * passo), 1),
-              (.03, tono(k("impactPlank_medium", 4), .55 * passo), .7),
-              (.09, tono(k("impactWood_medium", 1), .7 * passo), .45),
-              (.02, smorza(tono(k("impactPlate_heavy", 1), .55 * passo), .14), .5),
-              (.22, tono(k("impactSoft_heavy", 0), .7 * passo), .8),
-              (.22, cassa(7, 2), peso),
-              (.31, smorza(tono(k("impactMetal_light", 2), .7 * passo), .12), .25),
-              (.42, smorza(tono(k("impactMetal_light", 4), .6 * passo), .1), .15))
-    scrivi(f"{lettera}-morte", stanza(x, .8, .25, seme, 2500), .85)
+# ——— La caduta di chi muore: legno che si spacca ———
+for lettera, passo, peso, seme in [("a", 1.0, .5, 60), ("b", .85, .75, 61), ("c", .7, .95, 62)]:
+    x = monta((0, tono(frusta(1), .6 * passo), .7),
+              (0, tono(k("impactWood_heavy", 2), .65 * passo), 1),
+              (.05, tono(k("impactPlank_medium", 4), .6 * passo), .6),
+              (.22, tono(k("impactSoft_heavy", 0), .7 * passo), .7),
+              (.22, smorza(cassa(5, 1), .12), peso),
+              (.36, tono(k("impactWood_light", 1), .7 * passo), .22))
+    scrivi(f"{lettera}-morte", stanza(filtro(x, 50, 4000), .35, .12, seme, 1800), .82)
 
 print(len(list(FUORI.glob("*.mp3"))), "suoni,", sum(p.stat().st_size for p in FUORI.glob("*.mp3")) // 1024, "KB")

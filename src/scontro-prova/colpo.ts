@@ -1,6 +1,7 @@
-// Le tre versioni di prova del colpo tra creature (compito 8C). Solo disegno: si muovono
+// I movimenti di prova del colpo tra creature (compito 8C). Solo disegno: si muovono
 // posizione, grandezza e trasparenza. La scossa muove le creature, mai il tavolo.
-export type Versione = 'a' | 'b' | 'c';
+/** «s» è quello semplice: rincorsa, colpo, schegge di legno. */
+export type Versione = 's' | 'a' | 'b' | 'c';
 
 export interface Lottatore {
   nodo: HTMLElement;
@@ -91,6 +92,7 @@ export async function colpo(v: Versione, s: Scena, att: Lottatore, dif: Lottator
   const lato = ux >= 0 ? 1 : -1;
 
   const T = {
+    s: { carica: 260, scatto: 140, fermo: 80, ritorno: 300, indietro: 18, alto: 1.16, piega: -6 },
     a: { carica: 300, scatto: 160, fermo: 90, ritorno: 340, indietro: 22, alto: 1.2, piega: -7 },
     b: { carica: 240, scatto: 130, fermo: 60, ritorno: 300, indietro: 16, alto: 1.14, piega: -20 },
     c: { carica: 420, scatto: 150, fermo: 140, ritorno: 420, indietro: 30, alto: 1.34, piega: 0 },
@@ -99,7 +101,8 @@ export async function colpo(v: Versione, s: Scena, att: Lottatore, dif: Lottator
   const totale = impatto + T.fermo + T.ritorno;
   const schiaccia = v === 'c' ? 1.0 : 1.08;
 
-  att.nodo.classList.add('attacca');
+  if (v !== 's') att.nodo.classList.add('attacca');
+  else att.nodo.style.zIndex = '2';
   anima(
     corpo,
     [
@@ -129,7 +132,11 @@ export async function colpo(v: Versione, s: Scena, att: Lottatore, dif: Lottator
   // ——— L'impatto ———
   s.suono('colpo');
   const urto = { x: punto.x, y: punto.y };
-  if (v === 'a') {
+  if (v === 's') {
+    getto('scheggia-legno', urto, 9, angolo, 2.4, [25, 70], 80, [420, 700], true);
+    getto('polvere', urto, 5, -Math.PI / 2, 2.2, [10, 30], 12, [350, 550], false);
+    scossa(5, 220);
+  } else if (v === 'a') {
     via('lampo-bianco', urto, [{ opacity: 1, transform: 'scale(.3)' }, { opacity: 0, transform: 'scale(1.5)' }], 180);
     via('anello-ferro', urto, [{ opacity: 0.9, transform: 'scale(.25)' }, { opacity: 0, transform: 'scale(1.8)' }], 300);
     for (const parte of [angolo + Math.PI / 2, angolo - Math.PI / 2]) getto('scintilla-ferro', urto, 11, parte, 0.75, [35, 105], 45, [240, 520], false);
@@ -152,7 +159,7 @@ export async function colpo(v: Versione, s: Scena, att: Lottatore, dif: Lottator
     scossa(10, 380);
   }
   // Durante il «fermo» tutto resta piantato un istante: è quello che dà il peso.
-  const contraccolpo = v === 'c' ? 26 : v === 'a' ? 18 : 13;
+  const contraccolpo = v === 'c' ? 26 : v === 'b' ? 13 : 17;
   if (!s.ridotti) {
     const dura = T.fermo + 300;
     anima(
@@ -177,6 +184,7 @@ export async function colpo(v: Versione, s: Scena, att: Lottatore, dif: Lottator
   }
   await attendi(T.ritorno - 110);
   att.nodo.classList.remove('attacca');
+  att.nodo.style.zIndex = '';
 
   /** La creatura si spezza: ogni pezzo è una copia ritagliata, che cade per conto suo. */
   function muori(quale: Versione) {
@@ -191,7 +199,7 @@ export async function colpo(v: Versione, s: Scena, att: Lottatore, dif: Lottator
       return;
     }
     const tagli: [string, number, number, number][] =
-      quale === 'a'
+      quale === 'a' || quale === 's'
         ? [
             ['0 0, 62% 0, 46% 28%, 60% 47%, 40% 66%, 52% 100%, 0 100%', -34, 30, -28],
             ['62% 0, 100% 0, 100% 100%, 52% 100%, 40% 66%, 60% 47%, 46% 28%', 34, 40, 32],
@@ -227,7 +235,7 @@ export async function colpo(v: Versione, s: Scena, att: Lottatore, dif: Lottator
         { fill: 'forwards', easing: 'cubic-bezier(.3,.1,.7,1)' },
       ).onfinish = () => n.remove();
     }
-    getto('scheggia-ferro', p, 10, -Math.PI / 2, 2.4, [30, 80], 110, [550, 900], true);
+    getto(quale === 's' ? 'scheggia-legno' : 'scheggia-ferro', p, 10, -Math.PI / 2, 2.4, [30, 80], 110, [550, 900], true);
     getto('polvere', { x: p.x, y: p.y + 20 }, 14, -Math.PI / 2, 2.5, [15, 55], 15, [600, 1000], false);
     scossa(quale === 'c' ? 6 : 3, 220);
   }

@@ -324,9 +324,10 @@ Chiesto dall'utente il 01/01/2027. Prima parte pronta: la pagina di prova. **Il 
 
 Pagina: **https://axonaudio91.github.io/mio/galleria-scontro.html** (telefono in orizzontale).
 
-- Tre versioni del colpo tra creature, suono e animazione: A «Urto di scudi», B «Lame», C «Carica brutale».
-- «Colpo», «Colpo mortale», «Cinque di fila»; suono mescolabile con l'animazione di un'altra versione («Ora» è quello di adesso); velocità ×1/×2/×3 ed effetti ridotti.
-- Ogni versione ha 4 varianti del colpo e 3 del sibilo, mai la stessa due volte di fila.
+- Prima prova (tre versioni con ferro e scudi): scartata il 01/01/2027, «troppo metallico, una roba più legnosa senza troppi fronzoli».
+- Seconda prova: tre suoni di solo legno, A «Legno secco», B «Scudo pieno», C «Legno cupo», senza squilli né lunghe code. Sibilo breve, di sola aria.
+- Movimento a parte: «Semplice» (nuovo: rincorsa, colpo, schegge di legno) oppure i tre di prima.
+- «Colpo», «Colpo mortale», «Cinque di fila»; velocità ×1/×2/×3 ed effetti ridotti. 4 varianti del colpo e 3 del sibilo.
 - La scossa muove solo le creature, non il tavolo. Nessun disegno nuovo.
 
 Provato in un browser su computer (844x390, col tocco simulato), senza errori; `npm test`. **Nessuno ha ancora ascoltato i suoni**, e la pagina non è stata provata su un telefono vero.

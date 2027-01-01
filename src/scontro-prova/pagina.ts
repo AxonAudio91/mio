@@ -12,10 +12,12 @@ import { creatura, stampata } from '../tavolo/pezzi';
 import { adatta } from '../tavolo/scala';
 import { colpo, type Lottatore, type Versione } from './colpo';
 
-const NOMI: Record<Versione, [string, string]> = {
-  a: ['Urto di scudi', 'Legno e ferro, colpo pieno. Rincorsa, scintille ai lati.'],
-  b: ['Lame', 'Ferro su incudine, più squillante. Fendente e pioggia di scintille.'],
-  c: ['Carica brutale', 'Cupo e pesantissimo. Rincorsa lunga, terra che trema.'],
+type Suono = 'a' | 'b' | 'c';
+
+const NOMI: Record<Suono, [string, string]> = {
+  a: ['Legno secco', 'Un «toc» netto e asciutto.'],
+  b: ['Scudo pieno', 'Legno grosso, colpo più pieno.'],
+  c: ['Legno cupo', 'Basso e pesante, come un tronco.'],
 };
 const QUANTI = { sibilo: 3, colpo: 4, morte: 1 } as const;
 
@@ -39,10 +41,10 @@ function carica(percorso: string): Promise<AudioBuffer | null> {
   return p;
 }
 
-const file = (v: Versione, tipo: keyof typeof QUANTI, n: number) => (tipo === 'morte' ? `prova-scontro/${v}-morte` : `prova-scontro/${v}-${tipo}-${n}`);
+const file = (v: Suono, tipo: keyof typeof QUANTI, n: number) => (tipo === 'morte' ? `prova-scontro/${v}-morte` : `prova-scontro/${v}-${tipo}-${n}`);
 
 /** Accende l'audio (dentro un tocco) e carica i suoni della versione. */
-async function sveglia(v: Versione | 'ora'): Promise<void> {
+async function sveglia(v: Suono): Promise<void> {
   if (!ctx) {
     // Qui si ascolta anche col tasto del silenzioso: è una pagina fatta per sentire.
     const sessione = (navigator as unknown as { audioSession?: { type: string } }).audioSession;
@@ -50,10 +52,7 @@ async function sveglia(v: Versione | 'ora'): Promise<void> {
     ctx = new (window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
   }
   if (ctx.state !== 'running') await ctx.resume();
-  const elenco =
-    v === 'ora'
-      ? ['suoni/carica', 'suoni/colpo', 'suoni/morte']
-      : (Object.keys(QUANTI) as (keyof typeof QUANTI)[]).flatMap((t) => Array.from({ length: QUANTI[t] }, (_, i) => file(v, t, i + 1)));
+  const elenco = (Object.keys(QUANTI) as (keyof typeof QUANTI)[]).flatMap((t) => Array.from({ length: QUANTI[t] }, (_, i) => file(v, t, i + 1)));
   await Promise.all(elenco.map(carica));
 }
 
@@ -90,10 +89,11 @@ radice.innerHTML = `
   <div class="palco viola prova">
     <div class="fondo" aria-hidden="true">${pezzo('mezzo', 'mezzo')}${pezzo('muro-sx', 'muro-sx')}${pezzo('muro-dx', 'muro-dx')}${fascia('alto')}${fascia('basso')}</div>
     <div class="arena"><div class="combattenti"></div><div class="effetti"></div></div>
-    <nav class="colonna sx" aria-label="Versione">
-      ${(['a', 'b', 'c'] as const).map((v) => scelta('versione', v, `<b>${v.toUpperCase()}</b>${NOMI[v][0]}`, v === 'a')).join('')}
-      <p class="sotto">Suono</p>
-      <div class="pari">${scelta('suono', 'stessa', 'Suo', true)}${scelta('suono', 'a', 'A')}${scelta('suono', 'b', 'B')}${scelta('suono', 'c', 'C')}${scelta('suono', 'ora', 'Ora')}</div>
+    <nav class="colonna sx" aria-label="Suono e movimento">
+      ${(['a', 'b', 'c'] as const).map((v) => scelta('suono', v, `<b>${v.toUpperCase()}</b>${NOMI[v][0]}`, v === 'a')).join('')}
+      <p class="sotto">Movimento</p>
+      ${scelta('versione', 's', 'Semplice', true)}
+      <div class="pari">${scelta('versione', 'a', 'A')}${scelta('versione', 'b', 'B')}${scelta('versione', 'c', 'C')}</div>
     </nav>
     <div class="colonna dx">
       <button class="vai" data-vai="colpo">Colpo</button>
@@ -125,21 +125,21 @@ const posti: Lottatore[] = file6.map((nome, i) => {
   return { nodo, x, y };
 });
 
-let versione: Versione = 'a';
-let suono: 'stessa' | Versione | 'ora' = 'stessa';
+let versione: Versione = 's';
+let suono: Suono = 'a';
 let velocita = 1;
 let ridotti = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let occupato = false;
 let turno = 0;
 
-const descrivi = () => (q('.spiega-versione').textContent = NOMI[versione][1]);
+const descrivi = () => (q('.spiega-versione').textContent = NOMI[suono][1]);
 const premi = (gruppo: string, valore: string) =>
   palco.querySelectorAll<HTMLElement>(`[data-${gruppo}]`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[gruppo] === valore)));
 descrivi();
 q('[data-ridotti]').setAttribute('aria-pressed', String(ridotti));
 
 async function uno(mortale: boolean): Promise<void> {
-  const quale = suono === 'stessa' ? versione : suono;
+  const quale = suono;
   await sveglia(quale);
   // Attaccano a turno i miei (sotto) e gli avversari (sopra), ogni volta su un bersaglio diverso.
   const sotto = turno % 2 === 0;
@@ -154,8 +154,7 @@ async function uno(mortale: boolean): Promise<void> {
       velocita,
       ridotti,
       suono(tipo) {
-        if (quale === 'ora') void suona(`suoni/${tipo === 'sibilo' ? 'carica' : tipo}`);
-        else void suona(file(quale, tipo, variante(`${quale}-${tipo}`, QUANTI[tipo])));
+        void suona(file(quale, tipo, variante(`${quale}-${tipo}`, QUANTI[tipo])));
       },
     },
     att,
@@ -177,10 +176,10 @@ palco.addEventListener('click', async (e) => {
   if (d.versione) {
     versione = d.versione as Versione;
     premi('versione', versione);
-    descrivi();
   } else if (d.suono) {
     suono = d.suono as typeof suono;
     premi('suono', suono);
+    descrivi();
   } else if (d.velocita) {
     velocita = Number(d.velocita);
     premi('velocita', d.velocita);

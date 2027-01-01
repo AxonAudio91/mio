@@ -100,8 +100,9 @@
 | 01/01/2027 | Nello scontro niente scritta né tasti «Velocità» e «Salta»; la velocità resta in Opzioni | Richiesta dell'utente |
 | 01/01/2027 | Compito 5B approvato | Provato dall'utente su iPhone |
 | 01/01/2027 | 8C: prima una pagina di prova con tre versioni del colpo, poi si cambia il gioco | Richiesta dell'utente |
+| 01/01/2027 | 8C: suoni dello scontro legnosi, non metallici, e senza fronzoli (il «colpo di scudo» è di scudo di legno) | Detto dall'utente dopo la prima prova |
 
 ## Da decidere
 
 - Partite online (9B): quanti giocatori veri, posti vuoti al computer, tempo dei turni, chi si scollega.
-- Suoni e scontri (8C): quale versione della pagina di prova (A, B, C, anche mescolando suono e animazione).
+- Suoni e scontri (8C): quale suono (A, B, C) e quale movimento della pagina di prova.

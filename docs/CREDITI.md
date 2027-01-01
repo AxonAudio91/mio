@@ -50,10 +50,10 @@ In `public/prova-scontro`, rifatti da `strumenti/suoni-scontro.py`. Usati solo n
 
 | Fonte | Cosa | Licenza |
 |---|---|---|
-| [Versilian Community Sample Library](https://github.com/sgossner/VCSL) (Versilian Studios), versione `7f9e4b5` | incudine, ceppo di freno, grancassa: registrazioni vere | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), file `LICENSE` e `README.md` della raccolta |
-| Kenney, Impact Sounds e RPG Audio (vedi sopra) | legno, ferro, colpi, coltelli sfoderati | CC0 1.0, `License.txt` dei pacchetti |
+| [Versilian Community Sample Library](https://github.com/sgossner/VCSL) (Versilian Studios), versione `7f9e4b5` | cajón, tamburo a fessura (tronco), frusta di legno, tamburo a cornice, grancassa: registrazioni vere | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), file `LICENSE` e `README.md` della raccolta |
+| Kenney, Impact Sounds e RPG Audio (vedi sopra) | legno, colpi sordi | CC0 1.0, `License.txt` dei pacchetti |
 
-I sibili sono calcolati nello script (originali; nella versione B c'è anche un coltello di Kenney). Modifiche: altezza, code smorzate, miscele, eco, volume, MP3 mono.
+I sibili sono calcolati nello script (originali). Modifiche: altezza, code smorzate, filtri, miscele, eco, volume, MP3 mono.
 
 Da valutare, non ancora scaricate né usate (CC0 secondo le pagine): «Medieval sound effects» di Ben Jaszczak e Brian Nelson, [Weapon impacts](https://opengameart.org/node/146863) e [Weapon textures](https://opengameart.org/content/medieval-sound-effects-weapon-textures).
 
