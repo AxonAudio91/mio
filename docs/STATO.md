@@ -258,6 +258,7 @@ Dal gioco: **https://axonaudio91.github.io/mio/**, «Battaglia», «Gioca».
 
 - **Locanda:** nicchia in alto al centro con l'oste, accanto lo stendardo del livello della taverna. Potenzia a sinistra, Ricambia e Congela a destra: stendardi senza parole col costo in cima (grigio: non si può; Potenzia grigio senza moneta: livello massimo; Congela acceso: taverna congelata). Disegni dell'utente (Gemini), più piccoli dei precedenti.
 - **Vita e armatura:** sui ritratti degli eroi (tavolo, scontro, scelta, scheda) cornice ad arco, armatura nello scudo a destra e vita nella goccia sotto; senza armatura lo scudo non c'è; la vita persa è un numero rosso bordato di chiaro.
+- **Colore:** il tavolo è viola, come lo scontro (chiesto dall'utente il 01/01/2027).
 - **Classifica:** colonna di ritratti compatti senza numeri; il prossimo avversario è in rosso e sporge; toccando un ritratto compaiono nome, vita e armatura.
 - **Carte in mano:** sporgono dal bordo in basso. Un tocco solleva la carta grande sopra la mano, con le parole chiave; il bordo è luminoso se si può giocare. Si trascina dalla mano o dalla carta grande. Un altro tocco (sulla carta o altrove) la abbassa.
 - **Livello:** stendardo con le stelline su creature e carte. Il costo resta solo sulle magie (sotto lo stendardo, visibile anche a mano piena) e sul potere dell'eroe.

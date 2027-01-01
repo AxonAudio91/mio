@@ -44,7 +44,7 @@ export interface Ripresa {
 export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ripresa: Ripresa = {}): () => void {
   radice.innerHTML = `
     <img class="quadro" src="${immagine('fondi/tavolo')}" alt="">
-    <div class="palco">
+    <div class="palco viola">
       <aside class="classifica" aria-label="Classifica"></aside>
       <div class="gioco">
         <div class="riga banco">

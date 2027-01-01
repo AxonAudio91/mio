@@ -241,7 +241,8 @@
 .in-scontro .comandi-scontro { display: flex; }
 .in-scontro .destra-tavolo { bottom: 2px; justify-content: flex-start; }
 /* Un velo color vino dice a colpo d'occhio che si combatte. */
-.palco.in-scontro::before { content: ''; position: absolute; inset: -60px; background: radial-gradient(ellipse at 50% 50%, #8a1f4a66, #2a0520cc 75%); pointer-events: none; }
+/* Il tavolo è viola, uguale nel reclutamento e nello scontro. Il velo copre tutto lo schermo, anche fuori dal palco. */
+.palco.viola::before { content: ''; position: absolute; inset: -600px; background: radial-gradient(520px 300px at 50% 50%, #8a1f4a66, #2a0520cc); pointer-events: none; }
 .arena { position: absolute; left: 62px; right: 108px; top: 50%; height: min(100%, 410px); translate: 0 -50%; pointer-events: none; }
 .arena[hidden] { display: none; }
 .combattenti, .effetti { position: absolute; inset: 0; }

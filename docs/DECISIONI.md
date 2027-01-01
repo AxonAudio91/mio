@@ -94,6 +94,7 @@
 | 01/01/2027 | **I pezzi grafici nuovi li disegna l'utente con Gemini**: il gioco non li disegna (scudo, segno della vita, cornici dei ritratti, nicchia dell'oste, stendardi e ogni altro pezzo). Quelli disegnati dal gioco sono provvisori. Prima l'elenco e i prompt nella pagina di `immagini-ia`, poi si aspettano le immagini. Numeri e parole li scrive il gioco sopra disegni vuoti | Richiesta dell'utente: i disegni fatti dal gioco non gli piacciono |
 | 01/01/2027 | Nicchia, stendardi e stelline montati dalle immagini dell'utente, più piccoli di circa un quarto nell'aspetto; i tasti senza parole | Richiesta dell'utente: erano troppo grossi |
 | 01/01/2027 | Vita e armatura sui ritratti degli eroi (armatura nello scudo a destra, vita sotto); classifica senza numeri, si leggono toccando | Richiesta dell'utente, sul modello del video di riferimento |
+| 01/01/2027 | Il tavolo è viola anche nel reclutamento, come nello scontro. Le altre schermate restano blu | Richiesta dell'utente |
 
 ## Da decidere
 
