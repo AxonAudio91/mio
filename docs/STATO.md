@@ -288,6 +288,6 @@ Per chi sviluppa: la regola sta in `src/tavolo/rilascio.ts`.
 
 Fatto: server su Cloudflare (`server/`), finestra «Amici» con invito, soprannome, codice di recupero, lista con chi è collegato, inviti e rimozione riservati al proprietario; pubblicazione automatica; prove. Dettagli in `docs/SERVER.md`.
 
-Da fare dall'utente, una volta: account Cloudflare e i tre segreti del repository (vedi `docs/SERVER.md`), poi Actions → «Pubblica il gioco» → Run workflow. Finché mancano, «Amici» resta «in arrivo». La pubblicazione vera su Cloudflare non è ancora stata provata: le prove usano il server acceso in locale.
+Da fare dall'utente, una volta: account Cloudflare e i tre segreti del repository (vedi `docs/SERVER.md`), poi Actions → «Pubblica il gioco» → Run workflow. Finché mancano, «Amici» resta «in arrivo». Il 01/01/2027 l'utente ha creato account e segreti: server e gioco pubblicati con successo. Restano le prove sui telefoni.
 
 Non compreso: partite online (9B).
