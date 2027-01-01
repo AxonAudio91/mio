@@ -16,8 +16,9 @@ server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Zit
 threading.Thread(target=server.serve_forever, daemon=True).start()
 URL = f"http://127.0.0.1:{server.server_port}/gioco/"
 
+# Le carte in mano sporgono di proposito dal bordo in basso.
 FUORI = """[...document.querySelectorAll('.scheda, .scheda button, .scheda .pezzo, .esci, .campo .pezzo, .mano .pezzo')].filter((e) => {
-  const r = e.getBoundingClientRect(); return r.width && (r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1); }).map((e) => e.className)"""
+  const r = e.getBoundingClientRect(); return r.width && (r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || (r.bottom > innerHeight + 1 && !e.closest('.mano'))); }).map((e) => e.className)"""
 
 errori, esiti = [], []
 with sync_playwright() as p:

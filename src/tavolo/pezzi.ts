@@ -73,6 +73,9 @@ export function magia(nome: string): string {
   return carta({ nome, testo: '', costo: m.costo }).replace('class="carta"', 'class="carta mini"').replaceAll(' loading="lazy"', '');
 }
 
+/** Una carta della mano: la stessa carta grande, in piccolo (nome, testo e targhetta si leggono sollevandola). */
+export const inMano = (html: string): string => html.replace('class="carta"', 'class="carta mini"');
+
 export function eroe(id: string, salute?: number, armatura?: number): string {
   const e = DEF_EROI.get(id)!;
   const html = pedina({ nome: e.nome, cornice: 'normale', salute }).replaceAll(' loading="lazy"', '');

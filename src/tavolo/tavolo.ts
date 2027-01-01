@@ -4,7 +4,8 @@ import { abbassaMusica, suona } from '../audio/audio';
 import { effettoCarta, scenaCarta, voloCarta, type ScenaAperta } from '../carte-effetti/disegna';
 import { CREATURE as SCHEDE, MAGIE as SCHEDE_MAGIE, POTERI as SCHEDE_POTERI, SCENE } from '../carte-effetti/schede';
 import { preparaCarte, suonaCarta, type Momento } from '../carte-effetti/suoni';
-import { immagine, simbolo, slug, stileTasto } from '../immagini';
+import { immagine, simbolo, slug, stendardo, stileTasto } from '../immagini';
+import { stendardoLocanda, nicchia } from './locanda';
 import { COSTO_CREATURA, COSTO_RICAMBIO, MAX_CAMPO, MAX_MANO, secondiDelTurno } from '../motore/regole';
 import type { Creatura, Evento, Mossa, Scontro } from '../motore/tipi';
 import type { Vista } from '../motore/vista';
@@ -18,6 +19,7 @@ import { rilascio } from './rilascio';
 import { adatta } from './scala';
 
 const ULTIMI = 10;
+const TANTE = 3; // oltre, le spiegazioni vanno su due colonne
 const SOGLIA = 9; // pixel di spostamento oltre i quali il tocco diventa trascinamento
 
 type Fonte = { da: 'vendita' | 'mano' | 'campo'; i: number } | { da: 'magia' | 'potere' | 'eroe' | 'oste' };
@@ -46,11 +48,11 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
       <aside class="classifica" aria-label="Classifica"></aside>
       <div class="gioco">
         <div class="riga banco">
-          <div class="lato-oste sx"><button class="tasto" data-azione="potenzia" style="${stileTasto('potenzia')}"></button></div>
-          <div class="oste" data-presa="oste"></div>
+          <div class="lato-oste sx"><button class="vessillo" data-azione="potenzia"></button></div>
+          <div class="nicchia">${nicchia()}<div class="oste" data-presa="oste"></div></div>
           <div class="lato-oste dx">
-            <button class="tasto" data-azione="ricambia" style="${stileTasto('ricambia')}"></button>
-            <button class="tasto" data-azione="congela" style="${stileTasto('congela')}"></button>
+            <button class="vessillo" data-azione="ricambia"></button>
+            <button class="vessillo" data-azione="congela"></button>
           </div>
           <div class="zona-vendi"><b>Vendi</b><span>+1 moneta</span></div>
         </div>
@@ -73,6 +75,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
           <button class="tasto" data-azione="salta" style="${stileTasto('menu')}">Salta</button>
         </div>
       </aside>
+      <div class="sollevata" hidden></div>
       <div class="arena" hidden></div>
       <div class="miccia" hidden><i></i><b></b></div>
       <div class="inserisci" hidden></div>
@@ -206,16 +209,15 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     const io = v.io;
     disegnaClassifica();
 
-    metti(q('.oste'), `${P.ritrattoTondo('Il Lanternone', 'il-lanternone')}${simbolo('livello', io.livello, 'alto')}`);
-    const costo = (n: number) => `<span class="prezzo">${simbolo('moneta', n)}</span>`;
+    metti(q('.oste'), `${P.ritrattoTondo('Il Lanternone', 'il-lanternone')}${stendardo(io.livello)}`);
     const potenzia = q<HTMLButtonElement>('[data-azione=potenzia]');
-    metti(potenzia, io.livello >= 6 ? 'Al massimo' : `Potenzia${costo(io.costoPotenzia)}`);
+    metti(potenzia, io.livello >= 6 ? stendardoLocanda('potenzia', 'Massimo') : stendardoLocanda('potenzia', 'Potenzia', io.costoPotenzia));
     potenzia.disabled = !puo('potenzia');
     const ricambia = q<HTMLButtonElement>('[data-azione=ricambia]');
-    metti(ricambia, `Ricambia${costo(COSTO_RICAMBIO)}`);
+    metti(ricambia, stendardoLocanda('ricambia', 'Ricambia', COSTO_RICAMBIO));
     ricambia.disabled = !puo('ricambia');
     const congela = q<HTMLButtonElement>('[data-azione=congela]');
-    metti(congela, io.congelata ? 'Scongela' : 'Congela');
+    metti(congela, stendardoLocanda('congela', io.congelata ? 'Scongela' : 'Congela', 0));
     congela.disabled = !puo('congela');
     congela.classList.toggle('premuto', io.congelata);
 
@@ -251,7 +253,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
       io.mano
         .map((c, i) => {
           const usabile = c.tipo === 'creatura' ? puo('gioca', (m) => m.mano === i) : puo('lancia', (m) => m.mano === i);
-          return `<div class="pezzo${usabile ? ' attivo' : ''}" data-presa="mano" data-i="${i}">${c.tipo === 'creatura' ? P.creatura(c.creatura) : P.magia(c.nome)}</div>`;
+          return `<div class="pezzo${usabile ? ' attivo' : ''}" data-presa="mano" data-i="${i}">${P.inMano(c.tipo === 'creatura' ? P.cartaCreatura(c.creatura) : P.cartaMagia(c.nome))}</div>`;
         })
         .join(''),
     );
@@ -275,8 +277,46 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     else if (!io.scelta && sopra === 'scelta') chiudiVelo();
   }
 
+  const riquadro = (html: string) => `<div class="spiega${html.split('<p>').length - 1 > TANTE ? ' tante' : ''}">${html}</div>`;
+
+  // ——— La carta sollevata dalla mano: grande, con le parole chiave; da lì si può anche trascinare ———
+  let alzata: number | null = null;
+  function abbassa() {
+    if (alzata === null) return;
+    alzata = null;
+    const el = q('.sollevata');
+    el.hidden = true;
+    el.innerHTML = '';
+  }
+  function alza(i: number) {
+    const c = v.io.mano[i];
+    const pezzo = radice.querySelector(`.mano [data-i="${i}"]`);
+    if (!c || !pezzo || !libero()) return;
+    alzata = i;
+    const el = q('.sollevata');
+    const riquadri = c.tipo === 'creatura' ? P.spiegazioni(P.testoCreatura(c.creatura), c.creatura) : P.spiegazioni(P.DEF_MAGIE.get(c.nome)!.testo);
+    el.innerHTML = `<div class="grande${pezzo.classList.contains('attivo') ? ' attivo' : ''}" data-presa="mano" data-i="${i}">${
+      c.tipo === 'creatura' ? P.cartaCreatura(c.creatura) : P.cartaMagia(c.nome)
+    }</div>${riquadri ? riquadro(riquadri) : ''}`;
+    el.hidden = false;
+    // Sopra la sua carta della mano, senza uscire dallo schermo; le spiegazioni dalla parte dove c'è posto.
+    const grande = el.querySelector<HTMLElement>('.grande')!;
+    const largo = palco.clientWidth;
+    const w = grande.offsetWidth;
+    let x = Math.max(4, Math.min(largo - w - 4, centro(pezzo).x - w / 2));
+    const spiega = el.querySelector<HTMLElement>('.spiega');
+    if (spiega) {
+      const s = spiega.offsetWidth + 8;
+      // Se non c'è posto né a sinistra né a destra, è la carta a spostarsi.
+      if (x - s < 4 && x + w + s > largo - 4) x = largo - w - 4;
+      spiega.style.left = `${x - s >= 4 ? x - s : x + w + 8}px`;
+    }
+    grande.style.left = `${x}px`;
+  }
+
   // ——— Ciò che copre il tavolo ———
   function copri(tipo: typeof sopra, html: string, classe = '') {
+    abbassa();
     sopra = tipo;
     velo.className = `velo ${classe}`;
     velo.innerHTML = html;
@@ -309,7 +349,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
   function mostraCarta(html: string, riquadri: string) {
     if (!libero()) return;
     apertaDa = performance.now();
-    copri('carta', `${html}${riquadri ? `<div class="spiega">${riquadri}</div>` : ''}<p class="chiudi">Tocca per chiudere</p>`, 'esame');
+    copri('carta', `${html}${riquadri ? riquadro(riquadri) : ''}<p class="chiudi">Tocca per chiudere</p>`, 'esame');
   }
 
   function esamina(f: Fonte) {
@@ -318,11 +358,8 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     const incanto = (n: string) => mostraCarta(P.cartaMagia(n), P.spiegazioni(P.DEF_MAGIE.get(n)!.testo));
     if (f.da === 'vendita' && io.taverna[f.i]) creatura(P.stampata(io.taverna[f.i]!));
     else if (f.da === 'campo' && io.campo[f.i]) creatura(io.campo[f.i]!);
-    else if (f.da === 'mano') {
-      const c = io.mano[f.i];
-      if (c?.tipo === 'creatura') creatura(c.creatura);
-      else if (c) incanto(c.nome);
-    } else if (f.da === 'magia' && io.magia) incanto(io.magia);
+    else if (f.da === 'mano') alza(f.i);
+    else if (f.da === 'magia' && io.magia) incanto(io.magia);
     else if (f.da === 'eroe' || f.da === 'potere') {
       const e = P.DEF_EROI.get(io.eroe)!;
       mostraCarta(P.cartaEroe(io.eroe), `<p><b>${e.potere}</b>${e.costo === null ? ' (sempre attivo)' : ` (costo ${e.costo}, una volta a turno)`}: ${e.testo}</p>${P.spiegazioni(e.testo)}`);
@@ -415,7 +452,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
         fx.onda(oste, 'oro', 700);
         fx.scintille(oste, 'oro', 14, 60);
         fx.striscione({ x: oste.x, y: oste.y + 62 }, `Taverna livello ${io.livello}`);
-        muovi(q('.oste .simbolo'), [{ scale: '2.2' }, { scale: '1' }], 450);
+        muovi(q('.oste .stendardo'), [{ scale: '2.2' }, { scale: '1' }], 450);
         break;
       }
       case 'ricambia':
@@ -505,6 +542,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
   function fai(mossa: Mossa) {
     const prima = v;
     const da = origine(mossa);
+    abbassa();
     const eventi = prudente(() => posto.muovi(mossa));
     if (!eventi) return;
     const nuova = posto.vista();
@@ -530,6 +568,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
   let contoInSospeso = false;
   function chiudiTurno(prima: Vista, eventi: Evento[]) {
     lasciaPerdere();
+    abbassa();
     contoInSospeso = v.io.eroe === 'nebbia' && eventi.some((e) => e.tipo === 'dannoEroe' && e.g === IO);
     if (!eventi.some((e) => e.tipo === 'potenziata' && e.g === IO)) return combattimento(prima, eventi);
     annullaTrascinamento();
@@ -566,6 +605,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
 
   function combattimento(prima: Vista, eventi: Evento[]) {
     annullaTrascinamento();
+    abbassa();
     mira = false;
     sceltaNascosta = false;
     velo.hidden = true;
@@ -757,6 +797,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
   /** Allo scadere le scelte aperte si risolvono a caso, poi il turno si chiude. */
   function scaduto() {
     annullaTrascinamento();
+    abbassa();
     mira = false;
     if (sopra !== 'niente') {
       sopra = 'niente';
@@ -775,7 +816,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
   }
 
   // ——— Dito e mouse ———
-  let presa: { f: Fonte; el: HTMLElement; id: number; x: number; y: number; ombra?: HTMLElement; dx: number; dy: number } | null = null;
+  let presa: { f: Fonte; el: HTMLElement; id: number; x: number; y: number; ombra?: HTMLElement; dx: number; dy: number; soglia: number } | null = null;
 
   function annullaTrascinamento() {
     presa?.ombra?.remove();
@@ -882,19 +923,26 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
 
   radice.addEventListener('pointerdown', (ev) => {
     if (presa || ev.button !== 0 || !libero()) return;
-    const el = (ev.target as Element).closest<HTMLElement>('[data-presa]');
+    const t = ev.target as Element;
+    // Un tocco fuori dalla mano e dalla carta sollevata la rimette a posto.
+    if (!t.closest('.sollevata .grande, .mano .pezzo')) abbassa();
+    let el = t.closest<HTMLElement>('[data-presa]');
     if (!el) return;
     const da = el.dataset.presa as Fonte['da'];
     const f = (da === 'vendita' || da === 'mano' || da === 'campo' ? { da, i: Number(el.dataset.i) } : { da }) as Fonte;
-    presa = { f, el, id: ev.pointerId, x: ev.clientX, y: ev.clientY, dx: 0, dy: 0 };
+    // Sulla carta grande serve un movimento più deciso: un tocco impreciso non deve giocarla.
+    const grande = !!el.closest('.sollevata');
+    if (grande) el = radice.querySelector<HTMLElement>(`.mano [data-i="${el.dataset.i}"]`)!;
+    presa = { f, el, id: ev.pointerId, x: ev.clientX, y: ev.clientY, dx: 0, dy: 0, soglia: grande ? SOGLIA * 3 : SOGLIA };
     radice.setPointerCapture(ev.pointerId);
   });
   radice.addEventListener('pointermove', (ev) => {
     if (!presa || ev.pointerId !== presa.id) return;
     if (!presa.ombra) {
       const { f, el } = presa;
-      if (Math.hypot(ev.clientX - presa.x, ev.clientY - presa.y) < SOGLIA) return;
+      if (Math.hypot(ev.clientX - presa.x, ev.clientY - presa.y) < presa.soglia) return;
       if (f.da === 'eroe' || f.da === 'oste' || (f.da === 'potere' && !miraPotere())) return;
+      abbassa();
       const r = rett(el);
       const o = el.cloneNode(true) as HTMLElement;
       o.classList.add('ombra');
@@ -912,12 +960,12 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
   });
   radice.addEventListener('pointerup', (ev) => {
     if (!presa || ev.pointerId !== presa.id) return;
-    const { f, ombra, x, y } = presa;
+    const { f, ombra, x, y, soglia } = presa;
     // La meta si calcola a trascinamento aperto: la zona di vendita si misura finché è visibile.
     const lasciata = ombra ? meta(f, punto(ev)) : null;
     annullaTrascinamento();
     if (lasciata) prova(lasciata.mossa, lasciata.perche);
-    else if (Math.hypot(ev.clientX - x, ev.clientY - y) < SOGLIA * 2) tocco(f);
+    else if (Math.hypot(ev.clientX - x, ev.clientY - y) < Math.max(soglia, SOGLIA * 2)) tocco(f);
   });
   radice.addEventListener('pointercancel', annullaTrascinamento);
   // Senza questo, dopo un trascinamento veloce col dito il browser può ignorare il tocco successivo.
@@ -942,6 +990,9 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
       else disegna();
       return;
     }
+    // Un secondo tocco sulla stessa carta la riabbassa.
+    if (f.da === 'mano' && alzata === f.i) return abbassa();
+    abbassa();
     if (f.da === 'potere') {
       if (miraPotere()) {
         mira = true;
@@ -1001,6 +1052,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
 
   function apriMenu() {
     if (sopra === 'menu' || sopra === 'carta' || sopra === 'fine') return;
+    abbassa();
     annullaTrascinamento();
     mira = false;
     sotto = sopra;

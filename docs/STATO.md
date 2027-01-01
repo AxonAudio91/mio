@@ -1,6 +1,6 @@
 # Stato dei compiti
 
-Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 31/12/2026.
+Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 01/01/2027.
 
 | N. | Compito | Stato |
 |---|---|---|
@@ -17,7 +17,7 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 31/12/2
 | 8 | Effetti, suoni, menu, ricerca avversari | approvato |
 | 8B | Effetti e suoni propri per ogni carta | approvato |
 | 9A | Accesso e amici | approvato |
-| 5B | Ritocco del tavolo | da fare |
+| 5B | Ritocco del tavolo | da provare |
 | 9B | Partite online | da fare |
 | 10 | Più eroi, creature, fazioni, bilanciamento | da fare |
 | 11 | Missioni e classifica | da fare |
@@ -250,28 +250,26 @@ Nota: «Ingresso» per gli eroi non c'è: hanno solo il potere.
 
 Per chi sviluppa: schede in `src/carte-effetti/schede.ts` (una riga per carta), disegni in `forme.ts`, suoni calcolati nel gioco da `src/audio/sintesi.ts` (nessun file da scaricare).
 
-## Compito 5B: ritocco del tavolo (da fare)
+## Compito 5B: ritocco del tavolo (da provare)
 
-Chiesto dall'utente il 31/12/2026. Solo annotato: niente è stato realizzato.
+Chiesto dall'utente il 31/12/2026, realizzato il 01/01/2027. Regole e carte non sono cambiate. Nessuna immagine nuova.
 
-**Locanda**
+Dal gioco: **https://axonaudio91.github.io/mio/**, «Battaglia», «Gioca».
 
-- Nicchia in legno in alto al centro, con l'oste ben visibile e il livello della taverna accanto.
-- Tasti a forma di stendardo col costo in cima: Potenzia a sinistra, Ricambia e Congela a destra.
-- Disposti come nel gioco di riferimento, ma con disegni e materiali nostri.
+- **Locanda:** nicchia in legno in alto al centro, con l'oste e accanto lo stendardo del livello della taverna. Potenzia a sinistra, Ricambia e Congela a destra, a forma di stendardo col costo in cima.
+- **Carte in mano:** sporgono dal bordo in basso. Un tocco solleva la carta grande sopra la mano, con le parole chiave; il bordo è luminoso se si può giocare. Si trascina dalla mano o dalla carta grande. Un altro tocco (sulla carta o altrove) la abbassa.
+- **Livello:** stendardo con le stelline su creature e carte. Il costo resta solo sulle magie (sotto lo stendardo, visibile anche a mano piena) e sul potere dell'eroe.
+- **Vendita:** si vende solo sopra la nicchia dell'oste, nella zona «Vendi»; mentre si trascina gli stendardi si fanno da parte. Il riordino è quello di prima.
 
-**Carte in mano**
+Provato: `npm test`; `npm run prova` (667x375 e 844x390 col tocco simulato: ognuna delle 10 carte si solleva, testo intero, spiegazioni dentro lo schermo, trascinamento dalla mano e dalla carta grande, riordino e vendita; mano piena e sovrapposizioni da 740x360 a 1440x900); `npm run partite`. Tutto in un browser su computer, **non su un telefono vero**. La prova degli amici (`strumenti/prova-amici.py`) non è partita nell'ambiente di lavoro, che non raggiunge il servizio; il compito non tocca gli amici.
 
-- Sporgono dal bordo in basso.
-- Toccandole si sollevano e si ingrandiscono sopra la mano, con bordo luminoso se si possono giocare.
-- Trascinandole si giocano.
-- Come nel video di riferimento.
+Da sapere:
 
-**Livello e costo**
+- In mano si vede solo la parte alta delle carte: attacco e salute si leggono sollevandole.
+- Sulle dorate in campo lo stendardo copre in parte la corona; il bordo sagomato resta.
+- La Galleria mostra ancora i vecchi pulsanti Potenzia, Ricambia e Congela, non più usati sul tavolo.
 
-- In Battaglia il livello taverna delle creature si mostra con uno stendardo a stelline, non con un numero in alto a sinistra.
-- Il costo resta solo sulle magie e sul potere dell'eroe.
-- Il costo in mana sulle carte esisterà solo nella modalità classica (compito 15).
+Per chi sviluppa: `src/tavolo/locanda.ts` (nicchia e stendardi-tasto), `stendardo()` in `src/immagini.ts`, carta sollevata (`alza`, `abbassa`) in `tavolo.ts`.
 
 ## Correzione: riordino delle creature (approvata dall'utente il 01/01/2027)
 

@@ -118,7 +118,7 @@ with sync_playwright() as p:
         trascina(".mano .pezzo", l / 2, campo()["y"] + campo()["height"] / 2); assert t.locator(".campo .pezzo").count() == 1, f"{nome}: gioca"
         t.click(".campo .pezzo"); t.wait_for_selector(".velo.esame .carta"); t.clock.run_for(400); t.mouse.click(5, a - 5)
         assert not t.locator(".velo").is_visible(), f"{nome}: la carta grande non si chiude"
-        sopra = t.evaluate("""(() => { const q = [...document.querySelectorAll('.avversario, .banco .tasto, .oste, .vendita .pezzo, .campo .pezzo, .mio-eroe, .potere, .esci, .tempo, .fine, .monete')];
+        sopra = t.evaluate("""(() => { const q = [...document.querySelectorAll('.avversario, .banco button, .oste, .vendita .pezzo, .campo .pezzo, .mio-eroe, .potere, .esci, .tempo, .fine, .monete')];
             return q.flatMap((e, i) => { const A = e.getBoundingClientRect(); const fuori = A.left < -1 || A.top < -1 || A.right > innerWidth + 1 || A.bottom > innerHeight + 1;
               return (fuori ? ['fuori ' + e.className] : []).concat(q.slice(i + 1).filter((f) => { const B = f.getBoundingClientRect(); return A.left < B.right - 1 && B.left < A.right - 1 && A.top < B.bottom - 1 && B.top < A.bottom - 1; }).map((f) => e.className + ' / ' + f.className)); }); })()""")
         assert not sopra, f"{nome}: {sopra}"
@@ -130,6 +130,12 @@ with sync_playwright() as p:
             const x = [...m.children].map((e) => e.getBoundingClientRect().left), fine = m.lastElementChild.getBoundingClientRect().right, limite = m.getBoundingClientRect().right;
             m.innerHTML = prima; m.parentElement.style.setProperty('--carte', prima_n); return { minimo: Math.min(...x.slice(1).map((v, i) => v - x[i])), dentro: fine <= limite + 1 && libera >= -1 }; })()""")
         assert passo["minimo"] >= 40 and passo["dentro"], f"{nome}: mano piena {passo}"
+        # la mano sporge dal bordo in basso e non tocca campo, eroe, potere, monete o tasti
+        sopra = t.evaluate("""(() => { const m = [...document.querySelectorAll('.mano .pezzo')];
+            const altri = [...document.querySelectorAll('.campo .pezzo, .mio-eroe, .potere, .monete, .fine, .avversario')];
+            return m.flatMap((e) => { const A = e.getBoundingClientRect(); return (A.bottom <= innerHeight ? ['non sporge'] : []).concat(altri.filter((f) => { const B = f.getBoundingClientRect();
+              return A.left < B.right - 1 && B.left < A.right - 1 && A.top < Math.min(B.bottom, innerHeight) - 1 && B.top < A.bottom - 1; }).map((f) => 'mano / ' + f.className)); }); })()""")
+        assert not sopra, f"{nome}: {sopra}"
         t.screenshot(path=FOTO / f"{nome}.png")
         coperti = t.evaluate("""(() => { const campo = document.querySelector('.campo'), vendita = document.querySelector('.vendita'), prima = [campo.innerHTML, vendita.innerHTML];
             const uno = '<div class="pezzo"><span class="pedina"><img class="cornice" src="immagini/cornici/provocazione.webp"><span class="simbolo alto">1</span><span class="simbolo sinistra">1</span><span class="simbolo destra">1</span></span></div>';
@@ -224,6 +230,63 @@ with sync_playwright() as p:
             t.screenshot(path=FOTO / f"{nome}-{n}-vendita.png")
             dito("touchEnd"); t.wait_for_timeout(50)
             assert fila() == attesa[1:], f"{nome}: vendita sull'oste: {fila()}"
+        k.close()
+
+    # la mano piena col tocco: ogni carta si solleva grande, si legge, si abbassa; si gioca trascinando
+    dati = json.loads((R / "docs/dati/carte.json").read_text())
+    for nome, l, a in [("mano-piccola", 667, 375), ("mano-telefono", 844, 390)]:
+        k = b.new_context(viewport={"width": l, "height": a}, has_touch=True, is_mobile=True, service_workers="block"); t = k.new_page()
+        t.on("pageerror", lambda e: errori.append(e.stack or str(e)))
+        cdp = k.new_cdp_session(t)
+        t.goto(URL + "?partita=7"); comincia(t); t.locator("[data-eroe]").first.click(); al_tavolo(t)
+        def creatura(i, c, **altro):
+            return {"id": 900 + i, "carta": c["nome"], "attacco": 1, "salute": 1, "dorata": False, "provocazione": False,
+                    "scudo": False, "veleno": False, "rinascita": False, "doppio": False, "copie": 1, **altro}
+        d = json.loads(t.evaluate("localStorage.getItem('partita-in-corso')")); d["revisione"] += 100
+        io = d["stato"]["partita"]["giocatori"][0]
+        io["campo"] = [creatura(i, dati["creature"][i]) for i in range(5)]
+        # la prima carta ha tutte le parole chiave insieme, per le spiegazioni più lunghe
+        re_ = max(dati["creature"], key=lambda c: len(c.get("dorata", "")))
+        io["mano"] = [{"tipo": "creatura", "creatura": creatura(20, re_, dorata=True, provocazione=True, scudo=True, veleno=True, doppio=True)},
+                      {"tipo": "magia", "nome": dati["magie"][0]["nome"]}] + [{"tipo": "creatura", "creatura": creatura(30 + i, dati["creature"][i])} for i in range(8)]
+        t.evaluate("d => localStorage.setItem('partita-in-corso', d)", json.dumps(d))
+        t.goto(URL); riapri(t, ".riprendi"); t.wait_for_selector(".mano .pezzo")
+        su = t.locator(".sollevata .grande")
+        def punto(i):
+            r = t.locator(".mano .pezzo").nth(i).bounding_box(); s = min(l / 740, a / 360)
+            return r["x"] + 14 * s, r["y"] + 32 * s
+        def dito(tipo, x=0, y=0):
+            cdp.send("Input.dispatchTouchEvent", {"type": tipo, "touchPoints": [] if tipo == "touchEnd" else [{"x": x, "y": y}]})
+        def striscia(da, a_):
+            dito("touchStart", *da)
+            for n in range(1, 7): dito("touchMove", da[0] + (a_[0] - da[0]) * n / 6, da[1] + (a_[1] - da[1]) * n / 6)
+            dito("touchEnd"); t.wait_for_timeout(60)
+        for i in range(10):
+            t.touchscreen.tap(*punto(i)); t.wait_for_timeout(250)
+            assert su.count() == 1 and su.get_attribute("data-i") == str(i), f"{nome}: carta {i} non sollevata"
+            fuori = t.evaluate("""[...document.querySelectorAll('.sollevata .grande, .sollevata .spiega p')].filter((e) => { const r = e.getBoundingClientRect();
+                return r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1; }).map((e) => e.textContent.slice(0, 30))""")
+            assert not fuori, f"{nome}: carta {i}, fuori schermo: {fuori}"
+            assert t.evaluate("[...document.querySelectorAll('.sollevata .testo')].every((e) => e.scrollHeight <= e.clientHeight + 1)"), f"{nome}: testo tagliato, carta {i}"
+            if i == 0:
+                assert t.locator(".sollevata .spiega p").count() >= 5 and t.locator(".sollevata .simbolo[aria-label^=moneta]").count() == 0, f"{nome}: parole chiave o costo"
+                t.screenshot(path=FOTO / f"{nome}-sollevata.png")
+        t.touchscreen.tap(*punto(9)); assert su.count() == 0, f"{nome}: secondo tocco, resta su"
+        t.touchscreen.tap(*punto(3)); t.wait_for_timeout(250); t.touchscreen.tap(l * .2, a * .5); assert su.count() == 0, f"{nome}: tocco fuori, resta su"
+        # un dito che trema sulla carta grande non la gioca
+        t.touchscreen.tap(*punto(3)); t.wait_for_timeout(250)
+        r = su.bounding_box(); mezzo = (r["x"] + r["width"] / 2, r["y"] + r["height"] / 2)
+        striscia(mezzo, (mezzo[0] + 8, mezzo[1] - 10))
+        assert t.locator(".mano .pezzo").count() == 10 and t.locator(".campo .pezzo").count() == 5, f"{nome}: giocata per sbaglio"
+        campo = t.locator(".campo").bounding_box(); meta = (l / 2, campo["y"] + campo["height"] / 2)
+        # dalla carta grande si trascina in campo, e anche dalla mano
+        if not su.count(): t.touchscreen.tap(*punto(3)); t.wait_for_timeout(250)
+        r = su.bounding_box(); striscia((r["x"] + r["width"] / 2, r["y"] + r["height"] * .3), meta)
+        assert t.locator(".campo .pezzo").count() == 6 and su.count() == 0, f"{nome}: dalla carta grande"
+        if t.locator("[data-scegli]").count(): t.locator("[data-scegli]").first.click()
+        striscia(punto(4), meta)
+        assert t.locator(".campo .pezzo").count() == 7, f"{nome}: dalla mano"
+        t.screenshot(path=FOTO / f"{nome}-piena.png")
         k.close()
 
     # menu di partita, partita salvata, resa, schermata finale e salvataggio non recuperabile
