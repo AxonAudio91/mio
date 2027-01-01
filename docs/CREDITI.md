@@ -44,16 +44,16 @@ I file vengono dalla copia su GitHub [ETdoFresh/kenney.nl](https://github.com/ET
 
 **Effetti e suoni delle singole carte (compito 8B): originali.** I disegni (`src/carte-effetti/forme.ts`) sono fatti per questo progetto; i suoni sono calcolati dal gioco (`src/audio/sintesi.ts` e `src/carte-effetti/schede.ts`), senza campioni né registrazioni di altri. Il codice è sotto MIT.
 
-### Suoni di prova dello scontro (compito 8C)
+### Suoni dello scontro (compito 8C)
 
-In `public/prova-scontro`, rifatti da `strumenti/suoni-scontro.py`. Usati solo nella pagina di prova. Licenze controllate il 01/01/2027.
+In `public/suoni` (colpi, sibili, morti, Scudo, evocazioni, eroe, vittoria e sconfitta) e in `public/prova-scontro` (pagina di prova), rifatti da `strumenti/suoni-scontro.py`. Licenze controllate il 01/01/2027.
 
 | Fonte | Cosa | Licenza |
 |---|---|---|
 | [Versilian Community Sample Library](https://github.com/sgossner/VCSL) (Versilian Studios), versione `7f9e4b5` | cajón, tamburo a fessura (tronco), frusta di legno, tamburo a cornice, grancassa: registrazioni vere | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), file `LICENSE` e `README.md` della raccolta |
 | Kenney, Impact Sounds e RPG Audio (vedi sopra) | legno, colpi sordi | CC0 1.0, `License.txt` dei pacchetti |
 
-I sibili sono calcolati nello script (originali). Modifiche: altezza, code smorzate, filtri, miscele, eco, volume, MP3 mono.
+I sibili e il corno sono calcolati nello script (originali). Modifiche: altezza, code smorzate, filtri, miscele, eco, volume, MP3 mono.
 
 Da valutare, non ancora scaricate né usate (CC0 secondo le pagine): «Medieval sound effects» di Ben Jaszczak e Brian Nelson, [Weapon impacts](https://opengameart.org/node/146863) e [Weapon textures](https://opengameart.org/content/medieval-sound-effects-weapon-textures).
 

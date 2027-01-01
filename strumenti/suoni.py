@@ -3,7 +3,8 @@
 Uso: python3 strumenti/suoni.py CARTELLA_KENNEY
 CARTELLA_KENNEY contiene i pacchetti CC0 kenney_rpgaudio, kenney_casinoaudio, kenney_impactsounds e
 kenney_interfacesounds (fonti e licenze in docs/CREDITI.md). Gli strumenti d'epoca e le fanfare sono invece
-calcolati qui, nota per nota: sono originali. Le musiche le prepara strumenti/musiche.py. Servono numpy e ffmpeg."""
+calcolati qui, nota per nota: sono originali. I suoni dello scontro e degli
+esiti li prepara strumenti/suoni-scontro.py. Le musiche le prepara strumenti/musiche.py. Servono numpy e ffmpeg."""
 import pathlib, subprocess, sys
 import numpy as np
 
@@ -171,25 +172,8 @@ EFFETTI = {
     "magia": (eco(monta((0, salita(220, 1500, .6, .25), .5), (0, rintocco(57, 1.4), .35), *[(.12 + i * .07, campana(n, .6), .5) for i, n in enumerate([81, 84, 87, 92])]), 1.6, .4), .75),
     # combattimento
     "battaglia": (eco(monta((0, tamburo(55, 1), 1), (.2, tamburo(55, 1), .8), (.4, tamburo(48, 1.2), 1), (0, corno(50, .45), .7), (.42, corno(57, 1.0), .8), (.42, corno(45, 1.0), .5)), 1.6), .95),
-    "carica": (monta((0, lama(.24), 1), (0, k("rpg/drawKnife2"), .5)), .6),
-    "colpo": (eco(monta((0, k("impactsounds/impactPunch_medium_000"), .9), (0, k("rpg/chop"), .8), (0, k("impactsounds/impactMetal_medium_000"), .65), (0, tamburo(62, .5), 1)), .6, .22), .95),
-    "colpo-forte": (eco(monta((0, k("impactsounds/impactPunch_heavy_000"), 1), (0, k("impactsounds/impactMetal_heavy_000"), .8), (0, k("impactsounds/impactPlate_heavy_000"), .6), (0, tamburo(45, .9), 1.2), (0, salita(110, 40, .45), .7)), 1.1, .3), .98),
-    "scudo": (eco(monta((0, k("impactsounds/impactGlass_medium_000"), 1), (0, k("impactsounds/impactMetal_light_000"), .7), (.02, campana(95, .6), .3)), .8), .75),
     "veleno": (eco(monta(*[(i * .07, salita(f, f * 2.2, .09), .8) for i, f in enumerate([260, 340, 220, 400, 300])]), .7), .55),
-    "morte": (eco(monta((0, k("impactsounds/impactSoft_heavy_000"), 1), (0, k("impactsounds/impactWood_medium_000"), .5), (.04, salita(520, 130, .6, .25), .45), (.1, liuto(45, .9), .5)), 1.2, .35), .7),
-    "evoca": (monta((0, liuto(64, .5), .7), (.05, liuto(71, .6), .8), (.02, campana(83, .4), .4)), .55),
-    "rinascita": (eco(monta((0, salita(220, 880, .5), .6), (.3, rintocco(69, 1.2), .7), (.35, campana(88), .5)), 1.4, .4), .65),
-    "colpo-eroe": (eco(monta((0, k("impactsounds/impactPunch_heavy_000"), 1), (0, k("impactsounds/impactPlate_heavy_000"), .7), (0, tamburo(40, 1.2), 1.3), (0, salita(120, 38, .6), .9), (.03, rintocco(38, 1.6), .5)), 1.4), .98),
     # esiti
-    "turno-vinto": (eco(monta((0, corno(62, .22), .7), (.2, corno(69, .7), .8), (.2, tamburo(70), .7), *[(.2 + i * .08, liuto(n, 1), .5) for i, n in enumerate([66, 69, 74])]), 1.3), .7),
-    "turno-perso": (eco(monta((0, corno(50, .45), .8), (.4, corno(46, .9), .8), (.4, tamburo(50, 1), .7)), 1.5, .35), .7),
-    "vittoria": (eco(monta(*[(r, corno(n, d), .55) for r, n, d in [(0, 62, .2), (.2, 62, .2), (.4, 62, .2), (.6, 69, .45), (1.05, 66, .22), (1.27, 69, .22), (1.5, 74, 1.4)]],
-                           *[(r, tamburo(f), .7) for r, f in [(0, 80), (.2, 80), (.4, 80), (.6, 60), (1.05, 80), (1.27, 80), (1.5, 52)]],
-                           *[(r, rintocco(n, 2.4), .35) for r, n in [(1.5, 74), (1.9, 81), (2.3, 78)]],
-                           *[(1.5 + i * .07, liuto(n, 1.6), .5) for i, n in enumerate([50, 57, 62, 66, 69])]), 1.8), .92),
-    "sconfitta": (eco(monta(*[(r, flauto(n, d), .5) for r, n, d in [(0, 69, .55), (.6, 65, .55), (1.2, 64, .55), (1.8, 62, 1.5)]],
-                            *[(r, tamburo(48, 1), .6) for r in (0, 1.2)], (1.8, rintocco(50, 2.4), .6),
-                            (0, bordone([38, 45], 3.4), .25)), 1.8, .35), .8),
 }
 for nome, (x, volume) in EFFETTI.items():
     scrivi(nome, np.copy(x), volume)

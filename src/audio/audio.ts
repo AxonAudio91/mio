@@ -11,6 +11,22 @@ export const SUONI = [
 ] as const;
 export type Suono = (typeof SUONI)[number];
 
+/** I suoni con più registrazioni: ogni volta se ne sente una diversa dalla precedente. */
+export const VARIANTI: Partial<Record<Suono, number>> = { carica: 3, colpo: 4, 'colpo-forte': 3, scudo: 3, morte: 3, evoca: 3, 'colpo-eroe': 2 };
+/** I nomi dei file di un suono. */
+export const fileDi = (nome: Suono): string[] => {
+  const n = VARIANTI[nome];
+  return n ? Array.from({ length: n }, (_, i) => `${nome}-${i + 1}`) : [nome];
+};
+const scorsa = new Map<Suono, number>();
+function variante(nome: Suono): string {
+  const file = fileDi(nome);
+  let i = Math.floor(Math.random() * file.length);
+  if (file.length > 1 && i === scorsa.get(nome)) i = (i + 1) % file.length;
+  scorsa.set(nome, i);
+  return file[i]!;
+}
+
 export type Brano = 'menu' | 'tavolo' | 'scontro';
 /** La durata di ogni ciclo, in secondi, come li ritaglia strumenti/musiche.py. */
 export const CICLI: Record<Brano, number> = { menu: 75.469594, tavolo: 73.269906, scontro: 84.061594 };
@@ -82,7 +98,7 @@ function crea(): boolean {
     segna();
   };
   volumi();
-  SUONI.forEach((s) => void carica(s));
+  SUONI.flatMap(fileDi).forEach((f) => void carica(f));
   return true;
 }
 
@@ -125,8 +141,9 @@ export function volumi(): void {
 
 export function suona(nome: Suono, volume = 1, velocita = 1): void {
   if (!udibile()) return;
-  const buffer = pronti.get(nome);
-  if (!buffer) return void carica(nome);
+  const file = variante(nome);
+  const buffer = pronti.get(file);
+  if (!buffer) return void carica(file);
   emetti(nome, buffer, volume, velocita);
 }
 

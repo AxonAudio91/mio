@@ -130,7 +130,8 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
   const diCarta = (punto: { x: number; y: number }, nome: string, momento: Exclude<Momento, 'scena'>, volume = 1) => {
     if (saltato) return;
     effettoCarta(effetti, punto, nome, momento, modo());
-    suonaCarta(nome, momento, volume);
+    // Colpi, cadute ed evocazioni suonano di solo legno: la voce della carta si sente per le abilità.
+    if (momento === 'abilita') suonaCarta(nome, momento, volume);
   };
   /** La carta di cui si sta risolvendo l'effetto. */
   let fonteCorrente = '';
@@ -237,51 +238,65 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
     );
   const lampo = (punto: { x: number; y: number }, classe: string, ms = 600) =>
     sfuma(sopra(`bagliore ${classe}`, punto, '<i></i>'), [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1)', offset: 0.3 }, { opacity: 0, transform: 'scale(1.5)' }], ms);
-  function schegge(punto: { x: number; y: number }, classe: string) {
+  /** Pezzetti che schizzano e ricadono per il loro peso. `verso` e `ventaglio` dicono dove. */
+  function getto(classe: string, punto: { x: number; y: number }, quanti: number, verso: number, ventaglio: number, forza: number, peso: number) {
     if (a.ridotti()) return;
-    for (let k = 0; k < 7; k++) {
-      const an = (k / 7) * Math.PI * 2 + 0.4;
+    for (let k = 0; k < quanti; k++) {
+      const an = verso + (Math.random() * 2 - 1) * ventaglio;
+      const f = forza * (0.4 + Math.random() * 0.6);
+      const [vx, vy] = [Math.cos(an) * f, Math.sin(an) * f];
+      const giro = Math.random() * 1200 - 600;
+      const grande = 0.7 + Math.random() * 0.6;
       sfuma(
-        sopra(`scheggia ${classe}`, punto, '<i></i>'),
-        [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translate(${Math.cos(an) * 52}px, ${Math.sin(an) * 52}px) rotate(${200 + k * 40}deg)` }],
-        650,
+        sopra(classe, punto, '<i></i>'),
+        [0, 0.25, 0.5, 0.75, 1].map((q) => ({
+          offset: q,
+          opacity: q < 0.7 ? 1 : (1 - q) / 0.3,
+          transform: `translate(${vx * q}px, ${vy * q + peso * q * q}px) rotate(${giro * q}deg) scale(${grande})`,
+        })),
+        420 + Math.random() * 320,
       );
     }
   }
   // ——— Il peso dei colpi ———
-  /** La scossa dell'arena, tanto più forte quanto pesa il colpo. */
+  /** La scossa di creature ed effetti, tanto più forte quanto pesa il colpo. Il tavolo e gli eroi restano fermi. */
   const scossa = (forza: number) => {
     if (a.ridotti()) return;
-    // Solo piccoli scostamenti attorno al posto che il tavolo ha già: l'arena non va ricentrata qui.
     const f = (x: number, y: number) => ({ translate: `${x * forza}px ${y * forza}px` });
-    anima(el, [{ translate: '0 0' }, f(1, -0.6), f(-0.8, 0.6), f(0.5, -0.3), f(-0.25, 0.15), { translate: '0 0' }], 320);
+    for (const strato of [zona, effetti])
+      anima(strato, [{ translate: '0 0' }, f(1, -0.7), f(-0.85, 0.5), f(0.55, -0.35), f(-0.3, 0.2), { translate: '0 0' }], 230, { easing: 'linear' });
   };
-  /** Lo scoppio di un impatto: bagliore a stella, onda d'urto e faville. */
-  function scoppio(punto: { x: number; y: number }, grande: number) {
-    if (a.ridotti()) return;
-    sfuma(sopra('stella', punto, '<i></i>'), [{ opacity: 1, transform: 'scale(.2) rotate(0deg)' }, { opacity: 1, transform: `scale(${grande}) rotate(25deg)`, offset: 0.35 }, { opacity: 0, transform: `scale(${grande * 1.2}) rotate(45deg)` }], 320);
-    sfuma(sopra('urto-onda', punto, '<i></i>'), [{ opacity: 1, transform: 'scale(.2)' }, { opacity: 0, transform: `scale(${grande * 1.9})` }], 420);
-    const quante = Math.round(10 * grande);
-    for (let k = 0; k < quante; k++) {
-      const an = (k / quante) * Math.PI * 2 + Math.random() * 0.7;
-      const r = (40 + Math.random() * 55) * grande;
-      const giro = `rotate(${an}rad)`;
-      sfuma(
-        sopra('favilla', punto, '<i></i>'),
-        [{ opacity: 1, transform: `${giro} translateX(6px) scaleX(1.6)` }, { opacity: 0, transform: `${giro} translateX(${r}px) scaleX(.3)` }],
-        260 + Math.random() * 260,
-      );
+
+  /** Chi muore si spezza in due: le metà sono copie ritagliate, che cadono mentre resta l'ombra. */
+  function spezza(id: number) {
+    const n = nodi.get(id)!;
+    if (a.ridotti() || saltato) return;
+    const meta: [string, number, number, number][] = [
+      ['0 0, 62% 0, 46% 28%, 60% 47%, 40% 66%, 52% 100%, 0 100%', -34, 30, -28],
+      ['62% 0, 100% 0, 100% 100%, 52% 100%, 40% 66%, 60% 47%, 46% 28%', 34, 40, 32],
+    ];
+    for (const [forma, x, y, giro] of meta) {
+      const copia = n.nodo.cloneNode(true) as HTMLElement;
+      copia.className = 'lottatore pezzo-rotto';
+      delete copia.dataset.id;
+      const corpo = copia.firstElementChild as HTMLElement;
+      corpo.style.clipPath = `polygon(${forma})`;
+      zona.append(copia);
+      anima(
+        corpo,
+        [
+          { transform: 'none', opacity: 1, filter: 'brightness(1.8)' },
+          { transform: `translate(${x * 0.35}px, -8px) rotate(${giro * 0.25}deg)`, opacity: 1, filter: 'grayscale(.6) brightness(.9)', offset: 0.22 },
+          { transform: `translate(${x * 0.75}px, ${y * 0.5}px) rotate(${giro * 0.7}deg)`, opacity: 0.95, filter: 'grayscale(1) brightness(.55)', offset: 0.6 },
+          { transform: `translate(${x}px, ${y * 1.3}px) rotate(${giro}deg)`, opacity: 0, filter: 'grayscale(1) brightness(.35)' },
+        ],
+        800,
+        { fill: 'forwards', easing: 'cubic-bezier(.3,.1,.7,1)' },
+      ).onfinish = () => copia.remove();
     }
-  }
-  /** La traccia della lama, di traverso rispetto alla direzione del colpo. */
-  function fendente(punto: { x: number; y: number }, angolo: number, grande: number) {
-    if (a.ridotti()) return;
-    const giro = `rotate(${angolo + 1.1}rad) scale(${grande})`;
-    sfuma(
-      sopra('fendente', punto, '<i></i>'),
-      [{ opacity: 0, transform: `${giro} translateX(-40px) scaleX(.1)` }, { opacity: 1, transform: `${giro} scaleX(1.15)`, offset: 0.3 }, { opacity: 0, transform: `${giro} translateX(34px) scaleX(.5) scaleY(.2)` }],
-      300,
-    );
+    anima(n.nodo.firstElementChild!, [{ opacity: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 1 }], 700);
+    getto('scheggia legno', dove(id), 9, -Math.PI / 2, 2.4, 70, 100);
+    getto('polvere', { x: dove(id).x, y: dove(id).y + 22 }, 9, -Math.PI / 2, 2.5, 45, 14);
   }
 
   /** Una scintilla che vola da un punto all'altro. */
@@ -303,7 +318,7 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
         break;
       case 'scudoPerso':
         senti('scudo');
-        schegge(dove(e.id), 'vetro');
+        getto('scheggia vetro', dove(e.id), 9, -Math.PI / 2, Math.PI, 60, 60);
         scritta(dove(e.id), 'Scudo rotto', 'vetro');
         break;
       case 'scudo':
@@ -328,11 +343,9 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
         break;
       }
       case 'morte':
-        senti('morte', 0.55, vario());
+        senti('morte', 0.8);
         diCarta(dove(e.id), trova(campi, e.id)!.u.carta, 'morte');
-        schegge(dove(e.id), 'cenere');
-        if (!a.ridotti())
-          sfuma(sopra('spirito', dove(e.id), '<i></i>'), [{ opacity: 0, transform: 'translateY(10px) scale(.6)' }, { opacity: 0.9, offset: 0.2 }, { opacity: 0, transform: 'translateY(-60px) scale(1.2)' }], 800);
+        spezza(e.id);
         break;
     }
   }
@@ -372,41 +385,58 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
           scritta(dove(primo.bersaglio), 'Provocazione');
         }
         const corpo = att.nodo.firstElementChild!;
-        const [dx, dy] = [(dif.x - att.x) * 0.85, (dif.y - att.y) * 0.72];
-        const colpo = `translate(${dx}px, ${dy}px) scale(1.12)`;
-        // Carica, scatto, impatto e ritorno sono un movimento solo, senza stacchi.
-        const totale = 880;
+        const angolo = Math.atan2(dif.y - att.y, dif.x - att.x);
+        const [ux, uy] = [Math.cos(angolo), Math.sin(angolo)];
+        const lontano = Math.hypot(dif.x - att.x, dif.y - att.y);
+        // Chi attacca si ferma quando i due scudi si toccano.
+        const arrivo = Math.max(0, lontano - 52);
+        const posa = (d: number, scala: number, giro = 0) => `translate(${ux * d}px, ${uy * d}px) scale(${scala}) rotate(${giro}deg)`;
+        const piega = ux >= 0 ? -6 : 6;
+        const impatto = { x: att.x + ux * (arrivo + lontano) / 2, y: att.y + uy * (arrivo + lontano) / 2 };
+        // Rincorsa, scatto, un istante piantato sull'urto (è il peso) e ritorno: un movimento solo.
+        const [carica, scatto, fermo, ritorno] = [260, 140, 80, 300];
+        const urto = carica + scatto;
+        const totale = urto + fermo + ritorno;
         anima(
           corpo,
           [
-            { transform: 'translate(0, 0) scale(1)', easing: 'cubic-bezier(.3,0,.3,1)' },
-            { transform: 'translate(0, 0) scale(1.18)', offset: 230 / totale, easing: 'cubic-bezier(.5,0,.85,.55)' },
-            { transform: colpo, offset: 450 / totale },
-            { transform: colpo, offset: 530 / totale, easing: 'cubic-bezier(.3,.1,.25,1)' },
-            { transform: 'translate(0, 0) scale(1)' },
+            { transform: posa(0, 1), easing: 'cubic-bezier(.3,0,.4,1)' },
+            { transform: posa(-18, 1.16, piega), offset: (carica * 0.8) / totale },
+            { transform: posa(-21, 1.16, piega * 1.2), offset: carica / totale, easing: 'cubic-bezier(.6,0,1,.6)' },
+            { transform: posa(arrivo, 1.08), offset: urto / totale },
+            { transform: posa(arrivo - 3, 1.04), offset: (urto + fermo) / totale, easing: 'cubic-bezier(.2,.8,.3,1)' },
+            { transform: posa(-6, 1), offset: (urto + fermo + ritorno * 0.75) / totale },
+            { transform: posa(0, 1) },
           ],
           totale,
           { easing: 'linear' },
         );
-        await attendi(230);
-        senti('carica');
+        // Il sibilo finisce proprio sull'impatto.
+        await attendi(urto - 215);
+        senti('carica', 0.9);
+        await attendi(215);
         const forte = chi.attacco >= 6;
-        const impatto = { x: att.x + (dif.x - att.x) * 0.82, y: att.y + (dif.y - att.y) * 0.72 };
-        if (!a.ridotti()) for (const ritardo of [40, 90, 140]) window.setTimeout(() => att.nodo.isConnected && !saltato && dardo(att, impatto, 'oro', 140), durata(ritardo));
-        await attendi(220);
         senti(forte ? 'colpo-forte' : 'colpo', 1, vario());
-        const angolo = Math.atan2(dif.y - att.y, dif.x - att.x);
-        lampo(impatto, 'urto', 350);
-        fendente(impatto, angolo, forte ? 1.5 : 1.1);
         diCarta(impatto, chi.carta, 'attacco');
-        scoppio(impatto, forte ? 1.5 : 1);
-        scossa(forte ? 9 : 4);
-        // Chi è colpito arretra.
+        getto('scheggia legno', impatto, forte ? 14 : 9, angolo, 2.4, forte ? 90 : 70, 80);
+        getto('polvere', impatto, forte ? 8 : 5, -Math.PI / 2, 2.2, 30, 12);
+        scossa(forte ? 8 : 5);
+        // Chi è colpito si schiaccia un istante e poi arretra.
         if (!a.ridotti())
-          anima(dif.nodo.firstElementChild!, [{ translate: '0 0' }, { translate: `${Math.cos(angolo) * 16}px ${Math.sin(angolo) * 16}px`, offset: 0.3 }, { translate: '0 0' }], 320);
+          anima(
+            dif.nodo.firstElementChild!,
+            [
+              { translate: '0 0', scale: 1, filter: 'brightness(2.2)' },
+              { translate: `${ux * 5}px ${uy * 5}px`, scale: 0.93, filter: 'brightness(1.4)', offset: 0.2 },
+              { translate: `${ux * (forte ? 22 : 16)}px ${uy * (forte ? 22 : 16)}px`, scale: 1, filter: 'brightness(1)', offset: 0.45 },
+              { translate: '0 0', scale: 1, filter: 'brightness(1)' },
+            ],
+            380,
+            { easing: 'linear' },
+          );
         p.eventi.slice(1).forEach(mostra);
         disegna();
-        await attendi(totale - 450 + 60);
+        await attendi(totale - urto + 60);
         att.nodo.classList.remove('attacca');
         break;
       }
@@ -561,8 +591,9 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
     await attendi(470);
     bollo.remove();
     colpisciEroe();
-    scoppio(meta, 2);
-    scossa(13);
+    getto('scheggia legno', meta, 18, -Math.PI / 2, Math.PI, 110, 90);
+    getto('polvere', meta, 10, -Math.PI / 2, Math.PI, 55, 14);
+    scossa(10);
     await attendi(1500);
   }
 
@@ -581,8 +612,7 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
     suona('colpo-eroe');
     suona(perdente === mio ? 'turno-perso' : 'turno-vinto', 0.8);
     ferita(punto, scontro.danno);
-    schegge(punto, 'male');
-    if (a.dopo.eliminato) {
+        if (a.dopo.eliminato) {
       nodo.classList.add('caduto');
       scritta({ x: 110, y: punto.y + 34 }, 'Eliminato!', 'male');
     }

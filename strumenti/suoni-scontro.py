@@ -1,4 +1,5 @@
-"""Prepara i suoni di prova dello scontro (compito 8C) in public/prova-scontro.
+"""Prepara i suoni dello scontro (compito 8C): quelli del gioco in public/suoni e quelli della
+pagina di prova in public/prova-scontro.
 
 Uso: python3 strumenti/suoni-scontro.py CARTELLA_KENNEY CARTELLA_VCSL
 CARTELLA_KENNEY contiene kenney_impactsounds e kenney_rpgaudio; CARTELLA_VCSL è la raccolta
@@ -91,7 +92,7 @@ def sibilo(d, da, a, q, seme, corpo=0.0, filo=0.0):
         x = x + filo * np.sin(2 * np.pi * np.cumsum(f) / SR)
     return x * forma
 
-def scrivi(nome, x, volume, spinta=1.6):
+def scrivi(nome, x, volume, spinta=1.6, dove=FUORI, banda="80k"):
     x = filtro(x, 45)
     x = x / max(1e-9, np.abs(x).max())
     x = np.tanh(spinta * x) / np.tanh(spinta) * volume  # il colpo suona pieno senza distorcere
@@ -100,7 +101,7 @@ def scrivi(nome, x, volume, spinta=1.6):
     n = min(len(x) // 2, int(SR * 0.08))
     x[-n:] *= np.linspace(1, 0, n)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
-                    "-codec:a", "libmp3lame", "-b:a", "80k", "-map_metadata", "-1", str(FUORI / f"{nome}.mp3")],
+                    "-codec:a", "libmp3lame", "-b:a", banda, "-map_metadata", "-1", str(dove / f"{nome}.mp3")],
                    input=x.astype(np.float32).tobytes(), check=True)
 
 # Seconda prova: «più legnosa, senza troppi fronzoli». Solo legno e pelle, niente ferro né squilli.
@@ -151,3 +152,69 @@ for lettera, passo, peso, seme in [("a", 1.0, .5, 60), ("b", .85, .75, 61), ("c"
     scrivi(f"{lettera}-morte", stanza(filtro(x, 50, 4000), .35, .12, seme, 1800), .82)
 
 print(len(list(FUORI.glob("*.mp3"))), "suoni,", sum(p.stat().st_size for p in FUORI.glob("*.mp3")) // 1024, "KB")
+
+# ——————————————— I suoni del gioco: la versione scelta il 01/01/2027, «Legno secco» ———————————————
+GIOCO = R / "public" / "suoni"
+def gioco(nome, x, volume, spinta=1.6):
+    scrivi(nome, x, volume, spinta, GIOCO, "64k")
+
+# Il colpo e il sibilo sono proprio quelli ascoltati nella pagina di prova.
+for i in range(1, 5):
+    (GIOCO / f"colpo-{i}.mp3").write_bytes((FUORI / f"a-colpo-{i}.mp3").read_bytes())
+for i in range(1, 4):
+    (GIOCO / f"carica-{i}.mp3").write_bytes((FUORI / f"a-sibilo-{i}.mp3").read_bytes())
+
+# Colpo forte: lo stesso legno, più basso, con la grancassa sotto.
+for i, (asse, legno, passo) in enumerate([(0, 1, .72), (1, 3, .68), (4, 2, .76)], 1):
+    x = monta((0, tono(k("impactPlank_medium", asse), passo), 1),
+              (0, tono(k("impactWood_heavy", legno), passo * .95), 1),
+              (0, smorza(tono(cajon("hit1_fff", 1 + i % 2), .8), .08), .8),
+              (0, smorza(cassa(5, 1 + i % 2), .1), .6))
+    gioco(f"colpo-forte-{i}", stanza(filtro(x, 100, 4500), .25, .1, 70 + i, 2200), .96, 2.2)
+
+for i, (legno, passo) in enumerate([(2, 1.0), (0, .92), (4, 1.08)], 1):
+    # Scudo che si rompe: il legno si spacca e le schegge cadono.
+    x = monta((0, tono(frusta(1 + i % 3), .75 * passo), .9), (0, tono(k("impactWood_heavy", legno), .9 * passo), 1),
+              (.045, tono(k("impactPlank_medium", legno), 1.15 * passo), .6),
+              (.12, tono(k("impactWood_light", 1), passo), .3), (.19, tono(k("impactWood_light", 3), 1.1 * passo), .2))
+    gioco(f"scudo-{i}", stanza(filtro(x, 130, 6000), .25, .1, 80 + i, 2800), .85)
+    # Morte: la caduta della versione scelta.
+    x = monta((0, tono(frusta(1), .6 * passo), .7), (0, tono(k("impactWood_heavy", legno), .65 * passo), 1),
+              (.05, tono(k("impactPlank_medium", 4), .6 * passo), .6), (.22, tono(k("impactSoft_heavy", i - 1), .7 * passo), .7),
+              (.22, smorza(cassa(5, 1), .12), .5), (.36, tono(k("impactWood_light", 1), .7 * passo), .22))
+    gioco(f"morte-{i}", stanza(filtro(x, 100, 4000), .35, .12, 90 + i, 1800), .85)
+    # Evocazione: due colpi di legno sul tavolo.
+    x = monta((0, smorza(tono(cajon("hit2_mp", 1 + i % 2), passo), .06), .8), (.11, tono(k("impactPlank_medium", legno), .85 * passo), 1))
+    gioco(f"evoca-{i}", stanza(filtro(x, 130, 5000), .2, .08, 100 + i, 2500), .7)
+
+x = monta((0, tono(k("impactWood_medium", 0), .6), .6), (.2, tono(k("impactWood_medium", 2), .75), .8),
+          (.4, tono(k("impactPlank_medium", 1), .8), 1), (.4, smorza(cassa(3, 1), .15), .7))
+gioco("rinascita", stanza(filtro(x, 100, 4000), .5, .18, 110, 2000), .75)
+
+for i, (pugno, passo) in enumerate([(0, 1.0), (2, .92)], 1):
+    # Colpo all'eroe: un portone preso in pieno.
+    x = monta((0, cassa(7, i), 1), (0, tono(k("impactWood_heavy", 1), .5 * passo), 1),
+              (0, tono(k("impactPunch_heavy", pugno), .65 * passo), .9), (0, smorza(tono(tronco(3), .55 * passo), .09), .6),
+              (.05, tono(k("impactPlank_medium", 3), .6 * passo), .5), (.18, tono(k("impactWood_light", 2), .8), .18))
+    gioco(f"colpo-eroe-{i}", stanza(filtro(x, 80, 3800), .7, .22, 120 + i, 1600), .98, 2.4)
+
+# Esiti: tamburi di guerra e, alla fine della partita, un corno basso. Niente campane né liuti.
+pelle = lambda v, r: leggi(VCSL / "Membranophones/Struck Membranophones/Frame Drum" / f"HDrumL_Hit_v{v}_rr{r}_Sum.wav", 1.2)
+def corno(nota, d):
+    t = np.arange(int(d * SR)) / SR
+    f = 440 * 2 ** ((nota - 69) / 12) * (1 - .05 * np.exp(-t * 14))
+    fase = 2 * np.pi * np.cumsum(f * (1 + .003 * np.sin(2 * np.pi * 4.5 * t))) / SR
+    x = sum(np.sin(k * fase) / k for k in range(1, 12))
+    return filtro(x, 70, 1100) * np.minimum(1, t / .12) * np.minimum(1, (d - t) / .35)
+
+x = monta((0, pelle(2, 1), .7), (.17, pelle(3, 1), 1), (.17, cassa(5, 1), .6))
+gioco("turno-vinto", stanza(x, .7, .2, 130, 2500), .75)
+x = monta((0, smorza(tono(pelle(3, 2), .75), .2), 1), (0, cassa(7, 1), .8))
+gioco("turno-perso", stanza(x, .8, .22, 131, 1500), .75)
+x = monta(*[(r, pelle(v, n), p) for r, v, n, p in [(0, 2, 1, .6), (.22, 2, 2, .65), (.44, 3, 1, .8), (.8, 3, 2, 1), (1.5, 3, 1, 1)]],
+          (.8, cassa(7, 1), .8), (1.5, cassa(7, 2), .9), (.44, corno(50, .4), .45), (.8, corno(57, .65), .5),
+          (1.5, corno(62, 1.5), .55), (1.5, corno(50, 1.5), .35))
+gioco("vittoria", stanza(x, 1.2, .22, 132, 2500), .9)
+x = monta((0, cassa(7, 1), .9), (0, tono(pelle(3, 1), .7), .7), (.75, cassa(5, 2), .7), (1.5, cassa(7, 2), 1), (1.5, tono(pelle(3, 2), .65), .6),
+          (0, corno(53, .8), .4), (.75, corno(52, .8), .4), (1.5, corno(50, 1.8), .5), (1.5, corno(38, 1.8), .35))
+gioco("sconfitta", stanza(x, 1.4, .25, 133, 1800), .82)

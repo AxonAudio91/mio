@@ -1,10 +1,10 @@
 import { existsSync, statSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { SUONI, suona } from '../src/audio/audio';
+import { SUONI, fileDi, suona } from '../src/audio/audio';
 
 test('ogni suono e ogni musica ha il suo file, leggero', () => {
   let totale = 0;
-  for (const nome of [...SUONI, 'musica-menu', 'musica-tavolo', 'musica-scontro']) {
+  for (const nome of [...SUONI.flatMap(fileDi), 'musica-menu', 'musica-tavolo', 'musica-scontro']) {
     const file = `public/suoni/${nome}.mp3`;
     expect(existsSync(file), file).toBe(true);
     totale += statSync(file).size;

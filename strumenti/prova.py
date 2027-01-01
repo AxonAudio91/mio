@@ -446,7 +446,7 @@ with sync_playwright() as p:
     # senza rete i suoni ci sono
     k = b.new_context(viewport={"width": 844, "height": 390}); t = k.new_page()
     t.goto(URL); t.evaluate("navigator.serviceWorker.ready.then(() => 1)"); t.reload(); k.set_offline(True); t.reload()
-    mancanti = t.evaluate("Promise.all(['suoni/compra.mp3', 'suoni/musica-menu.mp3', 'suoni/musica-tavolo.mp3', 'suoni/musica-scontro.mp3', 'suoni/colpo-forte.mp3'].map(u => fetch(u).then(r => r.ok ? null : u, () => u))).then(x => x.filter(Boolean))")
+    mancanti = t.evaluate("Promise.all(['suoni/compra.mp3', 'suoni/musica-menu.mp3', 'suoni/musica-tavolo.mp3', 'suoni/musica-scontro.mp3', 'suoni/colpo-forte-1.mp3'].map(u => fetch(u).then(r => r.ok ? null : u, () => u))).then(x => x.filter(Boolean))")
     assert not mancanti, f"senza rete mancano: {mancanti}"
     k.close()
 

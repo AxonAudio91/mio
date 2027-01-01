@@ -18,7 +18,7 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 01/01/2
 | 8B | Effetti e suoni propri per ogni carta | approvato |
 | 9A | Accesso e amici | approvato |
 | 5B | Ritocco del tavolo | approvato |
-| 8C | Suoni e scontri più seri | in corso |
+| 8C | Suoni e scontri più seri | da provare |
 | 9B | Partite online | da fare |
 | 10 | Più eroi, creature, fazioni (sei categorie nuove), bilanciamento | da fare |
 | 11 | Missioni e classifica | da fare |
@@ -318,25 +318,21 @@ Da fare dall'utente, una volta: account Cloudflare e i tre segreti del repositor
 
 Non compreso: partite online (9B).
 
-## Compito 8C: suoni e scontri più seri (in corso: si aspetta la scelta)
+## Compito 8C: suoni e scontri più seri (da provare)
 
-Chiesto dall'utente il 01/01/2027. Prima parte pronta: la pagina di prova. **Il gioco non è cambiato.**
+Chiesto dall'utente il 01/01/2027. Scelta fatta lo stesso giorno sulla [pagina di prova](https://axonaudio91.github.io/mio/galleria-scontro.html): suono **A «Legno secco»**, movimento **«Semplice»**. Le prime versioni con ferro e scudi erano state scartate («troppo metallico, una roba più legnosa senza troppi fronzoli»).
 
-Pagina: **https://axonaudio91.github.io/mio/galleria-scontro.html** (telefono in orizzontale).
+Nel gioco:
 
-- Prima prova (tre versioni con ferro e scudi): scartata il 01/01/2027, «troppo metallico, una roba più legnosa senza troppi fronzoli».
-- Seconda prova: tre suoni di solo legno, A «Legno secco», B «Scudo pieno», C «Legno cupo», senza squilli né lunghe code. Sibilo breve, di sola aria.
-- Movimento a parte: «Semplice» (nuovo: rincorsa, colpo, schegge di legno) oppure i tre di prima.
-- «Colpo», «Colpo mortale», «Cinque di fila»; velocità ×1/×2/×3 ed effetti ridotti. 4 varianti del colpo e 3 del sibilo.
-- La scossa muove solo le creature, non il tavolo. Nessun disegno nuovo.
+- **Colpo tra creature:** sibilo breve e colpo di legno, 4 varianti del colpo e 3 del sibilo, mai la stessa due volte di fila. Da 6 di attacco in su un colpo più grave (3 varianti).
+- **Stesso stile:** colpo all'eroe, morte, Scudo che si rompe, evocazione, rinascita. Vittoria, sconfitta e fine di ogni scontro: tamburi di guerra e, a fine partita, un corno basso. Musica invariata.
+- **Animazioni:** rincorsa, scatto, un istante fermo sull'urto, scossa breve, schegge di legno e polvere; chi muore si spezza in due e cade. Via il cerchio rosso, la stella, il fendente azzurro e le scintille.
+- **Voci delle carte:** in attacco, morte ed evocazione restano i disegni propri di ogni carta ma non i suoni, che coprivano il legno. I suoni delle abilità restano.
+- La scossa muove creature ed effetti, mai il tavolo. Con effetti ridotti niente schegge, scosse né pezzi. Regole e carte invariate, nessun disegno nuovo.
 
-Provato in un browser su computer (844x390, col tocco simulato), senza errori; `npm test`. **Nessuno ha ancora ascoltato i suoni**, e la pagina non è stata provata su un telefono vero.
+Provato: `npm test`, `npm run build`, `python3 strumenti/prova.py`, scontri veri a 844x390 e 667x375 (tavolo fermo, nessun errore, nessun pezzo rimasto). Non provato su un telefono vero; i suoni di vittoria, sconfitta, eroe, morte, Scudo ed evocazione **non li ha ancora ascoltati nessuno**.
 
-Dopo la scelta: portarla nel gioco e rifare colpi all'eroe, morti, Scudo che si rompe, evocazioni, vittoria e sconfitta. Musica invariata.
-
-Facoltativo, per suoni ancora più veri: raccolte CC0 di armi medievali di Ben Jaszczak e Brian Nelson su OpenGameArt, che l'utente dovrebbe scaricare (il Costruttore non raggiunge il sito). Vedi il resoconto in [CREDITI.md](CREDITI.md).
-
-Per chi sviluppa: `src/scontro-prova/`, `galleria-scontro.html` (il nome passa anche dal vecchio service worker), `python3 strumenti/suoni-scontro.py CARTELLA_KENNEY CARTELLA_VCSL`. I suoni di prova stanno in `public/prova-scontro` e non si scaricano in anticipo.
+Per chi sviluppa: `python3 strumenti/suoni-scontro.py CARTELLA_KENNEY CARTELLA_VCSL` rifà suoni di prova e del gioco; le varianti sono in `VARIANTI` (`src/audio/audio.ts`). La pagina di prova resta (`src/scontro-prova/`), si può togliere dopo l'approvazione.
 
 ## Compito 10: sei categorie nuove (da fare)
 
