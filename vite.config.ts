@@ -47,6 +47,8 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,webp,png,svg,mp3,woff2,txt,webmanifest}'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+        // I suoni di prova dello scontro non servono al gioco: non si scaricano in anticipo.
+        globIgnores: ['**/prova-scontro/**'],
         cleanupOutdatedCaches: true,
         // La pagina di prova e la galleria hanno il loro indirizzo: non vanno sostituite con quella del gioco.
         navigateFallbackDenylist: [/prova-motore/, /galleria/],
@@ -56,7 +58,7 @@ export default defineConfig({
       },
     }),
   ],
-  build: { rollupOptions: { input: ['index.html', 'prova-motore.html', 'galleria.html'] } },
+  build: { rollupOptions: { input: ['index.html', 'prova-motore.html', 'galleria.html', 'galleria-scontro.html'] } },
   // Le prove che simulano molte partite sono lente sul computer di pubblicazione: 5 secondi non bastano.
   test: { include: ['test/**/*.test.ts'], testTimeout: 60_000 },
 });

@@ -17,8 +17,8 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 01/01/2
 | 8 | Effetti, suoni, menu, ricerca avversari | approvato |
 | 8B | Effetti e suoni propri per ogni carta | approvato |
 | 9A | Accesso e amici | approvato |
-| 5B | Ritocco del tavolo | da provare |
-| 8C | Suoni e scontri più seri | da fare |
+| 5B | Ritocco del tavolo | approvato |
+| 8C | Suoni e scontri più seri | in corso |
 | 9B | Partite online | da fare |
 | 10 | Più eroi, creature, fazioni (sei categorie nuove), bilanciamento | da fare |
 | 11 | Missioni e classifica | da fare |
@@ -251,9 +251,9 @@ Nota: «Ingresso» per gli eroi non c'è: hanno solo il potere.
 
 Per chi sviluppa: schede in `src/carte-effetti/schede.ts` (una riga per carta), disegni in `forme.ts`, suoni calcolati nel gioco da `src/audio/sintesi.ts` (nessun file da scaricare).
 
-## Compito 5B: ritocco del tavolo (da provare)
+## Compito 5B: ritocco del tavolo (approvato dall'utente il 01/01/2027)
 
-Chiesto dall'utente il 31/12/2026, realizzato e ritoccato il 01/01/2027. Regole e carte non sono cambiate.
+Provato su iPhone e approvato il 01/01/2027. Chiesto dall'utente il 31/12/2026, realizzato e ritoccato il 01/01/2027. Regole e carte non sono cambiate.
 
 Dal gioco: **https://axonaudio91.github.io/mio/**, «Battaglia», «Gioca».
 
@@ -318,15 +318,24 @@ Da fare dall'utente, una volta: account Cloudflare e i tre segreti del repositor
 
 Non compreso: partite online (9B).
 
-## Compito 8C: suoni e scontri più seri (da fare, prima del 9B)
+## Compito 8C: suoni e scontri più seri (in corso: si aspetta la scelta)
 
-Chiesto dall'utente il 01/01/2027. Solo annotato, non realizzato.
+Chiesto dall'utente il 01/01/2027. Prima parte pronta: la pagina di prova. **Il gioco non è cambiato.**
 
-- Suoni meno da cartone animato.
-- Negli scontri: colpo di scudo contro scudo e sibilo di spade.
-- Animazioni di attacco più belle e con più peso.
-- Solo suoni liberi, annotati in `docs/CREDITI.md`.
-- Prima alcuni suoni di prova da far ascoltare all'utente.
+Pagina: **https://axonaudio91.github.io/mio/galleria-scontro.html** (telefono in orizzontale).
+
+- Tre versioni del colpo tra creature, suono e animazione: A «Urto di scudi», B «Lame», C «Carica brutale».
+- «Colpo», «Colpo mortale», «Cinque di fila»; suono mescolabile con l'animazione di un'altra versione («Ora» è quello di adesso); velocità ×1/×2/×3 ed effetti ridotti.
+- Ogni versione ha 4 varianti del colpo e 3 del sibilo, mai la stessa due volte di fila.
+- La scossa muove solo le creature, non il tavolo. Nessun disegno nuovo.
+
+Provato in un browser su computer (844x390, col tocco simulato), senza errori; `npm test`. **Nessuno ha ancora ascoltato i suoni**, e la pagina non è stata provata su un telefono vero.
+
+Dopo la scelta: portarla nel gioco e rifare colpi all'eroe, morti, Scudo che si rompe, evocazioni, vittoria e sconfitta. Musica invariata.
+
+Facoltativo, per suoni ancora più veri: raccolte CC0 di armi medievali di Ben Jaszczak e Brian Nelson su OpenGameArt, che l'utente dovrebbe scaricare (il Costruttore non raggiunge il sito). Vedi il resoconto in [CREDITI.md](CREDITI.md).
+
+Per chi sviluppa: `src/scontro-prova/`, `galleria-scontro.html` (il nome passa anche dal vecchio service worker), `python3 strumenti/suoni-scontro.py CARTELLA_KENNEY CARTELLA_VCSL`. I suoni di prova stanno in `public/prova-scontro` e non si scaricano in anticipo.
 
 ## Compito 10: sei categorie nuove (da fare)
 

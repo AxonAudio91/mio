@@ -1,0 +1,36 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #2b1233; color: #e6f1ff; font-family: Philosopher, Georgia, serif; overflow: hidden; }
+#battaglia { -webkit-user-select: none; user-select: none; }
+
+.colonna { position: absolute; top: 6px; bottom: 6px; width: 104px; display: flex; flex-direction: column; justify-content: center; gap: 5px; z-index: 5; }
+.colonna.sx { left: 3px; }
+.colonna.dx { right: 3px; }
+.palco .colonna button { min-height: 40px; padding: 3px 4px; border: 1px solid #7fb0e877; border-radius: 12px 4px; background: #070a2ce6; color: #e6f1ff; font-size: 13px; line-height: 1.15; cursor: pointer; }
+.palco .colonna button b { display: block; font: 400 18px/1 MedievalSharp, serif; color: #ffd27a; }
+.palco .colonna button[aria-pressed='true'] { border-color: #7ff0ff; box-shadow: 0 0 0 2px #7ff0ff; background: #1a2160; }
+.palco .colonna .vai { min-height: 52px; font: 19px MedievalSharp, serif; border-color: #ffd27a; }
+.pari { display: flex; flex-wrap: wrap; gap: 3px; }
+.palco .pari button { flex: 1 1 30%; min-height: 40px; }
+.sotto { font-size: 12px; text-align: center; text-shadow: 0 0 4px #000; }
+.spiega-versione { position: absolute; left: 110px; right: 110px; bottom: 6px; text-align: center; font-size: 13px; text-shadow: 0 0 4px #000, 0 0 3px #000; }
+
+/* Nella prova i posti restano fermi: niente scivolamenti. */
+.prova .lottatore { transition: none; }
+.prova .pezzo-rotto { z-index: 2; pointer-events: none; }
+.prova .pezzo-rotto .corpo::before { display: none; }
+
+/* ——— Gli effetti dei colpi ——— */
+.effetti > div > i { grid-area: 1 / 1; display: block; }
+.lampo-bianco i { width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(closest-side, #fff 15%, #ffe6b0cc 40%, #ffb04000); }
+.anello-ferro i { width: 80px; height: 80px; border-radius: 50%; border: 3px solid #e8e4d8; }
+.scintilla-ferro i { width: 14px; height: 2.5px; border-radius: 2px; background: linear-gradient(90deg, #ff7a1a00, #ffc24a 55%, #fff); box-shadow: 0 0 4px #ff9a2a; }
+.scheggia-ferro i { width: 7px; height: 11px; background: linear-gradient(135deg, #f4f6fa, #8d939f 55%, #3c404a); clip-path: polygon(40% 0, 100% 62%, 62% 100%, 0 48%); }
+.polvere i { width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(closest-side, #d9c3a099, #a8907000); }
+.onda-terra i { width: 100px; height: 100px; border-radius: 50%; border: 5px solid #d9c3a0; }
+.ombra-carica i { width: 66px; height: 22px; border-radius: 50%; background: radial-gradient(closest-side, #000c, #0000); }
+.lama-acciaio i { width: 130px; height: 130px; border-radius: 50%; border: 9px solid #0000; border-top-color: #f2f5fb; }
+.taglio i { width: 140px; height: 7px; background: linear-gradient(90deg, #fff0, #fff 45%, #ffd9a0 70%, #fff0); clip-path: polygon(0 50%, 50% 0, 100% 50%, 50% 100%); }
+
+@media (orientation: portrait) {
+  #battaglia::after { content: 'Gira il telefono in orizzontale'; position: absolute; left: 0; right: 0; bottom: 18%; text-align: center; font: 20px MedievalSharp, serif; }
+}
