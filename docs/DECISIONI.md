@@ -95,6 +95,9 @@
 | 01/01/2027 | Nicchia, stendardi e stelline montati dalle immagini dell'utente, più piccoli di circa un quarto nell'aspetto; i tasti senza parole | Richiesta dell'utente: erano troppo grossi |
 | 01/01/2027 | Vita e armatura sui ritratti degli eroi (armatura nello scudo a destra, vita sotto); classifica senza numeri, si leggono toccando | Richiesta dell'utente, sul modello del video di riferimento |
 | 01/01/2027 | Il tavolo è viola anche nel reclutamento, come nello scontro. Le altre schermate restano blu | Richiesta dell'utente |
+| 01/01/2027 | Tutorial in Battaglia solo la prima volta, a passi, col tempo fermo, saltabile, da rivedere in Opzioni | Richiesta dell'utente |
+| 01/01/2027 | Fondo del tavolo disegnato dall'utente, uguale in reclutamento e scontro; tasto Menu e quadrante del tempo suoi | Richiesta dell'utente |
+| 01/01/2027 | Nello scontro niente scritta né tasti «Velocità» e «Salta»; la velocità resta in Opzioni | Richiesta dell'utente |
 
 ## Da decidere
 

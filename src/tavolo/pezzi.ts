@@ -74,6 +74,12 @@ export function magia(nome: string): string {
 export const inMano = (html: string): string => html.replace('class="carta"', 'class="carta mini"');
 
 /** Il ritratto di un eroe nella cornice ad arco: a destra l'armatura nello scudo (solo se c'è), sotto la vita. */
+const arco = (nome: string, slugNome: string) =>
+  `<span class="arco-eroe"><img src="${immagine(`arte/${slugNome}`)}" alt=""></span><img class="cornice" src="${immagine('tavolo/cornice-eroe')}" alt="${nome}">`;
+
+/** Un ritratto nella cornice ad arco degli eroi, senza numeri: l'oste. */
+export const incorniciato = (nome: string, slugNome: string): string => `<span class="pedina di-eroe">${arco(nome, slugNome)}</span>`;
+
 export function eroe(id: string, salute?: number, armatura?: number): string {
   const e = DEF_EROI.get(id)!;
   const numero = (pezzo: string, classe: string, n: number, nome: string) =>
@@ -81,8 +87,7 @@ export function eroe(id: string, salute?: number, armatura?: number): string {
   // La vita persa si vede: numero rosso bordato di chiaro.
   const persa = salute !== undefined && salute < SALUTE_INIZIALE ? ' vita-persa' : '';
   return `<span class="pedina di-eroe">
-    <span class="arco-eroe"><img src="${immagine(`arte/${slug(e.nome)}`)}" alt=""></span>
-    <img class="cornice" src="${immagine('tavolo/cornice-eroe')}" alt="${e.nome}">
+    ${arco(e.nome, slug(e.nome))}
     ${armatura ? numero('scudo', 'destra-sopra', armatura, 'armatura') : ''}
     ${salute === undefined ? '' : numero('vita', `destra${persa}`, salute, 'salute')}</span>`;
 }

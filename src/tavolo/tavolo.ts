@@ -5,7 +5,7 @@ import { effettoCarta, scenaCarta, voloCarta, type ScenaAperta } from '../carte-
 import { CREATURE as SCHEDE, MAGIE as SCHEDE_MAGIE, POTERI as SCHEDE_POTERI, SCENE } from '../carte-effetti/schede';
 import { preparaCarte, suonaCarta, type Momento } from '../carte-effetti/suoni';
 import { immagine, simbolo, slug, stendardo, stileTasto } from '../immagini';
-import { stendardoLocanda, nicchia } from './locanda';
+import { stendardoLocanda } from './locanda';
 import { COSTO_CREATURA, COSTO_RICAMBIO, MAX_CAMPO, MAX_MANO, secondiDelTurno } from '../motore/regole';
 import type { Creatura, Evento, Mossa, Scontro } from '../motore/tipi';
 import type { Vista } from '../motore/vista';
@@ -13,7 +13,8 @@ import { animaScontro, mostraArrivo, type Regia } from './animazione';
 import { IO, type Posto } from './arbitro';
 import { ascoltaPannello, pannelloAudio } from '../pannello-audio';
 import { effetti, type Punto } from './effetti';
-import { effettiRidotti, NOMI_DIFFICOLTA, scegliVelocita, VELOCITA, velocitaScelta } from './opzioni';
+import { effettiRidotti, NOMI_DIFFICOLTA, passiVisti, scegliVelocita, segnaTutorial, tutorialFatto, VELOCITA, velocitaScelta } from './opzioni';
+import { BERSAGLI, disegnaGuida, PASSI, prossimoPasso, testoPasso, type Passo } from './guida';
 import * as P from './pezzi';
 import { rilascio } from './rilascio';
 import { adatta } from './scala';
@@ -24,7 +25,7 @@ const SOGLIA = 9; // pixel di spostamento oltre i quali il tocco diventa trascin
 
 type Fonte = { da: 'vendita' | 'mano' | 'campo'; i: number } | { da: 'magia' | 'potere' | 'eroe' | 'oste' };
 
-type Sopra = 'niente' | 'carta' | 'scelta' | 'scontro' | 'menu' | 'fine';
+type Sopra = 'niente' | 'carta' | 'scelta' | 'scontro' | 'menu' | 'fine' | 'guida';
 
 export interface Uscite {
   /** Torna alla pagina iniziale. `chiudiPartita`: non c'è più nulla da riprendere. */
@@ -41,15 +42,23 @@ export interface Ripresa {
   attuale?: () => boolean;
 }
 
+/** Il tavolo disegnato, ricomposto dai suoi pezzi (strumenti/fondo-tavolo.py). */
+const fondo = (): string => {
+  const pezzo = (classe: string, nome: string) => `<i class="${classe}" style="background-image:url(${immagine(`tavolo/${nome}`)})"></i>`;
+  const fascia = (f: 'alto' | 'basso') =>
+    `<div class="fascia di-${f}">${['riempi-sx', 'riempi-dx'].map((c) => pezzo(c, `${f}-riempi`)).join('')}${['sx', 'dx', 'centro'].map((c) => pezzo(c, `${f}-${c}`)).join('')}</div>`;
+  return `<div class="fondo" aria-hidden="true">${pezzo('mezzo', 'mezzo')}${pezzo('muro-sx', 'muro-sx')}${pezzo('muro-dx', 'muro-dx')}${fascia('alto')}${fascia('basso')}</div>`;
+};
+
 export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ripresa: Ripresa = {}): () => void {
   radice.innerHTML = `
-    <img class="quadro" src="${immagine('fondi/tavolo')}" alt="">
     <div class="palco viola">
+      ${fondo()}
       <aside class="classifica" aria-label="Classifica"></aside>
       <div class="gioco">
         <div class="riga banco">
           <div class="lato-oste sx"><button class="vessillo" data-azione="potenzia"></button></div>
-          <div class="nicchia"><div class="oste" data-presa="oste">${P.ritrattoTondo('Il Lanternone', 'il-lanternone')}</div>${nicchia()}<span class="taverna"></span></div>
+          <div class="nicchia"><div class="oste" data-presa="oste">${P.incorniciato('Il Lanternone', 'il-lanternone')}</div><span class="taverna"></span></div>
           <div class="lato-oste dx">
             <button class="vessillo" data-azione="ricambia"></button>
             <button class="vessillo" data-azione="congela"></button>
@@ -65,15 +74,10 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
         </div>
       </div>
       <aside class="destra-tavolo">
-        <button class="esci" data-azione="pausa" aria-haspopup="dialog">Menu</button>
-        <div class="tempo" role="timer"><b></b><span></span></div>
+        <button class="esci" data-azione="pausa" aria-haspopup="dialog" style="--disegno:url(${immagine('tavolo/tasto-menu')})">Menu</button>
+        <div class="tempo" role="timer" style="--disegno:url(${immagine('tavolo/quadrante-tempo')})"><b></b><span></span></div>
         <button class="tasto fine" data-azione="fine" style="${stileTasto('menu')}">Fine turno</button>
         <div class="monete"></div>
-        <div class="comandi-scontro">
-          <p>Scontro</p>
-          <button class="tasto" data-azione="velocita" style="${stileTasto('menu')}"></button>
-          <button class="tasto" data-azione="salta" style="${stileTasto('menu')}">Salta</button>
-        </div>
       </aside>
       <div class="sollevata" hidden></div>
       <div class="arena" hidden></div>
@@ -277,6 +281,46 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
 
     if (io.scelta && (sopra === 'niente' || sopra === 'scelta')) mostraScelta();
     else if (!io.scelta && sopra === 'scelta') chiudiVelo();
+    programmaGuida();
+  }
+
+  // ——— Il tutorial: un passo per volta, dopo una mossa o all'inizio di un turno; il tempo è fermo ———
+  let guidaPronta = true;
+  let passo: Passo | null = null;
+  let timerGuida = 0;
+  function programmaGuida(attesa = 700) {
+    clearTimeout(timerGuida);
+    if (guidaPronta && !tutorialFatto()) timerGuida = window.setTimeout(mostraGuida, attesa);
+  }
+  function mostraGuida() {
+    if (!guidaPronta || tutorialFatto() || regia || v.finita || !v.io.vivo) return;
+    // Aspetta che il tavolo sia sgombro: niente sopra, nessun trascinamento, nessuna scena di carta.
+    if (sopra !== 'niente' || presa || mira || alzata !== null || scena?.aperta() || fermo()) return programmaGuida();
+    const io = v.io;
+    const e = P.DEF_EROI.get(io.eroe)!;
+    passo = prossimoPasso(
+      { turno: v.turno, inMano: io.mano.length, inCampo: io.campo.length, passivo: e.costo === null, puo: (m) => puo(m) },
+      passiVisti(),
+    );
+    if (!passo) return;
+    const zone = [...radice.querySelectorAll(BERSAGLI[passo])].map(rett);
+    // Della mano si illumina solo la prima carta, e solo la parte che si vede.
+    if (passo === 'gioca' || passo === 'compra') zone.splice(1);
+    if (!zone.length) return;
+    const W = palco.clientWidth;
+    const H = palco.clientHeight;
+    for (const z of zone) z.a = Math.min(z.a, H - 2 - z.y);
+    const [titolo, testo] = testoPasso(passo, { nome: e.potere, testo: e.testo, passivo: e.costo === null });
+    guidaPronta = false;
+    apertaDa = performance.now();
+    copri('guida', disegnaGuida(W, H, zone, titolo, testo, bottone), 'guida');
+  }
+  function chiudiGuida(salta: boolean) {
+    if (passo) segnaTutorial(passo);
+    if (salta || PASSI.every((p) => passiVisti().includes(p))) segnaTutorial('fatto');
+    passo = null;
+    chiudiVelo();
+    ultimo = performance.now();
   }
 
   const riquadro = (html: string) => `<div class="spiega${html.split('<p>').length - 1 > TANTE ? ' tante' : ''}">${html}</div>`;
@@ -560,6 +604,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
       else if (e.tipo === 'gioca' && e.g === IO && P.testoCreatura(P.stampata(e.carta)).startsWith('Arrivo')) arrivo = e.id;
     }
     if (turnoNuovo) return chiudiTurno(prima, eventi);
+    guidaPronta = true;
     disegna();
     festeggia(mossa, eventi, da);
     const pezzo = arrivo === null ? null : radice.querySelector<HTMLElement>(`.campo [data-id="${arrivo}"]`);
@@ -603,7 +648,6 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
 
   // ——— Fine turno: lo scontro animato ———
   let velocita = velocitaScelta();
-  const scriviVelocita = () => (q('[data-azione=velocita]').textContent = `Velocità ×${velocita}`);
 
   function combattimento(prima: Vista, eventi: Evento[]) {
     annullaTrascinamento();
@@ -629,7 +673,6 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     arena.hidden = false;
     palco.classList.add('in-scontro');
     q('.avviso').classList.remove('su');
-    scriviVelocita();
     const avversario = inScena(altro);
     if (scontro.fantasma) {
       avversario.nome = `Fantasma di ${avversario.nome}`;
@@ -665,6 +708,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     velo.hidden = true;
     sopra = 'niente';
     nuovoTempo();
+    guidaPronta = true;
     disegna();
     preparaCarte([...v.io.campo.map((c) => c.carta), ...v.io.taverna.flatMap((n) => n ?? [])]);
     if (contoInSospeso && v.io.vivo) diCarta(centro(q('.mio-eroe')), 'Conto in sospeso', 'abilita');
@@ -785,7 +829,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     const ora = performance.now();
     const passato = (ora - ultimo) / 1000;
     ultimo = ora;
-    if (fermo() || scena?.aperta() || sopra === 'scontro' || sopra === 'fine' || sopra === 'menu' || regia || v.finita || !v.io.vivo) return;
+    if (fermo() || scena?.aperta() || sopra === 'scontro' || sopra === 'fine' || sopra === 'menu' || sopra === 'guida' || regia || v.finita || !v.io.vivo) return;
     const secondo = Math.ceil(restano);
     restano -= passato;
     scriviTempo();
@@ -1066,10 +1110,21 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     velo.innerHTML = '';
     sopra = sotto === 'scontro' && regia ? 'scontro' : 'niente';
     if (!regia && v.io.scelta) mostraScelta();
+    programmaGuida(200);
   }
 
   radice.addEventListener('click', (ev) => {
     const t = ev.target as Element;
+    if (sopra === 'guida') {
+      // Un tocco chiude la spiegazione; «Salta» chiude tutto il tutorial.
+      const salta = !!t.closest('[data-azione=guida-salta]');
+      if (salta || performance.now() - apertaDa > 350) chiudiGuida(salta);
+      return;
+    }
+    if (t.closest('[data-rivedi]')) {
+      guidaPronta = true;
+      return;
+    }
     if (sopra === 'carta') {
       // Il clic che ha appena aperto la carta non la richiude.
       if (performance.now() - apertaDa > 250) chiudiVelo();
@@ -1098,12 +1153,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     } else if (azione === 'nascondi' || azione === 'mostra') {
       sceltaNascosta = azione === 'nascondi';
       mostraScelta();
-    } else if (azione === 'velocita') {
-      velocita = VELOCITA[(VELOCITA.indexOf(velocita) + 1) % VELOCITA.length]!;
-      scegliVelocita(velocita);
-      scriviVelocita();
-    } else if (azione === 'salta') regia?.salta();
-    else if (azione === 'guarda') guarda();
+    } else if (azione === 'guarda') guarda();
     else if (azione === 'allafine') guarda(true);
     else if (azione === 'mia') risultato();
     else if (azione === 'pausa') apriMenu();
@@ -1113,8 +1163,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     else if (azione === 'ritmo') {
       velocita = Number(b.dataset.ritmo);
       scegliVelocita(velocita);
-      scriviVelocita();
-      menuOpzioni();
+        menuOpzioni();
     } else if (azione === 'schermo') {
       const cambia = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
       cambia.then(() => sopra === 'menu' && menuOpzioni()).catch(() => avvisa('Questo dispositivo non lo permette.'));
@@ -1138,6 +1187,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     lasciaPerdere();
     clearTimeout(cronaca);
     clearTimeout(timerAvviso);
+    clearTimeout(timerGuida);
     smettiDiMisurare();
   };
 }

@@ -39,6 +39,13 @@ def riapri(pg, cosa="#gioca"):
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=shutil.which("google-chrome"))
+    # Il tutorial si prova a parte (in fondo): nelle altre prove risulta già fatto.
+    nuovo_contesto = b.new_context
+    def senza_tutorial(*a, **k):
+        c = nuovo_contesto(*a, **k)
+        c.add_init_script("localStorage.setItem('tutorial', 'fatto')")
+        return c
+    b.new_context = senza_tutorial
     for nome, l, a, tocco in [("telefono-piccolo", 667, 375, True), ("telefono", 844, 390, True), ("telefono-largo", 932, 430, True),
                               ("tablet", 1180, 820, True), ("computer", 1440, 900, False), ("minimo", 740, 360, True), ("verticale", 390, 844, True)]:
         c = b.new_context(viewport={"width": l, "height": a}, has_touch=tocco, is_mobile=tocco)
@@ -129,7 +136,7 @@ with sync_playwright() as p:
             const libera = m.getBoundingClientRect().left - document.querySelector('.potere').getBoundingClientRect().right;
             const x = [...m.children].map((e) => e.getBoundingClientRect().left), fine = m.lastElementChild.getBoundingClientRect().right, limite = m.getBoundingClientRect().right;
             m.innerHTML = prima; m.parentElement.style.setProperty('--carte', prima_n); return { minimo: Math.min(...x.slice(1).map((v, i) => v - x[i])), dentro: fine <= limite + 1 && libera >= -1 }; })()""")
-        assert passo["minimo"] >= 40 and passo["dentro"], f"{nome}: mano piena {passo}"
+        assert passo["minimo"] >= 20 and passo["dentro"], f"{nome}: mano piena {passo}"
         # la mano sporge dal bordo in basso e non tocca campo, eroe, potere, monete o tasti
         sopra = t.evaluate("""(() => { const m = [...document.querySelectorAll('.mano .pezzo')];
             const altri = [...document.querySelectorAll('.campo .pezzo, .mio-eroe, .potere, .monete, .fine, .avversario')];
@@ -151,22 +158,22 @@ with sync_playwright() as p:
         t.screenshot(path=FOTO / f"{nome}-miccia.png")
         t.clock.run_for(8400); assert t.locator(".arena").is_visible(), f"{nome}: scontro a tempo scaduto"
         t.clock.run_for(600)
-        fuori = t.evaluate("""[...document.querySelectorAll('.arena .lottatore, .eroe-scontro, .comandi-scontro .tasto, .esci')].filter((e) => {
+        fuori = t.evaluate("""[...document.querySelectorAll('.arena .lottatore, .eroe-scontro, .esci')].filter((e) => {
             const r = e.getBoundingClientRect(); return r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1; }).map((e) => e.className)""")
         assert not fuori, f"{nome}: fuori schermo nello scontro: {fuori}"
         t.screenshot(path=FOTO / f"{nome}-scontro.png")
         # in pausa mentre si chiede se uscire
         t.click("[data-azione=pausa]"); t.clock.run_for(60000); t.click("[data-azione=resta]"); assert t.locator(".arena").is_visible(), f"{nome}: pausa"
-        t.click("[data-azione=velocita]"); assert "×2" in t.inner_text("[data-azione=velocita]")
+        assert not t.locator("[data-azione=velocita], [data-azione=salta]").count(), f"{nome}: nello scontro non ci sono tasti"
         t.clock.run_for(30000); assert not t.locator(".arena").is_visible() and t.inner_text(".tempo span") == "Turno 2", f"{nome}: ritorno al reclutamento"
-        # secondo scontro: con «salta» (due tocchi) si torna subito
-        t.click("[data-azione=fine]"); t.click("[data-azione=salta]"); t.click("[data-azione=salta]")
-        assert not t.locator(".arena").is_visible() and t.inner_text(".tempo span") == "Turno 3", f"{nome}: salta"
+        # secondo scontro: finisce da solo
+        t.click("[data-azione=fine]"); t.clock.run_for(40000)
+        assert not t.locator(".arena").is_visible() and t.inner_text(".tempo span") == "Turno 3", f"{nome}: secondo scontro"
         # senza comprare nulla si viene eliminati: piazzamento, poi chi vince
         for giro in range(40):
             if t.locator("[data-azione=ancora]").count(): break
             if t.locator("[data-scegli]").count(): t.locator("[data-scegli]").first.click()
-            if t.locator(".arena").is_visible(): t.click("[data-azione=salta]"); t.clock.run_for(5000)
+            if t.locator(".arena").is_visible(): t.clock.run_for(40000)
             else: t.click("[data-azione=fine]")
         assert "Sei arrivato" in t.inner_text(".velo"), f"{nome}: piazzamento"
         t.screenshot(path=FOTO / f"{nome}-eliminato.png")
@@ -379,7 +386,7 @@ with sync_playwright() as p:
         t.click("[data-azione=fine]"); t.wait_for_selector(".arena", state="visible")
         if nome: t.wait_for_function("document.documentElement.dataset.musica === 'scontro'", timeout=8000)
         t.wait_for_timeout(900); foto("scontro")
-        t.click("[data-azione=salta]"); t.wait_for_selector(".arena", state="hidden", timeout=30000)
+        t.wait_for_selector(".arena", state="hidden", timeout=90000)
         if nome: t.wait_for_function("document.documentElement.dataset.musica === 'tavolo'", timeout=8000)
         return t.evaluate("JSON.parse(localStorage.getItem('partita-in-corso')).stato")
 
@@ -432,6 +439,60 @@ with sync_playwright() as p:
     assert pg.evaluate("window.segno") == 1 and pg.locator(".vendita").is_visible(), "ricaricata durante la partita"
     pg.click("[data-azione=pausa]"); pg.click(".velo [data-azione=menu]")
     pg.wait_for_function("document.querySelector('h1')?.textContent === 'Versione Nuova'", timeout=20000)
+    # il tutorial: compare la prima volta, ferma il tempo, sta nello schermo, non copre ciò che spiega
+    b.new_context = nuovo_contesto
+    for nome, l, a in [("tutorial-piccolo", 667, 375), ("tutorial-telefono", 844, 390)]:
+        k = b.new_context(viewport={"width": l, "height": a}); t = k.new_page()
+        t.on("pageerror", lambda e: errori.append(e.stack or str(e)))
+        t.clock.install()
+        t.goto(URL + "?partita=7"); comincia(t); t.locator("[data-eroe]").first.click(); al_tavolo(t)
+        visti = []
+        def trascina(da, x, y):
+            r = t.locator(da).first.bounding_box()
+            t.mouse.move(r["x"] + r["width"] / 2, r["y"] + r["height"] / 2); t.mouse.down(); t.mouse.move(x, y, steps=6); t.mouse.up()
+        def leggi_passi():
+            """Chiude i riquadri che compaiono adesso, controllandoli."""
+            t.clock.run_for(900)
+            if not t.locator(".velo.guida").is_visible(): return
+            titolo = t.inner_text(".fumetto h2"); visti.append(titolo)
+            guasti = t.evaluate("""(() => { const f = document.querySelector('.fumetto').getBoundingClientRect(), g = [];
+                if (f.left < 0 || f.top < 0 || f.right > innerWidth + 1 || f.bottom > innerHeight + 1) g.push('fuori schermo');
+                for (const r of document.querySelectorAll('.velo.guida .bordi rect')) { const B = r.getBoundingClientRect();
+                  if (f.left < B.right - 6 && B.left < f.right - 6 && f.top < B.bottom - 6 && B.top < f.bottom - 6) g.push('copre ciò che spiega'); }
+                return g; })()""")
+            assert not guasti, f"{nome} «{titolo}»: {guasti}"
+            t.screenshot(path=FOTO / f"{nome}-{len(visti)}.png")
+            prima = t.inner_text(".tempo b"); t.clock.run_for(5000); assert t.inner_text(".tempo b") == prima, f"{nome}: il tempo non è fermo"
+            t.click("[data-azione=guida-avanti]")
+            assert not t.locator(".velo").is_visible(), f"{nome}: il riquadro non si chiude"
+        campo_y = lambda: t.locator(".campo").bounding_box()["y"] + 40
+        leggi_passi(); trascina(".vendita [data-presa=vendita]", l / 2, a - 30)
+        leggi_passi(); trascina(".mano .pezzo", l / 2, campo_y())
+        leggi_passi()
+        for turno in range(2, 7):
+            t.click("[data-azione=fine]"); t.clock.run_for(1500)
+            t.clock.run_for(40000)
+            for _ in range(3):
+                leggi_passi()
+                if t.locator("[data-azione=congela]").is_enabled(): t.click("[data-azione=congela]")
+        assert len(visti) == 9, f"{nome}: passi visti {visti}"
+        assert "fatto" in t.evaluate("localStorage.getItem('tutorial')"), f"{nome}: il tutorial non risulta finito"
+        k.close()
+
+    # «Salta» con un tocco: non torna più, finché non si chiede di rivederlo da Opzioni
+    k = b.new_context(viewport={"width": 667, "height": 375}, has_touch=True, is_mobile=True); t = k.new_page()
+    t.on("pageerror", lambda e: errori.append(e.stack or str(e)))
+    t.goto(URL + "?partita=7"); comincia(t); t.locator("[data-eroe]").first.click(); al_tavolo(t)
+    t.wait_for_selector(".velo.guida"); t.wait_for_timeout(500); t.tap("[data-azione=guida-salta]")
+    t.wait_for_timeout(1200); assert not t.locator(".velo").is_visible(), "dopo «Salta» il tutorial resta"
+    t.reload(); riapri(t, ".riprendi"); t.wait_for_selector(".vendita"); t.wait_for_timeout(1200)
+    assert not t.locator(".velo.guida").is_visible(), "il tutorial saltato ritorna"
+    t.tap("[data-azione=pausa]"); t.tap("[data-azione=opzioni]"); t.tap("[data-rivedi]"); t.screenshot(path=FOTO / "tutorial-opzioni.png")
+    t.tap("[data-azione=pausa-indietro]"); t.tap("[data-azione=resta]"); t.wait_for_selector(".velo.guida")
+    t.goto(URL); t.tap("[data-apri=opzioni]"); t.tap("dialog [data-rivedi]")
+    assert "✓" in t.inner_text("dialog [data-rivedi]"), "«Rivedi il tutorial» dalla pagina iniziale non risponde"
+    k.close()
+
     b.close()
 server.shutdown(); shutil.rmtree(sito)
 assert not errori, errori

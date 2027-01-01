@@ -57,3 +57,9 @@ export const effettiRidotti = (): boolean => {
   return v === null ? typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches : v === 'si';
 };
 export const scegliEffettiRidotti = (si: boolean) => scrivi('effetti-ridotti', si ? 'si' : 'no');
+
+/** Il tutorial di Battaglia: i passi già visti su questo dispositivo; «fatto» se è finito o saltato. */
+export const passiVisti = (): string[] => (leggi('tutorial') ?? '').split(' ').filter(Boolean);
+export const tutorialFatto = (): boolean => passiVisti().includes('fatto');
+export const segnaTutorial = (passo: string) => scrivi('tutorial', [...new Set([...passiVisti(), passo])].join(' '));
+export const rivediTutorial = () => scrivi('tutorial', '');

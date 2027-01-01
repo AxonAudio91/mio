@@ -844,5 +844,23 @@
   "formato": "1:1",
   "fondo": "verde",
   "riusata": false
+ },
+ {
+  "n": 95,
+  "file": "95-tasto-menu.png",
+  "titolo": "Tasto Menu (vuoto)",
+  "gruppo": "Tavolo nuovo",
+  "formato": "3:2",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 96,
+  "file": "96-quadrante-tempo.png",
+  "titolo": "Quadrante del tempo (vuoto)",
+  "gruppo": "Tavolo nuovo",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false
  }
 ]

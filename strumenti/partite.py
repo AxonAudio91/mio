@@ -27,6 +27,7 @@ with sync_playwright() as p:
              ("1180x820", 1180, 820, "facile", 21), ("1440x900", 1440, 900, "normale", 8)]
     for nome, l, a, difficolta, seme in prove:
         k = b.new_context(viewport={"width": l, "height": a}); t = k.new_page()
+        k.add_init_script("localStorage.setItem('tutorial', 'fatto')")  # il tutorial si prova in prova.py
         t.on("pageerror", lambda e: errori.append(str(e)))
         t.on("console", lambda m: m.type == "error" and errori.append(m.text))
         t.clock.install()
@@ -75,9 +76,7 @@ with sync_playwright() as p:
                 t.click("[data-vai=battaglia]"); t.click(".riprendi"); t.wait_for_selector(".vendita"); scegli()
             t.click("[data-azione=fine]"); t.clock.run_for(1500)  # anche gli effetti di fine turno
             if n(".arena") and t.locator(".arena").is_visible():
-                for _ in range(3):
-                    if t.locator("[data-azione=salta]").is_visible(): t.click("[data-azione=salta]"); t.clock.run_for(300)
-                t.clock.run_for(3000)
+                t.clock.run_for(40000)
         t.clock.run_for(500)
         fuori = t.evaluate(FUORI); assert not fuori, f"{nome}: finale fuori schermo {fuori}"
         t.screenshot(path=FOTO / f"partita-{nome}.png")

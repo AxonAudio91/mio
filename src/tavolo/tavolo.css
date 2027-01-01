@@ -36,18 +36,17 @@
 .pedina.di-eroe .simbolo.destra-sopra { position: absolute; left: auto; top: auto; right: -10%; bottom: 36%; padding-bottom: 2px; }
 .pedina.di-eroe .simbolo.vita-persa { color: #e0001b; -webkit-text-stroke: 4px #fff; }
 
-.gioco { position: absolute; left: 62px; right: 108px; top: 1px; bottom: 1px; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; }
+.gioco { position: absolute; left: 107px; right: 107px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; }
 .riga { position: relative; display: flex; justify-content: center; align-items: center; }
-.banco { height: 66px; }
-.lato-oste { flex: 1; display: flex; gap: 8px; align-items: center; }
-.lato-oste.sx { justify-content: flex-end; padding-right: 34px; }
-.lato-oste.dx { justify-content: flex-start; padding-left: 10px; }
-/* La nicchia dell'oste al centro, lo stendardo del livello accanto, gli stendardi-tasto ai lati. */
-.nicchia { position: relative; width: 73px; height: 66px; flex: none; }
-.cornice-nicchia { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 3px 4px #000a); }
-.oste { position: absolute; left: 14%; top: 14%; width: 73%; height: 77%; cursor: pointer; }
-.oste .tondino { width: 100%; height: 100%; margin: 0; border: 0; border-radius: 50% 50% 0 0 / 45% 45% 0 0; }
-.taverna .stendardo { width: 25px; left: -28px; top: 9px; }
+.banco { height: 80px; }
+.lato-oste { position: absolute; top: 4px; display: flex; gap: 8px; align-items: center; }
+.lato-oste.sx { right: calc(50% + 66px); }
+.lato-oste.dx { left: calc(50% + 42px); }
+/* L'oste sulla nicchia del tavolo, lo stendardo del livello accanto, gli stendardi-tasto ai lati. */
+.nicchia { position: absolute; left: calc(50% - 32px); top: 0; width: 64px; height: 80px; }
+.oste { position: absolute; left: 1px; top: 0; width: 61px; cursor: pointer; }
+.oste .pedina { --largo: 61px; filter: drop-shadow(0 2px 3px #000c); pointer-events: none; }
+.taverna .stendardo { width: 25px; left: -29px; top: 10px; }
 /* Gli stendardi-tasto. Ciò che si può usare ha il bordo luminoso. */
 .vessillo { position: relative; width: 43px; height: 66px; padding: 0; border: 0; background: none; cursor: pointer; }
 .vessillo > img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 3px var(--luce)) drop-shadow(0 2px 2px #000a); }
@@ -72,16 +71,16 @@
 
 /* La cornice occupa circa l'80% della sua immagine, il resto è trasparente: il posto di una creatura
  * (.pezzo) è grande quanto ciò che si vede, e l'immagine sborda attorno. Così le creature stanno vicine. */
-.vendita { height: 104px; }
-.campo { height: 104px; border-radius: 40px; }
-.vendita .pezzo, .campo .pezzo, .ombra:not(.mio-eroe, .tondo) { width: 78px; height: 100px; display: flex; justify-content: center; align-items: center; }
+.vendita { height: 100px; }
+.campo { height: 100px; border-radius: 40px; }
+.vendita .pezzo, .campo .pezzo, .ombra:not(.mio-eroe, .tondo) { width: 75px; height: 96px; display: flex; justify-content: center; align-items: center; }
 .vendita .pezzo.incanto { width: 66px; }
-.vendita .pedina, .campo .pedina, .ombra .pedina { --largo: 88px; flex: none; }
+.vendita .pedina, .campo .pedina, .ombra .pedina { --largo: 86px; flex: none; }
 /* Scudo, Provocazione e dorata hanno la cornice più larga: un po' ridotte, non coprono i numeri delle vicine. */
 .pezzo .pedina:has(.cornice:not([src*='/normale'])) { scale: .93; }
 .pezzo { position: relative; flex: none; cursor: grab; border-radius: 45%; }
 .pezzo > .pedina, .pezzo > .carta { pointer-events: none; }
-.vuoto { width: 78px; height: 100px; flex: none; }
+.vuoto { width: 75px; height: 100px; flex: none; }
 .vuoto.incanto { width: 66px; }
 .incanto { margin-left: 8px; }
 .gelata .pezzo::after { content: ''; position: absolute; inset: 0; border-radius: 45%; background: linear-gradient(150deg, #d8f6ff99, #6fc8ff55 45%, #eafcff88); box-shadow: 0 0 9px #bfeeff; pointer-events: none; }
@@ -92,19 +91,18 @@
 .lampo { animation: lampo .7s ease-out; }
 @keyframes lampo { from { filter: brightness(2.2) drop-shadow(0 0 10px #8fff9a); } to { filter: none; } }
 
-/* Eroe al centro dello schermo, potere accanto, mano in basso a destra. Se la mano cresce,
- * eroe e potere scivolano a sinistra per farle posto. */
-.basso { height: 84px; --mano: min(442px, calc(var(--carte, 0) * 70px + 6px)); --eroe: min(calc(50% - 9px), calc(100% - var(--mano) - 35px)); }
-.mio-eroe { position: absolute; left: var(--eroe); top: -1px; width: 64px; height: 86px; display: flex; justify-content: center; align-items: center; cursor: pointer; }
-.mio-eroe .pedina { --largo: 76px; flex: none; pointer-events: none; }
-.potere { z-index: 1; --lato: 58px; position: absolute; left: calc(var(--eroe) + 79px); top: 13px; font-size: 12px !important; }
+/* Eroe sulla nicchia del tavolo, potere accanto, mano in basso a destra: le carte si stringono quando sono tante. */
+.basso { height: 80px; --mano: min(442px, calc(var(--carte, 0) * 70px + 6px), calc(50% - 3px)); --eroe: calc(50% - 32px); }
+.mio-eroe { position: absolute; left: var(--eroe); bottom: 0; width: 64px; height: 82px; display: flex; justify-content: center; align-items: center; cursor: pointer; }
+.mio-eroe .pedina { --largo: 62px; flex: none; pointer-events: none; }
+.potere { z-index: 1; --lato: 58px; position: absolute; left: calc(var(--eroe) + 73px); top: 14px; font-size: 12px !important; }
 .potere > span:first-child { pointer-events: none; }
 .potere .simbolo { width: 25px; font-size: 13px; right: -4px; top: -6px; pointer-events: none; }
 .potere.spento { background-image: var(--spento); color: #b9bcc8; }
 .potere.attivo { box-shadow: 0 0 10px var(--luce); }
 .potere.mira { box-shadow: 0 0 0 3px #ffd27a, 0 0 16px #ffd27a; }
 /* La mano sporge dal bordo in basso: si vede la parte alta delle carte, che si stringono quando sono tante. */
-.mano { position: absolute; right: -106px; bottom: -1px; width: var(--mano); height: 74px; display: flex; justify-content: flex-end; align-items: flex-start; border-radius: 16px 16px 0 0; }
+.mano { position: absolute; right: -105px; bottom: -1px; width: var(--mano); height: 74px; display: flex; justify-content: flex-end; align-items: flex-start; border-radius: 16px 16px 0 0; }
 .mano.sotto { box-shadow: inset 0 0 0 2px var(--luce), inset 0 0 16px #3fa8ff; }
 .mano .pezzo { flex: 0 1 76px; width: 76px; height: 121px; min-width: 0; border-radius: 12px; display: flex; justify-content: center; align-items: flex-start; }
 .mano .pezzo:last-child { flex: 0 0 76px; }
@@ -139,11 +137,12 @@
 .segni img { width: 17px; height: 17px; object-fit: contain; filter: drop-shadow(0 0 2px #050722) drop-shadow(0 0 1px #050722); }
 
 .destra-tavolo { position: absolute; right: 2px; top: 2px; bottom: 92px; width: 104px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
-.esci { align-self: flex-end; min-width: 52px; min-height: 40px; border: 1px solid var(--riga); border-radius: 12px 4px; background: #070a2ccc; color: var(--testo); font-size: 13px; cursor: pointer; }
-.tempo { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.tempo b { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 3px solid var(--riga); background: #070a2ce6; font-size: 23px; }
+.esci { align-self: flex-end; width: 58px; height: 42px; padding: 2px 0 0; border: 0; background: var(--disegno) center / 100% 100% no-repeat; color: var(--testo); font-size: 13px; cursor: pointer; filter: drop-shadow(0 2px 2px #000b); }
+.esci:active { filter: brightness(1.35) drop-shadow(0 0 5px var(--luce)); }
+.tempo { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.tempo b { display: grid; place-items: center; width: 66px; height: 66px; padding-top: 1px; background: var(--disegno) center / contain no-repeat; font-size: 21px; filter: drop-shadow(0 3px 3px #000b); }
 .tempo span { font-size: 13px; text-shadow: 0 0 4px var(--contorno), 0 0 2px var(--contorno); }
-.poco-tempo .tempo b { color: #ff5b6e; border-color: #ff3b52; box-shadow: 0 0 14px #ff3b52; animation: batte 1s infinite; }
+.poco-tempo .tempo b { color: #ff5b6e; filter: drop-shadow(0 0 8px #ff3b52) drop-shadow(0 0 3px #ff3b52); animation: batte 1s infinite; }
 @keyframes batte { 50% { scale: 1.08; } }
 .destra-tavolo .tasto.fine { --h: 40px; min-width: 104px; width: 104px; border-width: 0 22px; font-size: 13px; line-height: 1; }
 .monete { display: flex; flex-direction: column; align-items: center; height: 68px; justify-content: center; }
@@ -151,7 +150,7 @@
 .monete span { font-size: 12px; text-shadow: 0 0 4px var(--contorno), 0 0 2px var(--contorno); }
 
 /* La miccia degli ultimi secondi: brucia attraverso il tavolo, tra vendita e campo. */
-.miccia { position: absolute; left: 62px; right: 108px; top: calc(50% - 11px); height: 4px; pointer-events: none; z-index: 2; }
+.miccia { position: absolute; left: 107px; right: 107px; top: calc(50% - 2px); height: 4px; pointer-events: none; z-index: 2; }
 .miccia[hidden] { display: none; }
 .miccia i { position: absolute; left: 0; top: 0; height: 100%; width: calc(var(--resta) * 100%); border-radius: 2px; background: repeating-linear-gradient(90deg, #d9b27a 0 6px, #8a6434 6px 10px); box-shadow: 0 0 5px #000; transition: width .1s linear; }
 .miccia b { position: absolute; left: calc(var(--resta) * 100% - 8px); top: -6px; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(#fff 15%, #ffd24a 40%, #ff4a1a 65%, transparent 72%); animation: scintilla .25s infinite alternate; transition: left .1s linear; }
@@ -234,16 +233,28 @@
 .potere-scelto p:nth-of-type(n+3) { font-size: 12px; color: #b7c8ee; }
 
 /* ——— Lo scontro ——— */
-.comandi-scontro { display: none; flex-direction: column; align-items: center; gap: 10px; margin: auto 0; }
-.comandi-scontro p { font: 20px MedievalSharp, serif; color: #ffd27a; text-shadow: 0 0 6px #000; }
-.destra-tavolo .comandi-scontro .tasto { --h: 42px; min-width: 104px; width: 104px; border-width: 0 22px; font-size: 13px; }
 .in-scontro .gioco, .in-scontro .tempo, .in-scontro .fine, .in-scontro .monete, .in-scontro .miccia { display: none !important; }
-.in-scontro .comandi-scontro { display: flex; }
-.in-scontro .destra-tavolo { bottom: 2px; justify-content: flex-start; }
 /* Un velo color vino dice a colpo d'occhio che si combatte. */
-/* Il tavolo è viola, uguale nel reclutamento e nello scontro. Il velo copre tutto lo schermo, anche fuori dal palco. */
-.palco.viola::before { content: ''; position: absolute; inset: -600px; background: radial-gradient(520px 300px at 50% 50%, #8a1f4a66, #2a0520cc); pointer-events: none; }
-.arena { position: absolute; left: 62px; right: 108px; top: 50%; height: min(100%, 410px); translate: 0 -50%; pointer-events: none; }
+/* Il tavolo disegnato, uguale nel reclutamento e nello scontro: le due fasce di legno stanno in alto e in basso
+ * alla loro misura (metà dei pixel), la fascia centrale riempie il resto. Nicchie e file stanno al centro dello schermo. */
+#battaglia:has(> .palco.viola) { background: #2b1233; }
+.fondo { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.fondo i { position: absolute; background-repeat: no-repeat; background-size: 100% 100%; }
+.fondo .mezzo { left: 0; right: 0; top: 60px; bottom: 58px; background-size: cover; background-position: center; }
+.fondo .muro-sx, .fondo .muro-dx { top: 60px; bottom: 58px; width: 11px; background-repeat: repeat-y; background-size: 11px 120px; }
+.fondo .muro-sx { left: 0; }
+.fondo .muro-dx { right: 0; }
+.fondo .fascia { position: absolute; left: 0; right: 0; height: 82px; filter: drop-shadow(0 3px 3px #0009); }
+.fondo .fascia.di-alto { top: 0; }
+.fondo .fascia.di-basso { bottom: 0; filter: drop-shadow(0 -3px 3px #0009); }
+.fascia i { top: 0; height: 82px; }
+.fascia .centro { left: calc(50% - 174px); width: 348px; }
+.fascia .sx { left: 0; width: 260px; }
+.fascia .dx { right: 0; width: 258.5px; }
+.fascia .riempi-sx, .fascia .riempi-dx { background-repeat: repeat-x; background-size: 39px 82px; }
+.fascia .riempi-sx { left: 259px; right: calc(50% + 173px); }
+.fascia .riempi-dx { left: calc(50% + 173px); right: 258px; }
+.arena { position: absolute; left: 107px; right: 107px; top: 0; bottom: 0; pointer-events: none; }
 .arena[hidden] { display: none; }
 .combattenti, .effetti { position: absolute; inset: 0; }
 .effetti { z-index: 3; }
@@ -257,10 +268,10 @@
 .lottatore .corpo { position: relative; }
 .lottatore .corpo::before { content: ''; position: absolute; inset: 1px; border-radius: 50%; box-shadow: 0 0 0 3px #ff3b52, 0 0 16px #ff3b52; opacity: 0; transition: opacity .18s; }
 .lottatore.attacca .corpo::before { opacity: 1; }
-.eroe-scontro { position: absolute; left: calc(50% - 32px); width: 64px; height: 72px; display: flex; justify-content: center; align-items: center; z-index: 2; }
-.eroe-scontro.su { top: 0; }
+.eroe-scontro { position: absolute; left: calc(50% - 32px); width: 64px; height: 83px; display: flex; justify-content: center; align-items: center; z-index: 2; }
+.eroe-scontro.su { top: 0.5px; }
 .eroe-scontro.giu { bottom: 0; }
-.eroe-scontro .pedina { --largo: 58px; flex: none; }
+.eroe-scontro .pedina { --largo: 62px; flex: none; }
 .eroe-scontro .chi { position: absolute; right: calc(100% + 8px); top: 50%; translate: 0 -50%; white-space: nowrap; font: 15px MedievalSharp, serif; text-shadow: 0 0 5px #000, 0 0 2px #000; }
 .eroe-scontro.caduto .pedina { filter: grayscale(1) brightness(.5); rotate: -9deg; }
 .bollo { position: absolute; left: -12px; bottom: 0; display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 4px; border-radius: 16px; border: 2px solid #ffe3a0; background: #a0521a; font-size: 18px; box-shadow: 0 0 10px #ffd27a; }
@@ -315,3 +326,15 @@
 
 /* Durante gli effetti di fine turno un tocco ovunque passa allo scontro. */
 .salta-fine-turno { position: absolute; inset: -60px; z-index: 8; border: 0; background: none; cursor: pointer; }
+
+/* Tutorial: il tavolo si scurisce, restano chiari i pezzi spiegati; accanto il riquadro con due tasti. */
+.velo.guida:not([hidden]) { display: block; }
+.velo.guida { inset: 0; padding: 0; background: none; backdrop-filter: none; }
+.velo.guida .luci { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+.velo.guida .ombra-guida { fill: #07021acc; }
+.velo.guida .bordi rect { fill: none; stroke: var(--luce); stroke-width: 2.5px; filter: drop-shadow(0 0 5px var(--luce)); }
+.velo.guida .fumetto { position: absolute; width: 250px; padding: 9px 12px; border: 2px solid var(--riga); border-radius: 22px 8px; background: #0a0e3cfa; box-shadow: 0 4px 14px #000a; text-align: center; font-size: 14px; line-height: 1.3; }
+.velo.guida .fumetto h2 { font-size: 17px; margin: 0 0 3px; }
+.velo.guida .fumetto p { margin: 0 0 7px; }
+.velo.guida .fumetto .fila { display: flex; justify-content: center; gap: 8px; }
+.velo.guida .fumetto .tasto { min-width: 96px; min-height: 40px; font-size: 14px; }

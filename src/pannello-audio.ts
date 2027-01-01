@@ -1,6 +1,6 @@
 // I comandi di audio ed effetti, uguali nel menu e durante la partita.
 import { suona, volumi } from './audio/audio';
-import { effettiRidotti, scegliEffettiRidotti, scegliSilenzio, scegliVolume, silenzio, volumeEffetti, volumeMusica } from './tavolo/opzioni';
+import { effettiRidotti, rivediTutorial, scegliEffettiRidotti, scegliSilenzio, scegliVolume, silenzio, volumeEffetti, volumeMusica } from './tavolo/opzioni';
 
 /** La pagina sa se gli effetti sono ridotti: ci pensano gli stili e le animazioni. */
 export const applicaRidotti = () => document.documentElement.classList.toggle('ridotti', effettiRidotti());
@@ -15,10 +15,17 @@ export const pannelloAudio = (): string => `<div class="audio">
   ${cursore('effetti', 'Effetti', volumeEffetti())}
   ${interruttore('silenzio', 'Silenzio', silenzio())}
   ${interruttore('ridotti', 'Effetti ridotti', effettiRidotti())}
+  <button type="button" class="scelta" data-rivedi>Rivedi il tutorial</button>
 </div>`;
 
 /** Ascolta i comandi del pannello, ovunque compaia dentro `radice`. */
 export function ascoltaPannello(radice: HTMLElement): void {
+  radice.addEventListener('click', (ev) => {
+    const b = (ev.target as Element).closest<HTMLElement>('[data-rivedi]');
+    if (!b) return;
+    rivediTutorial();
+    b.textContent = 'Tutorial: lo rivedrai ✓';
+  });
   radice.addEventListener('input', (ev) => {
     const c = ev.target as HTMLInputElement;
     const quale = c.dataset.volume as 'musica' | 'effetti' | undefined;

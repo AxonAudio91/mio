@@ -39,6 +39,7 @@ try:
 
         def telefono(l=844, a=390):
             c = b.new_context(viewport={"width": l, "height": a}, has_touch=True, is_mobile=True)
+            c.add_init_script("localStorage.setItem('tutorial', 'fatto')")  # il tutorial si prova in prova.py
             pg = c.new_page(); richieste = []
             pg.on("pageerror", lambda e: errori.append(e.stack or str(e)))
             pg.on("request", lambda r: r.url.startswith(SERVER) and richieste.append(r.url))

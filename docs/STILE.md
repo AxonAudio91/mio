@@ -6,7 +6,7 @@ Scelto il 30/12/2026 (era la proposta C). Bosco notturno e magia: legno quasi ne
 
 | Elemento | Come appare |
 |---|---|
-| Tavolo | assi scure viola-blu, cerchio di rune, due lune |
+| Tavolo | disegno dell'utente (Gemini): viola, due bordi di legno con le nicchie per oste ed eroe, cerchio di rune al centro |
 | Cornice ovale | anello di cristallo sfaccettato con legature d'argento |
 | Attacco | rombo d'ambra, in basso a sinistra |
 | Salute | cuore di rubino, in basso a destra |

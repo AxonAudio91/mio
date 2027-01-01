@@ -232,4 +232,8 @@ TAVOLO = [
    _MAT + "One bold pale blue phoenix feather curled into an almost closed circle, simple shape readable when tiny."),
  _tavolo("segno-doppio", "Segno Doppio attacco", "1:1", "cornice",
    _MAT + "Two short silver blades crossed in an X with amber handles, simple bold shape readable when tiny."),
+ _tavolo("tasto-menu", "Tasto Menu (vuoto)", "3:2", "cornice",
+   _MAT + "A small button plaque, slightly wider than tall: dark carved wood in the middle, a simple thick silver rim with four rivets and one tiny blue crystal at the top. The large middle is smooth, flat, dark and completely empty, because the game writes a word on it. Bold shape that stays readable when very small, filling most of the image."),
+ _tavolo("quadrante-tempo", "Quadrante del tempo (vuoto)", "1:1", "cornice",
+   _MAT + "A round timer medallion: a thick silver and dark wood ring with four small blue crystals and a tiny hourglass-shaped crest on top. The large round middle is smooth, flat, dark slate blue and completely empty, because the game writes a big number on it. Bold silhouette that stays readable when small, filling most of the image."),
 ]

@@ -256,7 +256,11 @@ Chiesto dall'utente il 31/12/2026, realizzato e ritoccato il 01/01/2027. Regole 
 
 Dal gioco: **https://axonaudio91.github.io/mio/**, «Battaglia», «Gioca».
 
-- **Locanda:** nicchia in alto al centro con l'oste, accanto lo stendardo del livello della taverna. Potenzia a sinistra, Ricambia e Congela a destra: stendardi senza parole col costo in cima (grigio: non si può; Potenzia grigio senza moneta: livello massimo; Congela acceso: taverna congelata). Disegni dell'utente (Gemini), più piccoli dei precedenti.
+- **Tavolo:** il fondo è il disegno dell'utente (Gemini), uguale in reclutamento e scontro: in alto l'oste (nello scontro l'eroe avversario) sulla nicchia con stendardi e livello ai lati; al centro le creature in vendita e le mie; in basso il mio eroe sulla nicchia, potere a destra, mano e monete in basso a destra. Per non deformarlo le fasce sono tagliate e la parte centrale riempie lo spazio.
+- **Menu e tempo:** disegni dell'utente (targa e quadrante con clessidra).
+- **Scontro:** tolti la scritta «Scontro» e i tasti «Velocità» e «Salta» (chiesto il 01/01/2027); la velocità si sceglie in Menu, Opzioni.
+- **Al centro:** creature, eroi e nicchie stanno al centro dello schermo.
+- **Locanda:** in alto al centro l'oste nella cornice ad arco, accanto lo stendardo del livello della taverna. Potenzia a sinistra, Ricambia e Congela a destra: stendardi senza parole col costo in cima (grigio: non si può; Potenzia grigio senza moneta: livello massimo; Congela acceso: taverna congelata). Disegni dell'utente (Gemini), più piccoli dei precedenti.
 - **Vita e armatura:** sui ritratti degli eroi (tavolo, scontro, scelta, scheda) cornice ad arco, armatura nello scudo a destra e vita nella goccia sotto; senza armatura lo scudo non c'è; la vita persa è un numero rosso bordato di chiaro.
 - **Colore:** il tavolo è viola, come lo scontro (chiesto dall'utente il 01/01/2027).
 - **Classifica:** colonna di ritratti compatti senza numeri; il prossimo avversario è in rosso e sporge; toccando un ritratto compaiono nome, vita e armatura.
@@ -264,18 +268,33 @@ Dal gioco: **https://axonaudio91.github.io/mio/**, «Battaglia», «Gioca».
 - **Livello:** stendardo con le stelline su creature e carte. Il costo resta solo sulle magie (sotto lo stendardo, visibile anche a mano piena) e sul potere dell'eroe.
 - **Vendita:** si vende solo sopra la nicchia dell'oste, nella zona «Vendi»; mentre si trascina gli stendardi si fanno da parte. Il riordino è quello di prima.
 
-Provato: `npm test`; `npm run prova` (667x375 e 844x390 col tocco simulato: ognuna delle 10 carte si solleva, testo intero, spiegazioni dentro lo schermo, trascinamento dalla mano e dalla carta grande, riordino e vendita; mano piena e sovrapposizioni da 740x360 a 1440x900); `npm run partite`. Tutto in un browser su computer, **non su un telefono vero**. La prova degli amici (`strumenti/prova-amici.py`) non è partita nell'ambiente di lavoro, che non raggiunge il servizio; il compito non tocca gli amici.
+Provato: `npm test`; `npm run prova` (667x375 e 844x390 col tocco simulato: ognuna delle 10 carte si solleva, testo intero, spiegazioni dentro lo schermo, trascinamento dalla mano e dalla carta grande, riordino e vendita; mano piena e sovrapposizioni da 740x360 a 1440x900). Tutto in un browser su computer, **non su un telefono vero**. La prova degli amici (`strumenti/prova-amici.py`) non è partita nell'ambiente di lavoro, che non raggiunge il servizio; il compito non tocca gli amici.
 
 Da sapere:
 
 - In mano si vede solo la parte alta delle carte: attacco e salute si leggono sollevandole.
 - Sulle dorate in campo lo stendardo copre in parte la corona; il bordo sagomato resta.
+- Con 7 o più carte in mano le carte si stringono molto (l'eroe resta sulla sua nicchia); toccandole si leggono come prima.
+- «Fine turno» ha ancora il disegno vecchio.
 - La Galleria mostra ancora i vecchi pulsanti Potenzia, Ricambia e Congela, non più usati sul tavolo.
 ### Disegni
 
-Tutti i pezzi del tavolo nuovo (voci 80–94) sono generati dall'utente con Gemini e montati il 01/01/2027: nicchia, stendardi, stelline, scudo, segno della vita, cornice del ritratto dell'eroe, cornici della classifica, zona «Vendi», segni Veleno, Rinascita e Doppio attacco. Nella pagina dei prompt non resta nulla da generare.
+Tutti i pezzi del tavolo nuovo (voci 80–96 e il fondo del tavolo) sono generati dall'utente con Gemini e montati il 01/01/2027: fondo, tasto Menu, quadrante del tempo, stendardi, stelline, scudo, segno della vita, cornice del ritratto dell'eroe, cornici della classifica, zona «Vendi», segni Veleno, Rinascita e Doppio attacco. Nella pagina dei prompt non resta nulla da generare.
 
-Per chi sviluppa: `src/tavolo/locanda.ts` (nicchia e stendardi-tasto), `strumenti/locanda.py` (monta le immagini 80–94), `eroe()` in `pezzi.ts` (vita e armatura), `stendardo()` in `src/immagini.ts`, carta sollevata (`alza`, `abbassa`) in `tavolo.ts`.
+Per chi sviluppa: `src/tavolo/locanda.ts` (stendardi-tasto), `strumenti/locanda.py` (immagini 81–94), `strumenti/fondo-tavolo.py` (fondo a fasce), `strumenti/tasti-tavolo.py` (95–96), `eroe()` in `pezzi.ts` (vita e armatura), `stendardo()` in `src/immagini.ts`, carta sollevata (`alza`, `abbassa`) in `tavolo.ts`.
+
+### Tutorial di Battaglia (da provare)
+
+Chiesto dall'utente il 01/01/2027. Compare solo la prima volta che si gioca in Battaglia.
+
+- Nove passi brevi, ognuno quando serve: comprare, giocare, tempo del turno e «Fine turno», vita e scudo, Potenzia, Ricambia, Congela, vendere e riordinare, potere dell'eroe. Il pezzo spiegato resta illuminato.
+- Durante una spiegazione il tempo è fermo. «Ho capito» (o un tocco) la chiude; «Salta» chiude tutto il tutorial.
+- Chi l'ha finito o saltato non lo rivede. Si rivede con «Rivedi il tutorial» in Opzioni (pagina iniziale o Menu in partita).
+- Si ricorda su ogni telefono, non sul conto: su un telefono nuovo ricompare.
+- Anche chi giocava già lo vede una volta, alla prossima partita.
+- Nessun disegno nuovo.
+
+Provato in un browser su computer (667x375 e 844x390), non su un telefono vero. Per chi sviluppa: `src/tavolo/guida.ts`.
 
 ## Correzione: riordino delle creature (approvata dall'utente il 01/01/2027)
 
