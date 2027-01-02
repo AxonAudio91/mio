@@ -59,15 +59,22 @@ for x in D['magie']:
 
 for file, titolo, formato, rif, testo, fondo in TAVOLO:
     aggiungi('Tavolo nuovo', file, titolo, formato, rif, testo, False, fondo)
+PROVA, ATTESA = 'Prova: fai solo queste tre', 'Dopo la prova'
+for gruppo, lista in ((PROVA, PROVA_5C), (ATTESA, ATTESA_5C)):
+    for file, titolo, formato, rif, testo, fondo in lista:
+        aggiungi(gruppo, file, titolo, formato, rif, testo, False, fondo)
 # Le voci fino alla 98 sono già state generate: la pagina le tiene chiuse in fondo e non le conta.
+# Quelle «in attesa» si vedono ma non si generano finché la prova non è approvata.
 for v in voci:
+    v['attesa'] = v['gruppo'] == ATTESA
     v['fatta'] = v['n'] <= 98
-    if v['n'] > 96:
+    if 96 < v['n'] <= 98:
         v['gruppo'] = 'La miccia'
 gruppi[:] = [g for g in gruppi if g != 'Tavolo nuovo'] + ['La miccia']
 
-assert len(voci) == 98 and sum(v['riusata'] for v in voci) == 3
+assert len(voci) == 112 and sum(v['riusata'] for v in voci) == 3
 assert sum(v['fondo'] == 'magenta' for v in voci) == 9
+assert len(PROVA_5C) == 3 and sum(v['attesa'] for v in voci) == 11
 
 # le tre immagini della prova, da allegare in Gemini
 rifs = {}
@@ -79,7 +86,7 @@ for chiave, origine, nome in [('cornice', 'cornice-provocazione', 'riferimento-c
     rifs[chiave] = dict(file=nome + '.jpg', src='data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode())
 
 (QUI / 'elenco.json').write_text(json.dumps(
-    [{k: v[k] for k in ('n', 'file', 'titolo', 'gruppo', 'formato', 'fondo', 'riusata')} for v in voci],
+    [{k: v[k] for k in ('n', 'file', 'titolo', 'gruppo', 'formato', 'fondo', 'riusata', 'attesa')} for v in voci],
     ensure_ascii=False, indent=1) + '\n')
 dati = json.dumps(dict(voci=voci, gruppi=gruppi, rifs=rifs), ensure_ascii=False).replace('<', '\\u003c')
 (QUI / 'index.html').write_text((QUI / 'modello.html').read_text().replace('%%DATI%%', dati))

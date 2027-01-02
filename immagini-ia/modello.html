@@ -60,7 +60,7 @@ body.solo article.fatta,body.solo section.vuota{display:none}
    <li>Controlla: niente scritte o numeri, soggetto intero, fondo verde o magenta tinta unita dove richiesto.</li>
    <li>Scarica l'immagine a grandezza piena, segna il nome del file e spunta "Fatta".</li>
   </ol>
-  <p>Fai per prime le cornici. Nelle cornici l'ovale deve restare grande uguale e nello stesso punto del modello: se si sposta, rifai. La versione gratuita ha un tetto: quando si ferma, riprendi più tardi.</p>
+  <p>Ora fai solo le tre della prova, poi fermati e mandale nella chat. Nella finestra e nel tassello i lati devono essere lisci, senza fregi a metà. La versione gratuita ha un tetto: quando si ferma, riprendi più tardi.</p>
   </details>
   <div class="rifs" id="rifs"></div>
  </div>
@@ -74,7 +74,7 @@ const el=(tag,cl,testo)=>{const e=document.createElement(tag);if(cl)e.className=
 const CHIAVE='mestolune-immagini-fatte';
 const nomiRif={cornice:'Cornice (prova)',pulsante:'Pulsante (prova)',topo:'Topo (prova)'};
 let fatte={};try{fatte=JSON.parse(localStorage.getItem(CHIAVE))||{}}catch(e){}
-const daFare=voci.filter(v=>!v.riusata&&!v.fatta);
+const daFare=voci.filter(v=>!v.riusata&&!v.fatta&&!v.attesa);
 const righe={};let db=null,downloads=null;
 
 async function copia(testo,b){
@@ -99,7 +99,7 @@ for(const [k,r] of Object.entries(rifs)){
 }
 
 for(const g of gruppi){
-  const lista=voci.filter(x=>x.gruppo===g&&!x.fatta&&!x.riusata);if(!lista.length)continue;
+  const lista=voci.filter(x=>x.gruppo===g&&!x.fatta&&!x.riusata&&!x.attesa);if(!lista.length)continue;
   const s=el('section');s.append(el('h2',null,g));
   for(const v of lista){
     const a=el('article');a.id=v.id;
@@ -118,6 +118,14 @@ for(const g of gruppi){
     righe[v.id]={a,x};s.append(a);
   }
   $('elenco').append(s);
+}
+
+// In attesa: si leggono, ma non si copiano né si spuntano.
+const inAttesa=voci.filter(v=>v.attesa);
+if(inAttesa.length){
+  const box=el('details','box');box.append(el('summary',null,'Dopo la prova ('+inAttesa.length+'): non generarle ancora'));
+  for(const v of inAttesa)box.append(el('div','meta',v.n+'. '+v.titolo));
+  $('elenco').append(box);
 }
 
 // Quelle già fatte stanno chiuse in fondo: non vanno rifatte (il prompt resta, se una si vuole cambiare).

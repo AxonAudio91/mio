@@ -119,7 +119,10 @@
 | 02/01/2027 | «Scontro!» e «Reclutamento» sullo stendardo dell'utente, con la scritta messa dal gioco | Richiesta dell'utente |
 | 02/01/2027 | Gli stendardi non utilizzabili sono spenti ma riconoscibili (colore attenuato, non grigio) | Richiesta dell'utente |
 | 02/01/2027 | La taverna non lascia buchi: le carte rimaste si riallineano al centro | Richiesta dell'utente |
+| 02/01/2027 | Aggiunto il compito 5C, coerenza grafica, prima del 9C: tutto deve sembrare dello stesso gioco, con i disegni dell'utente (Gemini). Prima tre pezzi di prova, poi si aspetta | Richiesta dell'utente |
 
 ## Da decidere
 
 - Online da 5 persone in su l'eroe è sorteggiato: va bene, o con i 16 eroi del compito 10 si torna a far scegliere?
+- 5C: si rifanno con Gemini anche le quattro icone del menu (Collezione, Missioni, Amici, Opzioni)?
+- 5C: i link «Galleria» e «Prova motore» si possono spostare dentro «Crediti»?

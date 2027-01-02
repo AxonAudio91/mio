@@ -18,6 +18,10 @@ Il 01/01/2027 l'utente ha generato anche il fondo del tavolo (prompt dato in un'
 
 Voci 97 (corda) e 98 (fiamma), richieste dall'utente: generate e montate il 02/01/2027 con `strumenti/miccia-immagini.py`.
 
+## Coerenza grafica (5C, 02/01/2027)
+
+Voci 99–112. Da generare solo 99 (Finestra), 100 (Tassello) e 101 (icona Mestolata): `PROVA_5C` in `prompt.py`. Le altre (`ATTESA_5C`) la pagina le elenca senza prompt da copiare; dopo il sì dell'utente si spostano tra quelle da fare in `genera.py`.
+
 ## Aggiunte del 4B-2
 
 Gli scenari per i fondi magenta non avevano un prompt: eccoli (generati dall'utente il 30/12/2026). File `scenario-bosco` (riferimento: `riferimento-topo`) e `scenario-taverna` (riferimento: l'immagine 21).

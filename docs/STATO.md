@@ -20,6 +20,7 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 02/01/2
 | 5B | Ritocco del tavolo | approvato |
 | 8C | Suoni e scontri più seri | approvato |
 | 9B | Partite online | da provare |
+| 5C | Coerenza grafica (prima del 9C) | da provare |
 | 10 | Più eroi (16 in tutto), creature, fazioni (sei categorie nuove), bilanciamento | da fare |
 | 11 | Missioni e classifica | da fare |
 | 12 | Editor delle carte e votazioni con limiti di forza | da fare |
@@ -383,6 +384,17 @@ Corda e fiamma generate dall'utente (voci 97 e 98), montate con `strumenti/micci
 ## Compito 9C: Duello 1 contro 1 (rimandato dall'utente il 02/01/2027, non realizzato)
 
 Si riprende dopo un altro lavoro che l'Architetto conosce. Prima di realizzarlo vanno scelti il bilanciamento di danni e durata e il comportamento alla disconnessione. Stima su 200 partite tra due avversari automatici: con 30 di vita e il tetto 5/10/15, mediana 11 turni (8 su 10 tra 8 e 13); senza tetto, mediana 10 turni e colpi fino a 35.
+
+## Compito 5C: coerenza grafica (da provare)
+
+Chiesto dall'utente il 02/01/2027, da fare prima del 9C (Duello, rimandato).
+
+- Elenco di ciò che stona, con le schermate: [COERENZA.md](COERENZA.md).
+- Proposti 14 disegni senza scritte né numeri: Finestra, Tassello, Targhetta, Casella, Fondo delle schermate di attesa, 8 icone dei poteri, icona dell'app (voci 99–112 della [pagina dei prompt](../immagini-ia/index.html), ripubblicata allo stesso link).
+- **Da generare ora solo le tre di prova:** 99 Finestra, 100 Tassello, 101 icona Mestolata. Le altre undici sono in attesa.
+- Nel gioco non è cambiato nulla: regole, carte, codice e immagini sono quelli di prima.
+
+Cosa prova l'utente: legge l'elenco, genera le tre immagini e le manda. Dopo il suo sì: montaggio di prova, poi le altre undici.
 
 ## Compito 10: sei categorie nuove (da fare)
 

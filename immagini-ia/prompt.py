@@ -241,3 +241,54 @@ TAVOLO = [
  _tavolo("miccia-fiamma", "Miccia: la fiamma", "1:1", "cornice",
    _MAT + "One small lively burning spark for the tip of a fuse: a bright white and yellow core, short pointed orange and red flames around it and a few separate tiny sparks flying out. Solid painted shapes with a crisp edge, no smoke and no soft glow spreading on the background. Compact, centred, readable when very small, without any cord."),
 ]
+
+# ---- coerenza grafica (compito 5C): (file, titolo, formato, riferimento, testo, fondo) ----
+# Le prime tre sono la prova: le altre restano in attesa finché l'utente non le approva.
+_NUDO = ("Every straight side is perfectly uniform from one corner to the other, with no ornament, gem or rivet in the middle of a side, "
+         "because the game stretches it to any size. ")
+_ICONA = ("Square 1:1 image of one single game icon for a hero's special power, to be placed in the middle of a round dark blue button. "
+          "A bold, chunky, simple shape with very few details, that stays readable when tiny, filling most of the image. "
+          "No frame, no circle, no button around it. Use the attached image only for materials and painting style. ")
+
+def _icona(file, titolo, soggetto):
+    return _tavolo(file, titolo, "1:1", "pulsante", _ICONA + "Subject: " + soggetto)
+
+PROVA_5C = [
+ _tavolo("finestra", "Finestra (il riquadro di menu e avvisi)", "3:2", "pulsante",
+   _MAT + "One empty rectangular window panel for game menus, slightly wider than tall: a narrow rim of dark carved wood with a thin polished silver inner line, "
+   "and a small silver corner piece with a tiny blue crystal on each of the four corners. " + _NUDO +
+   "The whole inside is one large, flat, smooth, very dark midnight blue surface, completely empty, because the game writes and puts buttons on it. "
+   "The panel fills almost the whole image."),
+ _tavolo("tassello", "Tassello (il tasto piccolo)", "1:1", "pulsante",
+   _MAT + "One small square button tile with slightly cut corners, made like the attached button: a thick dark blue slab, a light blue crystal bevel "
+   "and a thin silver inner line, with a tiny silver rivet on each corner. " + _NUDO +
+   "The middle is plain, calm, empty dark blue, because the game puts an icon and a word on it. The tile fills almost the whole image."),
+ _icona("potere-mestolata", "Potere: Mestolata (Ottavia Mestolo)", "a big polished silver soup ladle with a wooden handle, swung diagonally, with a splash of warm amber broth flying out of it."),
+]
+
+ATTESA_5C = [
+ _tavolo("targhetta", "Targhetta (titoli ed etichette)", "2:1", "pulsante",
+   _MAT + "One long, low nameplate for a title: dark carved wood in the middle, a thin silver rim, and a small pointed silver end piece with a blue crystal "
+   "at the far left and far right, mirrored. Nothing at the top or bottom of the middle, because the game stretches it sideways. "
+   "The wide middle is flat, dark and completely empty, because the game writes on it."),
+ _tavolo("casella", "Casella incassata (righe, campi, scelte)", "2:1", "pulsante",
+   _MAT + "One wide, low, shallow recessed field, as if carved into the surface: a very thin dull silver rim with softly cut corners and a subtle inner shadow at the top. "
+   + _NUDO + "The inside is flat, smooth, very dark blue and completely empty. No crystals, no rivets. The field fills almost the whole image."),
+ ("fondo-sala", "Fondo delle schermate di attesa", "16:9", "pulsante",
+   "Wide 16:9 landscape background for a game's waiting screens: the inside of a crooked fantasy tavern at night, seen straight on, dark wooden walls and beams, "
+   "a leaded window with two moons on the left, a few warm candles only near the side edges, deep midnight blue shadows. Dim, soft and low in contrast; "
+   "the whole central area is calm and empty, because the game puts windows and portraits there. No characters, no animals, no tables in front, no interface. "
+   "Use the attached picture only for colours and brushwork: do not draw a button. " + STYLE, None),
+ _icona("potere-oroscopo", "Potere: Oroscopo (Baldovino)", "a small silver astrolabe ring around a glowing blue crystal ball, with two little gold stars."),
+ _icona("potere-sottosopra", "Potere: Sottosopra (Dama Rosalinda)", "two thick curved arrows chasing each other in a circle, the upper one amber gold and the lower one ruby red, around a tiny silver hourglass."),
+ _icona("potere-carica", "Potere: Alla carica! (Sergente Grufolo)", "a curved ivory war horn with silver bands and a small ruby red pennant flying from it."),
+ _icona("potere-testa-o-croce", "Potere: Testa o croce (Conte Baffetto)", "one golden coin spinning in the air, seen tilted, with a crescent moon on it and two curved silver motion arcs around it."),
+ _icona("potere-cantina", "Potere: Dalla cantina (Nonno Tappo)", "an old dusty deep violet glass bottle with a popped cork and a little swirl of blue magic light coming out of the neck, with a blank label."),
+ _icona("potere-pentole", "Potere: Pentole addosso (Ser Gisella Latta)", "a dented copper cooking pot worn upside down as a knight's helmet, with a riveted silver visor under it."),
+ _icona("potere-conto", "Potere: Conto in sospeso (Nebbia)", "a small dark leather coin pouch tied with a violet cord, with one golden coin slipping out of it."),
+ ("icona-gioco", "Icona dell'app", "1:1", "pulsante",
+   "Square 1:1 app icon for an original fantasy game: a big polished silver soup ladle crossing a large pale crescent moon, with a small warm amber glow inside the ladle, "
+   "on a deep midnight blue and violet night sky with a few tiny stars. The background fills the whole square up to all four edges: no frame, no rounded corners, no transparency. "
+   "Ladle and moon are large, bold and simple, and stay inside the central two thirds of the square, because phones cut the edges. "
+   "Use the attached picture only for materials and painting style: do not draw a button. " + STYLE, None),
+]
