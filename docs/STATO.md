@@ -20,7 +20,7 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 02/01/2
 | 5B | Ritocco del tavolo | approvato |
 | 8C | Suoni e scontri più seri | approvato |
 | 9B | Partite online | da provare |
-| 10A | Sei fazioni nuove e 8 eroi: solo progetto | in corso |
+| 10A | Sei fazioni nuove e 8 eroi: solo progetto | da provare |
 | 10B | Prime due fazioni giocabili (Zannaferro, Stirpe del Gelo) | da fare |
 | 10C | Le altre quattro fazioni giocabili | da fare |
 | 10D | Gli 8 eroi nuovi (16 in tutto) | da fare |
@@ -426,7 +426,7 @@ Quando si farà:
 - Verificare anche le creature che schiera, comprese quelle avute da triple e magie.
 - Poi proporre in parole semplici come ammorbidire Facile e Normale. Non cambiare niente senza il sì dell'utente.
 
-## Compito 10: sei categorie nuove (10A in corso)
+## Compito 10: sei categorie nuove (10A da provare)
 
 Diviso il 02/01/2027 in 10A (solo progetto), 10B (prime due fazioni giocabili), 10C (altre quattro) e 10D (8 eroi).
 
@@ -442,6 +442,21 @@ Aggiunto il 02/01/2027, solo annotato, non realizzato: **8 nuovi eroi** (16 in t
 - Originali, alcuni legati alle nuove categorie, ognuno con un potere diverso.
 - Nessun nome o potere copiato dal gioco di riferimento.
 - Nomi, poteri e numeri li approva l'utente **prima** di realizzarli; i ritratti li genera lui con Gemini.
+
+### 10A: progetto (da approvare, 02/01/2027)
+
+Sei fazioni (9 creature ciascuna, livelli 1-6 come Dispensa e Lanterne) e 8 eroi: [FAZIONI_NUOVE.md](FAZIONI_NUOVE.md), pagina da telefono in `proposte/fazioni/`. Copia privata dell'utente: https://claude.ai/artifact/KJ2HPqeatuBzC71fd1BnBu (si ripubblica sullo stesso link). Gioco e dati del gioco non toccati. L'utente approva fazione per fazione; **a ogni approvazione si aggiungono i suoi prompt Gemini alla pagina delle immagini**.
+
+Regole nuove proposte: «Quando attacca» (Zannaferro), «Al gelo» e «perde attacco» (Stirpe del Gelo), posti vuoti e dare Rinascita (Figli della Mezzanotte), «Macigno» (Spaccamonti), «Quando vendi» e dare Veleno (Megere). Vermi di Brace: nessuna, solo un gettone nuovo (Vermetto).
+
+Proposte del Costruttore da confermare: l'eroe di una fazione compare solo se la fazione è sorteggiata.
+
+Da controllare nel 10B-10D:
+- numeri non ancora provati con le simulazioni;
+- con 5 fazioni le creature in gioco sono 49 invece di 40: le triple saranno un po' più rare;
+- gli avversari del computer vanno istruiti a congelare, vendere e lasciare posti vuoti;
+- il regolamento dice «4 fazioni» per «una creatura di ogni fazione»: diventerà «ogni fazione presente»;
+- nomi controllati solo a memoria contro il gioco di riferimento, non con una ricerca.
 
 ## Compito 18: aggiornamenti periodici (da fare)
 
