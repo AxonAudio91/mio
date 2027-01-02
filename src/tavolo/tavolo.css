@@ -153,11 +153,12 @@
 /* La miccia degli ultimi secondi: brucia attraverso il tavolo, tra vendita e campo. Il movimento è in miccia.ts. */
 .miccia { position: absolute; left: 107px; right: 107px; top: calc(50% - 2px); height: 4px; pointer-events: none; z-index: 2; }
 .miccia[hidden] { display: none; }
-.miccia .taglio { position: absolute; left: 0; right: 0; top: -5px; bottom: -5px; overflow: hidden; will-change: transform; }
-.miccia i { position: absolute; left: 0; right: 0; top: 5px; height: 4px; border-radius: 2px; background: repeating-linear-gradient(90deg, #d9b27a 0 6px, #8a6434 6px 10px); box-shadow: 0 0 5px #000; will-change: transform; }
+.miccia .taglio { position: absolute; left: 0; right: 0; top: -5px; height: 14px; overflow: hidden; will-change: transform; }
+.miccia i { position: absolute; left: 0; right: 0; top: 0; height: 14px; background: left center / auto 100% repeat-x; will-change: transform; }
 .miccia .fiamma { position: absolute; inset: 0; will-change: transform; }
-.miccia b { position: absolute; right: -8px; top: -6px; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(#fff 15%, #ffd24a 40%, #ff4a1a 65%, transparent 72%); animation: scintilla .25s infinite alternate; }
-@keyframes scintilla { to { scale: 1.45; rotate: 40deg; } }
+/* Il cuore della fiamma (a metà in largo, al 58% in alto) sta sulla punta della corda. */
+.miccia b { position: absolute; right: -18px; top: -21px; width: 36px; height: 39px; background: center / contain no-repeat; transform-origin: 50% 58%; animation: scintilla .18s ease-in-out infinite alternate; }
+@keyframes scintilla { from { scale: .94; rotate: -6deg; } to { scale: 1.1; rotate: 7deg; } }
 
 .inserisci { position: absolute; width: 3px; border-radius: 2px; background: var(--luce); box-shadow: 0 0 8px var(--luce); pointer-events: none; }
 .inserisci[hidden] { display: none; }

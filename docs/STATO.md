@@ -363,7 +363,7 @@ Come si prova con un amico:
 4. Lui tocca «Entra» nel riquadro che gli compare; tu premi «Inizia».
 5. Durante la partita: l'amico chiude il gioco, dopo un turno lo riapre e tocca «Rientra».
 
-## Correzioni del 02/01/2027 (da provare)
+## Correzioni del 02/01/2027 (approvate dall'utente il 02/01/2027)
 
 Chieste dall'utente il 02/01/2027, con due video da iPhone. Regole e carte invariate.
 
@@ -376,7 +376,13 @@ Chieste dall'utente il 02/01/2027, con due video da iPhone. Regole e carte invar
 
 Provato: `npm test`, `npm run prova` (compresi amici e online), e una partita online con il server in locale nel motore di Safari su computer (WebKitGTK): carte riallineate, 253 fotogrammi di miccia senza ritorni (passo massimo 1,1 punti), nessun errore. **Non provato su un iPhone.**
 
-Miccia più bella: due prompt nuovi (voci 97 e 98) nella pagina di `immagini-ia`; si monta quando arrivano le immagini.
+### Miccia disegnata (da provare)
+
+Corda e fiamma generate dall'utente (voci 97 e 98), montate con `strumenti/miccia-immagini.py`. Il movimento è quello approvato. Provata nel motore di Safari su computer, non su un iPhone.
+
+## Compito 9C: Duello 1 contro 1 (in attesa delle scelte dell'utente)
+
+Prima di realizzarlo vanno scelti il bilanciamento di danni e durata e il comportamento alla disconnessione. Stima su 200 partite tra due avversari automatici: con 30 di vita e il tetto 5/10/15, mediana 11 turni (8 su 10 tra 8 e 13); senza tetto, mediana 10 turni e colpi fino a 35.
 
 ## Compito 10: sei categorie nuove (da fare)
 

@@ -59,10 +59,10 @@ for x in D['magie']:
 
 for file, titolo, formato, rif, testo, fondo in TAVOLO:
     aggiungi('Tavolo nuovo', file, titolo, formato, rif, testo, False, fondo)
-# Le voci fino alla 96 sono già state generate: la pagina le tiene chiuse in fondo e non le conta.
+# Le voci fino alla 98 sono già state generate: la pagina le tiene chiuse in fondo e non le conta.
 for v in voci:
-    v['fatta'] = v['n'] <= 96
-    if not v['fatta']:
+    v['fatta'] = v['n'] <= 98
+    if v['n'] > 96:
         v['gruppo'] = 'La miccia'
 gruppi[:] = [g for g in gruppi if g != 'Tavolo nuovo'] + ['La miccia']
 

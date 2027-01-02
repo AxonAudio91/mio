@@ -16,7 +16,7 @@ Il 01/01/2027 l'utente ha generato anche il fondo del tavolo (prompt dato in un'
 
 ## Miccia (02/01/2027)
 
-Voci 97 (corda) e 98 (fiamma), richieste dall'utente: **da generare**. La corda è 16:9 e deve ripetersi affiancata.
+Voci 97 (corda) e 98 (fiamma), richieste dall'utente: generate e montate il 02/01/2027 con `strumenti/miccia-immagini.py`.
 
 ## Aggiunte del 4B-2
 

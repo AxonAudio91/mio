@@ -1,13 +1,24 @@
-// La miccia degli ultimi secondi. Si muove con un'unica animazione lineare lunga quanto la miccia:
+// La miccia degli ultimi secondi, con la corda e la fiamma disegnate dall'utente. Si muove con un'unica animazione lineare lunga quanto la miccia:
 // niente inseguimenti a scatti. Il conto del turno resta del tavolo, qui si allinea soltanto.
 // (Con una transizione di `left` riavviata ogni 100 ms, l'iPhone faceva ripartire la fiamma
 // dall'inizio ogni volta.)
+
+import { immagine } from '../immagini';
+
+const CORDA = immagine('tavolo/miccia-corda');
+const FIAMMA = immagine('tavolo/miccia-fiamma');
 
 /** Oltre questa differenza (ms) l'animazione si rimette in pari col conto. */
 const TOLLERANZA = 200;
 
 export function miccia(el: HTMLElement, secondi: number) {
-  el.innerHTML = '<span class="taglio"><i></i></span><span class="fiamma"><b></b></span>';
+  el.innerHTML = `<span class="taglio"><i style="background-image:url(${CORDA})"></i></span><span class="fiamma"><b style="background-image:url(${FIAMMA})"></b></span>`;
+  // La miccia compare a dieci secondi dalla fine: le immagini devono essere già pronte.
+  for (const src of [CORDA, FIAMMA]) {
+    const img = new Image();
+    img.src = src;
+    img.decode().catch(() => {});
+  }
   const [taglio, corda, fiamma] = ['.taglio', 'i', '.fiamma'].map((s) => el.querySelector<HTMLElement>(s)!);
   const durata = secondi * 1000;
   let moti: Animation[] = [];
