@@ -132,3 +132,4 @@
 | 02/01/2027 | Dopo il 10D si fa il 10E, «Più carte per ogni fazione»: circa 22 creature per tutte le 10 fazioni, a ondate di 4-5 per fazione, ognuna approvata e bilanciata; le carte attuali non cambiano | Dall'Architetto, richiesta dell'utente |
 | 02/01/2027 | 10B, 10C e 10D montati insieme, con le immagini 102–111 e 117–120 | Detto dall'utente («ora monta tutto sul gioco») |
 | 02/01/2027 | Online gli eroi offerti a testa sono (eroi possibili / persone), al massimo 4 (scelta del Costruttore) | Gli eroi non si ripetono e quelli di fazione dipendono dal sorteggio |
+| 02/01/2027 | Agata la Doratrice: il premio passa da +3/+3 a +1/+1 | Troppo forte nelle simulazioni; detto dall'utente («sì») |

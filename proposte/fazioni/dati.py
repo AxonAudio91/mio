@@ -114,6 +114,6 @@ EROI = [
  dict(nome="Zia Malerba", fazione="Megere della Palude", potere="Ingrediente segreto", costo=None, armatura=12, testo="La prima volta che vendi in un turno, una tua creatura a caso ottiene +1/+2.", aspetto="Strega alta ed elegante col cappello di erbe, che annusa le radici."),
  dict(nome="Mastro Cenerino", fazione="Vermi di Brace", potere="Scintille", costo=None, armatura=10, testo="Inizio scontro: infligge 1 danno a 2 creature nemiche a caso.", aspetto="Spazzacamino minuto seduto nel camino, che nutre un vermetto."),
  dict(nome="Fra Baratto", fazione="Per tutti", potere="Impegnare l'elmo", costo=0, armatura=20, testo="Perdi 3 armatura e ottieni 1 moneta.", aspetto="Frate rotondo al banco dei pegni, che morde una moneta."),
- dict(nome="Agata la Doratrice", fazione="Per tutti", potere="Foglia d'oro", costo=None, armatura=14, testo="Quando giochi una creatura dorata, le tue creature ottengono +3/+3.", aspetto="Artigiana riccia con lenti da lavoro che soffia una nuvola di foglia d'oro."),
+ dict(nome="Agata la Doratrice", fazione="Per tutti", potere="Foglia d'oro", costo=None, armatura=14, testo="Quando giochi una creatura dorata, le tue creature ottengono +1/+1.", aspetto="Artigiana riccia con lenti da lavoro che soffia una nuvola di foglia d'oro."),
 ]
 

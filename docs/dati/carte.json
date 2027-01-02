@@ -256,7 +256,7 @@
    "potere": "Foglia d'oro",
    "costo": null,
    "armatura": 14,
-   "testo": "Quando giochi una creatura dorata, le tue creature ottengono +3/+3.",
+   "testo": "Quando giochi una creatura dorata, le tue creature ottengono +1/+1.",
    "visivo": "Artigiana riccia con lenti da lavoro che soffia una nuvola di foglia d'oro.",
    "verde": false
   }

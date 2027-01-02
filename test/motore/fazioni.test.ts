@@ -391,7 +391,7 @@ describe('gli eroi nuovi', () => {
   it('Agata: giocare una dorata fa crescere tutte', () => {
     const a = muta(1, 1);
     gioca(oro('Sassolino'), [a], 1, 'agata');
-    expect(n(a)).toEqual([4, 4]);
+    expect(n(a)).toEqual([2, 2]);
   });
 });
 

@@ -477,7 +477,7 @@ Fatti insieme, su richiesta dell'utente.
 - Gli eroi nuovi non hanno un'icona del potere.
 - Le partite salvate prima dell'aggiornamento continuano con le 4 fazioni di prima.
 
-Prove: 382 automatiche, quelle nel browser (gioco, amici, online), 6000 partite simulate senza errori. Le 10 fazioni sono equilibrate (tra 11,3% e 14,5% di vittorie). **Agata la Doratrice è troppo forte**: vince il 34% delle partite contro il 12,5% medio; con «+1/+1» invece di «+3/+3» scende al 18% (3000 partite). Carta non cambiata: decide l'utente. Deboli: Gruna 7,5%, Orsolo 7,2%, Ferrante 7,3% (come Rosalinda e Ottavia, 6-7%).
+Prove: 382 automatiche, quelle nel browser (gioco, amici, online), 6000 partite simulate senza errori. Le 10 fazioni sono equilibrate (tra 11,3% e 14,5% di vittorie). **Agata la Doratrice** era troppo forte (34% di vittorie con «+3/+3»): portata a «+1/+1» con il sì dell'utente il 02/01/2027 (circa 18%, 3000 partite). Deboli: Gruna 7,5%, Orsolo 7,2%, Ferrante 7,3% (come Rosalinda e Ottavia, 6-7%).
 
 Cosa prova l'utente: qualche partita contro il computer, poi una online.
 

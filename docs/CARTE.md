@@ -130,7 +130,7 @@ Frate del banco dei pegni: tutto ha un prezzo, anche l’elmo.
 
 Artigiana precisa: ciò che tocca, prima o poi luccica.
 
-- **Foglia d'oro** (passivo): Quando giochi una creatura dorata, le tue creature ottengono +3/+3.
+- **Foglia d'oro** (passivo): Quando giochi una creatura dorata, le tue creature ottengono +1/+1.
 - Armatura: 14
 - Immagine: Artigiana riccia con lenti da lavoro che soffia una nuvola di foglia d'oro.
 

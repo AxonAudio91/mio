@@ -170,4 +170,4 @@ Novità:
 | Zia Malerba | Megere della Palude | Ingrediente segreto | passivo | 12 | La prima volta che vendi in un turno, una tua creatura a caso ottiene +1/+2. | Strega alta ed elegante col cappello di erbe, che annusa le radici. |
 | Mastro Cenerino | Vermi di Brace | Scintille | passivo | 10 | Inizio scontro: infligge 1 danno a 2 creature nemiche a caso. | Spazzacamino minuto seduto nel camino, che nutre un vermetto. |
 | Fra Baratto | Per tutti | Impegnare l'elmo | 0 | 20 | Perdi 3 armatura e ottieni 1 moneta. | Frate rotondo al banco dei pegni, che morde una moneta. |
-| Agata la Doratrice | Per tutti | Foglia d'oro | passivo | 14 | Quando giochi una creatura dorata, le tue creature ottengono +3/+3. | Artigiana riccia con lenti da lavoro che soffia una nuvola di foglia d'oro. |
+| Agata la Doratrice | Per tutti | Foglia d'oro | passivo | 14 | Quando giochi una creatura dorata, le tue creature ottengono +1/+1. | Artigiana riccia con lenti da lavoro che soffia una nuvola di foglia d'oro. |
