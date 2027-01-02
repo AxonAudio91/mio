@@ -18,7 +18,7 @@ function riservaTorna(p: Partita) {
     for (const x of g.campo) piu(x.carta, x.copie);
     for (const x of g.mano) if (x.tipo === 'creatura') piu(x.creatura.carta, x.creatura.copie);
   }
-  for (const [nome, def] of CREATURE) expect(conta[nome], nome).toBe(COPIE[def.livello]);
+  for (const [nome, def] of CREATURE) if (nome in p.riserva) expect(conta[nome], nome).toBe(COPIE[def.livello]);
 }
 
 describe('danni all’eroe', () => {

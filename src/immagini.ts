@@ -87,6 +87,12 @@ const TARGHE: Record<string, [string, string]> = {
   lanterne: ['Lanterne', 'M9 4V2h6v2zM7 5h10l-2 3H9zM8 9h8v9H8zM7 19h10v3H7z'],
   gazze: ['Gazze', 'M21 3C11 3 5 10 5 18l-2 3 3-1c9 0 15-6 15-17zM6 19 16 8'],
   avventori: ['Avventore', 'M5 6h11v15H5zM16 9h3a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-3'],
+  zannaferro: ['Zannaferro', 'M5 3c8 2 14 8 15 18-5-7-9-10-15-11z'],
+  gelo: ['Gelo', 'M12 2v20M3 7l18 10M21 7 3 17M9 4l3 3 3-3M9 20l3-3 3 3'],
+  mezzanotte: ['Mezzanotte', 'M15 3a9 9 0 1 0 6 13 8 8 0 0 1-6-13z'],
+  spaccamonti: ['Spaccamonti', 'M2 20 9 6l4 7 3-4 6 11z'],
+  megere: ['Megere', 'M6 9h12l1 6a7 6 0 0 1-14 0zM4 9h16M10 4v2M14 3v3'],
+  vermi: ['Vermi', 'M4 20c0-7 8-3 8-9s4-8 8-6'],
   magia: ['Magia', 'M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'],
 };
 

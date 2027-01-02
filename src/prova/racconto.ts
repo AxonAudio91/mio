@@ -110,6 +110,9 @@ export function racconta({ partita, eventi }: PartitaGiocata): Racconto {
       case 'monete':
         azione(e.g, `guadagna ${e.quante} ${e.quante === 1 ? 'moneta' : 'monete'}`);
         break;
+      case 'evocato':
+        azione(e.g, `evoca ${e.carta}`);
+        break;
       case 'armatura':
         azione(e.g, `ottiene ${e.quanta} armatura`);
         break;
@@ -188,6 +191,9 @@ export function raccontaScontro(scontro: Scontro, corto: (i: number) => string, 
       }
       case 'scudo':
         passi.push(`${chi(e.id)} ottiene Scudo.`);
+        break;
+      case 'parola':
+        passi.push(`${chi(e.id)} ottiene ${e.parola === 'doppio' ? 'Doppio attacco' : e.parola[0]!.toUpperCase() + e.parola.slice(1)}.`);
         break;
       case 'scudoPerso':
         passi.push(`${chi(e.id)} perde lo Scudo.`);

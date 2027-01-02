@@ -39,9 +39,11 @@ export const primaDelPrimoAttacco = (eventi: EventoScontro[]) => {
 export const EROI8 = ['ottavia', 'baldovino', 'rosalinda', 'grufolo', 'baffetto', 'tappo', 'gisella', 'nebbia'];
 
 /** Una partita in cui il giocatore 0 ha l'eroe scelto; campo, mano e monete si preparano a mano. */
-export function tavolo(eroe = 'ottavia', seme = 7): { p: Partita; g: Giocatore } {
-  const eroi = [eroe, ...EROI8.filter((e) => e !== eroe)];
-  const { partita } = nuovaPartita({ seme, eroi });
+export const PRIME_QUATTRO = ['dispensa', 'muschio', 'lanterne', 'gazze'];
+
+export function tavolo(eroe = 'ottavia', seme = 7, fazioni: string[] = PRIME_QUATTRO): { p: Partita; g: Giocatore } {
+  const eroi = [eroe, ...EROI8.filter((e) => e !== eroe)].slice(0, 8);
+  const { partita } = nuovaPartita({ seme, eroi, fazioni });
   return { p: partita, g: partita.giocatori[0]! };
 }
 

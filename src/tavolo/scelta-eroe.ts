@@ -4,13 +4,15 @@ import { immagine, stileTasto } from '../immagini';
 import { eroe, iconaPotere, spiegazioni, stileTarga } from './pezzi';
 import { adatta } from './scala';
 import { creaCaso, mescola } from '../motore/caso';
+import { eroiPossibili, fazioniDellaPartita } from '../motore/carte';
 import { SALUTE_EROE } from '../motore/regole';
 
 export const EROI_OFFERTI = 4;
 
 /** Gli eroi offerti a inizio partita: a caso, ma sempre gli stessi con lo stesso numero di partita. */
 export function eroiOfferti(seme: number): (typeof CARTE.eroi)[number][] {
-  return mescola(creaCaso(seme ^ 0x0e01), [...CARTE.eroi]).slice(0, EROI_OFFERTI);
+  const possibili = eroiPossibili(fazioniDellaPartita(seme));
+  return mescola(creaCaso(seme ^ 0x0e01), CARTE.eroi.filter((e) => possibili.includes(e.id))).slice(0, EROI_OFFERTI);
 }
 
 export function sceltaEroe(
@@ -23,7 +25,7 @@ export function sceltaEroe(
   const offerti = typeof offerta === 'number' ? eroiOfferti(offerta) : CARTE.eroi.filter((e) => offerta.includes(e.id));
   let scelto = '';
   radice.innerHTML = `
-    <img class="quadro scuro" src="${immagine('fondi/tavolo')}" alt="">
+    <img class="quadro scuro" src="${immagine('fondi/sala')}" alt="">
     <div class="palco scelta-eroe">
       <h1>Scegli il tuo eroe</h1>
       <div class="eroi">${offerti

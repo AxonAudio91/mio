@@ -1,6 +1,7 @@
 // Lettura delle carte dai dati. I numeri degli effetti si prendono dal testo delle carte:
 // se in docs/dati/carte.json cambia un numero, il motore lo segue.
 import { CARTE } from '../dati/carte';
+import { creaCaso, mescola } from './caso';
 import type { Creatura } from './tipi';
 
 export interface DefCreatura {
@@ -19,6 +20,19 @@ export const GETTONI: ReadonlyMap<string, DefCreatura> = new Map(CARTE.gettoni.m
 export const MAGIE = new Map(CARTE.magie.map((m) => [m.nome, m]));
 export const EROI = new Map(CARTE.eroi.map((e) => [e.id, e]));
 export const FAZIONI: readonly string[] = CARTE.fazioni.map((f) => f.id);
+
+/** Quante fazioni entrano in ogni partita. */
+export const FAZIONI_PER_PARTITA = 5;
+
+/** Le fazioni di una partita: dipendono solo dal suo numero, così si sanno prima di scegliere l'eroe. */
+export function fazioniDellaPartita(seme: number): string[] {
+  const scelte = mescola(creaCaso(seme ^ 0x0fa2), [...FAZIONI]).slice(0, FAZIONI_PER_PARTITA);
+  return FAZIONI.filter((f) => scelte.includes(f));
+}
+
+/** Gli eroi che possono comparire: quello di una fazione solo se la fazione è in partita. */
+export const eroiPossibili = (fazioni: readonly string[]): string[] =>
+  CARTE.eroi.filter((e) => !('fazione' in e) || fazioni.includes(e.fazione as string)).map((e) => e.id);
 
 export const definizione = (nome: string): DefCreatura | undefined => CREATURE.get(nome) ?? GETTONI.get(nome);
 export const fazione = (nome: string): string => definizione(nome)?.fazione ?? 'avventori';

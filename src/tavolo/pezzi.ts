@@ -92,8 +92,11 @@ export function eroe(id: string, salute?: number, armatura?: number): string {
     ${salute === undefined ? '' : numero('vita', `destra${persa}`, salute, 'salute')}</span>`;
 }
 
-/** Le icone dei poteri già disegnate; gli altri eroi restano come prima. */
-const ICONE_POTERI: Record<string, string> = { ottavia: 'mestolata' };
+/** Le icone dei poteri disegnate; gli eroi nuovi non ne hanno ancora. */
+const ICONE_POTERI: Record<string, string> = {
+  ottavia: 'mestolata', baldovino: 'oroscopo', rosalinda: 'sottosopra', grufolo: 'carica',
+  baffetto: 'testa-o-croce', tappo: 'cantina', gisella: 'pentole', nebbia: 'conto',
+};
 
 export const iconaPotere = (id: string): string =>
   ICONE_POTERI[id] ? `<img class="icona-potere" src="${immagine(`poteri/${ICONE_POTERI[id]}`)}" alt="">` : '';

@@ -19,8 +19,8 @@ describe('coerenza con CARTE.md e con i dati', () => {
   });
 
   it('ogni creatura con un testo speciale ha il suo effetto, e nessun effetto è orfano', () => {
-    const paroleChiave = new Set(['Provocazione.', 'Veleno.', 'Rinascita.']);
-    const speciali = CARTE.creature.filter((x) => !paroleChiave.has(x.testo)).map((x) => x.nome);
+    const soloParole = /^((Provocazione|Scudo|Veleno|Rinascita|Doppio attacco)\.\s*)+$/;
+    const speciali = [...CARTE.creature, ...CARTE.gettoni].flatMap((x) => ('testo' in x && !soloParole.test(x.testo as string) ? [x.nome] : []));
     expect(Object.keys(EFFETTI).sort()).toEqual(speciali.sort());
   });
 

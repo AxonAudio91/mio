@@ -4,7 +4,7 @@ import { CREATURE, MAGIE, fazione, livelloDi } from '../carte';
 import * as R from '../regole';
 import type { Creatura, Mossa } from '../tipi';
 import type { Vista } from '../vista';
-import { dado, riordina, type Carattere } from './comune';
+import { barattoloDaVendere, capienza, dado, riordina, vuoleIlGelo, type Carattere } from './comune';
 
 /** Turno dal quale il bot vuole essere almeno a quel livello taverna. */
 const SALITA: [number, number][] = [[11, 6], [9, 5], [7, 4], [5, 3], [2, 2]];
@@ -50,6 +50,9 @@ export function mossaNormale(v: Vista, mosse: Mossa[], car: Carattere): Mossa {
     return c.tipo === 'creatura' ? forza(c.creatura, car, miei) * 10 + (m.posto === g.campo.length ? 1 : 0) : 0;
   });
   if (gioca) return gioca;
+  const barattolo = barattoloDaVendere(v);
+  if (barattolo >= 0) return { tipo: 'vendi', posto: barattolo };
+  const posti = capienza(v);
   if (peggiore && g.campo.length >= R.MAX_CAMPO && inMano.some((c) => forza(c, car, miei) > forza(peggiore.c, car, miei) + 2))
     return { tipo: 'vendi', posto: peggiore.posto };
 
@@ -77,10 +80,10 @@ export function mossaNormale(v: Vista, mosse: Mossa[], car: Carattere): Mossa {
     const nome = g.taverna[compra.posto]!;
     const voto = valoreInVendita(nome, car, miei);
     const soglia = 6 + v.turno + Math.floor(dado(v, car, 'soglia' + g.monete) * 3);
-    if (miei.length < R.MAX_CAMPO && (miei.length < 5 || voto >= soglia)) return compra;
-    if (peggiore && g.campo.length >= R.MAX_CAMPO && voto > forza(peggiore.c, car, miei) + 4)
+    if (miei.length < posti && (miei.length < 5 || voto >= soglia)) return compra;
+    if (peggiore && g.campo.length >= posti && voto > forza(peggiore.c, car, miei) + 4)
       return { tipo: 'vendi', posto: peggiore.posto };
-    if (g.campo.length < R.MAX_CAMPO && voto >= soglia) return compra;
+    if (g.campo.length < posti && voto >= soglia) return compra;
   }
 
   const sulCampo = g.campo.length;
@@ -100,13 +103,17 @@ export function mossaNormale(v: Vista, mosse: Mossa[], car: Carattere): Mossa {
       if (c.salute - c.attacco >= 3 && !c.veleno && !c.provocazione) return m;
     } else if (g.eroe === 'baldovino') {
       if (g.monete >= 1 + R.COSTO_CREATURA) return potere[0]!;
+    } else if (g.eroe === 'orsolo') {
+      return migliore(potere, (x) => forza(g.campo[x.bersaglio!]!, car, miei))!;
+    } else if (g.eroe === 'baratto') {
+      if (g.monete % R.COSTO_CREATURA === R.COSTO_CREATURA - 1) return potere[0]!;
     } else return potere[0]!;
   }
 
   if (g.monete >= R.COSTO_RICAMBIO + R.COSTO_CREATURA && di('ricambia')[0]) return { tipo: 'ricambia' };
   // Congela se in vendita c'è la terza copia di una creatura che non può ancora comprare.
   const terza = g.taverna.some((n) => n && miei.filter((c) => c.carta === n && !c.dorata).length === 2);
-  if (terza !== g.congelata) return { tipo: 'congela' };
+  if ((terza || vuoleIlGelo(v)) !== g.congelata) return { tipo: 'congela' };
 
   // Mette in ordine: attacco forte a sinistra, chi dà aiuto al vicino subito dopo.
   const ordine = [...g.campo].sort((a, b) => b.attacco - a.attacco || a.id - b.id);

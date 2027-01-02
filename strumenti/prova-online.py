@@ -109,7 +109,7 @@ try:
         tutti = [capo, bea, ciro]
         for pg in tutti:
             pg.wait_for_selector("[data-eroe]")
-            assert pg.locator("[data-eroe]").count() == 2, "in tre si sceglie tra 2 eroi"
+            assert pg.locator("[data-eroe]").count() in (3, 4), "in tre si sceglie tra 3 o 4 eroi"
         for pg in tutti:
             pg.wait_for_function("[...document.querySelectorAll('.eroe img')].every(i => i.complete && i.naturalWidth > 0)", timeout=15000)
         foto(bea, "eroi")

@@ -1,7 +1,7 @@
 // Lo scontro: si combatte su copie dei due campi e si produce l'elenco ordinato degli eventi.
 import { intero, scegli, type Caso } from './caso';
 import { EROI, livelloDi, nuovaCreatura } from './carte';
-import { EFFETTI, type Arena, type Effetto } from './effetti';
+import { EFFETTI, EROI_SCONTRO, type Arena, type Effetto } from './effetti';
 import { MAX_CAMPO } from './regole';
 import type { Creatura, EventoScontro, MotivoFine, Schieramento } from './tipi';
 
@@ -102,6 +102,11 @@ export function combatti(a: Schieramento, b: Schieramento, caso: Caso, opzioni: 
       if (c.scudo) return;
       c.scudo = true;
       eventi.push({ tipo: 'scudo', id: c.id });
+    },
+    parola(c, parola) {
+      if (c[parola]) return;
+      c[parola] = true;
+      eventi.push({ tipo: 'parola', id: c.id, parola });
     },
     danni(c, quanti) {
       ferisci(c as Unita, quanti);
@@ -217,13 +222,13 @@ export function combatti(a: Schieramento, b: Schieramento, caso: Caso, opzioni: 
   // Inizio scontro: eroe del primo lato, eroe dell'altro, poi le creature.
   for (const l of [primo, altro(primo)]) {
     const eroe = lati[l].eroe;
-    if (eroe !== 'grufolo') continue;
+    const potere = eroe ? EROI_SCONTRO[eroe] : undefined;
+    if (!potere) continue;
     coda.push(() => {
-      const c = vive(l)[0];
-      if (!c) return;
-      // "attacco pari al tuo livello taverna"
-      eventi.push({ tipo: 'effetto', lato: l, id: null, nome: EROI.get(eroe)!.potere });
-      arena.potenzia(c, lati[l].livello, 0);
+      const campo = vive(l);
+      if (!campo.length) return;
+      eventi.push({ tipo: 'effetto', lato: l, id: null, nome: EROI.get(eroe!)!.potere });
+      potere(arena, campo, vive(altro(l)), lati[l].livello);
     });
   }
   for (const l of [primo, altro(primo)])
@@ -265,6 +270,14 @@ export function combatti(a: Schieramento, b: Schieramento, caso: Caso, opzioni: 
       const colpi = attaccante.doppio ? 2 : 1;
       for (let i = 0; i < colpi && !catena && attacchi < maxAttacchi; i++) {
         if (attaccante.morta || attaccante.attacco <= 0) break;
+        // «Quando attacca» si risolve prima del colpo.
+        const prima = effetti[attaccante.carta]?.quandoAttacca;
+        if (prima) {
+          const chi = attaccante;
+          inCoda(chi, () => attiva(chi, prima));
+          svuotaCoda();
+          if (catena || chi.morta || chi.attacco <= 0) break;
+        }
         const nemici = vive(altro(lato));
         const scudi = nemici.filter((u) => u.provocazione);
         const bersaglio = scegli(caso, scudi.length ? scudi : nemici);

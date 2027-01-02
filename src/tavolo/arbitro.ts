@@ -1,9 +1,10 @@
 // L'arbitro di una partita contro il computer: crea la partita, fa giocare i 7 avversari
 // e dà al tavolo solo ciò che un giocatore può vedere e fare. Online (compito 9) questo
 // lavoro passerà al server, e il tavolo resterà uguale.
-import { CARTE } from '../dati/carte';
 import {
   arrendi,
+  eroiPossibili,
+  fazioniDellaPartita,
   eventiPer,
   mosseValide,
   muovi,
@@ -75,10 +76,10 @@ export const IO = 0;
 
 export function nuovoStato(eroe: string, seme: number, difficolta: Difficolta): Stato {
   const caso = creaCaso(seme ^ 0x5eed);
-  const altri = mescola(caso, CARTE.eroi.map((e) => e.id).filter((id) => id !== eroe)).slice(0, 7);
+  const altri = mescola(caso, eroiPossibili(fazioniDellaPartita(seme)).filter((id) => id !== eroe)).slice(0, 7);
   const { partita } = nuovaPartita({ seme, eroi: [eroe, ...altri] });
   const caratteri = partita.giocatori.map(() => ({
-    fazione: CARTE.fazioni[intero(caso, CARTE.fazioni.length)]!.id,
+    fazione: partita.fazioni[intero(caso, partita.fazioni.length)]!,
     sale: intero(caso, 2 ** 31),
     difficolta,
   }));

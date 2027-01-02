@@ -378,6 +378,13 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
         lampo(dove(e.id), 'vetro');
         scritta(dove(e.id), 'Scudo', 'vetro');
         break;
+      case 'parola': {
+        const nomi = { provocazione: 'Provocazione', veleno: 'Veleno', rinascita: 'Rinascita', doppio: 'Doppio attacco' };
+        senti('evoca', 0.6, 1.4);
+        lampo(dove(e.id), e.parola === 'veleno' ? 'veleno' : 'bene');
+        scritta(dove(e.id), nomi[e.parola], e.parola === 'veleno' ? 'veleno' : 'bene');
+        break;
+      }
       case 'veleno':
         senti('veleno', 0.7);
         diCarta(dove(e.id), trova(campi, e.da)!.u.carta, 'abilita');

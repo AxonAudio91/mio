@@ -39,3 +39,11 @@ button.scelta { padding: 0 8px; min-height: 40px; font-family: Philosopher, Geor
 .potere.con-icona > span:first-child { position: absolute; left: 0; right: 0; bottom: -3px; text-shadow: 0 0 3px #050722, 0 0 3px #050722, 0 0 3px #050722; }
 .potere.spento .icona-potere { filter: grayscale(.6) brightness(.9); }
 .potere-scelto .icona-potere, .potere-di-eroe .icona-potere { width: 30px; height: 30px; margin-right: 5px; vertical-align: middle; }
+
+/* Casella: le voci larghe del menu. Targhetta: gli avvisi e i titoli delle schermate. */
+.menu-palco .modi .voce { border: 10px solid transparent; border-image: var(--casella) 28 66 fill / 12px 28px stretch; border-radius: 0; background: none; padding: 0 20px; min-height: 46px; text-shadow: 0 1px 2px var(--contorno), 0 0 3px var(--contorno); }
+:root .palco .avviso, :root .scelta-eroe > h1 { border: 10px solid transparent; border-image: var(--targhetta) 30 62 fill / 15px 31px stretch; border-radius: 0; background: none; box-shadow: none; padding: 1px 14px; }
+:root .scelta-eroe > h1 { width: max-content; }
+/* Le icone del menu disegnate. */
+.voce.piccola .icona-menu { width: 22px; height: 22px; }
+.menu-palco .voce.piccola small { line-height: 1; }

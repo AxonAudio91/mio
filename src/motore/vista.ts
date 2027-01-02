@@ -7,6 +7,8 @@ export type Pubblico = Pick<Giocatore, 'indice' | 'nome' | 'eroe' | 'salute' | '
 
 export interface Vista {
   turno: number;
+  /** Le fazioni in gioco: le sanno tutti. */
+  fazioni: string[];
   finita: boolean;
   vincitore: number | null;
   io: Giocatore;
@@ -18,6 +20,7 @@ export interface Vista {
 export function vista(p: Partita, i: number): Vista {
   return structuredClone({
     turno: p.turno,
+    fazioni: p.fazioni,
     finita: p.finita,
     vincitore: p.vincitore,
     io: p.giocatori[i]!,

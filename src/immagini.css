@@ -48,6 +48,12 @@
 .targa.lanterne { --smalto: #27404c; --forma: polygon(9px 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 9px 100%, 0 50%); }
 .targa.gazze { --smalto: #3a3049; --forma: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%, 8px 50%); }
 .targa.avventori { --smalto: #30343f; --forma: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px); }
+.targa.zannaferro { --smalto: #56281f; --forma: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 7px 100%); }
+.targa.gelo { --smalto: #1f4256; --forma: polygon(8px 0, calc(100% - 8px) 0, 100% 28%, calc(100% - 5px) 50%, 100% 72%, calc(100% - 8px) 100%, 8px 100%, 0 72%, 5px 50%, 0 28%); }
+.targa.mezzanotte { --smalto: #2a2050; --forma: inset(0 round 4px 4px 999px 999px); }
+.targa.spaccamonti { --smalto: #4a4032; --forma: polygon(7px 0, calc(100% - 12px) 0, 100% 35%, calc(100% - 5px) 100%, 10px 100%, 0 65%); }
+.targa.megere { --smalto: #24422c; --forma: inset(0 round 3px 999px); }
+.targa.vermi { --smalto: #5a2210; --forma: polygon(0 50%, 9px 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 3px) 100%, 3px 100%); }
 .targa.magia { --smalto: #47303f; --forma: polygon(0 50%, 8px 22%, 16px 0, calc(100% - 16px) 0, calc(100% - 8px) 22%, 100% 50%, calc(100% - 8px) 78%, calc(100% - 16px) 100%, 16px 100%, 8px 78%); }
 
 /* Pulsanti: le due estremità restano intere, si allunga solo il centro. */

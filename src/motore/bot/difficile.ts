@@ -5,7 +5,7 @@ import { fazione, FAZIONI, livelloDi, MAGIE, valori } from '../carte';
 import * as R from '../regole';
 import type { Creatura, Mossa } from '../tipi';
 import type { Vista } from '../vista';
-import { copieNonDorate, inMano, mie, migliore, quanteDi, riordina, scelte, stampata, type Carattere } from './comune';
+import { barattoloDaVendere, capienza, vuoleIlGelo, copieNonDorate, inMano, mie, migliore, quanteDi, riordina, scelte, stampata, type Carattere } from './comune';
 
 /** Turno dal quale vuole essere almeno a quel livello taverna. */
 const SALITA: [number, number][] = [[12, 6], [10, 5], [7, 4], [5, 3], [2, 2]];
@@ -14,12 +14,15 @@ const SALITA: [number, number][] = [[12, 6], [10, 5], [7, 4], [5, 3], [2, 2]];
 function scegliFazione(v: Vista, car: Carattere): string {
   if (car.fissa) return car.fazione;
   const miei = mie(v);
-  return migliore(FAZIONI, (f) =>
+  return migliore(v.fazioni, (f) =>
     miei.filter((c) => fazione(c.carta) === f).reduce((s, c) => s + livelloDi(c.carta) + (c.dorata ? 4 : 0) + 1, f === car.fazione ? 0.5 : 0),
   )!;
 }
 
-const EVOCATORI = ['Pagnotta Scappata', 'Cesto di Panini', 'Torta a Sorpresa', 'Sua Maestà la Credenza'];
+const EVOCATORI = [
+  'Pagnotta Scappata', 'Cesto di Panini', 'Torta a Sorpresa', 'Sua Maestà la Credenza',
+  'Gemelli delle Mannaie', 'Pupazzo di Guardia', 'Ululatore', 'Frana Ambulante', 'Nido di Cenere',
+];
 const DA_MAGIA = ['Apprendista Stregato', 'Baronessa Cornacchia', 'Procione Alchimista', 'Gazza Spadaccina'];
 
 /**
@@ -83,6 +86,57 @@ function valore(v: Vista, car: Carattere, c: Creatura, nuova: boolean): number {
     case 'Grande Rospo Lunare': cresce = muschio * 4; break;
     case 'Faro Errante': scontro = altre.length * 3; break;
     case 'Re dei Borsaioli': scontro = 12; break;
+    case 'Zanna Novizia': scontro = 2; break;
+    case 'Tamburino di Guerra': scontro = Math.min(2, altre.length) * 2; break;
+    case 'Lanciaccette': scontro = 4; break;
+    case 'Bruto Sfregiato': scontro = quanteDi(altre, 'zannaferro') * 2; break;
+    case "Maestra d'Armi": arrivo = quanteDi(altre, 'zannaferro') * 2; break;
+    case 'Gemelli delle Mannaie': scontro = 8; break;
+    case 'Portastendardo di Ferro': scontro = quanteDi(altre, 'zannaferro') * 5; break;
+    case 'Capoclan Spaccaelmi': scontro = quanteDi(altre, 'zannaferro') * 6; break;
+    case 'Urzanna, Madre di Guerra': scontro = 20; break;
+    case 'Lucciola di Brina': cresce = 1; break;
+    case 'Volpina delle Nevi': scontro = 3; break;
+    case 'Pupazzo di Guardia': scontro = 4; break;
+    case 'Pescatrice del Ghiaccio': cresce = Math.min(2, altre.length); break;
+    case 'Lince Bianca': scontro = 6; break;
+    case 'Tessitrice di Ghiaccio': scontro = 4; break;
+    case 'Tricheco Mercante': cresce = 2.5; break;
+    case 'Matriarca dei Ghiacci': cresce = quanteDi(altre, 'gelo') * 2; break;
+    case 'Vecchio Inverno': scontro = 24; break;
+    case 'Cucciolo Mannaro': scontro = altre.length < 4 ? 3 : 0; break;
+    case 'Sarta delle Pelli': arrivo = quanteDi(altre, 'mezzanotte') ? 5 : 0; break;
+    case 'Lupa Mannara': scontro = (7 - Math.max(1, altre.length + 1)) * 4; break;
+    case 'Ululatore': scontro = quanteDi(altre, 'mezzanotte') * 3 + 2; break;
+    case 'Cacciatrice della Luna': scontro = altre.length * 2; break;
+    case 'Capobranco Zannagrigia': scontro = altre.length < 5 ? altre.length * 7 : 0; break;
+    case 'La Bestia di Mezzanotte': scontro = (7 - Math.max(1, altre.length + 1)) * 8; break;
+    case 'Sassolino': cresce = 0.5; break;
+    case 'Raccattapietre': arrivo = quanteDi(altre, 'spaccamonti') ? 2 : 0; break;
+    case 'Pugno di Granito': scontro = c.salute / 2; break;
+    case 'Lavandaia di Roccia': cresce = 1; break;
+    case 'Scalpellino': arrivo = Math.min(2, altre.length) * 2; break;
+    case 'Frana Ambulante': scontro = quanteDi(altre, 'spaccamonti') * 3 + 3; break;
+    case 'Ariete di Basalto': cresce = quanteDi(altre, 'spaccamonti') + 1; break;
+    case 'Re sotto la Montagna': scontro = quanteDi(altre, 'spaccamonti') * 7 + c.salute / 2; break;
+    case 'Il Monte che Cammina': scontro = c.salute / 2; break;
+    case 'Megera Apprendista': cresce = 0.5; arrivo = 2; break;
+    case 'Rana da Pentolone': scontro = 0; break;
+    case 'Comare del Fango': cresce = 1; break;
+    case 'Vecchia del Calderotto': cresce = 1; break;
+    case 'Megera degli Spilli': scontro = altre.length ? 8 : 0; break;
+    case 'Tessitrice di Malocchi': cresce = quanteDi(altre, 'megere'); break;
+    case 'Mamma Melma': scontro = Math.min(2, altre.length) * 9; break;
+    case 'Gran Madre della Palude': cresce = altre.length * 1.2; break;
+    case 'Larva Ardente': scontro = 2; break;
+    case 'Verme Scavatore': scontro = 3; break;
+    case 'Bruco di Lava': scontro = 7; break;
+    case 'Nido di Cenere': scontro = 8; break;
+    case 'Sputabrace': scontro = 8; break;
+    case 'Verme Ingordo': scontro = quanteDi(altre, 'vermi') * 3; break;
+    case 'Serpente di Brace': scontro = 18; break;
+    case 'Madre Covatrice': scontro = quanteDi(altre, 'vermi') * 4; break;
+    case 'Il Verme sotto il Focolare': scontro = 35; break;
   }
   s += (scontro + cresce * orizzonte * 1.5 + (nuova ? arrivo : 0)) * per;
   if (c.dorata) s += 6;
@@ -191,6 +245,10 @@ function usaPotere(v: Vista, mosse: Mossa[], car: Carattere, restano: boolean): 
       const meglio = c.veleno ? c.attacco > c.salute : c.provocazione ? c.attacco >= c.salute : c.salute >= c.attacco;
       return restano && (meglio || Math.abs(c.salute - c.attacco) <= 2) ? m : undefined;
     }
+    case 'orsolo':
+      return restano ? migliore(potere, (x) => valore(v, car, g.campo[x.bersaglio!]!, false) + (g.campo[x.bersaglio!]!.provocazione ? -5 : 0)) : undefined;
+    case 'baratto':
+      return g.monete % R.COSTO_CREATURA === R.COSTO_CREATURA - 1 ? potere[0] : undefined;
     case 'ottavia':
     case 'tappo':
       return restano ? potere[0] : undefined;
@@ -268,6 +326,10 @@ export function mossaDifficile(v: Vista, mosse: Mossa[], car: Carattere): Mossa 
   });
   if (gioca) return gioca;
 
+  const barattolo = barattoloDaVendere(v);
+  if (barattolo >= 0) return { tipo: 'vendi', posto: barattolo };
+  const posti = capienza(v);
+
   // A campo pieno, fa posto se in mano c'è di meglio.
   const scarto = g.campo.length >= R.MAX_CAMPO ? debole(v, car) : undefined;
   if (scarto && inMano(v).some((c) => c.dorata || valore(v, car, c, true) > scarto.voto + 4)) return { tipo: 'vendi', posto: scarto.posto };
@@ -283,7 +345,7 @@ export function mossaDifficile(v: Vista, mosse: Mossa[], car: Carattere): Mossa 
   const vuole = (o: { nome: string; voto: number }): 'compra' | 'cambia' | null => {
     const uguali = copieNonDorate(miei, o.nome);
     if (uguali >= 2 || o.nome === car.carta) return 'compra';
-    if (creature < R.MAX_CAMPO) return creature < 5 || o.voto >= soglia ? 'compra' : null;
+    if (creature < posti) return creature < 5 || o.voto >= soglia ? 'compra' : null;
     const d = debole(v, car);
     // Una seconda copia si può tenere in mano in attesa della terza.
     if (uguali === 1 && inMano(v).length < 3 && o.voto > (d?.voto ?? 0)) return 'compra';
@@ -295,7 +357,7 @@ export function mossaDifficile(v: Vista, mosse: Mossa[], car: Carattere): Mossa 
     const compra = di('compra').find((m) => m.posto === voluta.posto);
     if (come === 'compra' && compra) return compra;
     const d = debole(v, car);
-    if (come === 'cambia' && d && g.campo.length >= R.MAX_CAMPO && g.monete + R.VENDITA >= R.COSTO_CREATURA && g.mano.length < R.MAX_MANO)
+    if (come === 'cambia' && d && g.campo.length >= posti && g.monete + R.VENDITA >= R.COSTO_CREATURA && g.mano.length < R.MAX_MANO)
       return { tipo: 'vendi', posto: d.posto };
   }
 
@@ -328,7 +390,7 @@ export function mossaDifficile(v: Vista, mosse: Mossa[], car: Carattere): Mossa 
   const tieni = offerte.some((o) => {
     const uguali = copieNonDorate(miei, o.nome);
     return vuole(o) !== null && (uguali >= 1 || o.voto >= soglia + 6) && g.monete < R.COSTO_CREATURA;
-  });
+  }) || vuoleIlGelo(v);
   if (tieni !== g.congelata) return { tipo: 'congela' };
 
   return riordina(g.campo, disposizione(v)) ?? { tipo: 'finito' };

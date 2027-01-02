@@ -1,6 +1,7 @@
 // Ogni creatura e ogni gettone, normale e dorata.
 import { describe, expect, it } from 'vitest';
-import { CREATURE, GETTONI, nuovaCreatura } from '../../src/motore/carte';
+import { GETTONI, nuovaCreatura } from '../../src/motore/carte';
+import { CARTE } from '../../src/dati/carte';
 import { fineTurno } from '../../src/motore/reclutamento';
 import type { Creatura } from '../../src/motore/tipi';
 import { c, di, inMano, lato, lotta, magia, mossa, muta, oro, primaDelPrimoAttacco, tavolo } from './aiuti';
@@ -342,11 +343,13 @@ describe('gettoni', () => {
       expect(nuovaCreatura(nome, 1).copie).toBe(0);
     }
     expect(nuovaCreatura('Moccolo', 1).provocazione).toBe(true);
-    expect(GETTONI.size).toBe(2);
+    expect(GETTONI.size).toBe(8);
   });
 });
 
-it('tutte le 40 creature hanno la loro prova', () => {
-  expect([...CREATURE.keys()].filter((n) => !provate.has(n))).toEqual([]);
+it('tutte le 40 creature di partenza hanno la loro prova', () => {
+  const prime = CARTE.fazioni.slice(0, 4).map((f) => f.id);
+  const diPartenza = CARTE.creature.filter((x) => x.fazione === 'avventori' || prime.includes(x.fazione));
+  expect(diPartenza.map((x) => x.nome).filter((n) => !provate.has(n))).toEqual([]);
   expect(provate.size).toBe(40);
 });

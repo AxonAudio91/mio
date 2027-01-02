@@ -47,7 +47,7 @@ function interfaccia(): string {
     sezione('Simboli', simboli.map(([s, n]) => `<div class="prova-simbolo">${simbolo(s, n)}</div>`), 'fila'),
     sezione('Cornici', cornici.map(([c, n]) => `<figure><img src="${immagine(`cornici/${c}`)}" alt=""><figcaption>${n}</figcaption></figure>`)),
     sezione('Carte vuote', ['normale', 'dorata'].map((c) => `<figure class="vuota"><img src="${immagine(`carte/${c}`)}" alt=""><figcaption>${c}</figcaption></figure>`), 'fila'),
-    sezione('Fondi', [['tavolo', 'Tavolo'], ['menu', 'Menu']].map(([f, n]) => `<figure class="fondo"><img src="${immagine(`fondi/${f}`)}" alt="" loading="lazy"><figcaption>${n}</figcaption></figure>`), 'fila'),
+    sezione('Fondi', [['tavolo', 'Tavolo'], ['menu', 'Menu'], ['sala', 'Attesa']].map(([f, n]) => `<figure class="fondo"><img src="${immagine(`fondi/${f}`)}" alt="" loading="lazy"><figcaption>${n}</figcaption></figure>`), 'fila'),
   ].join('');
 }
 

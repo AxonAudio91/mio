@@ -123,3 +123,5 @@ Usati solo nella pagina `documento/index.html`, con Philosopher e Metamorphous. 
 | MedievalSharp | 2011, wmk69 | `@fontsource/medievalsharp` 6.0.0 |
 | Berkshire Swash | 2012, Brian J. Bonislawsky (Astigmatic) | `@fontsource/berkshire-swash` 6.0.0 |
 | Fondamento | 2011, Brian J. Bonislawsky (Astigmatic) | `@fontsource/fondamento` 6.0.0 |
+
+Fazioni ed eroi del compito 10: le immagini delle voci 102–111 e 117–188 sono generate dall'utente con Gemini il 02/01/2027 alle stesse condizioni, montate con `strumenti/fazioni-immagini.py` (fondo verde tolto dove serve, riduzione in WebP).

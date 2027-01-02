@@ -19,13 +19,13 @@ describe('effetti delle carte', () => {
 
   it('lo stile è quello della fazione della carta', () => {
     for (const c of creature) expect(CREATURE[c.nome]!.stile, c.nome).toBe(c.fazione ?? 'avventori');
-    expect(Object.keys(STILI)).toHaveLength(5);
+    expect(Object.keys(STILI)).toHaveLength(11);
   });
 
-  it('le scene sono dieci: tutte le creature di livello 5 e 6, più la Torta', () => {
+  it('le scene sono ventidue: tutte le creature di livello 5 e 6, più la Torta', () => {
     const forti = CARTE.creature.filter((c) => c.livello >= 5).map((c) => c.nome);
     expect(ordina(Object.keys(SCENE))).toEqual(ordina([...forti, 'Torta a Sorpresa']));
-    expect(new Set(Object.values(SCENE).map((s) => s.quadro)).size).toBe(10);
+    expect(new Set(Object.values(SCENE).map((s) => s.quadro)).size).toBe(16);
   });
 
   it('ogni disegno usato esiste', () => {

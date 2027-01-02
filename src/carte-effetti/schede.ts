@@ -2,8 +2,9 @@
 // La chiave è il nome della creatura, del gettone, della magia o del potere dell'eroe.
 import type { Forma } from './forme';
 import type { Ricetta, Strato } from '../audio/sintesi';
+import { CREATURE_NUOVE, POTERI_NUOVI, SCENE_NUOVE, STILI_NUOVI } from './schede-nuove';
 
-export type Stile = 'dispensa' | 'muschio' | 'lanterne' | 'gazze' | 'avventori';
+export type Stile = 'dispensa' | 'muschio' | 'lanterne' | 'gazze' | 'avventori' | keyof typeof STILI_NUOVI;
 
 /** Come si muovono i disegni dell'effetto. */
 export type Gesto =
@@ -33,6 +34,7 @@ export const STILI: Record<Stile, Fazione> = {
   lanterne: { nome: 'Lanterne', colore: '#4aa8ff', chiaro: '#e2f6ff', firma: ['campana', 0, 88, 0.45, 0.2] },
   gazze: { nome: 'Gazze', colore: '#a45fd0', chiaro: '#f2d8ff', firma: ['monete', 0, 2, 0.07, 0.24] },
   avventori: { nome: 'Avventori', colore: '#b9a68c', chiaro: '#fff2dc', firma: ['corda', 0, 57, 0.35, 0.3] },
+  ...STILI_NUOVI,
 };
 
 export interface Scheda {
@@ -275,6 +277,7 @@ export const CREATURE: Record<string, Scheda> = {
     [['metallo', 0, 93, 0.1, 0.6], ['soffio', 0, 2000, 800, 0.08, 0.5]],
     [['campana', 0, 91, 0.25, 0.6], ['metallo', 0.02, 84, 0.2, 0.4]],
     'Una fiammella che fa la guardia.'),
+  ...CREATURE_NUOVE,
 };
 
 /** Magie e poteri hanno un solo momento: quando si usano. */
@@ -312,6 +315,7 @@ export const POTERI: Record<string, Sortilegio> = {
   'Dalla cantina': m('dispensa', ['botte', 'ampolla'], 'sale', [['botto', 0, 100, 0.2, 0.7], ['botto', 0.16, 85, 0.25, 0.7], ['bolle', 0.3, 7, 0.35, 0.6]], 'Dalla botte sale una bottiglia buona.'),
   'Pentole addosso': m('lanterne', ['pentola', 'scudo'], 'cupola', [['metallo', 0, 55, 0.3, 0.7], ['metallo', 0.11, 62, 0.3, 0.7], ['metallo', 0.22, 58, 0.6, 0.8]], 'Un’altra pentola sull’armatura.'),
   'Conto in sospeso': m('avventori', ['nebbia', 'moneta'], 'sale', [['soffio', 0, 700, 300, 0.6, 0.6], ['fiato', 0.1, 57, 0.5, 0.3], ['monete', 0.45, 2, 0.15, 0.6]], 'Dalla nebbia tintinna una moneta.'),
+  ...POTERI_NUOVI,
 };
 
 /** Le dieci carte forti con una scena propria: tutte quelle di livello 5 e 6, più la Torta. */
@@ -346,4 +350,5 @@ export const SCENE: Record<string, Scena> = {
     suono: [['verso', 0, 170, 85, 0.7, 0.9, 700, 28], ['soffio', 0.45, 300, 3200, 0.7, 1], ['botto', 0.5, 55, 0.6, 0.8], ['scrocchi', 0.6, 16, 0.7, 0.4]] },
   'Torta a Sorpresa': { motto: 'Sorpresa!', quadro: 'coriandoli', nelloScontro: true,
     suono: [['corda', 0, 67, 0.3, 0.6], ['corda', 0.12, 71, 0.3, 0.6], ['corda', 0.24, 74, 0.3, 0.6], ['botto', 0.4, 120, 0.3, 1], ['soffio', 0.4, 4000, 900, 0.4, 0.6], ['scrocchi', 0.45, 20, 0.7, 0.5]] },
+  ...SCENE_NUOVE,
 };

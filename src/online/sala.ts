@@ -43,7 +43,7 @@ export function apriSala(schermo: Schermo, invito?: string): () => void {
     if (quale !== tipo || !scheda?.isConnected) {
       quale = tipo;
       const dove = schermo.nuova();
-      dove.innerHTML = `<img class="quadro scuro" src="${immagine('fondi/tavolo')}" alt=""><div class="palco scelta-eroe domanda sala"><div class="scheda larga" role="dialog"></div></div>`;
+      dove.innerHTML = `<img class="quadro scuro" src="${immagine('fondi/sala')}" alt=""><div class="palco scelta-eroe domanda sala"><div class="scheda larga" role="dialog"></div></div>`;
       schermo.alChiudere(adatta(dove, dove.querySelector('.palco')!));
       scheda = dove.querySelector<HTMLElement>('.scheda')!;
       scheda.addEventListener('click', suClic);

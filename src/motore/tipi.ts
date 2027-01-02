@@ -1,5 +1,7 @@
 import type { Caso } from './caso';
 
+export type Parola = 'provocazione' | 'veleno' | 'rinascita' | 'doppio';
+
 export interface Creatura {
   /** Numero unico nella partita: le animazioni seguono questo. */
   id: number;
@@ -43,6 +45,8 @@ export interface Giocatore {
   congelata: boolean;
   potereUsato: boolean;
   ricambiato: boolean;
+  /** Ha già venduto una creatura in questo turno. */
+  venduto: boolean;
   magieLanciate: number;
   scelta: Scelta | null;
   finito: boolean;
@@ -65,6 +69,8 @@ export interface Partita {
   caso: Caso;
   prossimoId: number;
   turno: number;
+  /** Le 5 fazioni sorteggiate per questa partita (gli Avventori ci sono sempre). */
+  fazioni: string[];
   finita: boolean;
   vincitore: number | null;
   giocatori: Giocatore[];
@@ -95,6 +101,8 @@ export type EventoScontro =
   | { tipo: 'attacco'; lato: 0 | 1; da: number; bersaglio: number }
   | { tipo: 'danno'; id: number; quanto: number; salute: number }
   | { tipo: 'scudo'; id: number }
+  /** Una parola chiave ricevuta durante lo scontro. */
+  | { tipo: 'parola'; id: number; parola: Parola }
   | { tipo: 'scudoPerso'; id: number }
   | { tipo: 'veleno'; id: number; da: number }
   | { tipo: 'modifica'; id: number; attacco: number; salute: number; nuovoAttacco: number; nuovaSalute: number }
@@ -135,6 +143,8 @@ export type Evento =
   | { tipo: 'potere'; g: number; potere: string }
   | { tipo: 'monete'; g: number; quante: number }
   | { tipo: 'armatura'; g: number; quanta: number }
+  /** Un gettone comparso sul tavolo durante il reclutamento. */
+  | { tipo: 'evocato'; g: number; carta: string; id: number; dorata: boolean; posto: number }
   | { tipo: 'potenziata'; g: number; id: number; carta: string; attacco: number; salute: number; fonte: string }
   | { tipo: 'dorata'; g: number; carta: string }
   | { tipo: 'scontro'; scontro: Scontro }

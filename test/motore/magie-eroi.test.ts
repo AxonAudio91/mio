@@ -121,7 +121,7 @@ describe('le 8 magie', () => {
 
 describe('gli 8 eroi', () => {
   it('sono 8, partono con 30 salute e la loro armatura', () => {
-    expect(EROI.size).toBe(8);
+    expect(EROI.size).toBe(16);
     const { p } = tavolo();
     for (const g of p.giocatori) expect([g.salute, g.armatura]).toEqual([30, EROI.get(g.eroe)!.armatura]);
   });

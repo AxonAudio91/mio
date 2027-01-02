@@ -48,7 +48,7 @@ describe('stanza', () => {
   });
 
   it('gli eroi offerti calano con le persone e non si ripetono', () => {
-    expect([1, 2, 3, 4, 5, 8].map(S.quantiEroi)).toEqual([4, 4, 2, 2, 1, 1]);
+    expect([1, 2, 3, 4, 5, 8].map((p) => S.quantiEroi(p, 13))).toEqual([4, 4, 4, 3, 2, 1]);
   });
 
   it('se esce chi ha creato la stanza prima dell’inizio, passa a un altro', () => {

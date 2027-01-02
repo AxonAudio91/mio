@@ -122,7 +122,7 @@ export function battaglia(scena: HTMLElement): (tornato: () => void) => Gioco {
             const coppia = partita.coppie.find((c) => c.includes(0));
             const altro = partita.giocatori[coppia ? (coppia[0] === 0 ? coppia[1] : coppia[0]) : 1]!;
             const fermati = nuovaRadice();
-            chiudi = pronti(fermati, eroe, altro, () => tavolo(stato, null));
+            chiudi = pronti(fermati, eroe, altro, partita.fazioni, () => tavolo(stato, null));
           },
           menu,
         );

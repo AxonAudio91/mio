@@ -1,6 +1,6 @@
 // Gli avversari automatici, di tre bravure, e le partite giocate solo da loro.
 import { creaCaso, intero } from '../caso';
-import { FAZIONI } from '../carte';
+import { fazioniDellaPartita } from '../carte';
 import { muovi, nuovaPartita, type Impostazioni } from '../partita';
 import { mosseValide } from '../reclutamento';
 import type { Evento, Mossa, Partita } from '../tipi';
@@ -28,9 +28,9 @@ export function prossimaDelBot(partita: Partita, i: number, car: Carattere, pass
 }
 
 /** Un carattere per ognuno degli 8 posti, uguale per lo stesso numero di partita. */
-export function caratteriACaso(seme: number, difficolta: Carattere['difficolta']): Carattere[] {
+export function caratteriACaso(seme: number, difficolta: Carattere['difficolta'], fazioni: readonly string[] = fazioniDellaPartita(seme)): Carattere[] {
   const caso = creaCaso(seme ^ 0x5eed);
-  return Array.from({ length: 8 }, () => ({ fazione: FAZIONI[intero(caso, FAZIONI.length)]!, sale: intero(caso, 2 ** 31), difficolta }));
+  return Array.from({ length: 8 }, () => ({ fazione: fazioni[intero(caso, fazioni.length)]!, sale: intero(caso, 2 ** 31), difficolta }));
 }
 
 export interface PartitaGiocata {
@@ -49,7 +49,7 @@ export interface OpzioniSimulazione extends Impostazioni {
 /** Una partita intera tra 8 avversari automatici. */
 export function giocaPartita(o: OpzioniSimulazione): PartitaGiocata {
   const { partita, eventi } = nuovaPartita(o);
-  const caratteri = o.caratteri ?? caratteriACaso(o.seme, 'normale');
+  const caratteri = o.caratteri ?? caratteriACaso(o.seme, 'normale', partita.fazioni);
   const mosse: [number, Mossa][] = [];
   o.controlla?.(partita, eventi);
   while (!partita.finita) {

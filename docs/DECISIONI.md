@@ -129,3 +129,6 @@
 | 02/01/2027 | 10A approvato: le sei fazioni e gli 8 eroi di FAZIONI_NUOVE.md; l'eroe di una fazione compare solo se la fazione è sorteggiata | Detto dall'utente («vanno bene tutti») |
 | 02/01/2027 | Nei disegni nuovi gli orchi hanno la pelle grigio cenere, non verde (scelta del Costruttore) | Non ricordare il gioco di riferimento e non dover usare il fondo magenta |
 | 02/01/2027 | Approvati cinque gettoni nuovi e le cinque carte modificate che li evocano; si può evocare anche durante il reclutamento (Barattolo Saltellante) | Detto dall'utente |
+| 02/01/2027 | Dopo il 10D si fa il 10E, «Più carte per ogni fazione»: circa 22 creature per tutte le 10 fazioni, a ondate di 4-5 per fazione, ognuna approvata e bilanciata; le carte attuali non cambiano | Dall'Architetto, richiesta dell'utente |
+| 02/01/2027 | 10B, 10C e 10D montati insieme, con le immagini 102–111 e 117–120 | Detto dall'utente («ora monta tutto sul gioco») |
+| 02/01/2027 | Online gli eroi offerti a testa sono (eroi possibili / persone), al massimo 4 (scelta del Costruttore) | Gli eroi non si ripetono e quelli di fazione dipendono dal sorteggio |

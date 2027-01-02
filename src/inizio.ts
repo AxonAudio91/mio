@@ -1,7 +1,7 @@
 // Il menu principale e il menu Battaglia.
 import { musica } from './audio/audio';
 import { ISTRUZIONI, sistema, type Sistema } from './dispositivo';
-import { icona, type ICONE } from './icone';
+import type { ICONE } from './icone';
 import { immagine, stileTasto } from './immagini';
 import { NOME } from './nome';
 import { apriAmici } from './online/amici';
@@ -35,6 +35,7 @@ export function paginaIniziale(scena: HTMLElement, versione: string, crea: (torn
   const inArrivo = (testo: string, classe = '') =>
     `<button class="voce ${classe}" data-arrivo="${testo}" aria-label="${testo}, in arrivo"><span>${testo}</span><small>in arrivo</small></button>`;
   const base = import.meta.env.BASE_URL;
+  const disegnata = (nome: string) => `<img class="icona-menu" src="${immagine(`menu/${nome}`)}" alt="">`;
 
   scena.innerHTML = `
     <img class="quadro" src="${immagine('fondi/menu')}" alt="">
@@ -49,10 +50,10 @@ export function paginaIniziale(scena: HTMLElement, versione: string, crea: (torn
           ${IN_BASSO.map(([i, t]) =>
             // «Amici» si accende quando la pubblicazione ha un server da indicare.
             i === 'amici' && SERVER
-              ? `<button class="voce piccola" data-apri="amici">${icona(i)}<span>${t}</span></button>`
-              : `<button class="voce piccola" data-arrivo="${t}" aria-label="${t}, in arrivo">${icona(i!)}<span>${t}</span><small>in arrivo</small></button>`,
+              ? `<button class="voce piccola" data-apri="amici">${disegnata(i)}<span>${t}</span></button>`
+              : `<button class="voce piccola" data-arrivo="${t}" aria-label="${t}, in arrivo">${disegnata(i!)}<span>${t}</span><small>in arrivo</small></button>`,
           ).join('')}
-          <button class="voce piccola" data-apri="opzioni">${icona('opzioni')}<span>Opzioni</span></button>
+          <button class="voce piccola" data-apri="opzioni">${disegnata('opzioni')}<span>Opzioni</span></button>
           <button class="voce piccola" data-apri="installa"><span>Installa</span></button>
           <button class="voce piccola" data-apri="crediti"><span>Crediti</span></button>
         </nav>

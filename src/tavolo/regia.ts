@@ -36,6 +36,9 @@ export function applica(campi: Campi, e: EventoScontro): void {
     case 'scudoPerso':
       trova(campi, e.id)!.u.scudo = false;
       break;
+    case 'parola':
+      trova(campi, e.id)!.u[e.parola] = true;
+      break;
     case 'veleno':
       // Il Veleno si consuma; la vittima muore al controllo delle morti.
       trova(campi, e.da)!.u.veleno = false;
@@ -100,6 +103,7 @@ export function passi(eventi: EventoScontro[]): Passo[] {
         else aggiungi('effetto', e);
         break;
       case 'scudo':
+      case 'parola':
       case 'modifica':
       case 'monete': {
         const t = ultimo()?.tipo;

@@ -105,7 +105,7 @@ with sync_playwright() as p:
     pg.evaluate("document.querySelectorAll('img').forEach(i => i.loading = 'eager')")
     pg.wait_for_function("[...document.images].every(i => i.complete)")
     assert not pg.evaluate("[...document.images].filter(i => !i.naturalWidth).map(i => i.src)"), "immagini mancanti in galleria"
-    assert pg.locator(".voce").count() == 9 + 40 + 2 + 8
+    assert pg.locator(".voce").count() == 17 + 94 + 8 + 8
     pg.locator(".voce", has_text="Cervo Fiorito").click(); assert "Cervo Fiorito" in pg.inner_text("dialog .nome")
     pg.screenshot(path=FOTO / "galleria-carta.png"); pg.click("dialog form button")
     assert pg.evaluate("document.documentElement.scrollWidth <= innerWidth"), "galleria troppo larga"

@@ -10,6 +10,8 @@ I testi delle carte sono in [CARTE.md](CARTE.md) e in [`dati/carte.json`](dati/c
 - Ogni eroe ha 30 salute, un'armatura (scritta sulla sua scheda) e un potere.
 - Ogni giro ha due fasi: **reclutamento** (tutti insieme) e **scontro** (a coppie).
 - Vince l'ultimo eroe rimasto.
+- **Fazioni**: ce ne sono 10; in ogni partita se ne sorteggiano **5**, uguali per tutti, dal numero della partita. Gli Avventori ci sono sempre. In riserva ci sono solo le carte di queste (49 creature).
+- L'eroe legato a una fazione compare solo se la sua fazione è sorteggiata.
 
 ## 2. Parole usate
 
@@ -23,7 +25,7 @@ I testi delle carte sono in [CARTE.md](CARTE.md) e in [`dati/carte.json`](dati/c
 | A caso | Scelta con la stessa probabilità tra chi è vivo e valido |
 | +2/+3 | +2 attacco e +3 salute. La salute aggiunta alza anche il massimo |
 | Valori base | Attacco e salute stampati sulla carta (raddoppiati se dorata) |
-| Gettone | Creatura evocata che non è in vendita: Briciola e Moccolo. Livello 1 |
+| Gettone | Creatura evocata che non è in vendita (Briciola, Moccolo e gli altri in [CARTE.md](CARTE.md)). Livello 1 |
 
 Un bonus dato in reclutamento è **permanente**. Un bonus dato nello scontro dura fino alla fine dello scontro.
 L'attacco non scende sotto 0.
@@ -41,6 +43,11 @@ L'attacco non scende sotto 0.
 | **Commiato** | Succede quando la creatura muore in uno scontro. Vendere non è morire |
 | **Inizio scontro** | Succede una volta, prima del primo attacco |
 | **Fine turno** | Succede alla fine del reclutamento |
+| **Quando attacca** | Ogni volta che la creatura parte all'attacco, prima del colpo (con Doppio attacco due volte) |
+| **Al gelo** | A fine turno, solo se la taverna è congelata e ha ancora almeno 2 creature in vendita |
+| **Quando vendi** | Quando vendi una creatura dal campo. La venduta non reagisce come «altra» |
+| **Macigno** | Inizio scontro: attacco pari in più a metà della salute, per difetto (dorata: tutta la salute) |
+| **Posto vuoto** | Ogni posto del campo (7) senza una creatura viva |
 | **Evocare** | Mettere in campo una creatura senza giocarla dalla mano. Senza posto libero (7), non compare. La Rinascita non è un'evocazione |
 
 ## 4. Reclutamento
@@ -122,7 +129,9 @@ Una magia che dà attacco o salute riceve il bonus del Procione Alchimista una v
 
 - Tempo: 40 secondi al primo turno, 5 in più a turno, massimo 90 (scelta nostra). Contro il solo computer si può chiudere prima.
 - Allo scadere, le scelte aperte si risolvono a caso.
-- Poi i "Fine turno": prima le creature da sinistra a destra, poi l'eroe.
+- Poi i "Fine turno": prima le creature da sinistra a destra (insieme a «Al gelo»), poi l'eroe.
+- **Vendere**: prima la creatura venduta («Quando la vendi»), poi i «Quando vendi» da sinistra a destra, poi l'eroe.
+- **Evocare nel reclutamento** (Barattolo Saltellante): il gettone compare subito a destra di chi lo evoca, solo se c'è posto.
 
 ## 5. Scontro
 
@@ -174,7 +183,7 @@ Un Commiato si risolve anche se la creatura non è più in vita: è normale. Gli
 | "Più salute" o "più attacco" alla pari | Si sceglie a caso tra le pari |
 | Effetto che infligge danni | Uno Scudo li ferma. Il Veleno non si applica |
 | Effetto senza bersaglio valido | Non succede nulla |
-| "Una creatura di ogni fazione" | Una a caso per ciascuna delle 4 fazioni presenti. Gli Avventori non sono una fazione. La creatura con l'effetto può essere scelta |
+| "Una creatura di ogni fazione" | Una a caso per ciascuna fazione presente sul campo. Gli Avventori non sono una fazione. La creatura con l'effetto può essere scelta |
 
 ### Fine dello scontro
 

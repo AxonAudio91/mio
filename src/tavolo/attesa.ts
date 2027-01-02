@@ -36,7 +36,7 @@ export const CONSIGLI = [
 
 const fermo = () => document.hidden || matchMedia('(orientation: portrait) and (pointer: coarse)').matches;
 const scena = (radice: HTMLElement, classe: string, html: string) => {
-  radice.innerHTML = `<img class="quadro scuro" src="${immagine('fondi/tavolo')}" alt=""><div class="palco ${classe}">${html}</div>`;
+  radice.innerHTML = `<img class="quadro scuro" src="${immagine('fondi/sala')}" alt=""><div class="palco ${classe}">${html}</div>`;
   const palco = radice.querySelector<HTMLElement>('.palco')!;
   return { palco, smetti: adatta(radice, palco) };
 };
@@ -116,14 +116,14 @@ export function ricerca(radice: HTMLElement, difficolta: Difficolta, fatto: () =
   return chiudi;
 }
 
-export function pronti(radice: HTMLElement, io: string, avversario: { eroe: string; nome: string }, fatto: () => void): () => void {
+export function pronti(radice: HTMLElement, io: string, avversario: { eroe: string; nome: string }, fazioni: string[], fatto: () => void): () => void {
   const passo = effettiRidotti() ? 90 : 230;
   const { palco, smetti } = scena(
     radice,
     'attesa pronti',
     `<button class="salta-tutto" data-azione="salta-attesa" aria-label="Vai al tavolo">
       <span class="conta" role="status"><b>1/8</b> giocatori pronti</span>
-      <span class="fazioni">${CARTE.fazioni.map((f) => f.nome).join(' · ')}</span>
+      <span class="fazioni">In questa partita: ${fazioni.map((id) => CARTE.fazioni.find((f) => f.id === id)!.nome).join(' · ')}</span>
       <span class="sfida">
         <span class="lui">${eroe(avversario.eroe)}<em>${avversario.nome}</em></span>
         <strong>contro</strong>

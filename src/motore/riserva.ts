@@ -6,8 +6,12 @@ import type { Partita } from './tipi';
 
 export type Riserva = Partita['riserva'];
 
-export const nuovaRiserva = (): Riserva =>
-  Object.fromEntries([...CREATURE.values()].map((c) => [c.nome, COPIE[c.livello]!]));
+export const nuovaRiserva = (fazioni: readonly string[]): Riserva =>
+  Object.fromEntries(
+    [...CREATURE.values()]
+      .filter((c) => fazione(c.nome) === 'avventori' || fazioni.includes(fazione(c.nome)))
+      .map((c) => [c.nome, COPIE[c.livello]!]),
+  );
 
 /** Pesca una copia a caso tra tutte quelle che vanno bene. */
 export function pesca(riserva: Riserva, caso: Caso, vaBene: (nome: string) => boolean): string | null {

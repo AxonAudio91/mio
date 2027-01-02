@@ -48,4 +48,52 @@ Ladri, contabili e maghetti che tengono il conto dei debiti di tutti, tranne dei
 
 **Come si gioca:** Monete e magie: guadagni di più, lanci più magie e rubi forza al nemico.
 
+### Zannaferro
+
+*Prima si picchia, poi si chiede.*
+
+Un clan sceso dalle colline con zanne ferrate e tamburi. Dicono di essere qui solo per bere. Nessuno ci crede.
+
+**Come si gioca:** Attacco. Orchi da guerra che colpiscono forte e si gasano mentre combattono. Conta chi sta vicino a chi.
+
+### Stirpe del Gelo
+
+*Il freddo sa aspettare.*
+
+Gente venuta dai ghiacci oltre il Bosco. Non si toglie mai il cappotto e la sua birra non si scalda mai.
+
+**Come si gioca:** Pazienza e controllo. Cresce se congeli la taverna e in battaglia toglie attacco ai nemici.
+
+### Figli della Mezzanotte
+
+*Di giorno siamo gente per bene.*
+
+Lupi mannari e bestie della notte. Arrivano educati, col cappello in mano. Poi suona mezzanotte.
+
+**Come si gioca:** Pochi e feroci. Rendono di più se lasci posti vuoti, e molti tornano dopo la morte grazie a Rinascita.
+
+### Spaccamonti
+
+*Prima o poi cadrà. Non oggi.*
+
+Giganti di roccia che si sono svegliati per il rumore delle risse. Non passano dalla porta: la allargano.
+
+**Come si gioca:** Salute enorme che diventa attacco. Lenti, durissimi, e più li ingrossi più picchiano.
+
+### Megere della Palude
+
+*Si butta tutto nel pentolone.*
+
+Tre sorelle erano venute a chiedere il sale. Ora sono venti, e il pentolone l'hanno portato loro.
+
+**Come si gioca:** Vendere serve. Ogni creatura venduta è un ingrediente che rinforza la congrega. E un po' di veleno.
+
+### Vermi di Brace
+
+*Dove passiamo, resta la cenere.*
+
+Vivevano sotto il camino della taverna. Qualcuno ha attizzato il fuoco una volta di troppo.
+
+**Come si gioca:** Scoppi e bruciature. Fanno danni a più nemici insieme, spesso anche da morti.
+
 Gli **Avventori** sono clienti senza fazione: entrano in qualsiasi squadra.

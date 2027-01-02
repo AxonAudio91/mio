@@ -28,6 +28,10 @@ function potereUsabile(g: Giocatore): number[] | boolean {
       return g.campo.flatMap((c, i) => (c.attacco >= 1 ? [i] : []));
     case 'tappo':
       return g.mano.length < R.MAX_MANO;
+    case 'orsolo':
+      return g.campo.map((_, i) => i);
+    case 'baratto':
+      return g.armatura >= numeriEroe(g.eroe)[0]!;
     default:
       return true;
   }
@@ -116,6 +120,18 @@ function banco(p: Partita, g: Giocatore, eventi: Evento[]): Banco {
     magiaInMano(livelloMassimo) {
       metti(g, magiaACaso(p, livelloMassimo), eventi);
     },
+    armatura(quanta) {
+      g.armatura += quanta;
+      eventi.push({ tipo: 'armatura', g: g.indice, quanta });
+    },
+    inVendita: () => g.taverna.filter(Boolean).length,
+    evoca(da, nome, dorata) {
+      if (g.campo.length >= R.MAX_CAMPO) return;
+      const c = nuovaCreatura(nome, p.prossimoId++, dorata);
+      const posto = g.campo.indexOf(da) + 1;
+      g.campo.splice(posto, 0, c);
+      eventi.push({ tipo: 'evocato', g: g.indice, carta: nome, id: c.id, dorata, posto });
+    },
   };
 }
 
@@ -140,12 +156,37 @@ function prendi(p: Partita, g: Giocatore, nome: string, eventi: Evento[]) {
 }
 
 /** Gli effetti che reagiscono a un'azione: da sinistra a destra, uno alla volta. */
-function reagisci(p: Partita, g: Giocatore, eventi: Evento[], quale: 'dopoMagia' | 'fineTurno') {
+function reagisci(p: Partita, g: Giocatore, eventi: Evento[], quale: 'dopoMagia') {
   const b = banco(p, g, eventi);
   for (const c of [...g.campo]) (EFFETTI[c.carta] as Effetto | undefined)?.[quale]?.(b, c);
 }
 
-export const fineTurno = (p: Partita, g: Giocatore, eventi: Evento[]) => reagisci(p, g, eventi, 'fineTurno');
+/** Fine turno: prima le creature da sinistra a destra (con «Al gelo»), poi l'eroe. */
+export function fineTurno(p: Partita, g: Giocatore, eventi: Evento[]) {
+  const b = banco(p, g, eventi);
+  // «Al gelo»: taverna congelata con almeno 2 creature ancora in vendita.
+  const gelo = g.congelata && b.inVendita() >= R.CREATURE_PER_IL_GELO;
+  for (const c of [...g.campo]) {
+    const e = EFFETTI[c.carta] as Effetto | undefined;
+    e?.fineTurno?.(b, c);
+    if (gelo) e?.alGelo?.(b, c);
+  }
+  if (gelo && g.eroe === 'sibilla') b.armatura(numeriEroe(g.eroe)[0]!);
+}
+
+/** Chi è stato venduto, chi reagisce (da sinistra a destra), poi l'eroe. */
+function vendita(p: Partita, g: Giocatore, venduta: Creatura, eventi: Evento[]) {
+  const b = banco(p, g, eventi);
+  const prima = !g.venduto;
+  g.venduto = true;
+  EFFETTI[venduta.carta]?.venduta?.(b, venduta);
+  for (const c of [...g.campo]) EFFETTI[c.carta]?.quandoVendi?.(b, c, prima);
+  if (g.eroe === 'malerba' && prima) {
+    const c = scegli(p.caso, g.campo);
+    const v = numeriEroe(g.eroe);
+    if (c) b.potenzia(c, v[0]!, v[1]!, EROI.get(g.eroe)!.potere);
+  }
+}
 
 /** Tre copie uguali non dorate diventano subito una dorata, che va in mano. */
 export function controllaDorate(p: Partita, g: Giocatore, eventi: Evento[]) {
@@ -268,6 +309,16 @@ function potere(p: Partita, g: Giocatore, bersaglio: number | undefined, eventi:
     case 'tappo':
       b.magiaInMano(g.livello);
       break;
+    case 'orsolo': {
+      const c = g.campo[bersaglio!]!;
+      c.provocazione = true;
+      b.potenzia(c, 0, v[0]!, nome);
+      break;
+    }
+    case 'baratto':
+      g.armatura -= v[0]!;
+      b.monete(v[1]!);
+      break;
   }
 }
 
@@ -300,6 +351,11 @@ export function esegui(p: Partita, i: number, m: Mossa, eventi: Evento[]) {
       g.campo.splice(m.posto, 0, c);
       eventi.push({ tipo: 'gioca', g: i, carta: c.carta, id: c.id, dorata: c.dorata, posto: m.posto });
       EFFETTI[c.carta]?.arrivo?.(banco(p, g, eventi), c);
+      if (c.dorata && g.eroe === 'agata') {
+        const b = banco(p, g, eventi);
+        const v = numeriEroe(g.eroe);
+        for (const x of g.campo) b.potenzia(x, v[0]!, v[1]!, EROI.get(g.eroe)!.potere);
+      }
       if (c.dorata) {
         // La ricompensa arriva dopo l'Arrivo.
         const livello = Math.min(R.MAX_LIVELLO, g.livello + 1);
@@ -319,6 +375,7 @@ export function esegui(p: Partita, i: number, m: Mossa, eventi: Evento[]) {
       g.monete += R.VENDITA;
       rimetti(p.riserva, c!.carta, c!.copie);
       eventi.push({ tipo: 'vendi', g: i, carta: c!.carta });
+      vendita(p, g, c!, eventi);
       break;
     }
     case 'sposta': {

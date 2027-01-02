@@ -14,6 +14,12 @@
 .ce-marchio.muschio { border: 4px solid var(--c); border-radius: 62% 38% 55% 45% / 45% 60% 40% 55%; box-shadow: inset 0 0 0 4px #4fbf6a55; }
 .ce-marchio.lanterne { background: repeating-conic-gradient(#e2f6ffcc 0 6deg, #4aa8ff00 6deg 45deg); border-radius: 50%; -webkit-mask-image: radial-gradient(closest-side, #000 45%, #0000); mask-image: radial-gradient(closest-side, #000 45%, #0000); }
 .ce-marchio.gazze { width: 62px; height: 62px; margin: -31px; border: 4px double var(--cc); box-shadow: 0 0 12px var(--c); }
+.ce-marchio.zannaferro { border: 7px solid var(--c); border-radius: 8px; rotate: 45deg; width: 60px; height: 60px; margin: -30px; }
+.ce-marchio.gelo { background: repeating-conic-gradient(#e8f8ffdd 0 5deg, #6fc3f500 5deg 60deg); border-radius: 50%; }
+.ce-marchio.mezzanotte { border-radius: 50%; box-shadow: inset 18px -8px 0 0 var(--c), 0 0 14px var(--c); }
+.ce-marchio.spaccamonti { border: 8px solid var(--c); border-radius: 30% 12% 26% 14%; }
+.ce-marchio.megere { border: 4px dotted var(--c); border-radius: 50%; box-shadow: 0 0 0 7px #6fae7255, inset 0 0 14px var(--c); }
+.ce-marchio.vermi { border-radius: 50%; background: radial-gradient(#ffd08acc, #e0522f88 40%, #e0522f00 70%); }
 .ce-marchio.avventori { border: 5px dotted var(--cc); border-radius: 50%; }
 
 /* ——— Le scene ——— */
@@ -79,5 +85,13 @@
 .coriandoli .ce-quadro i { animation-name: ce-coriandolo; animation-delay: calc(var(--durata) * .2); }
 @keyframes ce-coriandolo { 0% { transform: none; opacity: 0 } 15% { opacity: 1 } 55% { transform: translate(calc((var(--k) - 4) * 62px), -130px) rotate(220deg); opacity: 1 } 100% { transform: translate(calc((var(--k) - 4) * 78px), 170px) rotate(520deg); opacity: 0 } }
 
+/* Le scene delle sei fazioni nuove: ognuna ha il suo movimento. */
+.clan .ce-quadro i { animation-name: ce-arraffa; animation-delay: calc(var(--k) * var(--durata) * .03); }
+.tormenta .ce-quadro i { animation-name: ce-coriandolo; animation-delay: calc(var(--k) * var(--durata) * .04); }
+.plenilunio::before { content: ''; position: absolute; left: 50%; top: calc(50% - 26px); width: 250px; height: 250px; margin: -125px; border-radius: 50%; background: radial-gradient(circle at 60% 40%, #f4eaff, #b79cf0 50%, #7a5cc000 70%); animation: ce-sorge var(--durata) ease-out both; }
+.plenilunio .ce-quadro i { animation-name: ce-ripara; }
+.valanga .ce-quadro i { animation-name: ce-brace; animation-delay: calc(var(--k) * var(--durata) * .05); }
+.melma .ce-quadro i { animation-name: ce-bolla; animation-delay: calc(var(--k) * var(--durata) * .04); }
+.brace .ce-quadro i { animation-name: ce-brace; }
 .ce-scena.ferma .ce-ritratto { animation: none; }
 .ce-scena.ferma::before { display: none; }

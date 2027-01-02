@@ -33,6 +33,48 @@
    "motto": "Era tuo? Che peccato.",
    "gioco": "Monete e magie: guadagni di più, lanci più magie e rubi forza al nemico.",
    "storia": "Ladri, contabili e maghetti che tengono il conto dei debiti di tutti, tranne dei propri."
+  },
+  {
+   "id": "zannaferro",
+   "nome": "Zannaferro",
+   "motto": "Prima si picchia, poi si chiede.",
+   "gioco": "Attacco. Orchi da guerra che colpiscono forte e si gasano mentre combattono. Conta chi sta vicino a chi.",
+   "storia": "Un clan sceso dalle colline con zanne ferrate e tamburi. Dicono di essere qui solo per bere. Nessuno ci crede."
+  },
+  {
+   "id": "gelo",
+   "nome": "Stirpe del Gelo",
+   "motto": "Il freddo sa aspettare.",
+   "gioco": "Pazienza e controllo. Cresce se congeli la taverna e in battaglia toglie attacco ai nemici.",
+   "storia": "Gente venuta dai ghiacci oltre il Bosco. Non si toglie mai il cappotto e la sua birra non si scalda mai."
+  },
+  {
+   "id": "mezzanotte",
+   "nome": "Figli della Mezzanotte",
+   "motto": "Di giorno siamo gente per bene.",
+   "gioco": "Pochi e feroci. Rendono di più se lasci posti vuoti, e molti tornano dopo la morte grazie a Rinascita.",
+   "storia": "Lupi mannari e bestie della notte. Arrivano educati, col cappello in mano. Poi suona mezzanotte."
+  },
+  {
+   "id": "spaccamonti",
+   "nome": "Spaccamonti",
+   "motto": "Prima o poi cadrà. Non oggi.",
+   "gioco": "Salute enorme che diventa attacco. Lenti, durissimi, e più li ingrossi più picchiano.",
+   "storia": "Giganti di roccia che si sono svegliati per il rumore delle risse. Non passano dalla porta: la allargano."
+  },
+  {
+   "id": "megere",
+   "nome": "Megere della Palude",
+   "motto": "Si butta tutto nel pentolone.",
+   "gioco": "Vendere serve. Ogni creatura venduta è un ingrediente che rinforza la congrega. E un po' di veleno.",
+   "storia": "Tre sorelle erano venute a chiedere il sale. Ora sono venti, e il pentolone l'hanno portato loro."
+  },
+  {
+   "id": "vermi",
+   "nome": "Vermi di Brace",
+   "motto": "Dove passiamo, resta la cenere.",
+   "gioco": "Scoppi e bruciature. Fanno danni a più nemici insieme, spesso anche da morti.",
+   "storia": "Vivevano sotto il camino della taverna. Qualcuno ha attizzato il fuoco una volta di troppo."
   }
  ],
  "eroi": [
@@ -122,6 +164,100 @@
    "armatura": 14,
    "testo": "Dopo uno scontro perso, nel turno successivo hai 1 moneta in più.",
    "visivo": "Figura incappucciata grigio-azzurra, occhi luminosi nell'ombra, nebbia ai piedi, borsellino tintinnante.",
+   "verde": false
+  },
+  {
+   "id": "gruna",
+   "nome": "Gruna Retroguardia",
+   "carattere": "Veterana di cento risse. Guarda sempre chi resta indietro.",
+   "potere": "Nessuno alle spalle",
+   "costo": null,
+   "armatura": 6,
+   "testo": "Inizio scontro: la tua creatura più a destra ottiene Doppio attacco.",
+   "visivo": "Veterana orca di spalle, che guarda indietro, con due asce incrociate.",
+   "verde": false,
+   "fazione": "zannaferro"
+  },
+  {
+   "id": "sibilla",
+   "nome": "Sibilla di Brina",
+   "carattere": "Vede l’inverno prima che arrivi. Di solito ha ragione.",
+   "potere": "Scorte d'inverno",
+   "costo": null,
+   "armatura": 5,
+   "testo": "Al gelo: ottieni 2 armatura.",
+   "visivo": "Giovane veggente bendata, capelli bianchi sospesi e sfera di neve.",
+   "verde": false,
+   "fazione": "gelo"
+  },
+  {
+   "id": "ferrante",
+   "nome": "Ferrante il Lupo",
+   "carattere": "Gentiluomo puntuale. Dopo mezzanotte non risponde di sé.",
+   "potere": "Pochi ma fidati",
+   "costo": null,
+   "armatura": 11,
+   "testo": "Inizio scontro: se hai 4 creature o meno, ottengono +2/+2.",
+   "visivo": "Gentiluomo di profilo con l'orologio; la sua ombra è un lupo.",
+   "verde": false,
+   "fazione": "mezzanotte"
+  },
+  {
+   "id": "orsolo",
+   "nome": "Orsolo il Montanaro",
+   "carattere": "Mezzo gigante paziente: costruisce muretti mentre parla.",
+   "potere": "Muro a secco",
+   "costo": 1,
+   "armatura": 9,
+   "testo": "Scegli una tua creatura: ottiene +2 salute e Provocazione.",
+   "visivo": "Mezzo gigante dalla barba rossa con un masso in spalla.",
+   "verde": false,
+   "fazione": "spaccamonti"
+  },
+  {
+   "id": "malerba",
+   "nome": "Zia Malerba",
+   "carattere": "Elegante, curiosa, annusa tutto prima di buttarlo nel pentolone.",
+   "potere": "Ingrediente segreto",
+   "costo": null,
+   "armatura": 12,
+   "testo": "La prima volta che vendi in un turno, una tua creatura a caso ottiene +1/+2.",
+   "visivo": "Strega alta ed elegante col cappello di erbe, che annusa le radici.",
+   "verde": false,
+   "fazione": "megere"
+  },
+  {
+   "id": "cenerino",
+   "nome": "Mastro Cenerino",
+   "carattere": "Spazzacamino. Ha un amico che vive nella cenere.",
+   "potere": "Scintille",
+   "costo": null,
+   "armatura": 10,
+   "testo": "Inizio scontro: infligge 1 danno a 2 creature nemiche a caso.",
+   "visivo": "Spazzacamino minuto seduto nel camino, che nutre un vermetto.",
+   "verde": false,
+   "fazione": "vermi"
+  },
+  {
+   "id": "baratto",
+   "nome": "Fra Baratto",
+   "carattere": "Frate del banco dei pegni: tutto ha un prezzo, anche l’elmo.",
+   "potere": "Impegnare l'elmo",
+   "costo": 0,
+   "armatura": 20,
+   "testo": "Perdi 3 armatura e ottieni 1 moneta.",
+   "visivo": "Frate rotondo al banco dei pegni, che morde una moneta.",
+   "verde": false
+  },
+  {
+   "id": "agata",
+   "nome": "Agata la Doratrice",
+   "carattere": "Artigiana precisa: ciò che tocca, prima o poi luccica.",
+   "potere": "Foglia d'oro",
+   "costo": null,
+   "armatura": 14,
+   "testo": "Quando giochi una creatura dorata, le tue creature ottengono +3/+3.",
+   "visivo": "Artigiana riccia con lenti da lavoro che soffia una nuvola di foglia d'oro.",
    "verde": false
   }
  ],
@@ -625,6 +761,675 @@
    "dorata": "Doppio attacco. Inizio scontro: ruba 10 attacco alla creatura nemica con più attacco.",
    "visivo": "Ermellino con corona storta e mantello pieno di tasche e refurtiva.",
    "verde": false
+  },
+  {
+   "nome": "Zanna Novizia",
+   "fazione": "zannaferro",
+   "livello": 1,
+   "attacco": 2,
+   "salute": 2,
+   "abilita": [],
+   "testo": "Quando attacca, ottiene +1 attacco.",
+   "dorata": "Quando attacca, ottiene +2 attacco.",
+   "visivo": "Goblin magrolino dalle orecchie enormi, con una zanna di ferro, che spia da dietro un coperchio.",
+   "verde": false
+  },
+  {
+   "nome": "Tamburino di Guerra",
+   "fazione": "zannaferro",
+   "livello": 1,
+   "attacco": 1,
+   "salute": 3,
+   "abilita": [],
+   "testo": "Inizio scontro: le creature vicine ottengono +1 attacco.",
+   "dorata": "Inizio scontro: le creature vicine ottengono +2 attacco.",
+   "visivo": "Ogre grasso e pelato che ride, con un tamburo enorme e le mazze alzate.",
+   "verde": false
+  },
+  {
+   "nome": "Lanciaccette",
+   "fazione": "zannaferro",
+   "livello": 2,
+   "attacco": 3,
+   "salute": 2,
+   "abilita": [],
+   "testo": "Inizio scontro: infligge 2 danni a una creatura nemica a caso.",
+   "dorata": "Inizio scontro: infligge 4 danni a una creatura nemica a caso.",
+   "visivo": "Troll alta e secca con la cresta rossa, di profilo mentre lancia un'accetta.",
+   "verde": false
+  },
+  {
+   "nome": "Bruto Sfregiato",
+   "fazione": "zannaferro",
+   "livello": 2,
+   "attacco": 2,
+   "salute": 4,
+   "abilita": [],
+   "testo": "Quando muore un tuo Zannaferro, ottiene +2 attacco.",
+   "dorata": "Quando muore un tuo Zannaferro, ottiene +4 attacco.",
+   "visivo": "Bestione dalla testa di cinghiale, tutto spalle, che spezza una catena.",
+   "verde": false
+  },
+  {
+   "nome": "Maestra d'Armi",
+   "fazione": "zannaferro",
+   "livello": 3,
+   "attacco": 3,
+   "salute": 3,
+   "abilita": [],
+   "testo": "Arrivo: i tuoi altri Zannaferro ottengono +2 attacco.",
+   "dorata": "Arrivo: i tuoi altri Zannaferro ottengono +4 attacco.",
+   "visivo": "Nonnina orca piccola e curva, seduta ad affilare una spada più lunga di lei.",
+   "verde": false
+  },
+  {
+   "nome": "Gemelli delle Mannaie",
+   "fazione": "zannaferro",
+   "livello": 3,
+   "attacco": 2,
+   "salute": 3,
+   "abilita": [
+    "Doppio attacco"
+   ],
+   "testo": "Doppio attacco. Commiato: evoca un Gemello Superstite 2/2.",
+   "dorata": "Doppio attacco. Commiato: evoca un Gemello Superstite 4/4.",
+   "visivo": "Due gemelli goblin che attaccano insieme, uno a testa in giù in capriola.",
+   "verde": false
+  },
+  {
+   "nome": "Portastendardo di Ferro",
+   "fazione": "zannaferro",
+   "livello": 4,
+   "attacco": 3,
+   "salute": 6,
+   "abilita": [],
+   "testo": "Inizio scontro: i tuoi altri Zannaferro ottengono +3/+1.",
+   "dorata": "Inizio scontro: i tuoi altri Zannaferro ottengono +6/+2.",
+   "visivo": "Cinghiale da guerra corazzato che porta lo stendardo sulla schiena, senza cavaliere.",
+   "verde": false
+  },
+  {
+   "nome": "Capoclan Spaccaelmi",
+   "fazione": "zannaferro",
+   "livello": 5,
+   "attacco": 6,
+   "salute": 5,
+   "abilita": [],
+   "testo": "Quando attacca, i tuoi altri Zannaferro ottengono +2 attacco.",
+   "dorata": "Quando attacca, i tuoi altri Zannaferro ottengono +4 attacco.",
+   "visivo": "Capoclan dalla barba intrecciata, con pelle d'orso bianco, che cala il martello verso di te.",
+   "verde": false
+  },
+  {
+   "nome": "Urzanna, Madre di Guerra",
+   "fazione": "zannaferro",
+   "livello": 6,
+   "attacco": 7,
+   "salute": 8,
+   "abilita": [],
+   "testo": "Quando attacca, infligge 4 danni a una creatura nemica a caso.",
+   "dorata": "Quando attacca, infligge 8 danni a una creatura nemica a caso.",
+   "visivo": "Regina orchessa seduta calma su un trono di scudi rotti, il mento sul pugno.",
+   "verde": false
+  },
+  {
+   "nome": "Lucciola di Brina",
+   "fazione": "gelo",
+   "livello": 1,
+   "attacco": 2,
+   "salute": 2,
+   "abilita": [],
+   "testo": "Al gelo: ottiene +1/+1.",
+   "dorata": "Al gelo: ottiene +2/+2.",
+   "visivo": "Insetto di ghiaccio con quattro ali di cristallo, visto dall'alto in volo.",
+   "verde": false
+  },
+  {
+   "nome": "Volpina delle Nevi",
+   "fazione": "gelo",
+   "livello": 1,
+   "attacco": 1,
+   "salute": 3,
+   "abilita": [],
+   "testo": "Inizio scontro: la creatura nemica con più attacco perde 1 attacco.",
+   "dorata": "Inizio scontro: la creatura nemica con più attacco perde 2 attacco.",
+   "visivo": "Volpe bianca a mezz'aria che acchiappa i fiocchi di neve.",
+   "verde": false
+  },
+  {
+   "nome": "Pupazzo di Guardia",
+   "fazione": "gelo",
+   "livello": 2,
+   "attacco": 1,
+   "salute": 4,
+   "abilita": [
+    "Provocazione"
+   ],
+   "testo": "Provocazione. Commiato: evoca una Testa di Pupazzo 1/2.",
+   "dorata": "Provocazione. Commiato: evoca una Testa di Pupazzo 2/4.",
+   "visivo": "Pupazzo di neve basso e larghissimo, che spunta da dietro una porta di ghiaccio.",
+   "verde": false
+  },
+  {
+   "nome": "Pescatrice del Ghiaccio",
+   "fazione": "gelo",
+   "livello": 2,
+   "attacco": 2,
+   "salute": 3,
+   "abilita": [],
+   "testo": "Al gelo: le creature vicine ottengono +1/+1.",
+   "dorata": "Al gelo: le creature vicine ottengono +2/+2.",
+   "visivo": "Vecchia pescatrice allegra, seduta sul buco nel ghiaccio con un pescione.",
+   "verde": false
+  },
+  {
+   "nome": "Lince Bianca",
+   "fazione": "gelo",
+   "livello": 3,
+   "attacco": 4,
+   "salute": 3,
+   "abilita": [],
+   "testo": "Inizio scontro: 2 creature nemiche a caso perdono 2 attacco.",
+   "dorata": "Inizio scontro: 2 creature nemiche a caso perdono 4 attacco.",
+   "visivo": "Lince bianca che avanza verso di te a testa bassa.",
+   "verde": false
+  },
+  {
+   "nome": "Tessitrice di Ghiaccio",
+   "fazione": "gelo",
+   "livello": 3,
+   "attacco": 2,
+   "salute": 5,
+   "abilita": [
+    "Scudo"
+   ],
+   "testo": "Scudo. Quando perde lo Scudo, la creatura nemica con più attacco perde 3 attacco.",
+   "dorata": "Scudo. Quando perde lo Scudo, la creatura nemica con più attacco perde 6 attacco.",
+   "visivo": "Creatura metà donna e metà ragno di brina, appesa a testa in giù a un filo.",
+   "verde": false
+  },
+  {
+   "nome": "Tricheco Mercante",
+   "fazione": "gelo",
+   "livello": 4,
+   "attacco": 3,
+   "salute": 6,
+   "abilita": [],
+   "testo": "Al gelo: ottiene +1/+1 per ogni creatura in vendita.",
+   "dorata": "Al gelo: ottiene +2/+2 per ogni creatura in vendita.",
+   "visivo": "Tricheco grasso col monocolo, appoggiato al bancone, che fa l'occhiolino.",
+   "verde": false
+  },
+  {
+   "nome": "Matriarca dei Ghiacci",
+   "fazione": "gelo",
+   "livello": 5,
+   "attacco": 5,
+   "salute": 6,
+   "abilita": [],
+   "testo": "Al gelo: le tue altre creature della Stirpe del Gelo ottengono +2/+2.",
+   "dorata": "Al gelo: le tue altre creature della Stirpe del Gelo ottengono +4/+4.",
+   "visivo": "Anziana mammut con corona di ghiaccio e zanne piene di ghiaccioli.",
+   "verde": false
+  },
+  {
+   "nome": "Vecchio Inverno",
+   "fazione": "gelo",
+   "livello": 6,
+   "attacco": 6,
+   "salute": 10,
+   "abilita": [],
+   "testo": "Inizio scontro: tutte le creature nemiche perdono 3 attacco.",
+   "dorata": "Inizio scontro: tutte le creature nemiche perdono 6 attacco.",
+   "visivo": "Volto colossale di vecchio nella bufera, con la barba che diventa valanga.",
+   "verde": false
+  },
+  {
+   "nome": "Cucciolo Mannaro",
+   "fazione": "mezzanotte",
+   "livello": 1,
+   "attacco": 2,
+   "salute": 2,
+   "abilita": [],
+   "testo": "Inizio scontro: se hai 4 creature o meno, ottiene +2/+1.",
+   "dorata": "Inizio scontro: se hai 4 creature o meno, ottiene +4/+2.",
+   "visivo": "Cucciolotto di lupo col pigiama a righe che si gratta un orecchio.",
+   "verde": false
+  },
+  {
+   "nome": "Pipistrella Insonne",
+   "fazione": "mezzanotte",
+   "livello": 1,
+   "attacco": 2,
+   "salute": 1,
+   "abilita": [
+    "Rinascita"
+   ],
+   "testo": "Rinascita.",
+   "dorata": "Uguale: raddoppiano solo attacco e salute.",
+   "visivo": "Pipistrella tonda appesa a testa in giù, occhi stanchi e tazzina di tè.",
+   "verde": false
+  },
+  {
+   "nome": "Mastino di Mezzanotte",
+   "fazione": "mezzanotte",
+   "livello": 2,
+   "attacco": 2,
+   "salute": 3,
+   "abilita": [
+    "Provocazione",
+    "Rinascita"
+   ],
+   "testo": "Provocazione. Rinascita.",
+   "dorata": "Uguale: raddoppiano solo attacco e salute.",
+   "visivo": "Mastino enorme e rugoso, sdraiato sulla soglia con la catena spezzata.",
+   "verde": false
+  },
+  {
+   "nome": "Sarta delle Pelli",
+   "fazione": "mezzanotte",
+   "livello": 2,
+   "attacco": 2,
+   "salute": 3,
+   "abilita": [],
+   "testo": "Arrivo: un'altra tua creatura dei Figli della Mezzanotte a caso ottiene Rinascita.",
+   "dorata": "Arrivo: 2 altre tue creature dei Figli della Mezzanotte a caso ottengono Rinascita.",
+   "visivo": "Donna gatto sarta con gli occhiali, che taglia il filo coi denti.",
+   "verde": false
+  },
+  {
+   "nome": "Lupa Mannara",
+   "fazione": "mezzanotte",
+   "livello": 3,
+   "attacco": 4,
+   "salute": 4,
+   "abilita": [],
+   "testo": "Inizio scontro: ottiene +1/+1 per ogni posto vuoto nel tuo campo.",
+   "dorata": "Inizio scontro: ottiene +2/+2 per ogni posto vuoto nel tuo campo.",
+   "visivo": "Lupa dal pelo rosso in abito da ballo strappato, che volteggia.",
+   "verde": false
+  },
+  {
+   "nome": "Ululatore",
+   "fazione": "mezzanotte",
+   "livello": 3,
+   "attacco": 2,
+   "salute": 3,
+   "abilita": [],
+   "testo": "Commiato: evoca un Gufetto Spettinato 1/1, poi i tuoi altri Figli della Mezzanotte ottengono +2/+1.",
+   "dorata": "Commiato: evoca un Gufetto Spettinato 2/2, poi i tuoi altri Figli della Mezzanotte ottengono +4/+2.",
+   "visivo": "Uomo gufo con la sciarpa logora che stride con la testa all'indietro.",
+   "verde": false
+  },
+  {
+   "nome": "Cacciatrice della Luna",
+   "fazione": "mezzanotte",
+   "livello": 4,
+   "attacco": 5,
+   "salute": 4,
+   "abilita": [],
+   "testo": "Quando muore un'altra tua creatura, ottiene +3/+2.",
+   "dorata": "Quando muore un'altra tua creatura, ottiene +6/+4.",
+   "visivo": "Cacciatrice dalle trecce d'argento, accovacciata, che tende l'arco.",
+   "verde": false
+  },
+  {
+   "nome": "Capobranco Zannagrigia",
+   "fazione": "mezzanotte",
+   "livello": 5,
+   "attacco": 5,
+   "salute": 6,
+   "abilita": [],
+   "testo": "Inizio scontro: se hai 4 creature o meno, le tue altre creature ottengono +4/+4.",
+   "dorata": "Inizio scontro: se hai 4 creature o meno, le tue altre creature ottengono +8/+8.",
+   "visivo": "Vecchio lupo col cilindro, appoggiato al bastone, con una cicatrice.",
+   "verde": false
+  },
+  {
+   "nome": "La Bestia di Mezzanotte",
+   "fazione": "mezzanotte",
+   "livello": 6,
+   "attacco": 8,
+   "salute": 8,
+   "abilita": [
+    "Rinascita"
+   ],
+   "testo": "Rinascita. Inizio scontro: ottiene +3/+3 per ogni posto vuoto nel tuo campo.",
+   "dorata": "Rinascita. Inizio scontro: ottiene +6/+6 per ogni posto vuoto nel tuo campo.",
+   "visivo": "Bestia con testa di lupo e palchi di corna che sfonda un grande orologio.",
+   "verde": false
+  },
+  {
+   "nome": "Sassolino",
+   "fazione": "spaccamonti",
+   "livello": 1,
+   "attacco": 1,
+   "salute": 4,
+   "abilita": [],
+   "testo": "Fine turno: ottiene +1 salute.",
+   "dorata": "Fine turno: ottiene +2 salute.",
+   "visivo": "Tre ciottoli impilati con un solo grande occhio e un ciuffo d'erba.",
+   "verde": false
+  },
+  {
+   "nome": "Raccattapietre",
+   "fazione": "spaccamonti",
+   "livello": 1,
+   "attacco": 2,
+   "salute": 3,
+   "abilita": [],
+   "testo": "Arrivo: un'altra tua creatura degli Spaccamonti a caso ottiene +2 salute.",
+   "dorata": "Arrivo: un'altra tua creatura degli Spaccamonti a caso ottiene +4 salute.",
+   "visivo": "Capra di montagna con corna di pietra e bisacce piene di sassi.",
+   "verde": false
+  },
+  {
+   "nome": "Pugno di Granito",
+   "fazione": "spaccamonti",
+   "livello": 2,
+   "attacco": 1,
+   "salute": 6,
+   "abilita": [],
+   "testo": "Macigno.",
+   "dorata": "Uguale: raddoppiano solo attacco e salute.",
+   "visivo": "Golem senza faccia, tutto pugni, che ne tira uno dritto verso di te.",
+   "verde": false
+  },
+  {
+   "nome": "Lavandaia di Roccia",
+   "fazione": "spaccamonti",
+   "livello": 2,
+   "attacco": 2,
+   "salute": 5,
+   "abilita": [
+    "Provocazione"
+   ],
+   "testo": "Provocazione. Fine turno: ottiene +1 salute.",
+   "dorata": "Provocazione. Fine turno: ottiene +2 salute.",
+   "visivo": "Gigantessa di sassi di fiume col fazzoletto, che ride e strizza un lenzuolo.",
+   "verde": false
+  },
+  {
+   "nome": "Scalpellino",
+   "fazione": "spaccamonti",
+   "livello": 3,
+   "attacco": 3,
+   "salute": 5,
+   "abilita": [],
+   "testo": "Arrivo: le creature vicine ottengono +4 salute.",
+   "dorata": "Arrivo: le creature vicine ottengono +8 salute.",
+   "visivo": "Gigante sottile di ardesia con gli occhiali, che si scolpisce un braccio.",
+   "verde": false
+  },
+  {
+   "nome": "Frana Ambulante",
+   "fazione": "spaccamonti",
+   "livello": 3,
+   "attacco": 2,
+   "salute": 5,
+   "abilita": [],
+   "testo": "Commiato: evoca un Masso 1/3, poi i tuoi altri Spaccamonti ottengono +3 salute.",
+   "dorata": "Commiato: evoca un Masso 2/6, poi i tuoi altri Spaccamonti ottengono +6 salute.",
+   "visivo": "Frana a forma di bestia che rotola, con un gran ghigno e polvere.",
+   "verde": false
+  },
+  {
+   "nome": "Ariete di Basalto",
+   "fazione": "spaccamonti",
+   "livello": 4,
+   "attacco": 3,
+   "salute": 9,
+   "abilita": [],
+   "testo": "Fine turno: i tuoi altri Spaccamonti ottengono +2 salute.",
+   "dorata": "Fine turno: i tuoi altri Spaccamonti ottengono +4 salute.",
+   "visivo": "Ariete a quattro zampe di basalto nero che carica a testa bassa.",
+   "verde": false
+  },
+  {
+   "nome": "Re sotto la Montagna",
+   "fazione": "spaccamonti",
+   "livello": 5,
+   "attacco": 4,
+   "salute": 12,
+   "abilita": [],
+   "testo": "Inizio scontro: le tue creature degli Spaccamonti ottengono attacco pari a metà della loro salute.",
+   "dorata": "Inizio scontro: le tue creature degli Spaccamonti ottengono attacco pari alla loro salute.",
+   "visivo": "Vecchio re di pietra basso, barba di quarzo e corona troppo grande.",
+   "verde": false
+  },
+  {
+   "nome": "Il Monte che Cammina",
+   "fazione": "spaccamonti",
+   "livello": 6,
+   "attacco": 4,
+   "salute": 16,
+   "abilita": [
+    "Provocazione"
+   ],
+   "testo": "Provocazione. Macigno.",
+   "dorata": "Uguale: raddoppiano solo attacco e salute.",
+   "visivo": "Tartaruga gigantesca con un monte intero sul guscio, alberi e cascata.",
+   "verde": false
+  },
+  {
+   "nome": "Megera Apprendista",
+   "fazione": "megere",
+   "livello": 1,
+   "attacco": 1,
+   "salute": 2,
+   "abilita": [],
+   "testo": "Quando vendi una creatura, ottiene +1/+1. Arrivo: evoca un Barattolo Saltellante 1/1.",
+   "dorata": "Quando vendi una creatura, ottiene +2/+2. Arrivo: evoca un Barattolo Saltellante 2/2.",
+   "visivo": "Streghetta lentigginosa che inciampa e rovescia il mestolo.",
+   "verde": false
+  },
+  {
+   "nome": "Rana da Pentolone",
+   "fazione": "megere",
+   "livello": 1,
+   "attacco": 1,
+   "salute": 1,
+   "abilita": [],
+   "testo": "Quando la vendi, una tua creatura a caso ottiene +1/+2.",
+   "dorata": "Quando la vendi, una tua creatura a caso ottiene +2/+4.",
+   "visivo": "Rospetto marrone rassegnato nel paiolo, visto dall'alto.",
+   "verde": false
+  },
+  {
+   "nome": "Serpe di Stagno",
+   "fazione": "megere",
+   "livello": 2,
+   "attacco": 1,
+   "salute": 2,
+   "abilita": [
+    "Veleno"
+   ],
+   "testo": "Veleno.",
+   "dorata": "Uguale: raddoppiano solo attacco e salute.",
+   "visivo": "Serpe scura che si alza a S dall'acqua nera.",
+   "verde": false
+  },
+  {
+   "nome": "Comare del Fango",
+   "fazione": "megere",
+   "livello": 2,
+   "attacco": 2,
+   "salute": 4,
+   "abilita": [],
+   "testo": "Quando vendi una creatura, un'altra tua Megera a caso ottiene +1/+1.",
+   "dorata": "Quando vendi una creatura, un'altra tua Megera a caso ottiene +2/+2.",
+   "visivo": "Comare larga di fango con un'anatra in testa, che spettegola.",
+   "verde": false
+  },
+  {
+   "nome": "Vecchia del Calderotto",
+   "fazione": "megere",
+   "livello": 3,
+   "attacco": 3,
+   "salute": 3,
+   "abilita": [],
+   "testo": "Quando vendi una creatura, ottiene +2/+2.",
+   "dorata": "Quando vendi una creatura, ottiene +4/+4.",
+   "visivo": "Vecchina dal nasone che assaggia dal cucchiaio in mezzo al vapore.",
+   "verde": false
+  },
+  {
+   "nome": "Megera degli Spilli",
+   "fazione": "megere",
+   "livello": 3,
+   "attacco": 3,
+   "salute": 4,
+   "abilita": [],
+   "testo": "Commiato: un'altra tua creatura a caso ottiene Veleno.",
+   "dorata": "Commiato: 2 altre tue creature a caso ottengono Veleno.",
+   "visivo": "Strega spaventapasseri di stecchi e sacco, piena di spilli.",
+   "verde": false
+  },
+  {
+   "nome": "Tessitrice di Malocchi",
+   "fazione": "megere",
+   "livello": 4,
+   "attacco": 4,
+   "salute": 5,
+   "abilita": [],
+   "testo": "Quando vendi una creatura, le tue altre Megere ottengono +1/+1.",
+   "dorata": "Quando vendi una creatura, le tue altre Megere ottengono +2/+2.",
+   "visivo": "Megera dalla testa di airone, su una gamba sola, con fili viola.",
+   "verde": false
+  },
+  {
+   "nome": "Mamma Melma",
+   "fazione": "megere",
+   "livello": 5,
+   "attacco": 5,
+   "salute": 7,
+   "abilita": [],
+   "testo": "Inizio scontro: le creature vicine ottengono Veleno.",
+   "dorata": "Inizio scontro: le creature vicine ottengono Veleno e +4/+4.",
+   "visivo": "Montagnola di melma sorridente con tre occhi e braccia di radici.",
+   "verde": false
+  },
+  {
+   "nome": "Gran Madre della Palude",
+   "fazione": "megere",
+   "livello": 6,
+   "attacco": 6,
+   "salute": 8,
+   "abilita": [],
+   "testo": "La prima volta che vendi in un turno, le tue altre creature ottengono +3/+3.",
+   "dorata": "La prima volta che vendi in un turno, le tue altre creature ottengono +6/+6.",
+   "visivo": "Strega antica con corna di legno secco che fluttua sull'acqua col corvo.",
+   "verde": false
+  },
+  {
+   "nome": "Larva Ardente",
+   "fazione": "vermi",
+   "livello": 1,
+   "attacco": 2,
+   "salute": 1,
+   "abilita": [],
+   "testo": "Commiato: infligge 1 danno a 2 creature nemiche a caso.",
+   "dorata": "Commiato: infligge 2 danni a 2 creature nemiche a caso.",
+   "visivo": "Larvetta tonda e traslucida con gli occhioni, su un tizzone.",
+   "verde": false
+  },
+  {
+   "nome": "Verme Scavatore",
+   "fazione": "vermi",
+   "livello": 1,
+   "attacco": 1,
+   "salute": 3,
+   "abilita": [],
+   "testo": "Inizio scontro: infligge 1 danno a una creatura nemica a caso.",
+   "dorata": "Inizio scontro: infligge 2 danni a una creatura nemica a caso.",
+   "visivo": "Verme col muso a trivella che esce dal terreno tra le schegge.",
+   "verde": false
+  },
+  {
+   "nome": "Bruco di Lava",
+   "fazione": "vermi",
+   "livello": 2,
+   "attacco": 3,
+   "salute": 3,
+   "abilita": [],
+   "testo": "Commiato: infligge 1 danno a tutte le creature nemiche.",
+   "dorata": "Commiato: infligge 2 danni a tutte le creature nemiche.",
+   "visivo": "Bruco grasso con ciuffi di fiamma, inarcato e assonnato.",
+   "verde": false
+  },
+  {
+   "nome": "Nido di Cenere",
+   "fazione": "vermi",
+   "livello": 2,
+   "attacco": 0,
+   "salute": 4,
+   "abilita": [
+    "Provocazione"
+   ],
+   "testo": "Provocazione. Commiato: evoca 2 Vermetti 1/1.",
+   "dorata": "Provocazione. Commiato: evoca 2 Vermetti 2/2.",
+   "visivo": "Bozzolo di cenere appeso a una catena, con testoline che spuntano.",
+   "verde": false
+  },
+  {
+   "nome": "Sputabrace",
+   "fazione": "vermi",
+   "livello": 3,
+   "attacco": 2,
+   "salute": 4,
+   "abilita": [],
+   "testo": "Inizio scontro: infligge 2 danni alle creature nemiche ai due estremi.",
+   "dorata": "Inizio scontro: infligge 4 danni alle creature nemiche ai due estremi.",
+   "visivo": "Verme con cappuccio da cobra che sputa braci a destra e a sinistra.",
+   "verde": false
+  },
+  {
+   "nome": "Verme Ingordo",
+   "fazione": "vermi",
+   "livello": 3,
+   "attacco": 3,
+   "salute": 4,
+   "abilita": [],
+   "testo": "Quando muore un tuo Verme di Brace, ottiene +2/+2.",
+   "dorata": "Quando muore un tuo Verme di Brace, ottiene +4/+4.",
+   "visivo": "Vermone pancione sdraiato sul carbone, che si batte la pancia.",
+   "verde": false
+  },
+  {
+   "nome": "Serpente di Brace",
+   "fazione": "vermi",
+   "livello": 4,
+   "attacco": 5,
+   "salute": 4,
+   "abilita": [],
+   "testo": "Inizio scontro: infligge 1 danno a tutte le creature nemiche.",
+   "dorata": "Inizio scontro: infligge 2 danni a tutte le creature nemiche.",
+   "visivo": "Millepiedi di brace a piastre nere, arrotolato a spirale, visto dall'alto.",
+   "verde": false
+  },
+  {
+   "nome": "Madre Covatrice",
+   "fazione": "vermi",
+   "livello": 5,
+   "attacco": 4,
+   "salute": 8,
+   "abilita": [],
+   "testo": "Quando muore un tuo Verme di Brace, infligge 2 danni a una creatura nemica a caso.",
+   "dorata": "Quando muore un tuo Verme di Brace, infligge 4 danni a una creatura nemica a caso.",
+   "visivo": "Regina con ali di carta che brucia, avvolta attorno alle uova.",
+   "verde": false
+  },
+  {
+   "nome": "Il Verme sotto il Focolare",
+   "fazione": "vermi",
+   "livello": 6,
+   "attacco": 8,
+   "salute": 8,
+   "abilita": [],
+   "testo": "Inizio scontro e Commiato: infligge 3 danni a tutte le creature nemiche.",
+   "dorata": "Inizio scontro e Commiato: infligge 6 danni a tutte le creature nemiche.",
+   "visivo": "Enorme bocca rotonda che sale dal camino spaccato, vista dal basso.",
+   "verde": false
   }
  ],
  "gettoni": [
@@ -648,6 +1453,72 @@
     "Provocazione"
    ],
    "visivo": "Candelina minuscola con elmo-ditale e fiammella ambra.",
+   "verde": false
+  },
+  {
+   "nome": "Gemello Superstite",
+   "fazione": "zannaferro",
+   "livello": 1,
+   "attacco": 2,
+   "salute": 2,
+   "abilita": [],
+   "visivo": "Uno dei due gemelli goblin rimasto solo, furioso, con due mannaie.",
+   "verde": false
+  },
+  {
+   "nome": "Testa di Pupazzo",
+   "fazione": "gelo",
+   "livello": 1,
+   "attacco": 1,
+   "salute": 2,
+   "abilita": [],
+   "testo": "Commiato: una creatura nemica a caso perde 2 attacco.",
+   "dorata": "Commiato: una creatura nemica a caso perde 4 attacco.",
+   "visivo": "La testa del pupazzo di neve che saltella da sola, con l'elmo di latta storto.",
+   "verde": false
+  },
+  {
+   "nome": "Gufetto Spettinato",
+   "fazione": "mezzanotte",
+   "livello": 1,
+   "attacco": 1,
+   "salute": 1,
+   "abilita": [],
+   "visivo": "Piccolo gufo arruffato con gli occhi spalancati.",
+   "verde": false
+  },
+  {
+   "nome": "Masso",
+   "fazione": "spaccamonti",
+   "livello": 1,
+   "attacco": 1,
+   "salute": 3,
+   "abilita": [
+    "Provocazione"
+   ],
+   "visivo": "Un masso tondo con due occhietti, mezzo piantato a terra.",
+   "verde": false
+  },
+  {
+   "nome": "Barattolo Saltellante",
+   "fazione": "megere",
+   "livello": 1,
+   "attacco": 1,
+   "salute": 1,
+   "abilita": [],
+   "visivo": "Un barattolo di vetro con zampette, pieno di intruglio viola.",
+   "verde": false
+  },
+  {
+   "nome": "Vermetto",
+   "fazione": "vermi",
+   "livello": 1,
+   "attacco": 1,
+   "salute": 1,
+   "abilita": [],
+   "testo": "Commiato: infligge 1 danno a una creatura nemica a caso.",
+   "dorata": "Commiato: infligge 2 danni a una creatura nemica a caso.",
+   "visivo": "Vermetto arrabbiato dritto come un punto esclamativo.",
    "verde": false
   }
  ],

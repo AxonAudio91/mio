@@ -8,6 +8,10 @@ import prompt_fazioni as PF
 
 QUI = Path(__file__).parent
 D = json.loads((QUI.parent / 'docs/dati/carte.json').read_text())
+# Qui servono solo le carte di partenza: le sei fazioni nuove e i loro eroi sono in prompt_fazioni.
+D['creature'] = [c for c in D['creature'] if c['fazione'] in ('dispensa', 'muschio', 'lanterne', 'gazze', 'avventori')]
+D['gettoni'] = [c for c in D['gettoni'] if c['nome'] in ('Briciola', 'Moccolo')]
+D['eroi'] = D['eroi'][:8]
 
 
 def slug(t):

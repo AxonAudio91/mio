@@ -3,10 +3,11 @@ import { CARTE } from '../src/dati/carte';
 
 describe('dati delle carte', () => {
   it('hanno le quantità decise nel compito 2', () => {
-    expect(CARTE.fazioni).toHaveLength(4);
-    expect(CARTE.eroi).toHaveLength(8);
-    expect(CARTE.creature).toHaveLength(40);
-    expect(CARTE.gettoni).toHaveLength(2);
+    expect(CARTE.fazioni).toHaveLength(10);
+    expect(CARTE.eroi).toHaveLength(16);
+    // 9 per fazione, più 4 Avventori.
+    expect(CARTE.creature).toHaveLength(94);
+    expect(CARTE.gettoni).toHaveLength(8);
     expect(CARTE.magie).toHaveLength(8);
   });
 

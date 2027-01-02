@@ -2,6 +2,7 @@
 // solo uno stato scrivibile come JSON, l'ora (passata da fuori) e chi sta guardando.
 // Decide tutto il server: caso, mosse, tempo e che cosa vede ciascuno.
 import { CARTE } from '../../src/dati/carte';
+import { eroiPossibili, fazioniDellaPartita } from '../../src/motore/carte';
 import { creaCaso, intero, mescola } from '../../src/motore/caso';
 import {
   arrendi,
@@ -130,18 +131,15 @@ export function lasciaAttesa(s: Stanza, id: string): void {
   if (s.capo === id && s.persone[0]) s.capo = s.persone[0].id;
 }
 
-/** Gli eroi sono 8 e non si ripetono: più persone ci sono, meno scelta ha ciascuna. */
-export const quantiEroi = (persone: number): number => Math.min(EROI_A_TESTA, Math.floor(POSTI / persone));
+/** Gli eroi non si ripetono: con le 5 fazioni in gioco ce ne sono sempre abbastanza per scegliere. */
+export const quantiEroi = (persone: number, eroi: number): number => Math.min(EROI_A_TESTA, Math.floor(eroi / persone));
 
 export function inizia(s: Stanza, da: string, seme: number, ora: number): string | null {
   if (s.fase !== 'attesa') return 'La partita è già cominciata.';
   if (da !== s.capo) return 'Comincia chi ha creato la stanza.';
   const caso = creaCaso(seme ^ 0x0e01);
-  const eroi = mescola(
-    caso,
-    CARTE.eroi.map((e) => e.id),
-  );
-  const n = quantiEroi(s.persone.length);
+  const eroi = mescola(caso, eroiPossibili(fazioniDellaPartita(seme)));
+  const n = quantiEroi(s.persone.length, eroi.length);
   s.offerte = s.persone.map((_, i) => eroi.slice(i * n, i * n + n));
   s.riserva = eroi.slice(s.persone.length * n);
   s.scelte = s.offerte.map((o) => (o.length === 1 ? o[0]! : null));
@@ -193,13 +191,13 @@ function comincia(s: Stanza, ora: number): void {
   const scelti = s.persone.map((_, i) => s.scelte[i] ?? s.offerte[i]![intero(caso, s.offerte[i]!.length)]!);
   const liberi = mescola(
     caso,
-    CARTE.eroi.map((e) => e.id).filter((id) => !scelti.includes(id)),
+    eroiPossibili(fazioniDellaPartita(s.seme)).filter((id) => !scelti.includes(id)),
   );
   const eroi = [...scelti, ...liberi.slice(0, POSTI - scelti.length)];
   const nomi = eroi.map((id, i) => s.persone[i]?.nome ?? CARTE.eroi.find((e) => e.id === id)!.nome);
   const { partita } = nuovaPartita({ seme: s.seme, eroi, nomi });
   const caratteri = partita.giocatori.map(() => ({
-    fazione: CARTE.fazioni[intero(caso, CARTE.fazioni.length)]!.id,
+    fazione: partita.fazioni[intero(caso, partita.fazioni.length)]!,
     sale: intero(caso, 2 ** 31),
     difficolta: s.difficolta,
   }));

@@ -7,7 +7,9 @@ import type { Stato } from './arbitro';
 
 export const CHIAVE = 'partita-in-corso';
 /** Da aumentare quando cambia la forma dei dati salvati, aggiungendo qui come convertire i vecchi. */
-export const FORMATO = 1;
+export const FORMATO = 2;
+/** Le fazioni delle partite cominciate prima delle 6 nuove. */
+const FAZIONI_DI_PRIMA = ['dispensa', 'muschio', 'lanterne', 'gazze'];
 
 export interface Salvataggio {
   formato: number;
@@ -52,7 +54,7 @@ function recuperabile(dati: Salvataggio): boolean {
   if (p.fantasma && !p.fantasma.campo.every(creatura)) return false;
   // Carte uscite dal gioco: via dalla riserva. Carte nuove: entrano con tutte le copie.
   p.riserva = Object.fromEntries(Object.entries(p.riserva).filter(([n]) => CREATURE.has(n)));
-  for (const [nome, copie] of Object.entries(nuovaRiserva())) p.riserva[nome] ??= copie;
+  for (const [nome, copie] of Object.entries(nuovaRiserva(p.fazioni))) p.riserva[nome] ??= copie;
   // Prova su una copia: un turno intero deve potersi giocare.
   const prova = structuredClone(p);
   vista(prova, 0);
@@ -71,6 +73,12 @@ export function leggi(memoria: Memoria | null = memoriaDelBrowser()): Lettura {
   if (testo === null) return { tipo: 'niente' };
   try {
     const dati = JSON.parse(testo) as Salvataggio;
+    // Formato 1: si giocava con le 4 fazioni di partenza e non si contavano le vendite.
+    if (dati.formato === 1) {
+      dati.stato.partita.fazioni = [...FAZIONI_DI_PRIMA];
+      for (const g of dati.stato.partita.giocatori) g.venduto = false;
+      dati.formato = FORMATO;
+    }
     if (dati.formato !== FORMATO || !recuperabile(dati)) return { tipo: 'rotta' };
     return { tipo: 'ok', dati };
   } catch {

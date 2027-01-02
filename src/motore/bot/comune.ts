@@ -75,3 +75,25 @@ export function riordina(campo: Creatura[], ordine: Creatura[]): Mossa | undefin
     if (campo[a]!.id !== ordine[a]!.id) return { tipo: 'sposta', da: campo.findIndex((c) => c.id === ordine[a]!.id), a };
   return undefined;
 }
+
+// ——— Le fazioni nuove ———
+const AL_GELO = ['Lucciola di Brina', 'Pescatrice del Ghiaccio', 'Tricheco Mercante', 'Matriarca dei Ghiacci'];
+const QUANDO_VENDI = ['Megera Apprendista', 'Comare del Fango', 'Vecchia del Calderotto', 'Tessitrice di Malocchi', 'Gran Madre della Palude'];
+const POSTI_VUOTI = ['Lupa Mannara', 'La Bestia di Mezzanotte', 'Capobranco Zannagrigia'];
+const ha = (lista: Creatura[], nomi: string[]) => lista.some((c) => nomi.includes(c.carta));
+
+/** Quante creature conviene tenere in campo: chi gioca sui posti vuoti ne tiene meno. */
+export function capienza(v: Vista): number {
+  if (v.io.eroe === 'ferrante' && v.turno >= 7) return 4;
+  return v.turno >= 8 && ha(v.io.campo, POSTI_VUOTI) ? 5 : 7;
+}
+
+/** Vale la pena congelare per far scattare «Al gelo» a fine turno. */
+export const vuoleIlGelo = (v: Vista): boolean =>
+  (v.io.eroe === 'sibilla' || ha(v.io.campo, AL_GELO)) && v.io.taverna.filter(Boolean).length >= 2;
+
+/** Un gettone delle Megere si vende volentieri: rende una moneta e fa scattare «Quando vendi». */
+export function barattoloDaVendere(v: Vista): number {
+  const posto = v.io.campo.findIndex((c) => c.carta === 'Barattolo Saltellante');
+  return posto >= 0 && (v.io.campo.length >= 7 || ha(v.io.campo, QUANDO_VENDI)) ? posto : -1;
+}

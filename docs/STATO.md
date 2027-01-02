@@ -21,10 +21,11 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 02/01/2
 | 8C | Suoni e scontri più seri | approvato |
 | 9B | Partite online | da provare |
 | 10A | Sei fazioni nuove e 8 eroi: solo progetto | approvato |
-| 10B | Prime due fazioni giocabili (Zannaferro, Stirpe del Gelo) | da fare |
-| 10C | Le altre quattro fazioni giocabili | da fare |
-| 10D | Gli 8 eroi nuovi (16 in tutto) | da fare |
-| 5C | Coerenza grafica (in pausa: immagini 102–111 e 117–120) | da provare |
+| 10B | Prime due fazioni giocabili (Zannaferro, Stirpe del Gelo) | da provare |
+| 10C | Le altre quattro fazioni giocabili | da provare |
+| 10D | Gli 8 eroi nuovi (16 in tutto) | da provare |
+| 10E | Più carte per ogni fazione (circa 22 creature per tutte le 10) | da fare |
+| 5C | Coerenza grafica (immagini 102–111 e 117–120 montate) | da provare |
 | 7B | Difficoltà del computer | da fare |
 | 9C | Duello 1 contro 1 | da fare |
 | 11 | Missioni e classifica | da fare |
@@ -463,6 +464,31 @@ Da controllare nel 10B-10D:
 ### Aggiunta al 10A: gettoni (approvati dall'utente il 02/01/2027)
 
 Gemello Superstite, Testa di Pupazzo, Gufetto Spettinato, Masso e Barattolo Saltellante (i Vermi di Brace hanno il Vermetto), con le cinque carte modificate che li evocano: Gemelli delle Mannaie, Pupazzo di Guardia, Ululatore, Frana Ambulante, Megera Apprendista. Valgono i testi e i numeri di [FAZIONI_NUOVE.md](FAZIONI_NUOVE.md). Regola nuova approvata: evocare durante il reclutamento (Barattolo, serve nel 10C). Prompt Gemini: voci 184-188, da generare. Numeri da provare con le simulazioni.
+
+### 10B, 10C e 10D: montati il 02/01/2027 (da provare)
+
+Fatti insieme, su richiesta dell'utente.
+
+- 6 fazioni nuove (54 creature, 6 gettoni) e 8 eroi (16 in tutto), con le immagini dell'utente. 5 fazioni per partita.
+- Regole nuove in [REGOLE_BATTAGLIA.md](REGOLE_BATTAGLIA.md); avversari del computer istruiti a congelare, vendere e lasciare posti vuoti.
+- Effetti, suoni, targhette e scene per le carte nuove.
+- Immagini 102–111 e 117–120: montate (targhetta per titoli e avvisi, caselle per le voci del menu, sfondo delle attese, icone dei poteri e del menu). La casella per ora non è usata su righe e campi da compilare.
+- Online: si sceglie l'eroe fino a 5 persone di sicuro; in 6-8 può capitare che sia sorteggiato, perché gli eroi non si ripetono (da 10 a 15 possibili secondo le fazioni).
+- Gli eroi nuovi non hanno un'icona del potere.
+- Le partite salvate prima dell'aggiornamento continuano con le 4 fazioni di prima.
+
+Prove: 382 automatiche, quelle nel browser (gioco, amici, online), 6000 partite simulate senza errori. Le 10 fazioni sono equilibrate (tra 11,3% e 14,5% di vittorie). **Agata la Doratrice è troppo forte**: vince il 34% delle partite contro il 12,5% medio; con «+1/+1» invece di «+3/+3» scende al 18% (3000 partite). Carta non cambiata: decide l'utente. Deboli: Gruna 7,5%, Orsolo 7,2%, Ferrante 7,3% (come Rosalinda e Ottavia, 6-7%).
+
+Cosa prova l'utente: qualche partita contro il computer, poi una online.
+
+## Compito 10E: più carte per ogni fazione (da fare, dopo il 10D)
+
+Annotato il 02/01/2027 per richiesta dell'Architetto, non progettato.
+
+- Obiettivo: circa 22 creature per ciascuna delle 10 fazioni, vecchie e nuove.
+- Si aggiungono a ondate di 4-5 per fazione, ognuna approvata dall'utente e bilanciata.
+- Dati e codice vanno preparati fin dal 10B per aggiungerle senza rifare il gioco. Oggi una carta nuova richiede: i dati in `dati/carte.json`, l'effetto in `src/motore/effetti.ts` (solo se ha un testo speciale), la scheda di suoni ed effetti in `src/carte-effetti/`, l'immagine e le prove. Alcune prove contano le carte di oggi e andranno aggiornate.
+- Le carte attuali non cambiano.
 
 ## Compito 18: aggiornamenti periodici (da fare)
 

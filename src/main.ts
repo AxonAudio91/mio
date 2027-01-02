@@ -18,7 +18,7 @@ declare const __VERSIONE__: string;
 
 const scena = document.querySelector<HTMLElement>('#scena')!;
 avviaAudio();
-for (const pezzo of ['finestra', 'tassello']) document.documentElement.style.setProperty(`--${pezzo}`, `url(${immagine(`interfaccia/${pezzo}`)})`);
+for (const pezzo of ['finestra', 'tassello', 'targhetta', 'casella']) document.documentElement.style.setProperty(`--${pezzo}`, `url(${immagine(`interfaccia/${pezzo}`)})`);
 // Ogni tasto fa un piccolo scatto, tranne quelli che hanno già il loro suono.
 document.addEventListener(
   'click',

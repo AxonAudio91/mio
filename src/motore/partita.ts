@@ -1,6 +1,6 @@
 // Il giro completo: nuova partita, turni, scontri a coppie, danni, eliminazioni.
 import { creaCaso, intero, mescola, prossimo } from './caso';
-import { EROI, numeri } from './carte';
+import { EROI, eroiPossibili, fazioniDellaPartita, numeri } from './carte';
 import { esegui, fineTurno, riempi, svuotaTaverna } from './reclutamento';
 import * as R from './regole';
 import { nuovaRiserva, rimetti } from './riserva';
@@ -15,11 +15,13 @@ export interface Impostazioni {
   /** Id degli eroi nell'ordine dei posti; se manca, sono assegnati a caso. */
   eroi?: string[];
   nomi?: string[];
+  /** Solo per le prove e le misure: le fazioni in gioco. Di norma le decide il numero della partita. */
+  fazioni?: string[];
 }
 
-export function nuovaPartita({ seme, eroi, nomi }: Impostazioni): { partita: Partita; eventi: Evento[] } {
+export function nuovaPartita({ seme, eroi, nomi, fazioni = fazioniDellaPartita(seme) }: Impostazioni): { partita: Partita; eventi: Evento[] } {
   const caso = creaCaso(seme);
-  const scelti = eroi ?? mescola(caso, [...EROI.keys()]).slice(0, R.GIOCATORI);
+  const scelti = eroi ?? mescola(caso, eroiPossibili(fazioni)).slice(0, R.GIOCATORI);
   if (scelti.length !== R.GIOCATORI || new Set(scelti).size !== R.GIOCATORI || !scelti.every((e) => EROI.has(e)))
     throw new Error('Servono 8 eroi diversi');
   const giocatori: Giocatore[] = scelti.map((id, indice) => ({
@@ -41,6 +43,7 @@ export function nuovaPartita({ seme, eroi, nomi }: Impostazioni): { partita: Par
     congelata: false,
     potereUsato: false,
     ricambiato: false,
+    venduto: false,
     magieLanciate: 0,
     scelta: null,
     finito: false,
@@ -51,10 +54,11 @@ export function nuovaPartita({ seme, eroi, nomi }: Impostazioni): { partita: Par
     caso,
     prossimoId: 1,
     turno: 0,
+    fazioni,
     finita: false,
     vincitore: null,
     giocatori,
-    riserva: nuovaRiserva(),
+    riserva: nuovaRiserva(fazioni),
     fantasma: null,
     coppie: [],
   };
@@ -75,6 +79,7 @@ function nuovoTurno(p: Partita, eventi: Evento[]) {
     if (p.turno >= 2) g.costoPotenzia = Math.max(0, g.costoPotenzia - 1);
     g.potereUsato = false;
     g.ricambiato = false;
+    g.venduto = false;
     g.magieLanciate = 0;
     g.finito = false;
     g.congelata = false;
