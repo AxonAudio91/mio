@@ -21,6 +21,7 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 02/01/2
 | 8C | Suoni e scontri più seri | approvato |
 | 9B | Partite online | da provare |
 | 5C | Coerenza grafica (prima del 9C) | da provare |
+| 7B | Difficoltà del computer (dopo il 5C, prima del 9C) | da fare |
 | 10 | Più eroi (16 in tutto), creature, fazioni (sei categorie nuove), bilanciamento | da fare |
 | 11 | Missioni e classifica | da fare |
 | 12 | Editor delle carte e votazioni con limiti di forza | da fare |
@@ -395,6 +396,19 @@ Chiesto dall'utente il 02/01/2027, da fare prima del 9C (Duello, rimandato).
 - Nel gioco non è cambiato nulla: regole, carte, codice e immagini sono quelli di prima.
 
 Cosa prova l'utente: legge l'elenco, genera le tre immagini e le manda. Dopo il suo sì: montaggio di prova, poi le altre undici.
+
+## Compito 7B: difficoltà del computer (da fare)
+
+Chiesto dall'utente il 02/01/2027, da fare dopo il 5C e prima del 9C. Per ora solo annotato.
+
+Il problema: contro il computer a Normale fa fatica a vincere; dopo pochi turni l'avversario ha già creature di taverna 4.
+
+Quando si farà:
+
+- Controllare che il computer rispetti davvero monete, costi di potenziamento e regole come l'utente.
+- Misurare turno per turno il suo livello taverna nelle tre difficoltà e confrontarlo con ciò che può ottenere una persona.
+- Verificare anche le creature che schiera, comprese quelle avute da triple e magie.
+- Poi proporre in parole semplici come ammorbidire Facile e Normale. Non cambiare niente senza il sì dell'utente.
 
 ## Compito 10: sei categorie nuove (da fare)
 
