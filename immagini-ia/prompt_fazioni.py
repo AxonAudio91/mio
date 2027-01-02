@@ -2,6 +2,16 @@
 # Ordine: quello di proposte/fazioni/dati.py. Il terzo valore vero = soggetto verde, fondo magenta.
 ORCO = "ash-grey skin (not green), "
 
+# Uno sfondo per fazione, con luogo e colore propri, perché si riconoscano a colpo d'occhio.
+SFONDI = {
+ "Zannaferro": "an orc war camp at sunset, burnt orange and blood red sky, leather tents, iron spikes, drifting smoke",
+ "Stirpe del Gelo": "a frozen mountain pass, pale cyan and white, snow drifts, sharp ice spires, a faint aurora",
+ "Figli della Mezzanotte": "the crooked rooftops of an old town at midnight under one huge full moon, deep purple and black, thin silver mist",
+ "Spaccamonti": "high rocky cliffs and a stone quarry at dawn, warm ochre, sand and slate grey, golden light",
+ "Megere della Palude": "a murky swamp, sickly olive green and yellow fog, twisted dead trees, reeds, small hanging lanterns",
+ "Vermi di Brace": "a dark cave under a giant fireplace, black rock with glowing red and orange cracks, floating sparks",
+}
+
 FAZIONI = {
  "Zannaferro": [
   ("Zanna Novizia", "A young orc woman recruit with " + ORCO + "a single iron tusk and a dented pot lid as a shield."),
@@ -49,7 +59,7 @@ FAZIONI = {
  ],
  "Megere della Palude": [
   ("Megera Apprendista", "A young swamp witch girl with a floppy hat, holding a wooden ladle taller than herself."),
-  ("Rana da Pentolone", "A resigned-looking green frog sitting inside a small bubbling iron pot.", True),
+  ("Rana da Pentolone", "A resigned-looking brown warty frog sitting inside a small bubbling iron pot."),
   ("Serpe di Stagno", "A dark swamp snake with violet eyes among brown reeds."),
   ("Comare del Fango", "A plump swamp hag covered in mud, carrying a wicker pannier of dried brown weeds."),
   ("Vecchia del Calderotto", "A bent old hag sniffing the violet steam of a small cauldron."),

@@ -35,11 +35,23 @@ for gruppo, lista in UI:
             aggiungi(gruppo, file, titolo, formato, rif, testo + ' ' + STYLE, False, fondo)
 
 
-def disegno(gruppo, tipo, prefisso, nome, soggetto, verde):
+def disegno(gruppo, tipo, prefisso, nome, soggetto, verde, fazione=None):
     riusata = nome == 'Topo Lanternaio'
-    aggiungi(gruppo, f'{prefisso}-{slug(nome)}', nome, '3:4', None if riusata else 'topo',
-             '' if riusata else illustrazione(tipo, soggetto, verde), riusata,
+    testo = '' if riusata else illustrazione(tipo, soggetto, verde)
+    if fazione:
+        testo = con_sfondo(testo, PF.SFONDI[fazione])
+    aggiungi(gruppo, f'{prefisso}-{slug(nome)}', nome, '3:4', None if riusata else 'topo', testo, riusata,
              'magenta' if verde else None, 'Già fatto nella prova.' if riusata else None)
+
+
+def con_sfondo(testo, luogo):
+    """Sostituisce lo sfondo comune con quello della fazione, senza farlo copiare dal riferimento."""
+    inizio, fine = testo.index('Background:'), testo.index(REF_STYLE)
+    sfondo = (f"Background: simple, soft and blurred, {luogo}. The background keeps these colours of its own, "
+              "even though the style below is mostly blue. ")
+    rif = ("Match only the painting style and outline of the attached picture "
+           "(do not copy its character, clothes, objects, background or background colours). ")
+    return testo[:inizio] + sfondo + rif + testo[fine + len(REF_STYLE):]
 
 
 def controlla(tabella, lista):
@@ -79,13 +91,14 @@ for f in NUOVE_FAZIONI:
     soggetti = PF.FAZIONI[f['nome']]
     assert [s[0] for s in soggetti] == [c[1] for c in f['creature']], f['nome']
     for nome, soggetto, *verde in soggetti:
-        disegno(f"Nuove: {f['nome']}", 'creatura', 'creatura', nome, soggetto, bool(verde))
+        disegno(f"Nuove: {f['nome']}", 'creatura', 'creatura', nome, soggetto, bool(verde), f['nome'])
 assert [g[0] for g in PF.GETTONI] == [g[1] for f in NUOVE_FAZIONI for g in f['gettoni']]
 for nome, soggetto in PF.GETTONI:
-    disegno('Nuove: gettone', 'creatura', 'gettone', nome, soggetto, False)
+    disegno('Nuove: gettone', 'creatura', 'gettone', nome, soggetto, False, 'Vermi di Brace')
 assert [e[0] for e in PF.EROI] == [e['nome'] for e in NUOVI_EROI]
-for nome, soggetto in PF.EROI:
-    disegno('Nuovi eroi', 'eroe', 'eroe', nome, soggetto, False)
+for (nome, soggetto), x in zip(PF.EROI, NUOVI_EROI):
+    # gli eroi di una fazione stanno nel suo luogo, gli altri due in taverna
+    disegno('Nuovi eroi', 'eroe', 'eroe', nome, soggetto, False, x['fazione'] if x['fazione'] in PF.SFONDI else None)
 nuovi_gruppi = list(dict.fromkeys(v['gruppo'] for v in voci[inizio_nuove:]))
 
 # Le voci fino alla 98 sono già state generate: la pagina le tiene chiuse in fondo e non le conta.
@@ -101,7 +114,7 @@ for v in voci:
 gruppi[:] = nuovi_gruppi + [g for g in gruppi if g != 'Tavolo nuovo' and g not in nuovi_gruppi] + ['La miccia']
 
 assert len(voci) == 183 and sum(v['riusata'] for v in voci) == 3
-assert sum(v['fondo'] == 'magenta' for v in voci) == 10
+assert sum(v['fondo'] == 'magenta' for v in voci) == 9
 assert len(PROVA_5C) == 3 and sum(not v['fatta'] and not v['riusata'] for v in voci) == 14 + 63
 
 # le tre immagini della prova, da allegare in Gemini
