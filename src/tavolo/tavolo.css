@@ -272,8 +272,9 @@
 .lottatore.morta .corpo { filter: grayscale(1) brightness(.6); }
 .lottatore.attacca { z-index: 2; }
 .eroe-scontro { position: absolute; left: calc(50% - 32px); width: 64px; height: 83px; display: flex; justify-content: center; align-items: center; z-index: 2; }
-.eroe-scontro.su { top: 0.5px; }
-.eroe-scontro.giu { bottom: 0; }
+/* Chi si ingrandisce (il colpo finale) cresce verso il centro: oltre il bordo dello schermo sarebbe tagliato. */
+.eroe-scontro.su { top: 0.5px; transform-origin: 50% 0; }
+.eroe-scontro.giu { bottom: 0; transform-origin: 50% 100%; }
 .eroe-scontro .pedina { --largo: 62px; flex: none; }
 .eroe-scontro .chi { position: absolute; right: calc(100% + 8px); top: 50%; translate: 0 -50%; white-space: nowrap; font: 15px MedievalSharp, serif; text-shadow: 0 0 5px #000, 0 0 2px #000; }
 .eroe-scontro.caduto .pedina { filter: grayscale(1) brightness(.5); rotate: -9deg; }

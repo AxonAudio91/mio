@@ -352,7 +352,7 @@ Chiesto dall'utente il 02/01/2027. Dentro Battaglia c'è «Con gli amici»: stan
 
 Provato: `npm test` (anche stanze e server con più giocatori); `strumenti/prova-online.py` con tre telefoni simulati nel browser e il server in locale (invito, turni, rete che cade, rientro, uscita di chi ha creato la stanza, resa, fine partita, versione diversa, partita contro il computer senza rete). **Non provato** su telefoni veri né con 8 persone; il server pubblicato non è stato provato con una partita.
 
-Difetto trovato e non corretto: in `strumenti/prova.py` il controllo «fuori schermo nello scontro» fallisce per l'eroe avversario a 844x390, tablet e computer, **anche senza le modifiche del 9B**. Gli altri controlli passano (provati saltando quello).
+Corretto il 02/01/2027: nello scontro l’eroe, ingrandendosi per il colpo finale, usciva di circa 10 punti dallo schermo (difetto del gioco, non della prova). Ora cresce verso il centro (`tavolo.css`). `strumenti/prova.py` guarda anche ogni passo delle animazioni degli eroi; tutte le prove passano.
 
 Come si prova con un amico:
 

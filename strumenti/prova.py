@@ -115,6 +115,19 @@ with sync_playwright() as p:
     for nome, l, a in [("tavolo-minimo", 740, 360), ("tavolo-telefono", 844, 390), ("tavolo-largo", 932, 430), ("tavolo-tablet", 1180, 820), ("tavolo-computer", 1440, 900)]:
         k = b.new_context(viewport={"width": l, "height": a}); t = k.new_page()
         t.on("pageerror", lambda e: errori.append(e.stack or str(e)))
+        # Gli eroi dello scontro si muovono col tempo vero, non con l'orologio finto: uno sguardo solo dipende
+        # dal momento. Perciò ogni loro animazione si ferma e si guarda passo per passo, appena nasce.
+        t.add_init_script("""(() => { const anima = Element.prototype.animate; window.eroiVisti = 0; window.eroiFuori = [];
+          const guarda = (e, come) => { const r = e.getBoundingClientRect(); if (r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1)
+            window.eroiFuori.push(e.className + ' ' + come + ' ' + Math.round(r.top) + '..' + Math.round(r.bottom)); };
+          Element.prototype.animate = function (fotogrammi, opzioni) { const a = anima.call(this, fotogrammi, opzioni);
+            if (this.classList.contains('eroe-scontro')) { window.eroiVisti++; a.pause();
+              for (let k = 0; k <= 40; k++) { a.currentTime = opzioni.duration * k / 40 * .999; guarda(this, 'al passo ' + k); }
+              a.currentTime = 0; a.play();
+              // lo stesso ingrandimento deve stare dentro anche per l'eroe dell'altro lato
+              for (const f of fotogrammi) { const s = /scale\\([^)]*\\)/.exec(f.transform || ''); if (!s) continue;
+                for (const e of document.querySelectorAll('.eroe-scontro')) { if (e === this) continue; const prima = e.style.transform; e.style.transform = s[0]; guarda(e, s[0]); e.style.transform = prima; } } }
+            return a; }; })()""")
         t.clock.install()
         t.goto(URL + "?partita=7"); comincia(t); assert t.locator("[data-eroe]").count() == 4, f"{nome}: eroi offerti"; t.locator("[data-eroe]").first.click(); al_tavolo(t)
         def trascina(da, x, y):
@@ -169,6 +182,8 @@ with sync_playwright() as p:
         # secondo scontro: finisce da solo
         t.click("[data-azione=fine]"); t.clock.run_for(40000)
         assert not t.locator(".arena").is_visible() and t.inner_text(".tempo span") == "Turno 3", f"{nome}: secondo scontro"
+        visti, fuori = t.evaluate("[window.eroiVisti, window.eroiFuori]")
+        assert visti and not fuori, f"{nome}: eroi fuori schermo mentre si muovono ({visti} animazioni): {fuori[:4]}"
         # senza comprare nulla si viene eliminati: piazzamento, poi chi vince
         for giro in range(40):
             if t.locator("[data-azione=ancora]").count(): break
