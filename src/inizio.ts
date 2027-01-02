@@ -57,7 +57,6 @@ export function paginaIniziale(scena: HTMLElement, versione: string, crea: (torn
           <button class="voce piccola" data-apri="crediti"><span>Crediti</span></button>
         </nav>
         <p class="versione">Versione di prova · ${versione}</p>
-        <p class="prove"><a class="motore" href="${base}galleria.html">Galleria</a><a class="motore" href="${base}prova-motore.html">Prova motore</a></p>
       </section>
       <section class="battaglia-menu" aria-label="Menu Battaglia" hidden>
         <div class="vetrina">
@@ -143,7 +142,7 @@ export function paginaIniziale(scena: HTMLElement, versione: string, crea: (torn
 
   const crediti = () =>
     apri(`<h2>Crediti</h2>
-      <p>Personaggi, creature, sfondi e interfaccia: immagini fatte con l'intelligenza artificiale (Gemini di Google). Icona provvisoria originale.</p>
+      <p>Personaggi, creature, sfondi e interfaccia: icone e immagini fatte con l'intelligenza artificiale (Gemini di Google).</p>
       <p>Effetti sonori: pacchetti di <b>Kenney</b> (kenney.nl), licenza
         <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>, ritoccati e uniti a suoni originali.
         Musiche «Notturna alla Taverna», «Merry ale and mirth» e «Sword Song of the Round Table»: fatte con l'IA di
@@ -153,7 +152,8 @@ export function paginaIniziale(scena: HTMLElement, versione: string, crea: (torn
       <p>Caratteri MedievalSharp (wmk69) e Philosopher (The Philosopher Project Authors), licenza SIL OFL 1.1:
         <a href="${base}licenze/medievalsharp-OFL.txt" target="_blank">testo 1</a>,
         <a href="${base}licenze/philosopher-OFL.txt" target="_blank">testo 2</a>.</p>
-      <p>Codice con licenza <a href="${base}licenze/codice-MIT.txt" target="_blank">MIT</a>.</p>`);
+      <p>Codice con licenza <a href="${base}licenze/codice-MIT.txt" target="_blank">MIT</a>.</p>
+      <p class="prove"><a class="motore" href="${base}galleria.html">Galleria</a><a class="motore" href="${base}prova-motore.html">Prova motore</a></p>`);
 
   const amici = () => {
     apri('<div class="amici"></div>');

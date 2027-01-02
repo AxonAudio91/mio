@@ -388,14 +388,22 @@ Si riprende dopo un altro lavoro che l'Architetto conosce. Prima di realizzarlo 
 
 ## Compito 5C: coerenza grafica (da provare)
 
-Chiesto dall'utente il 02/01/2027, da fare prima del 9C (Duello, rimandato).
+Chiesto dall'utente il 02/01/2027, da fare prima del 9C (Duello, rimandato). Elenco di ciò che stona: [COERENZA.md](COERENZA.md). Regole e carte non sono cambiate.
 
-- Elenco di ciò che stona, con le schermate: [COERENZA.md](COERENZA.md).
-- Proposti 14 disegni senza scritte né numeri: Finestra, Tassello, Targhetta, Casella, Fondo delle schermate di attesa, 8 icone dei poteri, icona dell'app (voci 99–112 della [pagina dei prompt](../immagini-ia/index.html), ripubblicata allo stesso link).
-- **Da generare ora solo le tre di prova:** 99 Finestra, 100 Tassello, 101 icona Mestolata. Le altre undici sono in attesa.
-- Nel gioco non è cambiato nulla: regole, carte, codice e immagini sono quelli di prima.
+**Fatto il 02/01/2027 (da provare):**
+- Montati Finestra (99: Opzioni, Crediti, Installa, Amici, menu di partita, fine partita, ricerca, tutorial, schede, riquadro laterale di Battaglia) e Tassello (100: tasti piccoli di menu, Battaglia, Opzioni, Amici). Si allungano senza deformare angoli e decori (`strumenti/coerenza-immagini.py`, `src/interfaccia.css`). Scritte piccole dei tasti da 10 a 12 punti.
+- Icona della Mestolata (101): tasto del potere, scelta dell'eroe, scheda del giocatore.
+- Icona dell'app (112) per iPhone, Android e computer (`strumenti/icone.py`); per Android il disegno è rimpicciolito perché il ritaglio a cerchio non lo tagli.
+- «Galleria» e «Prova motore» spostate dentro «Crediti».
+- Ritratto vuoto nella scelta dell'eroe online: non è un difetto, la schermata era scattata prima che l'immagine fosse caricata. La prova ora aspetta e controlla che tutti i ritratti compaiano.
 
-Cosa prova l'utente: legge l'elenco, genera le tre immagini e le manda. Dopo il suo sì: montaggio di prova, poi le altre undici.
+**Aggiunta del 02/01/2027: colpo finale e segni dei danni** (dal video dell'utente).
+- Da rifare: il pallino arancione col numero sull'eroe vincitore, il colpo che vola dalle creature superstiti all'eroe sconfitto, il segno del danno all'impatto, le macchie rosse sulle creature. Volo e impatto più belli, suono coerente con quelli dello scontro.
+- Fatti solo i prompt 113–116, senza numeri né scritte (il numero lo mette il gioco e deve leggersi bene). **Si aspettano le immagini dell'utente**; nel gioco colpo e macchie sono ancora quelli di prima.
+
+**In attesa del sì dell'utente:** 102–111 (targhetta, casella, fondo, 7 icone dei poteri) e 117–120 (icone del menu Collezione, Missioni, Amici, Opzioni). Finché non ci sono, le voci larghe del menu, la difficoltà e gli avvisi restano lisci.
+
+Cosa prova l'utente: guarda menu, Opzioni, una partita e la fine partita sul telefono; toglie e rimette l'icona sulla schermata Home (su iPhone non si aggiorna da sola); genera le 113–116.
 
 ## Compito 7B: difficoltà del computer (da fare)
 

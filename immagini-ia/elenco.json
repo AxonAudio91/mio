@@ -983,7 +983,7 @@
   "n": 99,
   "file": "99-finestra.png",
   "titolo": "Finestra (il riquadro di menu e avvisi)",
-  "gruppo": "Prova: fai solo queste tre",
+  "gruppo": "Prima prova (fatta)",
   "formato": "3:2",
   "fondo": "verde",
   "riusata": false,
@@ -993,7 +993,7 @@
   "n": 100,
   "file": "100-tassello.png",
   "titolo": "Tassello (il tasto piccolo)",
-  "gruppo": "Prova: fai solo queste tre",
+  "gruppo": "Prima prova (fatta)",
   "formato": "1:1",
   "fondo": "verde",
   "riusata": false,
@@ -1003,7 +1003,7 @@
   "n": 101,
   "file": "101-potere-mestolata.png",
   "titolo": "Potere: Mestolata (Ottavia Mestolo)",
-  "gruppo": "Prova: fai solo queste tre",
+  "gruppo": "Prima prova (fatta)",
   "formato": "1:1",
   "fondo": "verde",
   "riusata": false,
@@ -1116,6 +1116,86 @@
   "gruppo": "Dopo la prova",
   "formato": "1:1",
   "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 113,
+  "file": "113-colpo-volo.png",
+  "titolo": "Colpo: la cometa che vola verso l'eroe",
+  "gruppo": "Da fare adesso: colpo e danni",
+  "formato": "2:1",
+  "fondo": "verde",
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 114,
+  "file": "114-colpo-carica.png",
+  "titolo": "Colpo: il medaglione che conta i danni",
+  "gruppo": "Da fare adesso: colpo e danni",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 115,
+  "file": "115-colpo-impatto.png",
+  "titolo": "Colpo: lo scoppio sull'eroe",
+  "gruppo": "Da fare adesso: colpo e danni",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 116,
+  "file": "116-segno-danno.png",
+  "titolo": "Segno del danno (eroe e creature)",
+  "gruppo": "Da fare adesso: colpo e danni",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 117,
+  "file": "117-menu-collezione.png",
+  "titolo": "Icona del menu: Collezione",
+  "gruppo": "Dopo la prova",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false,
+  "attesa": true
+ },
+ {
+  "n": 118,
+  "file": "118-menu-missioni.png",
+  "titolo": "Icona del menu: Missioni",
+  "gruppo": "Dopo la prova",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false,
+  "attesa": true
+ },
+ {
+  "n": 119,
+  "file": "119-menu-amici.png",
+  "titolo": "Icona del menu: Amici",
+  "gruppo": "Dopo la prova",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false,
+  "attesa": true
+ },
+ {
+  "n": 120,
+  "file": "120-menu-opzioni.png",
+  "titolo": "Icona del menu: Opzioni",
+  "gruppo": "Dopo la prova",
+  "formato": "1:1",
+  "fondo": "verde",
   "riusata": false,
   "attesa": true
  }

@@ -15,8 +15,8 @@
 .voce.piccola[data-apri] { color: var(--testo); border-color: #7fb0e8aa; }
 .voce .icona { width: 18px; height: 18px; }
 .principale .versione { position: absolute; left: 8px; bottom: 2px; font-size: 11px; }
-.principale .prove { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 6px; }
-.principale .motore { min-height: 44px; justify-content: center; font-size: 13px; }
+dialog .prove { display: flex; justify-content: center; gap: 10px; }
+dialog .prove .motore { min-height: 44px; justify-content: center; font-size: 14px; }
 
 .vetrina { position: absolute; left: 12px; top: 22px; bottom: 6px; width: 500px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
 .vetrina h2 { font: 400 28px/1 MedievalSharp, serif; text-shadow: 0 0 .5em #2a55ff, 0 2px 3px #000; }

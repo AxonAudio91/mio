@@ -22,3 +22,9 @@ Schermate del 02/01/2027, fatte in un browser su computer a misura di telefono (
 ![Fondi](coerenza/4-fondi.jpg)
 ![Icone](coerenza/5-icone.jpg)
 ![Altro](coerenza/6-altro.jpg)
+
+## Aggiornamento del 02/01/2027
+
+Montati Finestra, Tassello, icona della Mestolata (punto 1, parte dei punti 2 e 5) e icona dell'app; «Galleria» e «Prova motore» sono dentro «Crediti» (punto 7).
+
+**Colpo finale e danni (aggiunta, dal video dell'utente).** Stonano il pallino arancione col numero sull'eroe vincitore, le scintille che volano e la macchia rossa dei danni, sull'eroe e sulle creature: sono disegnati dal programma. Rimedio: disegni 113–116.

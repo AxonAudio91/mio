@@ -92,6 +92,12 @@ export function eroe(id: string, salute?: number, armatura?: number): string {
     ${salute === undefined ? '' : numero('vita', `destra${persa}`, salute, 'salute')}</span>`;
 }
 
+/** Le icone dei poteri già disegnate; gli altri eroi restano come prima. */
+const ICONE_POTERI: Record<string, string> = { ottavia: 'mestolata' };
+
+export const iconaPotere = (id: string): string =>
+  ICONE_POTERI[id] ? `<img class="icona-potere" src="${immagine(`poteri/${ICONE_POTERI[id]}`)}" alt="">` : '';
+
 export const slugEroe = (id: string): string => slug(DEF_EROI.get(id)!.nome);
 
 export const ritrattoTondo = (nome: string, slugNome: string) =>

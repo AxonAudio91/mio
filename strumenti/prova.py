@@ -98,10 +98,10 @@ with sync_playwright() as p:
     assert "Ha vinto" in testo and "Reclutamento" in testo and "undefined" not in testo, testo[:500]
     assert m.evaluate("document.documentElement.scrollWidth <= innerWidth"), "pagina di prova troppo larga"
     t.close()
-    pg.click("text=Prova motore"); pg.wait_for_selector("#nuova"); pg.goto(URL)
+    pg.click("[data-apri=crediti]"); pg.click("text=Prova motore"); pg.wait_for_selector("#nuova"); pg.goto(URL)
 
     # galleria: si apre dal gioco, tutte le immagini si caricano, la carta grande si apre
-    pg.click("text=Galleria"); pg.wait_for_selector(".voce")
+    pg.click("[data-apri=crediti]"); pg.click("text=Galleria"); pg.wait_for_selector(".voce")
     pg.evaluate("document.querySelectorAll('img').forEach(i => i.loading = 'eager')")
     pg.wait_for_function("[...document.images].every(i => i.complete)")
     assert not pg.evaluate("[...document.images].filter(i => !i.naturalWidth).map(i => i.src)"), "immagini mancanti in galleria"

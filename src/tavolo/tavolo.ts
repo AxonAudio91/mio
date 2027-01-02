@@ -293,7 +293,11 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     const potere = q<HTMLButtonElement>('.potere');
     potere.setAttribute('aria-label', `Potere dell'eroe: ${e.potere}`);
     const passivo = e.costo === null;
-    metti(potere, passivo ? '<span>Passivo</span>' : `<span>${io.potereUsato ? 'Usato' : 'Potere'}</span>${simbolo('moneta', e.costo!, 'alto-destra')}`);
+    // Con l'icona la scritta «Potere» non serve; resta «Usato».
+    const icona = P.iconaPotere(io.eroe);
+    const scritta = passivo ? 'Passivo' : io.potereUsato ? 'Usato' : icona ? '' : 'Potere';
+    metti(potere, `<span>${scritta}</span>${icona}${passivo ? '' : simbolo('moneta', e.costo!, 'alto-destra')}`);
+    potere.classList.toggle('con-icona', !!icona);
     potere.classList.toggle('spento', !passivo && !puo('potere'));
     potere.classList.toggle('attivo', puo('potere'));
     potere.classList.toggle('mira', mira);
@@ -451,7 +455,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
       `<div class="scheda">${P.eroe(g.eroe, g.salute, g.armatura)}<h2>${g.nome}${i === IO ? ' (tu)' : ''}</h2>
         <p>Salute ${g.salute} · Armatura ${g.armatura} · Taverna ${g.livello}</p>
         ${g.vivo ? (prossimo ? `<p class="rosso">Il tuo prossimo avversario${v.avversario!.fantasma ? ' (fantasma)' : ''}</p>` : '') : `<p>Eliminato: ${g.piazzamento}° posto</p>`}</div>`,
-      `<p><b>${P.DEF_EROI.get(g.eroe)!.potere}</b>: ${P.DEF_EROI.get(g.eroe)!.testo}</p>`,
+      `<p class="potere-di-eroe">${P.iconaPotere(g.eroe)}<b>${P.DEF_EROI.get(g.eroe)!.potere}</b>: ${P.DEF_EROI.get(g.eroe)!.testo}</p>`,
     );
   }
 

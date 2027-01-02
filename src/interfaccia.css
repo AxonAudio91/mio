@@ -1,0 +1,41 @@
+/* Pezzi del compito 5C. Le immagini arrivano come variabili da main.ts. */
+
+/* Finestra: si allunga a nove pezzi. Il bordo occupa poco posto, i cantoni d'argento si disegnano
+   sopra il margine interno (border-image-width più largo del bordo) e non si deformano. */
+dialog, :root .scheda, :root .finestra, :root .velo.guida .fumetto, :root .lato-gioca {
+  border: 9px solid transparent;
+  border-image: var(--finestra) 112 fill / 30px stretch;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+:root .velo.guida .fumetto { border-width: 7px; border-image-width: 24px; }
+:root .lato-gioca { border-width: 5px; border-image-width: 26px; }
+dialog h2 { padding: 0 20px; }
+dialog .audio { gap: 4px; margin-top: 0; }
+dialog .audio .cursore { min-height: 40px; }
+dialog .audio + form .b { margin-top: 6px; }
+
+/* Tassello: il tasto piccolo. */
+.menu-palco .voce.piccola, .menu-palco .riquadri .voce, .menu-palco .sotto-vetrina .voce, button.scelta {
+  border: 6px solid transparent;
+  border-image: var(--tassello) 80 fill / 17px stretch;
+  border-radius: 0;
+  background: none;
+  color: var(--testo);
+  text-shadow: 0 1px 2px var(--contorno), 0 0 3px var(--contorno);
+}
+.menu-palco .voce.piccola { width: 86px; min-height: 62px; padding: 0; }
+.menu-palco .sotto-vetrina .voce { min-height: 48px; padding: 0 4px; }
+.menu-palco .voce small { font-size: 12px; text-transform: none; letter-spacing: 0; }
+.menu-palco .voce.piccola[data-arrivo] { color: #b9c6e6; }
+button.scelta { padding: 0 8px; min-height: 40px; font-family: Philosopher, Georgia, serif; }
+.menu-palco .sotto-vetrina { gap: 8px; }
+.menu-palco .sotto-vetrina .voce { width: 112px; }
+:root button.scelta[aria-pressed="true"] { filter: brightness(1.35) drop-shadow(0 0 4px var(--luce)); box-shadow: none; }
+
+/* Icona del potere dell'eroe. */
+.potere .icona-potere { position: absolute; left: 11px; top: 6px; width: 36px; height: 36px; pointer-events: none; }
+.potere.con-icona > span:first-child { position: absolute; left: 0; right: 0; bottom: -3px; text-shadow: 0 0 3px #050722, 0 0 3px #050722, 0 0 3px #050722; }
+.potere.spento .icona-potere { filter: grayscale(.6) brightness(.9); }
+.potere-scelto .icona-potere, .potere-di-eroe .icona-potere { width: 30px; height: 30px; margin-right: 5px; vertical-align: middle; }

@@ -110,6 +110,8 @@ try:
         for pg in tutti:
             pg.wait_for_selector("[data-eroe]")
             assert pg.locator("[data-eroe]").count() == 2, "in tre si sceglie tra 2 eroi"
+        for pg in tutti:
+            pg.wait_for_function("[...document.querySelectorAll('.eroe img')].every(i => i.complete && i.naturalWidth > 0)", timeout=15000)
         foto(bea, "eroi")
         for pg in tutti:
             pg.locator("[data-eroe]").first.tap(); pg.tap("[data-azione=conferma]")

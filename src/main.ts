@@ -6,8 +6,10 @@ import './stile.css';
 import './tavolo/tavolo.css';
 import './effetti.css';
 import './online/amici.css';
+import './interfaccia.css';
 import { tieniAggiornato } from './aggiornamento';
 import { avviaAudio, suona } from './audio/audio';
+import { immagine } from './immagini';
 import { paginaIniziale } from './inizio';
 import { avviaPresenza } from './online/presenza';
 import { battaglia } from './tavolo/battaglia';
@@ -16,6 +18,7 @@ declare const __VERSIONE__: string;
 
 const scena = document.querySelector<HTMLElement>('#scena')!;
 avviaAudio();
+for (const pezzo of ['finestra', 'tassello']) document.documentElement.style.setProperty(`--${pezzo}`, `url(${immagine(`interfaccia/${pezzo}`)})`);
 // Ogni tasto fa un piccolo scatto, tranne quelli che hanno già il loro suono.
 document.addEventListener(
   'click',

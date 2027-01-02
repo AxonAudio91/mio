@@ -22,6 +22,8 @@ Voci 97 (corda) e 98 (fiamma), richieste dall'utente: generate e montate il 02/0
 
 Voci 99–112. Da generare solo 99 (Finestra), 100 (Tassello) e 101 (icona Mestolata): `PROVA_5C` in `prompt.py`. Le altre (`ATTESA_5C`) la pagina le elenca senza prompt da copiare; dopo il sì dell'utente si spostano tra quelle da fare in `genera.py`.
 
+**Aggiornamento del 02/01/2027.** 99, 100, 101 e 112 generate e montate (`strumenti/coerenza-immagini.py` e `strumenti/icone.py`). Da generare ora: 113–116 (colpo finale e segni dei danni, `COLPO_5C`). In attesa del sì dell'utente: 102–111 e 117–120 (icone del menu, `MENU_5C`).
+
 ## Aggiunte del 4B-2
 
 Gli scenari per i fondi magenta non avevano un prompt: eccoli (generati dall'utente il 30/12/2026). File `scenario-bosco` (riferimento: `riferimento-topo`) e `scenario-taverna` (riferimento: l'immagine 21).

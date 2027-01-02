@@ -292,3 +292,38 @@ ATTESA_5C = [
    "Ladle and moon are large, bold and simple, and stay inside the central two thirds of the square, because phones cut the edges. "
    "Use the attached picture only for materials and painting style: do not draw a button. " + STYLE, None),
 ]
+
+# Aggiunta al 5C: il colpo finale all'eroe e i segni dei danni. Sono da generare subito.
+COLPO_5C = [
+ _tavolo("colpo-volo", "Colpo: la cometa che vola verso l'eroe", "2:1", "pulsante",
+   _MAT + "One single magic projectile flying horizontally from left to right: at the right a sharp bright head made of pale blue crystal with a white hot core, "
+   "and behind it to the left a tapering tail of painted amber and violet flames with a few separate sparks. It points exactly to the right and is perfectly horizontal, "
+   "because the game turns it toward the target. Solid painted shapes with a crisp edge, no soft glow or smoke spreading on the background. It fills most of the width."),
+ _tavolo("colpo-carica", "Colpo: il medaglione che conta i danni", "1:1", "pulsante",
+   _MAT + "One round medallion that gathers the force of an attack: a ring of polished silver with six short pointed flames of amber crystal around it like a small sun. "
+   "The large round middle is smooth, flat, very dark warm brown and completely empty, because the game writes a big number on it. "
+   "Bold silhouette that stays readable when small, filling most of the image."),
+ _tavolo("colpo-impatto", "Colpo: lo scoppio sull'eroe", "1:1", "pulsante",
+   _MAT + "One impact burst seen from the front: long sharp shards of pale blue and silver crystal and pointed tongues of amber flame bursting outward in all directions "
+   "from the centre, with a few small separate fragments. The central third is a simple bright warm flash with no detail. Solid painted shapes with a crisp edge, "
+   "no soft glow or smoke spreading on the background. It fills most of the image."),
+ _tavolo("segno-danno", "Segno del danno (eroe e creature)", "1:1", "pulsante",
+   _MAT + "One damage mark: a jagged starburst of deep ruby red crystal with eight irregular sharp points, with a thin dark silver edge, a few cracks only near the points. "
+   "The large middle is smooth, flat, dark red and completely empty, because the game writes a big white number on it. "
+   "Bold silhouette that stays readable when very small, filling most of the image."),
+]
+
+# Le quattro icone del menu principale: dopo il sì.
+_MENU = ("Square 1:1 image of one single game icon for a main menu button, to be placed on a small square dark blue button above a word. "
+         "A bold, chunky, simple shape with very few details, that stays readable when tiny, filling most of the image. "
+         "No frame, no circle, no button around it. Use the attached image only for materials and painting style. ")
+
+def _menu(file, titolo, soggetto):
+    return _tavolo(file, titolo, "1:1", "pulsante", _MENU + "Subject: " + soggetto)
+
+MENU_5C = [
+ _menu("menu-collezione", "Icona del menu: Collezione", "a thick open book with a dark blue cover and silver corners, with two blank game cards sticking out of its pages."),
+ _menu("menu-missioni", "Icona del menu: Missioni", "a partly unrolled blank parchment scroll with an amber wax seal and a short silver quill crossing it."),
+ _menu("menu-amici", "Icona del menu: Amici", "two wooden tavern tankards with silver bands clinking together, with a little splash of warm foam."),
+ _menu("menu-opzioni", "Icona del menu: Opzioni", "one chunky polished silver cogwheel with a round blue crystal in its centre."),
+]
