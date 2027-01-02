@@ -4,7 +4,7 @@ import { musica, suona, type Suono } from '../audio/audio';
 import { effettoCarta, scenaCarta, voloCarta, type ScenaAperta } from '../carte-effetti/disegna';
 import { SCENE } from '../carte-effetti/schede';
 import { preparaCarte, suonaCarta, type Momento } from '../carte-effetti/suoni';
-import { stileTasto } from '../immagini';
+import { immagine, stileTasto } from '../immagini';
 import type { Creatura, EventoScontro, Scontro } from '../motore/tipi';
 import * as P from './pezzi';
 import { applica, campiIniziali, colpoFinale, fretta, passi, trova, type Unita } from './regia';
@@ -12,6 +12,8 @@ import { applica, campiIniziali, colpoFinale, fretta, passi, trova, type Unita }
 const PASSO = 80; // distanza tra due creature
 const FILA = 104; // altezza di una fila
 const INTERROTTO = Symbol('interrotto');
+/** I disegni del colpo finale e dei danni. */
+const COLPO = { volo: immagine('colpo/volo'), carica: immagine('colpo/carica'), impatto: immagine('colpo/impatto'), segno: immagine('colpo/segno') };
 /** Millisecondi a velocità 1. Con «salta» tutto il resto va molto più in fretta. */
 const SVELTO = 2.5;
 
@@ -57,6 +59,7 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
   let attacchi = 0;
   let fatti = 0; // passi già mostrati
   const timer = new Set<number>();
+  for (const src of Object.values(COLPO)) new Image().src = src;
 
   el.innerHTML = `
     <div class="eroe-scontro su" data-lato="${altro}">${P.eroe(a.avversario.id, a.avversario.salute, a.avversario.armatura)}<span class="chi">${a.avversario.nome}</span></div>
@@ -239,11 +242,51 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
       [{ opacity: 0, transform: 'translateY(10px) scale(.7)' }, { opacity: 1, transform: 'none', offset: 0.15 }, { opacity: 1, offset: 0.8 }, { opacity: 0, transform: 'translateY(-10px)' }],
       1100,
     );
-  const ferita = (punto: { x: number; y: number }, quanto: number) =>
+  /** Il segno del danno: sbatte, trema e resta il tempo di leggere il numero. */
+  const ferita = (punto: { x: number; y: number }, quanto: number, eroe = false) =>
     sfuma(
-      sopra('ferita', punto, `<span>−${quanto}</span>`),
-      [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1.25)', offset: 0.14 }, { opacity: 1, transform: 'scale(1)', offset: 0.75 }, { opacity: 0, transform: 'scale(.9)' }],
-      1000,
+      sopra(`ferita${eroe ? ' di-eroe' : ''}`, punto, `<img src="${COLPO.segno}" alt=""><span>−${quanto}</span>`),
+      [
+        { opacity: 0, transform: 'scale(2) rotate(-18deg)' },
+        { opacity: 1, transform: 'scale(.86) rotate(5deg)', offset: 0.12 },
+        { opacity: 1, transform: 'scale(1.12) rotate(-3deg)', offset: 0.2 },
+        { opacity: 1, transform: 'scale(1) rotate(0deg)', offset: 0.28 },
+        { opacity: 1, transform: 'scale(1) rotate(0deg)', offset: 0.8 },
+        { opacity: 0, transform: 'scale(.85) rotate(0deg)' },
+      ],
+      eroe ? 1400 : 1000,
+    );
+  /** La cometa di cristallo, con la punta rivolta verso il bersaglio e due scie che la inseguono. */
+  function cometa(da: { x: number; y: number }, verso: { x: number; y: number }, ms: number, classe = '') {
+    const [dx, dy] = [verso.x - da.x, verso.y - da.y];
+    const giro = `rotate(${Math.atan2(dy, dx)}rad)`;
+    const scie = a.ridotti() ? [[0, 1]] : [[0, 1], [0.1, 0.45], [0.2, 0.22]];
+    for (const [ritardo, forza] of scie) {
+      const n = sopra(`cometa ${classe}`, da, `<img src="${COLPO.volo}" alt="">`);
+      n.style.opacity = '0';
+      anima(
+        n,
+        [
+          { transform: `translate(0px, 0px) ${giro} scale(.5)`, opacity: forza! * 0.6 },
+          { transform: `translate(${dx * 0.18}px, ${dy * 0.18}px) ${giro} scale(1)`, opacity: forza!, offset: 0.3 },
+          { transform: `translate(${dx}px, ${dy}px) ${giro} scale(1.15)`, opacity: forza! },
+        ],
+        ms,
+        { delay: durata(ms * ritardo!), easing: 'cubic-bezier(.45,0,.9,.6)' },
+      ).onfinish = () => n.remove();
+    }
+  }
+  /** Lo scoppio di cristalli e fiamme dove il colpo arriva. */
+  const scoppio = (punto: { x: number; y: number }) =>
+    sfuma(
+      sopra('scoppio', punto, `<img src="${COLPO.impatto}" alt="">`),
+      [
+        { opacity: 0, transform: 'scale(.2) rotate(0deg)' },
+        { opacity: 1, transform: 'scale(1.05) rotate(8deg)', offset: 0.22 },
+        { opacity: 0.9, transform: 'scale(1.18) rotate(12deg)', offset: 0.5 },
+        { opacity: 0, transform: 'scale(1.45) rotate(18deg)' },
+      ],
+      620,
     );
   const lampo = (punto: { x: number; y: number }, classe: string, ms = 600) =>
     sfuma(sopra(`bagliore ${classe}`, punto, '<i></i>'), [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1)', offset: 0.3 }, { opacity: 0, transform: 'scale(1.5)' }], ms);
@@ -562,13 +605,15 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
     const centro = doveEroe(v);
     const bollo = document.createElement('b');
     bollo.className = 'bollo';
+    bollo.style.backgroundImage = `url(${COLPO.carica})`;
     eroe.append(bollo);
     let somma = 0;
     for (const x of conto.aggiunte) {
       if (x.id !== null) {
         lampo(dove(x.id), 'magia', 450);
-        dardo(dove(x.id), centro, 'oro', 260);
-        await attendi(230);
+        cometa(dove(x.id), centro, 300, 'piccola');
+        senti('carica', 0.35, 1.5);
+        await attendi(300);
       }
       senti('tic', 0.9, 0.8 + somma * 0.03);
       somma += x.quanto;
@@ -581,29 +626,41 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
       scritta({ x: centro.x + 90, y: centro.y + 34 }, `Massimo ${conto.totale} in questo turno`, 'oro');
       await attendi(500);
     }
-    await attendi(250);
+    await attendi(300);
     const meta = doveEroe(perdente);
-    const arrivo = `translateY(${(meta.y - centro.y) * 0.82}px) scale(1.15)`;
-    const totale = 860;
+    // Chi ha vinto si carica, poi scaglia il colpo con uno slancio: resta al suo posto, dentro lo schermo.
+    const avanti = meta.y > centro.y ? 1 : -1;
+    const totale = 900;
+    const lancio = 420;
+    const volo = 380;
     anima(
       eroe,
       [
         { transform: 'translateY(0) scale(1)', easing: 'cubic-bezier(.3,0,.3,1)' },
-        { transform: 'translateY(0) scale(1.25)', offset: 200 / totale, easing: 'cubic-bezier(.5,0,.85,.55)' },
-        { transform: arrivo, offset: 470 / totale },
-        { transform: arrivo, offset: 540 / totale, easing: 'cubic-bezier(.3,.1,.25,1)' },
+        { transform: 'translateY(0) scale(1.25)', offset: 300 / totale },
+        { transform: 'translateY(0) scale(1.28)', offset: lancio / totale, easing: 'cubic-bezier(.2,.8,.3,1)' },
+        { transform: `translateY(${avanti * 7}px) scale(1.05)`, offset: 520 / totale },
         { transform: 'translateY(0) scale(1)' },
       ],
       totale,
       { easing: 'linear' },
     );
-    await attendi(470);
+    lampo(centro, 'magia', 500);
+    await attendi(lancio);
+    anima(bollo, [{ transform: 'scale(1.5)', opacity: 1 }, { transform: 'scale(.2)', opacity: 0 }], 160, { fill: 'forwards' });
+    cometa(centro, meta, volo, 'grande');
+    // Il sibilo finisce proprio sull'impatto, come negli attacchi tra creature.
+    await attendi(volo - 215);
+    senti('carica', 1, 0.85);
+    await attendi(215);
     bollo.remove();
+    senti('colpo-forte', 1);
+    scoppio(meta);
     colpisciEroe();
-    getto('scheggia legno', meta, 18, -Math.PI / 2, Math.PI, 110, 90);
-    getto('polvere', meta, 10, -Math.PI / 2, Math.PI, 55, 14);
-    scossa(10);
-    await attendi(1500);
+    getto('scheggia vetro', meta, 14, -Math.PI / 2, Math.PI, 120, 90);
+    getto('scheggia legno', meta, 10, -Math.PI / 2, Math.PI, 100, 90);
+    scossa(12);
+    await attendi(1700);
   }
 
   let colpito = false;
@@ -620,8 +677,8 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
     // Il colpo all'eroe e l'esito del turno si sentono anche saltando.
     suona('colpo-eroe');
     suona(perdente === mio ? 'turno-perso' : 'turno-vinto', 0.8);
-    ferita(punto, scontro.danno);
-        if (a.dopo.eliminato) {
+    ferita(punto, scontro.danno, true);
+    if (a.dopo.eliminato) {
       nodo.classList.add('caduto');
       scritta({ x: 110, y: punto.y + 34 }, 'Eliminato!', 'male');
     }

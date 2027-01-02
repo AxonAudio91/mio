@@ -59,7 +59,7 @@ for x in D['magie']:
 
 for file, titolo, formato, rif, testo, fondo in TAVOLO:
     aggiungi('Tavolo nuovo', file, titolo, formato, rif, testo, False, fondo)
-PROVA, ATTESA = 'Prima prova (fatta)', 'Dopo la prova'
+PROVA, ATTESA = 'Prima prova (fatta)', 'Pezzi, poteri e icone del menu'
 for gruppo, lista in ((PROVA, PROVA_5C), (ATTESA, ATTESA_5C)):
     for file, titolo, formato, rif, testo, fondo in lista:
         aggiungi(gruppo, file, titolo, formato, rif, testo, False, fondo)
@@ -71,8 +71,8 @@ for gruppo, lista in ((COLPO, COLPO_5C), (ATTESA, MENU_5C)):
 # Le voci fino alla 98 sono già state generate: la pagina le tiene chiuse in fondo e non le conta.
 # Quelle «in attesa» si vedono ma non si generano finché la prova non è approvata.
 for v in voci:
-    v['attesa'] = v['gruppo'] == ATTESA
-    v['fatta'] = v['n'] <= 101 or v['n'] == 112
+    v['attesa'] = False
+    v['fatta'] = v['n'] <= 101 or v['n'] == 112 or 113 <= v['n'] <= 116
     if v['fatta']:
         v['attesa'] = False
     if 96 < v['n'] <= 98:
@@ -81,7 +81,7 @@ gruppi[:] = [g for g in gruppi if g != 'Tavolo nuovo'] + ['La miccia']
 
 assert len(voci) == 120 and sum(v['riusata'] for v in voci) == 3
 assert sum(v['fondo'] == 'magenta' for v in voci) == 9
-assert len(PROVA_5C) == 3 and sum(v['attesa'] for v in voci) == 14
+assert len(PROVA_5C) == 3 and sum(not v['fatta'] and not v['riusata'] for v in voci) == 14
 
 # le tre immagini della prova, da allegare in Gemini
 rifs = {}

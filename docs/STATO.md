@@ -399,11 +399,13 @@ Chiesto dall'utente il 02/01/2027, da fare prima del 9C (Duello, rimandato). Ele
 
 **Aggiunta del 02/01/2027: colpo finale e segni dei danni** (dal video dell'utente).
 - Da rifare: il pallino arancione col numero sull'eroe vincitore, il colpo che vola dalle creature superstiti all'eroe sconfitto, il segno del danno all'impatto, le macchie rosse sulle creature. Volo e impatto più belli, suono coerente con quelli dello scontro.
-- Fatti solo i prompt 113–116, senza numeri né scritte (il numero lo mette il gioco e deve leggersi bene). **Si aspettano le immagini dell'utente**; nel gioco colpo e macchie sono ancora quelli di prima.
+- **Fatto (da provare):** disegni 113–116 montati (`strumenti/colpo-immagini.py`, `public/immagini/colpo`). Il conteggio sta in un medaglione accanto al vincitore; piccole comete di cristallo partono dalle creature superstiti; una cometa grande va sull'eroe sconfitto, con scoppio di cristalli e il numero sul rubino. Lo stesso rubino segna i danni sulle creature. Suoni: quelli dello scontro (sibilo, colpo forte, colpo sull'eroe). Regole e carte non sono cambiate.
 
-**In attesa del sì dell'utente:** 102–111 (targhetta, casella, fondo, 7 icone dei poteri) e 117–120 (icone del menu Collezione, Missioni, Amici, Opzioni). Finché non ci sono, le voci larghe del menu, la difficoltà e gli avvisi restano lisci.
+Approvati dall'utente il 02/01/2027: le tre prove (99–101) e l'icona dell'app (112). Il 5C nel suo insieme resta «da provare».
 
-Cosa prova l'utente: guarda menu, Opzioni, una partita e la fine partita sul telefono; toglie e rimette l'icona sulla schermata Home (su iPhone non si aggiorna da sola; togliendola si possono perdere partita salvata e accesso ad Amici: prima serve il codice di recupero); genera le 113–116.
+**Sbloccate il 02/01/2027:** l'utente può generare 102–111 (targhetta, casella, fondo, 7 icone dei poteri) e 117–120 (icone del menu). Finché non ci sono, le voci larghe del menu, la difficoltà e gli avvisi restano lisci.
+
+Cosa prova l'utente: il finale di qualche scontro, vinto e perso, con il volume acceso; genera le 102–111 e 117–120.
 
 ## Compito 7B: difficoltà del computer (da fare)
 

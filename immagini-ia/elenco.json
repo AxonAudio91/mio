@@ -1013,107 +1013,107 @@
   "n": 102,
   "file": "102-targhetta.png",
   "titolo": "Targhetta (titoli ed etichette)",
-  "gruppo": "Dopo la prova",
+  "gruppo": "Pezzi, poteri e icone del menu",
   "formato": "2:1",
   "fondo": "verde",
   "riusata": false,
-  "attesa": true
+  "attesa": false
  },
  {
   "n": 103,
   "file": "103-casella.png",
   "titolo": "Casella incassata (righe, campi, scelte)",
-  "gruppo": "Dopo la prova",
+  "gruppo": "Pezzi, poteri e icone del menu",
   "formato": "2:1",
   "fondo": "verde",
   "riusata": false,
-  "attesa": true
+  "attesa": false
  },
  {
   "n": 104,
   "file": "104-fondo-sala.png",
   "titolo": "Fondo delle schermate di attesa",
-  "gruppo": "Dopo la prova",
+  "gruppo": "Pezzi, poteri e icone del menu",
   "formato": "16:9",
   "fondo": null,
   "riusata": false,
-  "attesa": true
+  "attesa": false
  },
  {
   "n": 105,
   "file": "105-potere-oroscopo.png",
   "titolo": "Potere: Oroscopo (Baldovino)",
-  "gruppo": "Dopo la prova",
+  "gruppo": "Pezzi, poteri e icone del menu",
   "formato": "1:1",
   "fondo": "verde",
   "riusata": false,
-  "attesa": true
+  "attesa": false
  },
  {
   "n": 106,
   "file": "106-potere-sottosopra.png",
   "titolo": "Potere: Sottosopra (Dama Rosalinda)",
-  "gruppo": "Dopo la prova",
+  "gruppo": "Pezzi, poteri e icone del menu",
   "formato": "1:1",
   "fondo": "verde",
   "riusata": false,
-  "attesa": true
+  "attesa": false
  },
  {
   "n": 107,
   "file": "107-potere-carica.png",
   "titolo": "Potere: Alla carica! (Sergente Grufolo)",
-  "gruppo": "Dopo la prova",
+  "gruppo": "Pezzi, poteri e icone del menu",
   "formato": "1:1",
   "fondo": "verde",
   "riusata": false,
-  "attesa": true
+  "attesa": false
  },
  {
   "n": 108,
   "file": "108-potere-testa-o-croce.png",
   "titolo": "Potere: Testa o croce (Conte Baffetto)",
-  "gruppo": "Dopo la prova",
+  "gruppo": "Pezzi, poteri e icone del menu",
   "formato": "1:1",
   "fondo": "verde",
   "riusata": false,
-  "attesa": true
+  "attesa": false
  },
  {
   "n": 109,
   "file": "109-potere-cantina.png",
   "titolo": "Potere: Dalla cantina (Nonno Tappo)",
-  "gruppo": "Dopo la prova",
+  "gruppo": "Pezzi, poteri e icone del menu",
   "formato": "1:1",
   "fondo": "verde",
   "riusata": false,
-  "attesa": true
+  "attesa": false
  },
  {
   "n": 110,
   "file": "110-potere-pentole.png",
   "titolo": "Potere: Pentole addosso (Ser Gisella Latta)",
-  "gruppo": "Dopo la prova",
+  "gruppo": "Pezzi, poteri e icone del menu",
   "formato": "1:1",
   "fondo": "verde",
   "riusata": false,
-  "attesa": true
+  "attesa": false
  },
  {
   "n": 111,
   "file": "111-potere-conto.png",
   "titolo": "Potere: Conto in sospeso (Nebbia)",
-  "gruppo": "Dopo la prova",
+  "gruppo": "Pezzi, poteri e icone del menu",
   "formato": "1:1",
   "fondo": "verde",
   "riusata": false,
-  "attesa": true
+  "attesa": false
  },
  {
   "n": 112,
   "file": "112-icona-gioco.png",
   "titolo": "Icona dell'app",
-  "gruppo": "Dopo la prova",
+  "gruppo": "Pezzi, poteri e icone del menu",
   "formato": "1:1",
   "fondo": null,
   "riusata": false,
@@ -1163,40 +1163,40 @@
   "n": 117,
   "file": "117-menu-collezione.png",
   "titolo": "Icona del menu: Collezione",
-  "gruppo": "Dopo la prova",
+  "gruppo": "Pezzi, poteri e icone del menu",
   "formato": "1:1",
   "fondo": "verde",
   "riusata": false,
-  "attesa": true
+  "attesa": false
  },
  {
   "n": 118,
   "file": "118-menu-missioni.png",
   "titolo": "Icona del menu: Missioni",
-  "gruppo": "Dopo la prova",
+  "gruppo": "Pezzi, poteri e icone del menu",
   "formato": "1:1",
   "fondo": "verde",
   "riusata": false,
-  "attesa": true
+  "attesa": false
  },
  {
   "n": 119,
   "file": "119-menu-amici.png",
   "titolo": "Icona del menu: Amici",
-  "gruppo": "Dopo la prova",
+  "gruppo": "Pezzi, poteri e icone del menu",
   "formato": "1:1",
   "fondo": "verde",
   "riusata": false,
-  "attesa": true
+  "attesa": false
  },
  {
   "n": 120,
   "file": "120-menu-opzioni.png",
   "titolo": "Icona del menu: Opzioni",
-  "gruppo": "Dopo la prova",
+  "gruppo": "Pezzi, poteri e icone del menu",
   "formato": "1:1",
   "fondo": "verde",
   "riusata": false,
-  "attesa": true
+  "attesa": false
  }
 ]

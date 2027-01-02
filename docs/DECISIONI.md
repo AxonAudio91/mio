@@ -122,6 +122,7 @@
 | 02/01/2027 | Aggiunto il compito 5C, coerenza grafica, prima del 9C: tutto deve sembrare dello stesso gioco, con i disegni dell'utente (Gemini). Prima tre pezzi di prova, poi si aspetta | Richiesta dell'utente |
 | 02/01/2027 | 5C: si rifanno anche le quattro icone del menu; «Galleria» e «Prova motore» vanno dentro «Crediti»; l'immagine 112 è l'icona del gioco | Scelta dell'utente |
 | 02/01/2027 | 5C: colpo finale e segni dei danni si rifanno con disegni dell'utente; il numero lo mette il gioco | Pallino arancione e macchia rossa non sono coerenti col resto |
+| 02/01/2027 | 5C: approvate le tre prove (99–101) e l'icona dell'app; si generano le altre immagini (102–111 e 117–120) | Detto dall'utente |
 
 ## Da decidere
 

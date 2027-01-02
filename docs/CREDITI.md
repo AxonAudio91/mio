@@ -29,7 +29,7 @@ Limiti: la versione gratuita ha un tetto di immagini che cambia nel tempo. Alcun
 
 ## Icona (compito 3)
 
-L'icona (mestolo e luna) è un'immagine fatta dall'utente con Gemini il 02/01/2027 (voce 112), adattata da `strumenti/icone.py`; ha sostituito il disegno provvisorio. Finestra, Tassello e icona della Mestolata (voci 99–101) vengono dalla stessa fonte. I disegni provvisori della pagina iniziale sono stati tolti nel 4B-2. Le licenze sono riassunte in [LICENZE_CONTENUTI.md](LICENZE_CONTENUTI.md).
+L'icona (mestolo e luna) è un'immagine fatta dall'utente con Gemini il 02/01/2027 (voce 112), adattata da `strumenti/icone.py`; ha sostituito il disegno provvisorio. Finestra, Tassello e icona della Mestolata (voci 99–101) vengono dalla stessa fonte. `public/immagini/colpo` (cometa, medaglione, scoppio, segno del danno: voci 113–116) viene dalla stessa fonte, montata il 02/01/2027 con `strumenti/colpo-immagini.py`. I disegni provvisori della pagina iniziale sono stati tolti nel 4B-2. Le licenze sono riassunte in [LICENZE_CONTENUTI.md](LICENZE_CONTENUTI.md).
 
 ## Suoni e musica (compito 8)
 
