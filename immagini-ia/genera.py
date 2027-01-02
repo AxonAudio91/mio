@@ -40,6 +40,8 @@ def disegno(gruppo, tipo, prefisso, nome, soggetto, verde, fazione=None):
     testo = '' if riusata else illustrazione(tipo, soggetto, verde)
     if fazione:
         testo = con_sfondo(testo, PF.SFONDI[fazione])
+    if gruppo.startswith('Nuov'):
+        testo = vario(testo)
     aggiungi(gruppo, f'{prefisso}-{slug(nome)}', nome, '3:4', None if riusata else 'topo', testo, riusata,
              'magenta' if verde else None, 'Già fatto nella prova.' if riusata else None)
 
@@ -52,6 +54,13 @@ def con_sfondo(testo, luogo):
     rif = ("Match only the painting style and outline of the attached picture "
            "(do not copy its character, clothes, objects, background or background colours). ")
     return testo[:inizio] + sfondo + rif + testo[fine + len(REF_STYLE):]
+
+
+def vario(testo):
+    """Fazioni nuove: ogni personaggio ha posa e sagoma sue, non il solito mezzo busto di fronte."""
+    testo = testo.replace(', facing the viewer.', '.').replace(', chest-up.', '.')
+    return testo.replace(' Vertical 3:4 image.', ' Follow the pose, body shape and camera angle described; make this character '
+                         'look very different from any other picture in the set. Vertical 3:4 image.', 1)
 
 
 def controlla(tabella, lista):
