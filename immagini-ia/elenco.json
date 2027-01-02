@@ -2058,5 +2058,365 @@
   "fondo": null,
   "riusata": false,
   "attesa": false
+ },
+ {
+  "n": 207,
+  "file": "207-creatura-saliera-ballerina.png",
+  "titolo": "Saliera Ballerina",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 208,
+  "file": "208-creatura-madama-sfoglia.png",
+  "titolo": "Madama Sfoglia",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 209,
+  "file": "209-creatura-mannaia-impaziente.png",
+  "titolo": "Mannaia Impaziente",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 210,
+  "file": "210-creatura-nonna-madia.png",
+  "titolo": "Nonna Madia",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 211,
+  "file": "211-gettone-biscotto.png",
+  "titolo": "Biscotto",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 212,
+  "file": "212-creatura-salice-piangente.png",
+  "titolo": "Salice Piangente",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": "magenta",
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 213,
+  "file": "213-creatura-lontra-seminatrice.png",
+  "titolo": "Lontra Seminatrice",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 214,
+  "file": "214-creatura-mantide-delle-felci.png",
+  "titolo": "Mantide delle Felci",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": "magenta",
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 215,
+  "file": "215-creatura-regina-delle-api.png",
+  "titolo": "Regina delle Api",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 216,
+  "file": "216-gettone-germoglio.png",
+  "titolo": "Germoglio",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": "magenta",
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 217,
+  "file": "217-creatura-custode-delle-chiavi.png",
+  "titolo": "Custode delle Chiavi",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 218,
+  "file": "218-creatura-lucidatrice-di-scudi.png",
+  "titolo": "Lucidatrice di Scudi",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 219,
+  "file": "219-creatura-leonessa-del-ponte.png",
+  "titolo": "Leonessa del Ponte",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 220,
+  "file": "220-creatura-la-campana-maestra.png",
+  "titolo": "La Campana Maestra",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 221,
+  "file": "221-creatura-donnola-ricettatrice.png",
+  "titolo": "Donnola Ricettatrice",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 222,
+  "file": "222-creatura-camaleonte-baro.png",
+  "titolo": "Camaleonte Baro",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 223,
+  "file": "223-creatura-ragno-notaio.png",
+  "titolo": "Ragno Notaio",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 224,
+  "file": "224-creatura-capitan-beccolesto.png",
+  "titolo": "Capitan Beccolesto",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 225,
+  "file": "225-creatura-cerbiatta-mannara.png",
+  "titolo": "Cerbiatta Mannara",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 226,
+  "file": "226-creatura-lepre-mannara.png",
+  "titolo": "Lepre Mannara",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 227,
+  "file": "227-creatura-orso-mannaro-portiere.png",
+  "titolo": "Orso Mannaro Portiere",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 228,
+  "file": "228-creatura-contessa-dei-gatti.png",
+  "titolo": "Contessa dei Gatti",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 229,
+  "file": "229-creatura-geode-curioso.png",
+  "titolo": "Geode Curioso",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 230,
+  "file": "230-creatura-pestasassi.png",
+  "titolo": "Pestasassi",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 231,
+  "file": "231-creatura-colosso-d-argilla.png",
+  "titolo": "Colosso d'Argilla",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 232,
+  "file": "232-creatura-madre-delle-cime.png",
+  "titolo": "Madre delle Cime",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 233,
+  "file": "233-creatura-barattolaia.png",
+  "titolo": "Barattolaia",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 234,
+  "file": "234-creatura-coccodrilla-speziale.png",
+  "titolo": "Coccodrilla Speziale",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 235,
+  "file": "235-creatura-soffiatrice-di-bolle.png",
+  "titolo": "Soffiatrice di Bolle",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 236,
+  "file": "236-creatura-megera-mercantessa.png",
+  "titolo": "Megera Mercantessa",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 237,
+  "file": "237-gettone-bolla-velenosa.png",
+  "titolo": "Bolla Velenosa",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 238,
+  "file": "238-creatura-crisalide-rovente.png",
+  "titolo": "Crisalide Rovente",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 239,
+  "file": "239-creatura-verme-fonditore.png",
+  "titolo": "Verme Fonditore",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 240,
+  "file": "240-creatura-verme-corazzato.png",
+  "titolo": "Verme Corazzato",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 241,
+  "file": "241-creatura-vecchio-verme-brontolone.png",
+  "titolo": "Vecchio Verme Brontolone",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 242,
+  "file": "242-gettone-falena-di-brace.png",
+  "titolo": "Falena di Brace",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
  }
 ]

@@ -40,7 +40,7 @@ Regole nuove: nessuna.
 | 5 | Intagliatrice di Soldatini | 4/6 (8/12) | Al gelo: evoca un Soldatino di Brina 3/3 con Scudo. | Al gelo: evoca un Soldatino di Brina 6/6 con Scudo. | Nonnina gnoma in cima a una scala a pioli, con scalpello e martelletto su un blocco di ghiaccio. |
 | Gettone | Soldatino di Brina | 3/3 (6/6) | Scudo. | Scudo. | Soldatino giocattolo di ghiaccio trasparente, rigido sull'attenti, con la chiavetta sulla schiena. |
 
-## La Dispensa Ribelle
+## La Dispensa Ribelle (approvata il 02/01/2027)
 
 Oggi vive quasi tutta di Briciole. Le carte nuove le danno altri modi di approfittare delle cadute.
 
@@ -60,7 +60,7 @@ Regole nuove: nessuna.
 | 5 | Nonna Madia | 4/8 (8/16) | Fine turno: evoca una Briciola 2/2. Inizio scontro: le tue Briciole ottengono +3/+3. | Fine turno: evoca una Briciola 4/4. Inizio scontro: le tue Briciole ottengono +6/+6. | Vecchia cassa del pane con braccia infarinate e cuffia, che impasta da sola. |
 | Gettone | Biscotto | 2/3 (4/6) | Provocazione. | Provocazione. | Biscotto tondo con gocce scure per occhi, a braccia larghe, con un morso mancante. |
 
-## Il Popolo del Muschio
+## Il Popolo del Muschio (approvata il 02/01/2027)
 
 Oggi cresce piano e in battaglia non fa altro. Le carte nuove gli danno qualcosa anche quando si combatte.
 
@@ -79,7 +79,7 @@ Regole nuove: nessuna.
 | 6 | Regina delle Api | 6/9 (12/18) | Inizio scontro: le tue altre creature del Muschio ottengono Scudo. | Inizio scontro: le tue altre creature del Muschio ottengono Scudo e +4/+4. | Enorme ape pelosa con coroncina di polline, seduta su un favo coperto di muschio. |
 | Gettone | Germoglio | 1/1 (2/2) | Fine turno: ottiene +1/+1. | Fine turno: ottiene +2/+2. | Seme spaccato con due foglioline e due piedi di radice, che barcolla. |
 
-## La Guardia delle Lanterne
+## La Guardia delle Lanterne (approvata il 02/01/2027)
 
 Oggi difende bene ma non cresce. Le carte nuove creano più muri e li fanno ingrossare.
 
@@ -97,7 +97,7 @@ Carte per livello (1-6), da → a: 2→2, 2→2, 2→3, 1→2, 1→2, 1→2.
 | 5 | Leonessa del Ponte | 5/7 (10/14) | Quando muore una tua creatura con Provocazione, le tue altre creature ottengono +2/+2. | Quando muore una tua creatura con Provocazione, le tue altre creature ottengono +4/+4. | Leonessa di pietra da ponte, sdraiata di profilo, con una lanterna accesa in bocca. |
 | 6 | La Campana Maestra | 5/11 (10/22) | Provocazione. Inizio scontro: le tue altre creature con Provocazione ottengono Scudo. | Provocazione. Inizio scontro: le tue altre creature con Provocazione ottengono Scudo e +4/+4. | Campana di bronzo colossale su due piedi, con una luce azzurra sotto il bordo. |
 
-## La Banda delle Gazze
+## La Banda delle Gazze (approvata il 02/01/2027)
 
 Oggi le magie rinforzano soprattutto la Baronessa. Le carte nuove portano più magie in mano e nuovi modi di rubare.
 
@@ -111,11 +111,11 @@ Regole nuove: nessuna.
 | Liv. | Carta | Att/Sal (dorata) | Effetto | Dorata | Aspetto |
 |---|---|---|---|---|---|
 | 2 | Donnola Ricettatrice | 2/3 (4/6) | Quando la vendi, aggiungi alla mano una magia a caso di livello 1. | Quando la vendi, aggiungi alla mano 2 magie a caso di livello 1. | Donnola lunga che si affaccia da un cappotto pieno di cianfrusaglie appese. |
-| 3 | Camaleonte Baro | 3/4 (6/8) | Inizio scontro: ruba 2 attacco alle creature nemiche ai due estremi. | Inizio scontro: ruba 4 attacco alle creature nemiche ai due estremi. | Camaleonte con gli occhi che guardano ai due lati e carte da gioco senza segni nella coda. |
+| 3 | Camaleonte Baro | 3/4 (6/8) | Inizio scontro: ruba 2 attacco alle creature nemiche ai due estremi. | Inizio scontro: ruba 4 attacco alle creature nemiche ai due estremi. | Camaleonte viola con gli occhi che guardano ai due lati e carte da gioco senza segni nella coda. |
 | 5 | Ragno Notaio | 4/7 (8/14) | La prima volta che vendi in un turno, aggiungi alla mano una magia a caso di livello 3 o più basso. | La prima volta che vendi in un turno, aggiungi alla mano 2 magie a caso di livello 3 o più basso. | Ragno panciuto con occhialini e panciotto, che timbra con più zampe insieme, visto dall'alto. |
 | 6 | Capitan Beccolesto | 6/9 (12/18) | Inizio scontro: le tue creature delle Gazze ottengono +3 attacco per ogni magia lanciata in questo turno. | Inizio scontro: le tue creature delle Gazze ottengono +6 attacco per ogni magia lanciata in questo turno. | Pappagallo rosso con benda e cappello a tricorno, ali spalancate sopra un forziere. |
 
-## Figli della Mezzanotte
+## Figli della Mezzanotte (approvata il 02/01/2027)
 
 Oggi sono forti in battaglia ma non crescono. Le carte nuove li fanno crescere se restano in pochi e li fanno tornare più spesso.
 
@@ -133,7 +133,7 @@ Carte per livello (1-6), da → a: 2→2, 2→2, 2→3, 1→3, 1→2, 1→1.
 | 4 | Orso Mannaro Portiere | 5/6 (10/12) | Inizio scontro: se hai 4 creature o meno, ottiene Scudo. | Inizio scontro: se hai 4 creature o meno, ottiene Scudo e +5/+5. | Orso enorme in livrea da portiere coi bottoni che saltano, che tiene una porta. |
 | 5 | Contessa dei Gatti | 4/7 (8/14) | Fine turno: se hai 4 creature o meno, le tue creature ottengono +1/+2. | Fine turno: se hai 4 creature o meno, le tue creature ottengono +2/+4. | Dama pantera su una poltrona con tre gatti neri addosso e un ventaglio. |
 
-## Spaccamonti
+## Spaccamonti (approvata il 02/01/2027)
 
 Oggi accumulano salute ma picchiano solo con poche carte. Le carte nuove danno Scudi, rinforzi e massi di riserva.
 
@@ -151,7 +151,7 @@ Regole nuove: nessuna.
 | 5 | Colosso d'Argilla | 3/12 (6/24) | Commiato: evoca 2 Massi 1/3. | Commiato: evoca 2 Massi 2/6. | Colosso di argilla rossa pieno di crepe, con impronte di mani, che si sgretola. |
 | 6 | Madre delle Cime | 6/12 (12/24) | Inizio scontro: le tue altre creature degli Spaccamonti ottengono +3/+6. | Inizio scontro: le tue altre creature degli Spaccamonti ottengono +6/+12. | Gigantessa di neve e roccia seduta tra le nuvole, con nidi d'aquila tra i capelli. |
 
-## Megere della Palude
+## Megere della Palude (approvata il 02/01/2027)
 
 Vendere rende, ma finiscono presto le cose da vendere. Le carte nuove portano ingredienti, monete e più veleno.
 
@@ -165,12 +165,12 @@ Regole nuove: nessuna.
 | Liv. | Carta | Att/Sal (dorata) | Effetto | Dorata | Aspetto |
 |---|---|---|---|---|---|
 | 3 | Barattolaia | 2/4 (4/8) | Fine turno: evoca un Barattolo Saltellante 1/1. | Fine turno: evoca un Barattolo Saltellante 2/2. | Donna rospo curva sotto uno zaino altissimo di barattoli tintinnanti, di spalle. |
-| 4 | Coccodrilla Speziale | 4/4 (8/8) | Quando la vendi, le tue altre creature ottengono +2/+2. | Quando la vendi, le tue altre creature ottengono +4/+4. | Coccodrilla col grembiule che pesta erbe in un mortaio, il muso di profilo. |
+| 4 | Coccodrilla Speziale | 4/4 (8/8) | Quando la vendi, le tue altre creature ottengono +2/+2. | Quando la vendi, le tue altre creature ottengono +4/+4. | Coccodrilla bruna col grembiule che pesta erbe in un mortaio, il muso di profilo. |
 | 4 | Soffiatrice di Bolle | 3/5 (6/10) | Commiato: evoca 2 Bolle Velenose 1/1. | Commiato: evoca 2 Bolle Velenose 2/2. | Streghetta anfibia che soffia in una canna e riempie l'aria di bolle viola. |
 | 5 | Megera Mercantessa | 5/6 (10/12) | La prima volta che vendi in un turno, ottieni 1 moneta. | La prima volta che vendi in un turno, ottieni 2 monete. | Megera alta con una bilancia e molte collane di ossicini di legno, su una zattera. |
-| Gettone | Bolla Velenosa | 1/1 (2/2) | Veleno. | Veleno. | Bolla verde e viola con un faccino dispettoso, che galleggia. |
+| Gettone | Bolla Velenosa | 1/1 (2/2) | Veleno. | Veleno. | Bolla viola con un faccino dispettoso, che galleggia. |
 
-## Vermi di Brace
+## Vermi di Brace (approvata il 02/01/2027)
 
 Oggi fanno danni e basta. Le carte nuove li fanno anche crescere e colpire mentre attaccano.
 

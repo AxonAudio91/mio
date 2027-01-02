@@ -44,7 +44,7 @@ def disegno(gruppo, tipo, prefisso, nome, soggetto, verde, fazione=None):
     testo = '' if riusata else illustrazione(tipo, soggetto, verde)
     if fazione:
         testo = con_sfondo(testo, PF.SFONDI[fazione])
-    if gruppo.startswith('Nuov'):
+    if gruppo.startswith(('Nuov', 'Da fare adesso: carte')):
         testo = vario(testo)
     aggiungi(gruppo, f'{prefisso}-{slug(nome)}', nome, '3:4', None if riusata else 'topo', testo, riusata,
              'magenta' if verde else None, 'Già fatto nella prova.' if riusata else None)
@@ -136,8 +136,9 @@ for f in approvate:
     gettoni = {g[1] for g in f['gettoni']}
     soggetti = O1.CREATURE[f['nome']]
     assert [s[0] for s in soggetti] == [c[1] for c in f['creature'] + f['gettoni']], f['nome']
-    for nome, soggetto in soggetti:
-        disegno(CARTE_NUOVE, 'creatura', 'gettone' if nome in gettoni else 'creatura', nome, soggetto, False, f['nome'])
+    for nome, soggetto, *verde in soggetti:
+        disegno(CARTE_NUOVE, 'creatura', 'gettone' if nome in gettoni else 'creatura', nome, soggetto, bool(verde),
+                f['nome'] if f['nome'] in PF.SFONDI else None)
 
 # Le voci fino alla 188: già generate e montate.
 # Le voci fino alla 98 sono già state generate: la pagina le tiene chiuse in fondo e non le conta.
@@ -152,9 +153,9 @@ for v in voci:
 # Le fazioni nuove stanno in cima alla pagina.
 gruppi[:] = [ICONE_NUOVE, CARTE_NUOVE] + nuovi_gruppi + [g for g in gruppi if g not in ('Tavolo nuovo', ICONE_NUOVE, CARTE_NUOVE) and g not in nuovi_gruppi] + ['La miccia']
 
-assert len(voci) == 206 and sum(v['riusata'] for v in voci) == 3
-assert sum(v['fondo'] == 'magenta' for v in voci) == 9
-assert len(PROVA_5C) == 3 and sum(not v['fatta'] and not v['riusata'] for v in voci) == 8 + 10
+assert len(voci) == 242 and sum(v['riusata'] for v in voci) == 3
+assert sum(v['fondo'] == 'magenta' for v in voci) == 12
+assert len(PROVA_5C) == 3 and sum(not v['fatta'] and not v['riusata'] for v in voci) == 8 + 46
 
 # le tre immagini della prova, da allegare in Gemini
 rifs = {}

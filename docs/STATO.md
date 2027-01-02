@@ -487,8 +487,7 @@ Cosa prova l'utente: qualche partita contro il computer, poi una online.
 
 4 creature nuove per ognuna delle 10 fazioni (40, più 6 gettoni): [ONDATA_1.md](ONDATA_1.md), pagina da telefono in `proposte/ondata1/`, copia privata dell'utente: https://claude.ai/artifact/RUHaHWnAAafD7fTUQ3PVhx (si ripubblica sullo stesso link). Gioco e dati del gioco non toccati; 10B, 10C e 10D restano «da provare».
 
-- **Approvate:** Zannaferro e Stirpe del Gelo, gettoni compresi. Prompt Gemini: voci 197-206.
-- **Da approvare:** le altre otto. Per ogni fazione approvata si aggiungono i soggetti in `immagini-ia/prompt_ondata1.py`.
+- **Approvate tutte le 10 fazioni** il 02/01/2027, gettoni compresi. Prompt Gemini: voci 197-242, da generare. Manca il montaggio nel gioco, con le prove di bilanciamento.
 - Icone dei poteri degli 8 eroi nuovi: prompt alle voci 189-196, da generare; poi vanno montate.
 - Piccole novità per il motore, quando si monterà: dare Provocazione (Lanterne) e Rinascita (Figli della Mezzanotte) durante lo scontro.
 - Numeri non provati. Nomi controllati a memoria, non con una ricerca.
