@@ -48,7 +48,7 @@ I file vengono dalla copia su GitHub [ETdoFresh/kenney.nl](https://github.com/ET
 
 ### Suoni dello scontro (compito 8C)
 
-In `public/suoni` (colpi, sibili, morti, Scudo, evocazioni, eroe, vittoria e sconfitta) e in `public/prova-scontro` (pagina di prova), rifatti da `strumenti/suoni-scontro.py`. Licenze controllate il 01/01/2027.
+In `public/suoni` (colpi, sibili, morti, Scudo, evocazioni, eroe, vittoria e sconfitta), rifatti da `strumenti/suoni-scontro.py`. Licenze controllate il 01/01/2027.
 
 | Fonte | Cosa | Licenza |
 |---|---|---|

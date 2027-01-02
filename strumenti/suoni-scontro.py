@@ -1,15 +1,15 @@
-"""Prepara i suoni dello scontro (compito 8C): quelli del gioco in public/suoni e quelli della
-pagina di prova in public/prova-scontro.
+"""Prepara i suoni dello scontro (compito 8C), in public/suoni. Le tre versioni fatte ascoltare
+per la scelta (A, B, C) si calcolano in una cartella temporanea: la pagina di prova non c'è più.
 
 Uso: python3 strumenti/suoni-scontro.py CARTELLA_KENNEY CARTELLA_VCSL
 CARTELLA_KENNEY contiene kenney_impactsounds e kenney_rpgaudio; CARTELLA_VCSL è la raccolta
 Versilian Community Sample Library. Tutto CC0: fonti in docs/CREDITI.md. I sibili sono calcolati qui.
 Servono numpy e ffmpeg."""
-import pathlib, subprocess, sys
+import pathlib, subprocess, sys, tempfile
 import numpy as np
 
 R = pathlib.Path(__file__).resolve().parents[1]
-FUORI = R / "public" / "prova-scontro"; FUORI.mkdir(parents=True, exist_ok=True)
+FUORI = pathlib.Path(tempfile.mkdtemp())
 KENNEY, VCSL = map(pathlib.Path, sys.argv[1:3])
 SR = 44100
 
@@ -158,7 +158,7 @@ GIOCO = R / "public" / "suoni"
 def gioco(nome, x, volume, spinta=1.6):
     scrivi(nome, x, volume, spinta, GIOCO, "64k")
 
-# Il colpo e il sibilo sono proprio quelli ascoltati nella pagina di prova.
+# Il colpo e il sibilo sono proprio quelli ascoltati per la scelta.
 for i in range(1, 5):
     (GIOCO / f"colpo-{i}.mp3").write_bytes((FUORI / f"a-colpo-{i}.mp3").read_bytes())
 for i in range(1, 4):

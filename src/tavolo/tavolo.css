@@ -335,3 +335,7 @@
 .velo.guida .fumetto p { margin: 0 0 7px; }
 .velo.guida .fumetto .fila { display: flex; justify-content: center; gap: 8px; }
 .velo.guida .fumetto .tasto { min-width: 96px; min-height: 40px; font-size: 14px; }
+
+/* Online: chi non è collegato, e la mossa in attesa del server. */
+.avversario.assente img { filter: grayscale(1); opacity: .55; }
+.palco.aspetta { cursor: progress; }

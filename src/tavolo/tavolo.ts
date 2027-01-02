@@ -4,13 +4,13 @@ import { abbassaMusica, suona } from '../audio/audio';
 import { effettoCarta, scenaCarta, voloCarta, type ScenaAperta } from '../carte-effetti/disegna';
 import { CREATURE as SCHEDE, MAGIE as SCHEDE_MAGIE, POTERI as SCHEDE_POTERI, SCENE } from '../carte-effetti/schede';
 import { preparaCarte, suonaCarta, type Momento } from '../carte-effetti/suoni';
-import { immagine, simbolo, slug, stendardo, stileTasto } from '../immagini';
+import { immagine, simbolo, stendardo, stileTasto } from '../immagini';
 import { stendardoLocanda } from './locanda';
 import { COSTO_CREATURA, COSTO_RICAMBIO, MAX_CAMPO, MAX_MANO, secondiDelTurno } from '../motore/regole';
 import type { Creatura, Evento, Mossa, Scontro } from '../motore/tipi';
 import type { Vista } from '../motore/vista';
 import { animaScontro, mostraArrivo, type Regia } from './animazione';
-import { IO, type Posto } from './arbitro';
+import type { Pacchetto, Posto } from './arbitro';
 import { ascoltaPannello, pannelloAudio } from '../pannello-audio';
 import { effetti, type Punto } from './effetti';
 import { effettiRidotti, NOMI_DIFFICOLTA, passiVisti, scegliVelocita, segnaTutorial, tutorialFatto, VELOCITA, velocitaScelta } from './opzioni';
@@ -51,6 +51,10 @@ const fondo = (): string => {
 };
 
 export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ripresa: Ripresa = {}): () => void {
+  /** Partita con gli amici: decide il server, e il tempo non si ferma. */
+  const online = posto.online;
+  /** Il mio posto: 0 contro il computer, online quello che mi ha dato il server. */
+  const IO = posto.vista().io.indice;
   radice.innerHTML = `
     <div class="palco viola">
       ${fondo()}
@@ -200,8 +204,9 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
       ordine
         .map((g) => {
           const prossimo = v.avversario?.avversario === g.indice;
-          return `<button class="avversario${prossimo ? ' prossimo' : ''}${g.indice === IO ? ' io' : ''}${g.vivo ? '' : ' fuori'}" data-giocatore="${g.indice}" aria-label="${g.nome}${prossimo ? ', prossimo avversario' : ''}">
-            ${P.ritrattoTondo(g.nome, slug(g.nome))}<img class="cornice" src="${immagine(`tavolo/cornice-${prossimo ? 'prossimo' : 'classifica'}`)}" alt=""></button>`;
+          const assente = !!online?.assenti().includes(g.indice);
+          return `<button class="avversario${assente ? ' assente' : ''}${prossimo ? ' prossimo' : ''}${g.indice === IO ? ' io' : ''}${g.vivo ? '' : ' fuori'}" data-giocatore="${g.indice}" aria-label="${g.nome}${prossimo ? ', prossimo avversario' : ''}${assente ? ', non collegato' : ''}">
+            ${P.ritrattoTondo(g.nome, P.slugEroe(g.eroe))}<img class="cornice" src="${immagine(`tavolo/cornice-${prossimo ? 'prossimo' : 'classifica'}`)}" alt=""></button>`;
         })
         .join(''),
     );
@@ -276,7 +281,9 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
 
     metti(q('.monete'), `${simbolo('moneta', io.monete)}<span>monete</span>`);
     q('.tempo span').textContent = `Turno ${v.turno}`;
-    q<HTMLButtonElement>('[data-azione=fine]').disabled = !puo('finito');
+    const fine = q<HTMLButtonElement>('[data-azione=fine]');
+    fine.disabled = !puo('finito');
+    if (online) fine.textContent = io.finito && io.vivo && !v.finita ? `Aspetto ${online.mancano()}` : 'Fine turno';
     lampi = new Set();
 
     if (io.scelta && (sopra === 'niente' || sopra === 'scelta')) mostraScelta();
@@ -285,7 +292,8 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
   }
 
   // ——— Il tutorial: un passo per volta, dopo una mossa o all'inizio di un turno; il tempo è fermo ———
-  let guidaPronta = true;
+  // Online il tempo non si può fermare: niente tutorial.
+  let guidaPronta = !online;
   let passo: Passo | null = null;
   let timerGuida = 0;
   function programmaGuida(attesa = 700) {
@@ -315,6 +323,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     apertaDa = performance.now();
     copri('guida', disegnaGuida(W, H, zone, titolo, testo, bottone), 'guida');
   }
+  const guidaDinuovo = () => (guidaPronta = !online);
   function chiudiGuida(salta: boolean) {
     if (passo) segnaTutorial(passo);
     if (salta || PASSI.every((p) => passiVisti().includes(p))) segnaTutorial('fatto');
@@ -585,12 +594,35 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     }
   }
 
+  /** La mossa mandata al server che aspetta risposta. */
+  let attesa: { n: number; mossa: Mossa; da: ReturnType<typeof origine>; timer: number } | null = null;
+  const smettiDiAspettare = () => {
+    if (attesa) clearTimeout(attesa.timer);
+    attesa = null;
+    palco.classList.remove('aspetta');
+  };
+
   function fai(mossa: Mossa) {
     const prima = v;
     const da = origine(mossa);
     abbassa();
+    if (online) {
+      if (attesa) return;
+      const timer = window.setTimeout(() => {
+        smettiDiAspettare();
+        avvisa('Il server non risponde: mi ricollego.');
+        online.ricollega();
+      }, 6000);
+      attesa = { n: online.invia(mossa), mossa, da, timer };
+      palco.classList.add('aspetta');
+      return;
+    }
     const eventi = prudente(() => posto.muovi(mossa));
     if (!eventi) return;
+    dopoMossa(mossa, prima, da, eventi);
+  }
+
+  function dopoMossa(mossa: Mossa, prima: Vista, da: ReturnType<typeof origine>, eventi: Evento[]) {
     const nuova = posto.vista();
     const turnoNuovo = nuova.turno !== prima.turno || nuova.finita;
     let arrivo: number | null = null;
@@ -604,7 +636,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
       else if (e.tipo === 'gioca' && e.g === IO && P.testoCreatura(P.stampata(e.carta)).startsWith('Arrivo')) arrivo = e.id;
     }
     if (turnoNuovo) return chiudiTurno(prima, eventi);
-    guidaPronta = true;
+    guidaDinuovo();
     disegna();
     festeggia(mossa, eventi, da);
     const pezzo = arrivo === null ? null : radice.querySelector<HTMLElement>(`.campo [data-id="${arrivo}"]`);
@@ -708,12 +740,62 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     velo.hidden = true;
     sopra = 'niente';
     nuovoTempo();
-    guidaPronta = true;
+    guidaDinuovo();
+    online?.visto();
+    // Online la vista è già quella del turno nuovo.
     disegna();
     preparaCarte([...v.io.campo.map((c) => c.carta), ...v.io.taverna.flatMap((n) => n ?? [])]);
     if (contoInSospeso && v.io.vivo) diCarta(centro(q('.mio-eroe')), 'Conto in sospeso', 'abilita');
     contoInSospeso = false;
     if (v.finita || !v.io.vivo) risultato();
+    ricevi();
+  }
+
+  // ——— Gli aggiornamenti dal server ———
+  function ricevi() {
+    // Durante lo scontro aspettano: si leggono quando è finito.
+    while (online && !regia && sopra !== 'scontro') {
+      const prima = v;
+      const p = online.prossimo();
+      if (!p) return;
+      gestisci(prima, p);
+    }
+  }
+
+  function gestisci(prima: Vista, p: Pacchetto) {
+    if (p.tipo === 'no') {
+      if (attesa && p.n === attesa.n) smettiDiAspettare();
+      avvisa(p.messaggio);
+      return disegna();
+    }
+    const nuova = posto.vista();
+    const turnoNuovo = nuova.turno !== prima.turno || nuova.finita !== prima.finita;
+    const mia = attesa && p.n === attesa.n ? attesa : null;
+    if (mia || turnoNuovo || p.intero) smettiDiAspettare();
+    if (p.intero) {
+      annullaTrascinamento();
+      lasciaPerdere();
+      velo.hidden = true;
+      sopra = 'niente';
+      disegna();
+      nuovoTempo();
+      if (v.finita || !v.io.vivo) risultato();
+      else online!.visto();
+      return;
+    }
+    // Chi è fuori vede solo i risultati, turno per turno.
+    if (!prima.io.vivo) {
+      if (!turnoNuovo) return;
+      v = nuova;
+      return cronacaTurno(prima.turno, p.eventi);
+    }
+    if (turnoNuovo) return chiudiTurno(prima, p.eventi);
+    if (!nuova.io.vivo) {
+      disegna();
+      return risultato();
+    }
+    if (mia) return dopoMossa(mia.mossa, prima, mia.da, p.eventi);
+    disegna();
   }
 
   // ——— Fine partita: il mio posto e la mia squadra; per chi è fuori, il resto della partita ———
@@ -737,7 +819,8 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
         <div class="squadra" aria-label="La tua squadra finale">${
           squadra.map((c) => `<span class="posto">${P.creatura(c)}</span>`).join('') || '<p>Nessuna creatura in campo.</p>'
         }</div>
-        <div class="fila">${v.finita ? '' : bottone('guarda', 'Guarda chi vince')}${bottone('ancora', 'Gioca ancora')}${bottone('chiudi', 'Menu')}</div></div>`,
+        ${online && !v.finita ? '<p>Puoi guardare: a ogni turno arrivano i risultati.</p>' : ''}
+        <div class="fila">${online ? '' : `${v.finita ? '' : bottone('guarda', 'Guarda chi vince')}${bottone('ancora', 'Gioca ancora')}`}${bottone('chiudi', 'Menu')}</div></div>`,
     );
     esito(p);
   }
@@ -775,6 +858,10 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
       eventi = nuovi;
       v = posto.vista();
     } while (finoInFondo && !v.finita);
+    cronacaTurno(turno, eventi);
+  }
+
+  function cronacaTurno(turno: number, eventi: Evento[]) {
     disegnaClassifica();
     const nome = (i: number) => (i === IO ? 'Tu' : v.giocatori[i]!.nome);
     const sfide = eventi
@@ -795,11 +882,13 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
         ${fuori.length ? `<p class="rosso">Eliminati: ${fuori.join(', ')}</p>` : ''}
         <div class="fila">${
           campione
-            ? `${bottone('mia', 'La mia squadra')}${bottone('ancora', 'Gioca ancora')}${bottone('chiudi', 'Menu')}`
-            : `${bottone('guarda', 'Avanti')}${bottone('allafine', 'Vai alla fine')}${bottone('mia', 'La mia squadra')}`
+            ? `${bottone('mia', 'La mia squadra')}${online ? '' : bottone('ancora', 'Gioca ancora')}${bottone('chiudi', 'Menu')}`
+            : online
+              ? `${bottone('mia', 'La mia squadra')}${bottone('chiudi', 'Menu')}`
+              : `${bottone('guarda', 'Avanti')}${bottone('allafine', 'Vai alla fine')}${bottone('mia', 'La mia squadra')}`
         }</div></div>`,
     );
-    if (!v.finita) {
+    if (!v.finita && !online) {
       const prossimo = () => (fermo() ? (cronaca = window.setTimeout(prossimo, 500)) : guarda());
       cronaca = window.setTimeout(prossimo, 3500);
     }
@@ -829,6 +918,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     const ora = performance.now();
     const passato = (ora - ultimo) / 1000;
     ultimo = ora;
+    if (online) return tempoDelServer();
     if (fermo() || scena?.aperta() || sopra === 'scontro' || sopra === 'fine' || sopra === 'menu' || sopra === 'guida' || regia || v.finita || !v.io.vivo) return;
     const secondo = Math.ceil(restano);
     restano -= passato;
@@ -839,6 +929,15 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     }
     if (restano <= 0) scaduto();
   }, 100);
+
+  /** Online il conto è del server: qui si mostra soltanto. */
+  function tempoDelServer() {
+    if (v.finita || !v.io.vivo || regia || sopra === 'scontro') return;
+    const secondo = Math.ceil(restano);
+    restano = online!.restano() ?? secondiDelTurno(v.turno);
+    scriviTempo();
+    if (Math.ceil(restano) < secondo && restano > 0 && restano <= 5) suona('tic');
+  }
 
   /** Allo scadere le scelte aperte si risolvono a caso, poi il turno si chiude. */
   function scaduto() {
@@ -1059,7 +1158,11 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
   function menuPartita() {
     copri(
       'menu',
-      scheda('Menu', `${bottone('opzioni', 'Opzioni')}${inGioco() ? bottone('resa', 'Resa') : ''}${bottone('menu', 'Esci e salva')}${bottone('resta', 'Torna alla partita')}`),
+      scheda(
+        'Menu',
+        `${bottone('opzioni', 'Opzioni')}${inGioco() ? bottone('resa', 'Resa') : ''}${bottone('menu', online ? 'Esci' : 'Esci e salva')}${bottone('resta', 'Torna alla partita')}` +
+          (online ? '<p class="nota">Il tempo continua. Se esci, dal turno dopo gioca il computer al tuo posto finché non rientri.</p>' : ''),
+      ),
     );
   }
 
@@ -1085,6 +1188,10 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
   }
 
   function resa() {
+    if (online) {
+      online.arrendi();
+      return chiudiMenu();
+    }
     if (!prudente(() => posto.arrendi())) return;
     regia?.chiudi();
     regia = null;
@@ -1122,7 +1229,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
       return;
     }
     if (t.closest('[data-rivedi]')) {
-      guidaPronta = true;
+      guidaDinuovo();
       return;
     }
     if (sopra === 'carta') {
@@ -1176,8 +1283,11 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
 
   // Durante uno scontro il conto è quello del turno finito: non va salvato.
   ripresa.orologio?.(() => ({ turno: regia ? -1 : v.turno, restano }));
-  nuovoTempo(ripresa.restano);
+  nuovoTempo(online ? (online.restano() ?? undefined) : ripresa.restano);
   disegna();
+  online?.ascolta(ricevi);
+  // Il primo aggiornamento è la situazione di partenza, già disegnata.
+  if (online) online.visto();
   if (v.finita || !v.io.vivo) risultato();
   else if (ripresa.restano !== undefined) avvisa(`Partita ripresa · turno ${v.turno}`);
 
@@ -1188,6 +1298,8 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     clearTimeout(cronaca);
     clearTimeout(timerAvviso);
     clearTimeout(timerGuida);
+    smettiDiAspettare();
+    online?.ascolta(() => {});
     smettiDiMisurare();
   };
 }

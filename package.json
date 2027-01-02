@@ -15,7 +15,7 @@
     "build": "npm run controlla && vite build",
     "anteprima": "vite preview",
     "icone": "python3 strumenti/icone.py",
-    "prova": "python3 strumenti/prova.py && python3 strumenti/prova-amici.py",
+    "prova": "python3 strumenti/prova.py && python3 strumenti/prova-amici.py && python3 strumenti/prova-online.py",
     "partite": "python3 strumenti/partite.py",
     "bilancia": "node strumenti/bilancia.mjs"
   },

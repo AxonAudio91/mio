@@ -3,6 +3,7 @@ import { partitaInCorso } from '../aggiornamento';
 import { musica } from '../audio/audio';
 import { immagine, stileTasto } from '../immagini';
 import type { Gioco } from '../inizio';
+import { apriSala } from '../online/sala';
 import { arbitro, nuovoStato, type Stato } from './arbitro';
 import { pronti, ricerca } from './attesa';
 import { difficoltaScelta, NOMI_DIFFICOLTA } from './opzioni';
@@ -33,6 +34,7 @@ export function battaglia(scena: HTMLElement): (tornato: () => void) => Gioco {
       tornato();
       partitaInCorso(false);
     };
+    let lasciaSala: () => void = () => {};
     const entra = () => {
       partitaInCorso(true);
       scena.hidden = true;
@@ -169,6 +171,20 @@ export function battaglia(scena: HTMLElement): (tornato: () => void) => Gioco {
     };
 
     return {
+      amici(invito) {
+        entra();
+        lasciaSala = apriSala(
+          {
+            nuova: nuovaRadice,
+            alChiudere: (fa) => (chiudi = fa),
+            menu: () => {
+              lasciaSala();
+              menu();
+            },
+          },
+          invito,
+        );
+      },
       gioca() {
         entra();
         riprendi();

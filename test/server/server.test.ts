@@ -53,7 +53,7 @@ function collega(gettone: string, origine = SITO) {
   ws.onmessage = (e) => messaggi.push(String(e.data));
   ws.onclose = (e) => (chiusura = e.code);
   ws.onerror = () => {};
-  return { ws, messaggi, chiusura: () => chiusura, amici: () => (JSON.parse(messaggi.filter((m) => m !== 'pong').at(-1) ?? '{"amici":[]}') as { amici: Amico[] }).amici };
+  return { ws, messaggi, chiusura: () => chiusura, amici: () => (JSON.parse(messaggi.filter((m) => m.startsWith('{"tipo":"amici"')).at(-1) ?? '{"amici":[]}') as { amici: Amico[] }).amici };
 }
 const collegati = (a: Amico[]) => a.filter((x) => x.collegato).map((x) => x.soprannome).sort();
 

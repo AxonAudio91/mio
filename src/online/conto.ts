@@ -5,6 +5,9 @@ import type { Accesso, Elenco, Errore, Io, Invito, InvitoNuovo } from './protoco
 /** Lo scrive la pubblicazione. Vuoto: amici non ancora attivi. */
 export const SERVER: string = (import.meta.env.VITE_SERVER ?? '').replace(/\/$/, '');
 
+/** Per le partite online gioco e server devono avere la stessa versione. La scrive la pubblicazione. */
+export const VERSIONE: string = import.meta.env.VITE_VERSIONE || 'dev';
+
 const CHIAVE = 'conto';
 
 export interface Conto {

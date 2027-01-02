@@ -13,13 +13,20 @@ export function eroiOfferti(seme: number): (typeof CARTE.eroi)[number][] {
   return mescola(creaCaso(seme ^ 0x0e01), [...CARTE.eroi]).slice(0, EROI_OFFERTI);
 }
 
-export function sceltaEroe(radice: HTMLElement, seme: number, conferma: (id: string) => void, indietro: () => void): () => void {
+export function sceltaEroe(
+  radice: HTMLElement,
+  /** Il numero della partita contro il computer, oppure gli eroi offerti dal server. */
+  offerta: number | string[],
+  conferma: (id: string) => void,
+  indietro: () => void,
+): () => void {
+  const offerti = typeof offerta === 'number' ? eroiOfferti(offerta) : CARTE.eroi.filter((e) => offerta.includes(e.id));
   let scelto = '';
   radice.innerHTML = `
     <img class="quadro scuro" src="${immagine('fondi/tavolo')}" alt="">
     <div class="palco scelta-eroe">
       <h1>Scegli il tuo eroe</h1>
-      <div class="eroi">${eroiOfferti(seme)
+      <div class="eroi">${offerti
         .map((e) => `<button class="eroe" data-eroe="${e.id}" aria-label="${e.nome}, armatura ${e.armatura}">${eroe(e.id, SALUTE_EROE, e.armatura)}</button>`)
         .join('')}</div>
       <div class="potere-scelto"><p>Tocca un eroe per leggere il suo potere.</p></div>

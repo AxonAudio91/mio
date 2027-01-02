@@ -33,6 +33,32 @@ export interface Posto {
   arrendi(): Evento[];
   /** Per chi è stato eliminato: fa giocare un turno agli altri. */
   prosegui(): Evento[];
+  /** Presente nelle partite online: le mosse le fa il server e le risposte arrivano dopo. */
+  readonly online?: Online;
+}
+
+export type Pacchetto =
+  /** La vista è cambiata: `n` se risponde a una mia mossa, `intero` dopo un rientro. */
+  { tipo: 'stato'; eventi: Evento[]; n?: number; intero?: boolean } | { tipo: 'no'; messaggio: string; n?: number };
+
+export interface Online {
+  /** Manda la mossa e restituisce il suo numero. */
+  invia(mossa: Mossa): number;
+  /** Il tavolo vuole essere avvisato quando arriva qualcosa. */
+  ascolta(fa: () => void): void;
+  /** Passa al prossimo aggiornamento in coda: da qui `vista()` mostra la situazione nuova. */
+  prossimo(): Pacchetto | null;
+  /** Ho visto lo scontro: il conto del turno può partire. */
+  visto(): void;
+  arrendi(): void;
+  /** Il collegamento non risponde. */
+  ricollega(): void;
+  /** Secondi rimasti, o `null` se il conto non è ancora partito. */
+  restano(): number | null;
+  /** Persone ancora in gara che non hanno finito il turno. */
+  mancano(): number;
+  /** Posti delle persone che ora non ci sono. */
+  assenti(): number[];
 }
 
 /** Tutto ciò che serve per riprendere la partita identica. */

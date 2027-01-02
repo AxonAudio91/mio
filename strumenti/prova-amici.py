@@ -71,7 +71,7 @@ try:
         capo.fill("input[name=chiave]", CHIAVE); capo.fill("input[name=soprannome]", "Capo"); capo.tap("form[data-modulo] button")
         capo.wait_for_selector(".codice"); nello_schermo(capo); foto(capo, "codice")
         capo.tap("[data-az=segnato]")
-        capo.tap("[data-az=invito]"); capo.wait_for_selector(".invito-nuovo .codice")
+        capo.wait_for_selector("dialog [aria-busy]", state="detached"); capo.tap("[data-az=invito]"); capo.wait_for_selector(".invito-nuovo .codice")
         invito = capo.inner_text(".invito-nuovo .codice"); nello_schermo(capo); foto(capo, "invito")
 
         ca, amico, _ = telefono(667, 375)

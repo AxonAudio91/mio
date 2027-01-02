@@ -2,6 +2,7 @@
 // Di un giocatore si conservano soprannome e impronte dei suoi segreti. Nient'altro.
 import { DurableObject } from 'cloudflare:workers';
 import {
+  MAX_COMANDO,
   SILENZIO,
   SOTTOPROTOCOLLO,
   type Amico,
@@ -10,6 +11,7 @@ import {
 } from '../../src/online/protocollo';
 import { aGruppi, codice, gettoneBenFatto, gettoneNuovo, idNuovo, impronta, LUNGO_INVITO, LUNGO_RECUPERO, pulisci, soprannome } from './codici';
 import { Limite } from './limiti';
+import { Tavolate } from './tavolate';
 
 export interface Ambiente {
   REGISTRO: DurableObjectNamespace<Registro>;
@@ -17,6 +19,8 @@ export interface Ambiente {
   ORIGINE_GIOCO: string;
   /** Segreto: chi lo conosce è il proprietario. */
   CHIAVE_PROPRIETARIO?: string;
+  /** La versione del gioco pubblicata insieme al server: per le partite devono coincidere. */
+  VERSIONE?: string;
 }
 
 export const MAX_GIOCATORI = 50;
@@ -50,6 +54,9 @@ export class Registro extends DurableObject<Ambiente> {
   private tentativi = new Limite(10, DIECI_MINUTI);
   private sbagliati = new Limite(20, DIECI_MINUTI);
   private richieste = new Limite(60, 60_000);
+  /** I comandi di partita arrivano dal collegamento aperto: in un turno se ne mandano molti. */
+  private comandi = new Limite(600, 60_000);
+  private tavolate: Tavolate;
 
   constructor(ctx: DurableObjectState, env: Ambiente) {
     super(ctx, env);
@@ -60,6 +67,43 @@ export class Registro extends DurableObject<Ambiente> {
     this.sql.exec('CREATE TABLE IF NOT EXISTS inviti (id TEXT PRIMARY KEY, impronta TEXT NOT NULL UNIQUE, scade INTEGER NOT NULL)');
     // Il «ci sei?» del gioco riceve risposta senza svegliare il registro: non consuma quasi nulla.
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
+    this.tavolate = new Tavolate(this.sql, env.VERSIONE || 'dev', {
+      ora: () => Date.now(),
+      nome: (id) => this.trova('id', id)?.soprannome ?? null,
+      collegato: (id) => this.ctx.getWebSockets(id).some((ws) => this.vivo(ws)),
+      presenti: (stanza) => {
+        const chi = new Set<string>();
+        for (const ws of this.ctx.getWebSockets()) if (this.vivo(ws) && this.allegato(ws).dentro === stanza) chi.add(this.ctx.getTags(ws)[0]!);
+        return chi;
+      },
+      manda: (id, avviso, stanza) => {
+        for (const ws of this.ctx.getWebSockets(id))
+          if (ws.readyState === WebSocket.OPEN && (!stanza || this.allegato(ws).dentro === stanza)) this.scrivi(ws, avviso);
+      },
+      sveglia: (quando) => {
+        // Ogni sveglia scritta conta nel piano gratuito: si tocca solo se cambia.
+        void this.ctx.storage.getAlarm().then((ora) => {
+          if (quando === null) return ora === null ? undefined : this.ctx.storage.deleteAlarm();
+          return ora === quando ? undefined : this.ctx.storage.setAlarm(quando);
+        });
+      },
+      seme: () => crypto.getRandomValues(new Uint32Array(1))[0]!,
+    });
+  }
+
+  private allegato(ws: WebSocket): { da: number; dentro?: string | undefined } {
+    return ws.deserializeAttachment() as { da: number; dentro?: string };
+  }
+  private scrivi(ws: WebSocket, avviso: Avviso): void {
+    try {
+      ws.send(JSON.stringify(avviso));
+    } catch {
+      // Già chiuso.
+    }
+  }
+
+  override alarm(): void {
+    this.tavolate.suonata();
   }
 
   private riga<T extends Record<string, SqlStorageValue>>(q: string, ...v: SqlStorageValue[]): T | null {
@@ -119,6 +163,7 @@ export class Registro extends DurableObject<Ambiente> {
         if (altro.proprietario) return no(409, 'non-permesso', 'Il proprietario non si può rimuovere.');
         this.sql.exec('DELETE FROM giocatori WHERE id = ?', altro.id);
         this.chiudi(altro.id);
+        this.tavolate.rimosso(altro.id);
         this.diffondi();
         return si({});
       }
@@ -204,7 +249,7 @@ export class Registro extends DurableObject<Ambiente> {
 
   private vivo(ws: WebSocket, ora = Date.now()): boolean {
     const battito = this.ctx.getWebSocketAutoResponseTimestamp(ws)?.getTime();
-    const da = (ws.deserializeAttachment() as { da: number }).da;
+    const da = this.allegato(ws).da;
     return ws.readyState === WebSocket.OPEN && ora - Math.max(da, battito ?? 0) < SILENZIO;
   }
 
@@ -258,12 +303,30 @@ export class Registro extends DurableObject<Ambiente> {
     this.ctx.acceptWebSocket(server, [chi.io.id]);
     server.serializeAttachment({ da: Date.now() });
     this.diffondi();
+    this.tavolate.riepilogo(chi.io.id);
     return new Response(null, { status: 101, webSocket: cliente, headers: { 'Sec-WebSocket-Protocol': SOTTOPROTOCOLLO } });
   }
 
-  /** Il gioco manda solo «ping», a cui si risponde da sé: tutto il resto non è atteso. */
-  override webSocketMessage(ws: WebSocket): void {
-    ws.close(1008, 'messaggio non atteso');
+  /** Oltre al «ping», a cui si risponde da sé, il gioco manda i comandi delle partite. */
+  override webSocketMessage(ws: WebSocket, messaggio: string | ArrayBuffer): void {
+    const id = this.ctx.getTags(ws)[0]!;
+    if (typeof messaggio !== 'string' || messaggio.length > MAX_COMANDO) return ws.close(1009, 'messaggio non atteso');
+    if (!this.comandi.passa(id)) return this.scrivi(ws, { tipo: 'no', motivo: 'altro', messaggio: 'Troppi comandi di fila. Aspetta un momento.' });
+    // Rimosso mentre il collegamento era ancora aperto.
+    if (!this.trova('id', id)) return this.congeda(ws, 'non-valido');
+    const allegato = this.allegato(ws);
+    try {
+      const letto = this.tavolate.comando(id, messaggio, {
+        dentro: allegato.dentro,
+        // Chi manda un comando è vivo anche se il suo «ci sei?» non è ancora arrivato.
+        guarda: (stanza) => ws.serializeAttachment({ da: Date.now(), dentro: stanza }),
+        rispondi: (avviso) => this.scrivi(ws, avviso),
+      });
+      if (!letto) ws.close(1008, 'messaggio non atteso');
+    } catch (e) {
+      console.error(e);
+      this.scrivi(ws, { tipo: 'no', motivo: 'altro', messaggio: 'Qualcosa è andato storto.' });
+    }
   }
 
   override webSocketClose(ws: WebSocket): void {
@@ -272,10 +335,21 @@ export class Registro extends DurableObject<Ambiente> {
     } catch {
       // Già chiuso.
     }
-    this.diffondi(ws);
+    this.sparito(ws);
   }
 
   override webSocketError(ws: WebSocket): void {
+    this.sparito(ws);
+  }
+
+  private sparito(ws: WebSocket): void {
+    // Non conta più tra chi guarda, anche se la chiusura non è ancora completa.
+    try {
+      ws.serializeAttachment({ da: 0 });
+    } catch {
+      // Già chiuso.
+    }
     this.diffondi(ws);
+    this.tavolate.mosso(this.ctx.getTags(ws)[0]!);
   }
 }

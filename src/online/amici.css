@@ -21,3 +21,21 @@
 .amici .pallino { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #8a93b5; }
 .amici .su .pallino { border-color: #6dff7f; background: #6dff7f; box-shadow: 0 0 8px #6dff7f; }
 .amici[aria-busy] { cursor: progress; }
+
+/* Le partite online: invito nei menu, stanza, attesa. */
+.richiamo { position: fixed; z-index: 20; left: 50%; top: max(8px, env(safe-area-inset-top)); transform: translateX(-50%); display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 16px); padding: 8px 12px; border: 2px solid var(--luce); border-radius: 18px 6px; background: #0a0e3cf7; font-size: 14px; }
+.richiamo[hidden] { display: none; }
+.richiamo .tasto { min-width: 74px; min-height: 40px; font-size: 13px; }
+.sala .scheda { width: 560px; max-height: 340px; }
+.sala .scorre { align-self: stretch; min-height: 0; overflow-y: auto; touch-action: pan-y; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.sala .colonne-sala { flex-direction: row; align-items: flex-start; justify-content: space-around; gap: 20px; }
+.sala .colonne-sala > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.sala .fila { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; flex-shrink: 0; }
+.sala .scelta { min-height: 42px; padding: 0 14px; }
+.sala .riga-sala { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; }
+.sala .tasto.piccolo { min-width: 80px; min-height: 40px; font-size: 13px; }
+.sala .in-stanza { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 2px; }
+.sala .in-stanza small { margin-left: 6px; color: #b7c8ee; }
+.sala .in-stanza .via { opacity: .6; }
+.sala .nota { font-size: 12px; color: #b7c8ee; }
+.sala .esito { min-height: 1.2em; margin: 0; color: #ffd27a; flex-shrink: 0; }

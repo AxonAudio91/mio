@@ -6,6 +6,8 @@ import { immagine, stileTasto } from './immagini';
 import { NOME } from './nome';
 import { apriAmici } from './online/amici';
 import { SERVER } from './online/conto';
+import { pulito } from './online/posto';
+import { ascoltaPartite, manda } from './online/presenza';
 import { applicaRidotti, ascoltaPannello, pannelloAudio } from './pannello-audio';
 import { difficoltaScelta, NOMI_DIFFICOLTA, scegliDifficolta } from './tavolo/opzioni';
 import { adatta } from './tavolo/scala';
@@ -19,6 +21,8 @@ export interface Gioco {
   /** Comincia una partita (se ce n'è una in corso, lo chiede). */
   gioca(): void;
   riprendi(): void;
+  /** Partite online: apre la stanza; con `invito`, entra in quella stanza. */
+  amici(invito?: string): void;
   /** Cosa dire della partita salvata, o null se non c'è. */
   salvata(): { testo: string; finita: boolean } | null;
 }
@@ -66,6 +70,7 @@ export function paginaIniziale(scena: HTMLElement, versione: string, crea: (torn
           <p class="motto">Otto combattenti entrano in taverna. Ne resta uno.</p>
           <nav class="sotto-vetrina">
             ${tasto('data-vai="principale"', 'Indietro', 'indietro')}
+            ${SERVER ? tasto('data-amici', 'Con gli amici', 'con-amici') : ''}
             ${inArrivo('Collezione')}${inArrivo('Pacchetti')}
           </nav>
         </div>
@@ -80,6 +85,7 @@ export function paginaIniziale(scena: HTMLElement, versione: string, crea: (torn
         </aside>
       </section>
     </div>
+    <div class="richiamo" role="status" hidden></div>
     <p id="avviso" role="status"></p>
     <dialog id="riquadro"></dialog>`;
 
@@ -155,6 +161,20 @@ export function paginaIniziale(scena: HTMLElement, versione: string, crea: (torn
     riquadro.addEventListener('close', chiudi, { once: true });
   };
 
+  // Un invito o una partita online in corso si vedono subito, ovunque nei menu.
+  const richiamo = q('.richiamo');
+  ascoltaPartite((a) => {
+    if (a.tipo !== 'stanze') return;
+    const invito = a.inviti[0];
+    const inCorso = a.mia && a.mia.fase !== 'finita';
+    richiamo.hidden = !inCorso && !invito;
+    richiamo.innerHTML = inCorso
+      ? `<span>Hai una partita con gli amici in corso.</span>${tasto('data-amici', 'Rientra')}`
+      : invito
+        ? `<span><b>${pulito(invito.da)}</b> ti invita in Battaglia.</span>${tasto(`data-invito="${pulito(invito.stanza)}"`, 'Entra')}${tasto(`data-rifiuta="${pulito(invito.stanza)}"`, 'No')}`
+        : '';
+  });
+
   ascoltaPannello(scena);
   applicaRidotti();
   scena.addEventListener('click', (ev) => {
@@ -165,6 +185,9 @@ export function paginaIniziale(scena: HTMLElement, versione: string, crea: (torn
       scegliDifficolta(livello);
       scena.querySelectorAll<HTMLElement>('[data-difficolta]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     } else if (b.id === 'gioca') gioco.gioca();
+    else if (b.hasAttribute('data-amici')) gioco.amici();
+    else if (b.dataset.invito) gioco.amici(b.dataset.invito);
+    else if (b.dataset.rifiuta) manda({ tipo: 'rifiuta', stanza: b.dataset.rifiuta });
     else if (b.classList.contains('riprendi')) gioco.riprendi();
     else if (b.dataset.vai) mostra(b.dataset.vai as 'principale' | 'battaglia');
     else if (b.dataset.apri === 'installa') installa();

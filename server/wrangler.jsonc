@@ -8,7 +8,7 @@
   "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": false },
-  "vars": { "ORIGINE_GIOCO": "https://axonaudio91.github.io" },
+  "vars": { "ORIGINE_GIOCO": "https://axonaudio91.github.io", "VERSIONE": "dev" },
   "durable_objects": { "bindings": [{ "name": "REGISTRO", "class_name": "Registro" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Registro"] }]
 }

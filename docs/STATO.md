@@ -19,8 +19,8 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 02/01/2
 | 9A | Accesso e amici | approvato |
 | 5B | Ritocco del tavolo | approvato |
 | 8C | Suoni e scontri più seri | approvato |
-| 9B | Partite online | da fare |
-| 10 | Più eroi, creature, fazioni (sei categorie nuove), bilanciamento | da fare |
+| 9B | Partite online | da provare |
+| 10 | Più eroi (16 in tutto), creature, fazioni (sei categorie nuove), bilanciamento | da fare |
 | 11 | Missioni e classifica | da fare |
 | 12 | Editor delle carte e votazioni con limiti di forza | da fare |
 | 13 | Tornei | da fare |
@@ -320,7 +320,7 @@ Non compreso: partite online (9B).
 
 ## Compito 8C: suoni e scontri più seri (approvato dall'utente il 02/01/2027)
 
-Chiesto dall'utente il 01/01/2027. Scelta fatta lo stesso giorno sulla [pagina di prova](https://axonaudio91.github.io/mio/galleria-scontro.html): suono **A «Legno secco»**, movimento **«Semplice»**. Le prime versioni con ferro e scudi erano state scartate («troppo metallico, una roba più legnosa senza troppi fronzoli»).
+Chiesto dall'utente il 01/01/2027. Scelta fatta lo stesso giorno sulla pagina di prova (poi tolta): suono **A «Legno secco»**, movimento **«Semplice»**. Le prime versioni con ferro e scudi erano state scartate («troppo metallico, una roba più legnosa senza troppi fronzoli»).
 
 Nel gioco:
 
@@ -332,7 +332,7 @@ Nel gioco:
 
 Provato: `npm test`, `npm run build`, `python3 strumenti/prova.py`, scontri veri a 844x390 e 667x375 (tavolo fermo, nessun errore, nessun pezzo rimasto). Non provato su un telefono vero; i suoni di vittoria, sconfitta, eroe, morte, Scudo ed evocazione **non li ha ancora ascoltati nessuno**.
 
-Per chi sviluppa: `python3 strumenti/suoni-scontro.py CARTELLA_KENNEY CARTELLA_VCSL` rifà suoni di prova e del gioco; le varianti sono in `VARIANTI` (`src/audio/audio.ts`). La pagina di prova resta (`src/scontro-prova/`), si può togliere dopo l'approvazione.
+Per chi sviluppa: `python3 strumenti/suoni-scontro.py CARTELLA_KENNEY CARTELLA_VCSL` rifà suoni di prova e del gioco; le varianti sono in `VARIANTI` (`src/audio/audio.ts`). La pagina di prova è stata tolta il 02/01/2027.
 
 ## Targa delle spiegazioni (approvata dall'utente il 02/01/2027)
 
@@ -346,6 +346,22 @@ Provato: `npm test`, `npm run build`, `python3 strumenti/prova.py`, schermate a 
 
 Per chi sviluppa: `python3 strumenti/targa.py targa.jpg` rifà `public/immagini/tavolo/targa.webp` e `targa-gemma.webp`.
 
+## Compito 9B: partite online (da provare)
+
+Chiesto dall'utente il 02/01/2027. Dentro Battaglia c'è «Con gli amici»: stanza, invito agli amici collegati, «Inizia», scelta dell'eroe, turni e scontri uguali alla partita contro il computer. Nei menu compare un riquadro per l'invito o per rientrare. Dettagli tecnici in `docs/SERVER.md`, regole in `docs/DECISIONI.md`. Regole del gioco e carte invariate, nessun disegno nuovo. Tolta la pagina di prova dei suoni.
+
+Provato: `npm test` (anche stanze e server con più giocatori); `strumenti/prova-online.py` con tre telefoni simulati nel browser e il server in locale (invito, turni, rete che cade, rientro, uscita di chi ha creato la stanza, resa, fine partita, versione diversa, partita contro il computer senza rete). **Non provato** su telefoni veri né con 8 persone; il server pubblicato non è stato provato con una partita.
+
+Difetto trovato e non corretto: in `strumenti/prova.py` il controllo «fuori schermo nello scontro» fallisce per l'eroe avversario a 844x390, tablet e computer, **anche senza le modifiche del 9B**. Gli altri controlli passano (provati saltando quello).
+
+Come si prova con un amico:
+
+1. Entrambi chiudono e riaprono il gioco.
+2. Si apre «Amici»: tu come proprietario, l'amico con il suo invito (se non è mai entrato, prima gli crei l'invito lì).
+3. Battaglia → «Con gli amici» → «Crea una stanza» → «Invita» accanto al suo nome.
+4. Lui tocca «Entra» nel riquadro che gli compare; tu premi «Inizia».
+5. Durante la partita: l'amico chiude il gioco, dopo un turno lo riapre e tocca «Rientra».
+
 ## Compito 10: sei categorie nuove (da fare)
 
 Chiesto dall'utente il 01/01/2027. Solo annotato, non realizzato.
@@ -354,3 +370,9 @@ Chiesto dall'utente il 01/01/2027. Solo annotato, non realizzato.
 - Niente non morti e niente nomi del gioco di riferimento.
 - In ogni partita si sorteggiano 5 categorie; gli Avventori ci sono sempre.
 - Nomi e carte li approva l'utente; le immagini le genera lui con Gemini.
+
+Aggiunto il 02/01/2027, solo annotato, non realizzato: **8 nuovi eroi** (16 in tutto).
+
+- Originali, alcuni legati alle nuove categorie, ognuno con un potere diverso.
+- Nessun nome o potere copiato dal gioco di riferimento.
+- Nomi, poteri e numeri li approva l'utente **prima** di realizzarli; i ritratti li genera lui con Gemini.

@@ -106,7 +106,15 @@
 | 01/01/2027 | Riquadri delle spiegazioni con la targa dell'utente; solo i poteri speciali, niente «Fine turno», niente testo ripetuto | Richiesta dell'utente |
 | 01/01/2027 | Fuori dall'elenco dell'utente anche «Evocare» e «Dorata» (scelta del Costruttore) | Non sono tra i poteri elencati |
 | 02/01/2027 | Compito 8C e targa delle spiegazioni approvati | Detto dall'utente |
+| 02/01/2027 | Online: un giocatore crea la stanza, invita gli amici collegati e preme «Inizia», da 1 a 8 persone. I posti vuoti li prende il computer, con la difficoltà scelta da chi crea | Deciso dall'utente |
+| 02/01/2027 | Online: turni come contro il computer, da 40 a 90 secondi; se tutti hanno finito si passa subito allo scontro | Deciso dall'utente |
+| 02/01/2027 | Online: chi si scollega tiene la squadra com'è per il turno in corso, poi gioca il computer; può rientrare quando vuole e riprende il controllo. Se esce chi ha creato la stanza la partita continua. Chi è eliminato può guardare fino alla fine | Deciso dall'utente |
+| 02/01/2027 | Online: decide il server (caso, mosse, tempo); ognuno riceve solo ciò che può vedere; tutti con la stessa versione; la partita contro il computer funziona senza rete | Deciso dall'utente |
+| 02/01/2027 | Eroi online, tutti diversi: in 1 o 2 si sceglie tra 4, in 3 o 4 tra 2, da 5 in su è sorteggiato (scelta del Costruttore) | Gli eroi sono solo 8 e non si possono ripetere |
+| 02/01/2027 | Stanze nello stesso oggetto del server che tiene gli amici (scelta del Costruttore) | Più semplice, stesso collegamento |
+| 02/01/2027 | Tolta la pagina di prova dei suoni | Richiesta dell'utente |
+| 02/01/2027 | Compito 10: si aggiungono 8 eroi (16 in tutto); nomi, poteri e numeri li approva prima l'utente | Richiesta dell'utente |
 
 ## Da decidere
 
-- Partite online (9B): quanti giocatori veri, posti vuoti al computer, tempo dei turni, chi si scollega.
+- Online da 5 persone in su l'eroe è sorteggiato: va bene, o con i 16 eroi del compito 10 si torna a far scegliere?
