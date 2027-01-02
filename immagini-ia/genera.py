@@ -1,9 +1,10 @@
 # Crea index.html (pagina dei prompt, compito 4B-1) ed elenco.json. Serve solo a chi sviluppa:
 # python3 genera.py   (serve Pillow)
-import base64, io, json, re, unicodedata
+import base64, io, json, re, sys, unicodedata
 from pathlib import Path
 from PIL import Image
 from prompt import *
+import prompt_fazioni as PF
 
 QUI = Path(__file__).parent
 D = json.loads((QUI.parent / 'docs/dati/carte.json').read_text())
@@ -59,7 +60,7 @@ for x in D['magie']:
 
 for file, titolo, formato, rif, testo, fondo in TAVOLO:
     aggiungi('Tavolo nuovo', file, titolo, formato, rif, testo, False, fondo)
-PROVA, ATTESA = 'Prima prova (fatta)', 'Pezzi, poteri e icone del menu'
+PROVA, ATTESA = 'Prima prova (fatta)', 'In pausa: pezzi, poteri e icone del menu'
 for gruppo, lista in ((PROVA, PROVA_5C), (ATTESA, ATTESA_5C)):
     for file, titolo, formato, rif, testo, fondo in lista:
         aggiungi(gruppo, file, titolo, formato, rif, testo, False, fondo)
@@ -68,6 +69,25 @@ COLPO = 'Da fare adesso: colpo e danni'
 for gruppo, lista in ((COLPO, COLPO_5C), (ATTESA, MENU_5C)):
     for file, titolo, formato, rif, testo, fondo in lista:
         aggiungi(gruppo, file, titolo, formato, rif, testo, False, fondo)
+# Compito 10A approvato: fazioni ed eroi nuovi, numeri da 121 in poi.
+sys.path.insert(0, str(QUI.parent / 'proposte/fazioni'))
+from dati import FAZIONI as NUOVE_FAZIONI, EROI as NUOVI_EROI
+
+inizio_nuove = len(voci)
+controlla(dict(PF.FAZIONI), [dict(nome=f['nome']) for f in NUOVE_FAZIONI])
+for f in NUOVE_FAZIONI:
+    soggetti = PF.FAZIONI[f['nome']]
+    assert [s[0] for s in soggetti] == [c[1] for c in f['creature']], f['nome']
+    for nome, soggetto, *verde in soggetti:
+        disegno(f"Nuove: {f['nome']}", 'creatura', 'creatura', nome, soggetto, bool(verde))
+assert [g[0] for g in PF.GETTONI] == [g[1] for f in NUOVE_FAZIONI for g in f['gettoni']]
+for nome, soggetto in PF.GETTONI:
+    disegno('Nuove: gettone', 'creatura', 'gettone', nome, soggetto, False)
+assert [e[0] for e in PF.EROI] == [e['nome'] for e in NUOVI_EROI]
+for nome, soggetto in PF.EROI:
+    disegno('Nuovi eroi', 'eroe', 'eroe', nome, soggetto, False)
+nuovi_gruppi = list(dict.fromkeys(v['gruppo'] for v in voci[inizio_nuove:]))
+
 # Le voci fino alla 98 sono già state generate: la pagina le tiene chiuse in fondo e non le conta.
 # Quelle «in attesa» si vedono ma non si generano finché la prova non è approvata.
 for v in voci:
@@ -77,11 +97,12 @@ for v in voci:
         v['attesa'] = False
     if 96 < v['n'] <= 98:
         v['gruppo'] = 'La miccia'
-gruppi[:] = [g for g in gruppi if g != 'Tavolo nuovo'] + ['La miccia']
+# Le fazioni nuove stanno in cima alla pagina.
+gruppi[:] = nuovi_gruppi + [g for g in gruppi if g != 'Tavolo nuovo' and g not in nuovi_gruppi] + ['La miccia']
 
-assert len(voci) == 120 and sum(v['riusata'] for v in voci) == 3
-assert sum(v['fondo'] == 'magenta' for v in voci) == 9
-assert len(PROVA_5C) == 3 and sum(not v['fatta'] and not v['riusata'] for v in voci) == 14
+assert len(voci) == 183 and sum(v['riusata'] for v in voci) == 3
+assert sum(v['fondo'] == 'magenta' for v in voci) == 10
+assert len(PROVA_5C) == 3 and sum(not v['fatta'] and not v['riusata'] for v in voci) == 14 + 63
 
 # le tre immagini della prova, da allegare in Gemini
 rifs = {}

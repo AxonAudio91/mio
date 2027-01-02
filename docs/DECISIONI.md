@@ -126,3 +126,5 @@
 | 02/01/2027 | Nuovo ordine: 10A (progetto), 10B (prime due fazioni), 10C (altre quattro), 10D (8 eroi); poi il resto del 5C (immagini 102–111 e 117–120, in pausa), 7B, 9C e i compiti dall'11 al 18 | Deciso dall'utente |
 | 02/01/2027 | Duello: 30 di vita, limite al colpo 5/10/15, attesa di 2 minuti se uno si scollega | Deciso dall'utente |
 | 02/01/2027 | Con 16 eroi, online si torna a sceglierli | Deciso dall'utente |
+| 02/01/2027 | 10A approvato: le sei fazioni e gli 8 eroi di FAZIONI_NUOVE.md; l'eroe di una fazione compare solo se la fazione è sorteggiata | Detto dall'utente («vanno bene tutti») |
+| 02/01/2027 | Nei disegni nuovi gli orchi hanno la pelle grigio cenere, non verde (scelta del Costruttore) | Non ricordare il gioco di riferimento e non dover usare il fondo magenta |

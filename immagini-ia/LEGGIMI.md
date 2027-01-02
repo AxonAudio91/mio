@@ -24,6 +24,10 @@ Voci 99–112. Da generare solo 99 (Finestra), 100 (Tassello) e 101 (icona Mesto
 
 **Aggiornamento del 02/01/2027.** 99, 100, 101 e 112 generate e montate (`strumenti/coerenza-immagini.py` e `strumenti/icone.py`). 113–116 generate e montate (`strumenti/colpo-immagini.py`). L'utente ha approvato le tre prove e l'icona: da generare ora 102–111 e 117–120 (icone del menu, `MENU_5C`).
 
+## Fazioni ed eroi nuovi (10A, 02/01/2027)
+
+Voci 121-183: le sei fazioni approvate, il Vermetto e gli 8 eroi. Soggetti in `prompt_fazioni.py`. Da generare. Le 102-111 e 117-120 sono in pausa, in fondo a quelle da fare. La Rana da Pentolone ha il fondo magenta.
+
 ## Aggiunte del 4B-2
 
 Gli scenari per i fondi magenta non avevano un prompt: eccoli (generati dall'utente il 30/12/2026). File `scenario-bosco` (riferimento: `riferimento-topo`) e `scenario-taverna` (riferimento: l'immagine 21).

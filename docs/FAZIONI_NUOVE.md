@@ -1,6 +1,6 @@
 # Fazioni ed eroi nuovi (compito 10A: solo progetto)
 
-Creato da `proposte/fazioni/genera.py` partendo da `proposte/fazioni/dati.py`. **Il gioco non usa questi dati.** Da approvare, fazione per fazione. Numeri di partenza, da provare con le simulazioni.
+Creato da `proposte/fazioni/genera.py` partendo da `proposte/fazioni/dati.py`. **Il gioco non usa questi dati.** Approvato dall'utente il 02/01/2027. Numeri di partenza, da provare con le simulazioni.
 
 In ogni partita si sorteggiano 5 fazioni; gli Avventori ci sono sempre.
 
