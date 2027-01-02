@@ -123,7 +123,6 @@
 | 02/01/2027 | 5C: si rifanno anche le quattro icone del menu; «Galleria» e «Prova motore» vanno dentro «Crediti»; l'immagine 112 è l'icona del gioco | Scelta dell'utente |
 | 02/01/2027 | 5C: colpo finale e segni dei danni si rifanno con disegni dell'utente; il numero lo mette il gioco | Pallino arancione e macchia rossa non sono coerenti col resto |
 | 02/01/2027 | 5C: approvate le tre prove (99–101) e l'icona dell'app; si generano le altre immagini (102–111 e 117–120) | Detto dall'utente |
-
-## Da decidere
-
-- Online da 5 persone in su l'eroe è sorteggiato: va bene, o con i 16 eroi del compito 10 si torna a far scegliere?
+| 02/01/2027 | Nuovo ordine: 10A (progetto), 10B (prime due fazioni), 10C (altre quattro), 10D (8 eroi); poi il resto del 5C (immagini 102–111 e 117–120, in pausa), 7B, 9C e i compiti dall'11 al 18 | Deciso dall'utente |
+| 02/01/2027 | Duello: 30 di vita, limite al colpo 5/10/15, attesa di 2 minuti se uno si scollega | Deciso dall'utente |
+| 02/01/2027 | Con 16 eroi, online si torna a sceglierli | Deciso dall'utente |

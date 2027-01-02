@@ -20,9 +20,13 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 02/01/2
 | 5B | Ritocco del tavolo | approvato |
 | 8C | Suoni e scontri più seri | approvato |
 | 9B | Partite online | da provare |
-| 5C | Coerenza grafica (prima del 9C) | da provare |
-| 7B | Difficoltà del computer (dopo il 5C, prima del 9C) | da fare |
-| 10 | Più eroi (16 in tutto), creature, fazioni (sei categorie nuove), bilanciamento | da fare |
+| 10A | Sei fazioni nuove e 8 eroi: solo progetto | in corso |
+| 10B | Prime due fazioni giocabili (Zannaferro, Stirpe del Gelo) | da fare |
+| 10C | Le altre quattro fazioni giocabili | da fare |
+| 10D | Gli 8 eroi nuovi (16 in tutto) | da fare |
+| 5C | Coerenza grafica (in pausa: immagini 102–111 e 117–120) | da provare |
+| 7B | Difficoltà del computer | da fare |
+| 9C | Duello 1 contro 1 | da fare |
 | 11 | Missioni e classifica | da fare |
 | 12 | Editor delle carte e votazioni con limiti di forza | da fare |
 | 13 | Tornei | da fare |
@@ -32,7 +36,7 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 02/01/2
 | 17 | Rifiniture e guida | da fare |
 | 18 | Aggiornamenti periodici | da fare |
 
-I compiti grandi verranno divisi dall'Architetto. La tabella è nell'ordine di lavoro. Il 31/12/2026 il compito 9 è stato diviso in 9A (account e amici) e 9B (partite online); ordine: 9A, 5B, 9B. Il 01/01/2027 l'utente ha aggiunto l'8C, da fare prima del 9B: ordine 9A, 5B, 8C, 9B.
+I compiti grandi verranno divisi dall'Architetto. La tabella è nell'ordine di lavoro. Il 02/01/2027 l'utente ha deciso di fare subito fazioni, carte ed eroi nuovi (10A–10D), poi il resto del 5C, il 7B, il 9C e i compiti dall'11 al 18. Il 31/12/2026 il compito 9 è stato diviso in 9A (account e amici) e 9B (partite online); ordine: 9A, 5B, 9B. Il 01/01/2027 l'utente ha aggiunto l'8C, da fare prima del 9B: ordine 9A, 5B, 8C, 9B.
 
 ## Compito 1: approvato
 
@@ -384,7 +388,9 @@ Corda e fiamma generate dall'utente (voci 97 e 98), montate con `strumenti/micci
 
 ## Compito 9C: Duello 1 contro 1 (rimandato dall'utente il 02/01/2027, non realizzato)
 
-Si riprende dopo un altro lavoro che l'Architetto conosce. Prima di realizzarlo vanno scelti il bilanciamento di danni e durata e il comportamento alla disconnessione. Stima su 200 partite tra due avversari automatici: con 30 di vita e il tetto 5/10/15, mediana 11 turni (8 su 10 tra 8 e 13); senza tetto, mediana 10 turni e colpi fino a 35.
+Deciso il 02/01/2027: 30 di vita, limite al colpo 5/10/15, attesa di 2 minuti se uno si scollega.
+
+Si fa dopo il 7B. Stima su 200 partite tra due avversari automatici: con 30 di vita e il tetto 5/10/15, mediana 11 turni (8 su 10 tra 8 e 13); senza tetto, mediana 10 turni e colpi fino a 35.
 
 ## Compito 5C: coerenza grafica (da provare)
 
@@ -420,7 +426,9 @@ Quando si farà:
 - Verificare anche le creature che schiera, comprese quelle avute da triple e magie.
 - Poi proporre in parole semplici come ammorbidire Facile e Normale. Non cambiare niente senza il sì dell'utente.
 
-## Compito 10: sei categorie nuove (da fare)
+## Compito 10: sei categorie nuove (10A in corso)
+
+Diviso il 02/01/2027 in 10A (solo progetto), 10B (prime due fazioni giocabili), 10C (altre quattro) e 10D (8 eroi).
 
 Chiesto dall'utente il 01/01/2027. Solo annotato, non realizzato.
 
