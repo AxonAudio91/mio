@@ -504,3 +504,9 @@ Chiesto dall'utente il 02/01/2027. Solo annotato, non realizzato.
 
 - Finito il gioco, pubblicare a intervalli nuove categorie, eroi, carte, eventi e sfide.
 - Dal compito 10 in poi, dati e codice vanno preparati perché si possano aggiungere contenuti senza rifare il gioco e senza rompere partite e collezioni già salvate.
+
+## Galleria per fazione (da provare)
+
+Chiesta il 02/01/2027 tramite l'Architetto. Nella Galleria le creature sono raggruppate per fazione (le 10 più gli Avventori), dal livello più basso al più alto; in alto un tasto per ciascuna, «Su ↑» per tornare ai tasti. Eroi e oste, gettoni e magie restano a parte. Regole e carte invariate.
+
+Provata in un browser su computer a 390x844, 844x390 e 667x375 col tocco simulato, non su un telefono vero.

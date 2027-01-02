@@ -7,6 +7,11 @@ header input { width: 20px; height: 20px; }
 h1, h2 { font-family: MedievalSharp, Philosopher, serif; font-weight: 400; color: #8ff4ff; }
 h2 { margin: 22px 0 10px; font-size: 20px; }
 .guida { font-size: 14px; line-height: 1.4; }
+/* I tasti per saltare alle fazioni. */
+nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin-top: 10px; scroll-margin-top: 10px; }
+nav button, .su { min-height: 40px; padding: 4px 10px; border: 1px solid #7fb0e8; border-radius: 14px 4px; background: #070a2c; color: #e6f1ff; font: 14px/1.2 Philosopher, Georgia, serif; cursor: pointer; }
+.fazione h2 { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.su { flex: none; }
 .griglia { display: flex; flex-wrap: wrap; gap: 10px 6px; }
 .fila { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
 .voce { display: flex; flex-direction: column; align-items: center; gap: 2px; width: calc(var(--largo, 84px) + 4px); border: 0; background: none; color: inherit; font: 12px/1.2 Philosopher, Georgia, serif; cursor: pointer; }

@@ -26,6 +26,17 @@ const voce = (piccolo: string, nome: string, grande: string, effetto: string | n
 const sezione = (titolo: string, voci: string[], classe = 'griglia') =>
   `<section><h2>${titolo}</h2><div class="${classe}">${voci.join('')}</div></section>`;
 
+/** Le fazioni nell'ordine dei dati; per ultimi gli Avventori, che non ne hanno una. */
+const FAZIONI = [...CARTE.fazioni, { id: 'avventori', nome: 'Avventori' }];
+
+/** Una sezione per fazione, dal livello più basso al più alto. */
+const fazioni = () => FAZIONI.map((f) =>
+  `<section class="fazione" id="fazione-${f.id}"><h2>${f.nome}<button class="su" data-vai="scelta-fazione">Su ↑</button></h2><div class="griglia">${CARTE.creature
+    .filter((c) => c.fazione === f.id)
+    .sort((a, b) => a.livello - b.livello)
+    .map(creatura)
+    .join('')}</div></section>`);
+
 function creatura(c: (typeof CARTE.creature)[number] | (typeof CARTE.gettoni)[number]): string {
   const oro = dorate && 'dorata' in c;
   const numeri = { nome: c.nome, livello: c.livello, attacco: c.attacco * (oro ? 2 : 1), salute: c.salute * (oro ? 2 : 1) };
@@ -61,9 +72,6 @@ function disegna() {
   const oste = CARTE.locandiere;
   eroi.push(voce(pedina({ nome: oste.nome, cornice: 'normale' }), oste.nome, carta({ nome: oste.nome, testo: oste.testo }), null));
 
-  const livelli = [1, 2, 3, 4, 5, 6].map((l) =>
-    sezione(`Creature di livello ${l}`, CARTE.creature.filter((c) => c.livello === l).map(creatura)));
-
   const magie = CARTE.magie.map((m) => {
     const c = carta({ nome: m.nome, testo: m.testo, livello: m.livello, costo: m.costo, targa: 'magia' });
     return voce(c, m.nome, c);
@@ -71,8 +79,9 @@ function disegna() {
 
   dove.innerHTML = [
     '<p class="guida">Le creature sono alla grandezza che avranno sul tavolo del telefono. Tocca un pezzo per vedere la carta grande.</p>',
+    `<nav id="scelta-fazione" aria-label="Vai a una fazione">${FAZIONI.map((f) => `<button data-vai="fazione-${f.id}">${f.nome}</button>`).join('')}</nav>`,
     sezione('Eroi e oste', eroi),
-    ...livelli,
+    ...fazioni(),
     sezione('Gettoni', CARTE.gettoni.map(creatura)),
     sezione('Magie', magie, 'griglia magie'),
     interfaccia(),
@@ -80,6 +89,9 @@ function disegna() {
 }
 
 dove.addEventListener('click', (ev) => {
+  // Si scorre senza cambiare indirizzo: «indietro» deve riportare al gioco.
+  const vai = (ev.target as Element).closest<HTMLElement>('[data-vai]');
+  if (vai) return document.getElementById(vai.dataset.vai!)!.scrollIntoView();
   const v = (ev.target as Element).closest<HTMLElement>('.voce');
   if (!v) return;
   const i = Number(v.dataset.grande);
