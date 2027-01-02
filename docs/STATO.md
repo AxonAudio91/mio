@@ -403,7 +403,7 @@ Chiesto dall'utente il 02/01/2027, da fare prima del 9C (Duello, rimandato). Ele
 
 **In attesa del sì dell'utente:** 102–111 (targhetta, casella, fondo, 7 icone dei poteri) e 117–120 (icone del menu Collezione, Missioni, Amici, Opzioni). Finché non ci sono, le voci larghe del menu, la difficoltà e gli avvisi restano lisci.
 
-Cosa prova l'utente: guarda menu, Opzioni, una partita e la fine partita sul telefono; toglie e rimette l'icona sulla schermata Home (su iPhone non si aggiorna da sola); genera le 113–116.
+Cosa prova l'utente: guarda menu, Opzioni, una partita e la fine partita sul telefono; toglie e rimette l'icona sulla schermata Home (su iPhone non si aggiorna da sola; togliendola si possono perdere partita salvata e accesso ad Amici: prima serve il codice di recupero); genera le 113–116.
 
 ## Compito 7B: difficoltà del computer (da fare)
 
