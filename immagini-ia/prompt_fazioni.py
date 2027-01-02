@@ -91,3 +91,12 @@ EROI = [
  ("Fra Baratto", 'A round friar leaning over a pawn counter, sliding a dented helmet forward with one hand and biting a plain coin with the other.'),
  ("Agata la Doratrice", 'A gilder craftswoman with curly hair and magnifying goggles, blowing a cloud of gold leaf toward the viewer from her open palm.'),
 ]
+
+# Gettoni approvati dopo: numeri in coda (da 184), così quelli già dati non cambiano.
+GETTONI_NUOVI = [
+ ("Gemello Superstite", "Zannaferro", "A single furious young goblin, the last of a pair of twins, standing with feet apart and two oversized cleavers crossed in front of him, teeth bared."),
+ ("Testa di Pupazzo", "Stirpe del Gelo", "The head of a snowman alone, no body, hopping in mid-air with a crooked tin bucket helmet, coal eyes and a cheeky grin, snow puffing under it."),
+ ("Gufetto Spettinato", "Figli della Mezzanotte", "A tiny very ruffled baby owl with huge wide open eyes, head tilted sideways, feathers sticking up."),
+ ("Masso", "Spaccamonti", "A round boulder half sunk into the ground, with two small sleepy eyes and a tuft of dry grass, no arms and no legs."),
+ ("Barattolo Saltellante", "Megere della Palude", "A glass jar full of glowing violet brew, with a cork lid and four tiny legs, caught in mid-hop."),
+]

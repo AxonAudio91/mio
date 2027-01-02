@@ -28,6 +28,8 @@ Voci 99–112. Da generare solo 99 (Finestra), 100 (Tassello) e 101 (icona Mesto
 
 Voci 121-183: le sei fazioni approvate, il Vermetto e gli 8 eroi. Soggetti in `prompt_fazioni.py`. Da generare. Le 102-111 e 117-120 sono in pausa, in fondo a quelle da fare. Dal 02/01/2027 ogni fazione ha il suo sfondo (`SFONDI`), chiesto dall'utente; anche gli eroi di fazione. La Rana da Pentolone è marrone, per avere lo sfondo della palude.
 
+Voci 184-188: i cinque gettoni approvati dopo (`GETTONI_NUOVI`), in cima alla pagina. Da generare.
+
 ## Aggiunte del 4B-2
 
 Gli scenari per i fondi magenta non avevano un prompt: eccoli (generati dall'utente il 30/12/2026). File `scenario-bosco` (riferimento: `riferimento-topo`) e `scenario-taverna` (riferimento: l'immagine 21).

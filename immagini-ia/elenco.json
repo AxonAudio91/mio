@@ -1828,5 +1828,55 @@
   "fondo": null,
   "riusata": false,
   "attesa": false
+ },
+ {
+  "n": 184,
+  "file": "184-gettone-gemello-superstite.png",
+  "titolo": "Gemello Superstite",
+  "gruppo": "Nuovi gettoni",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 185,
+  "file": "185-gettone-testa-di-pupazzo.png",
+  "titolo": "Testa di Pupazzo",
+  "gruppo": "Nuovi gettoni",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 186,
+  "file": "186-gettone-gufetto-spettinato.png",
+  "titolo": "Gufetto Spettinato",
+  "gruppo": "Nuovi gettoni",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 187,
+  "file": "187-gettone-masso.png",
+  "titolo": "Masso",
+  "gruppo": "Nuovi gettoni",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 188,
+  "file": "188-gettone-barattolo-saltellante.png",
+  "titolo": "Barattolo Saltellante",
+  "gruppo": "Nuovi gettoni",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
  }
 ]

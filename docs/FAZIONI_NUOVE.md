@@ -23,10 +23,11 @@ Novità:
 | 2 | Lanciaccette | 3/2 (6/4) | Inizio scontro: infligge 2 danni a una creatura nemica a caso. | Inizio scontro: infligge 4 danni a una creatura nemica a caso. | Troll alta e secca con la cresta rossa, di profilo mentre lancia un'accetta. |
 | 2 | Bruto Sfregiato | 2/4 (4/8) | Quando muore un tuo Zannaferro, ottiene +2 attacco. | Quando muore un tuo Zannaferro, ottiene +4 attacco. | Bestione dalla testa di cinghiale, tutto spalle, che spezza una catena. |
 | 3 | Maestra d'Armi | 3/3 (6/6) | Arrivo: i tuoi altri Zannaferro ottengono +2 attacco. | Arrivo: i tuoi altri Zannaferro ottengono +4 attacco. | Nonnina orca piccola e curva, seduta ad affilare una spada più lunga di lei. |
-| 3 | Gemelli delle Mannaie | 3/3 (6/6) | Doppio attacco. | Uguale | Due gemelli goblin che attaccano insieme, uno a testa in giù in capriola. |
+| 3 | Gemelli delle Mannaie | 2/3 (4/6) | Doppio attacco. Commiato: evoca un Gemello Superstite 2/2. | Doppio attacco. Commiato: evoca un Gemello Superstite 4/4. | Due gemelli goblin che attaccano insieme, uno a testa in giù in capriola. |
 | 4 | Portastendardo di Ferro | 3/6 (6/12) | Inizio scontro: i tuoi altri Zannaferro ottengono +3/+1. | Inizio scontro: i tuoi altri Zannaferro ottengono +6/+2. | Cinghiale da guerra corazzato che porta lo stendardo sulla schiena, senza cavaliere. |
 | 5 | Capoclan Spaccaelmi | 6/5 (12/10) | Quando attacca, i tuoi altri Zannaferro ottengono +2 attacco. | Quando attacca, i tuoi altri Zannaferro ottengono +4 attacco. | Capoclan dalla barba intrecciata, con pelle d'orso bianco, che cala il martello verso di te. |
 | 6 | Urzanna, Madre di Guerra | 7/8 (14/16) | Quando attacca, infligge 4 danni a una creatura nemica a caso. | Quando attacca, infligge 8 danni a una creatura nemica a caso. | Regina orchessa seduta calma su un trono di scudi rotti, il mento sul pugno. |
+| 1 | Gemello Superstite | 2/2 (4/4) | Nessun effetto. | Nessun effetto. | Uno dei due gemelli goblin rimasto solo, furioso, con due mannaie. |
 
 ## Stirpe del Gelo
 
@@ -45,13 +46,14 @@ Novità:
 |---|---|---|---|---|---|
 | 1 | Lucciola di Brina | 2/2 (4/4) | Al gelo: ottiene +1/+1. | Al gelo: ottiene +2/+2. | Insetto di ghiaccio con quattro ali di cristallo, visto dall'alto in volo. |
 | 1 | Volpina delle Nevi | 1/3 (2/6) | Inizio scontro: la creatura nemica con più attacco perde 1 attacco. | Inizio scontro: la creatura nemica con più attacco perde 2 attacco. | Volpe bianca a mezz'aria che acchiappa i fiocchi di neve. |
-| 2 | Pupazzo di Guardia | 1/5 (2/10) | Provocazione. Commiato: una creatura nemica a caso perde 3 attacco. | Provocazione. Commiato: una creatura nemica a caso perde 6 attacco. | Pupazzo di neve basso e larghissimo, che spunta da dietro una porta di ghiaccio. |
+| 2 | Pupazzo di Guardia | 1/4 (2/8) | Provocazione. Commiato: evoca una Testa di Pupazzo 1/2. | Provocazione. Commiato: evoca una Testa di Pupazzo 2/4. | Pupazzo di neve basso e larghissimo, che spunta da dietro una porta di ghiaccio. |
 | 2 | Pescatrice del Ghiaccio | 2/3 (4/6) | Al gelo: le creature vicine ottengono +1/+1. | Al gelo: le creature vicine ottengono +2/+2. | Vecchia pescatrice allegra, seduta sul buco nel ghiaccio con un pescione. |
 | 3 | Lince Bianca | 4/3 (8/6) | Inizio scontro: 2 creature nemiche a caso perdono 2 attacco. | Inizio scontro: 2 creature nemiche a caso perdono 4 attacco. | Lince bianca che avanza verso di te a testa bassa. |
 | 3 | Tessitrice di Ghiaccio | 2/5 (4/10) | Scudo. Quando perde lo Scudo, la creatura nemica con più attacco perde 3 attacco. | Scudo. Quando perde lo Scudo, la creatura nemica con più attacco perde 6 attacco. | Creatura metà donna e metà ragno di brina, appesa a testa in giù a un filo. |
 | 4 | Tricheco Mercante | 3/6 (6/12) | Al gelo: ottiene +1/+1 per ogni creatura in vendita. | Al gelo: ottiene +2/+2 per ogni creatura in vendita. | Tricheco grasso col monocolo, appoggiato al bancone, che fa l'occhiolino. |
 | 5 | Matriarca dei Ghiacci | 5/6 (10/12) | Al gelo: le tue altre creature della Stirpe del Gelo ottengono +2/+2. | Al gelo: le tue altre creature della Stirpe del Gelo ottengono +4/+4. | Anziana mammut con corona di ghiaccio e zanne piene di ghiaccioli. |
 | 6 | Vecchio Inverno | 6/10 (12/20) | Inizio scontro: tutte le creature nemiche perdono 3 attacco. | Inizio scontro: tutte le creature nemiche perdono 6 attacco. | Volto colossale di vecchio nella bufera, con la barba che diventa valanga. |
+| 1 | Testa di Pupazzo | 1/2 (2/4) | Commiato: una creatura nemica a caso perde 2 attacco. | Commiato: una creatura nemica a caso perde 4 attacco. | La testa del pupazzo di neve che saltella da sola, con l'elmo di latta storto. |
 
 ## Figli della Mezzanotte
 
@@ -73,10 +75,11 @@ Novità:
 | 2 | Mastino di Mezzanotte | 2/3 (4/6) | Provocazione. Rinascita. | Uguale | Mastino enorme e rugoso, sdraiato sulla soglia con la catena spezzata. |
 | 2 | Sarta delle Pelli | 2/3 (4/6) | Arrivo: un'altra tua creatura dei Figli della Mezzanotte a caso ottiene Rinascita. | Arrivo: 2 altre tue creature dei Figli della Mezzanotte a caso ottengono Rinascita. | Donna gatto sarta con gli occhiali, che taglia il filo coi denti. |
 | 3 | Lupa Mannara | 4/4 (8/8) | Inizio scontro: ottiene +1/+1 per ogni posto vuoto nel tuo campo. | Inizio scontro: ottiene +2/+2 per ogni posto vuoto nel tuo campo. | Lupa dal pelo rosso in abito da ballo strappato, che volteggia. |
-| 3 | Ululatore | 3/3 (6/6) | Commiato: i tuoi altri Figli della Mezzanotte ottengono +2/+1. | Commiato: i tuoi altri Figli della Mezzanotte ottengono +4/+2. | Uomo gufo con la sciarpa logora che stride con la testa all'indietro. |
+| 3 | Ululatore | 2/3 (4/6) | Commiato: evoca un Gufetto Spettinato 1/1, poi i tuoi altri Figli della Mezzanotte ottengono +2/+1. | Commiato: evoca un Gufetto Spettinato 2/2, poi i tuoi altri Figli della Mezzanotte ottengono +4/+2. | Uomo gufo con la sciarpa logora che stride con la testa all'indietro. |
 | 4 | Cacciatrice della Luna | 5/4 (10/8) | Quando muore un'altra tua creatura, ottiene +3/+2. | Quando muore un'altra tua creatura, ottiene +6/+4. | Cacciatrice dalle trecce d'argento, accovacciata, che tende l'arco. |
 | 5 | Capobranco Zannagrigia | 5/6 (10/12) | Inizio scontro: se hai 4 creature o meno, le tue altre creature ottengono +4/+4. | Inizio scontro: se hai 4 creature o meno, le tue altre creature ottengono +8/+8. | Vecchio lupo col cilindro, appoggiato al bastone, con una cicatrice. |
 | 6 | La Bestia di Mezzanotte | 8/8 (16/16) | Rinascita. Inizio scontro: ottiene +3/+3 per ogni posto vuoto nel tuo campo. | Rinascita. Inizio scontro: ottiene +6/+6 per ogni posto vuoto nel tuo campo. | Bestia con testa di lupo e palchi di corna che sfonda un grande orologio. |
+| 1 | Gufetto Spettinato | 1/1 (2/2) | Nessun effetto. | Nessun effetto. | Piccolo gufo arruffato con gli occhi spalancati. |
 
 ## Spaccamonti
 
@@ -97,10 +100,11 @@ Novità:
 | 2 | Pugno di Granito | 1/6 (2/12) | Macigno. | Uguale | Golem senza faccia, tutto pugni, che ne tira uno dritto verso di te. |
 | 2 | Lavandaia di Roccia | 2/5 (4/10) | Provocazione. Fine turno: ottiene +1 salute. | Provocazione. Fine turno: ottiene +2 salute. | Gigantessa di sassi di fiume col fazzoletto, che ride e strizza un lenzuolo. |
 | 3 | Scalpellino | 3/5 (6/10) | Arrivo: le creature vicine ottengono +4 salute. | Arrivo: le creature vicine ottengono +8 salute. | Gigante sottile di ardesia con gli occhiali, che si scolpisce un braccio. |
-| 3 | Frana Ambulante | 2/7 (4/14) | Commiato: le tue altre creature degli Spaccamonti ottengono +3 salute. | Commiato: le tue altre creature degli Spaccamonti ottengono +6 salute. | Frana a forma di bestia che rotola, con un gran ghigno e polvere. |
+| 3 | Frana Ambulante | 2/5 (4/10) | Commiato: evoca un Masso 1/3, poi i tuoi altri Spaccamonti ottengono +3 salute. | Commiato: evoca un Masso 2/6, poi i tuoi altri Spaccamonti ottengono +6 salute. | Frana a forma di bestia che rotola, con un gran ghigno e polvere. |
 | 4 | Ariete di Basalto | 3/9 (6/18) | Fine turno: i tuoi altri Spaccamonti ottengono +2 salute. | Fine turno: i tuoi altri Spaccamonti ottengono +4 salute. | Ariete a quattro zampe di basalto nero che carica a testa bassa. |
 | 5 | Re sotto la Montagna | 4/12 (8/24) | Inizio scontro: le tue creature degli Spaccamonti ottengono attacco pari a metà della loro salute. | Inizio scontro: le tue creature degli Spaccamonti ottengono attacco pari alla loro salute. | Vecchio re di pietra basso, barba di quarzo e corona troppo grande. |
 | 6 | Il Monte che Cammina | 4/16 (8/32) | Provocazione. Macigno. | Uguale | Tartaruga gigantesca con un monte intero sul guscio, alberi e cascata. |
+| 1 | Masso | 1/3 (2/6) | Provocazione. | Provocazione. | Un masso tondo con due occhietti, mezzo piantato a terra. |
 
 ## Megere della Palude
 
@@ -113,11 +117,12 @@ Tre sorelle erano venute a chiedere il sale. Ora sono venti, e il pentolone l'ha
 Novità:
 
 - **Quando vendi** (regola nuova). L'effetto scatta quando vendi una creatura dal campo.
+- **Evocare mentre si recluta** (regola nuova). Il Barattolo Saltellante compare sul tavolo, a destra della Megera, e resta finché non lo vendi. Senza un posto libero non compare.
 - **Dare Veleno** (piccola novità). Oggi Veleno è solo stampato sulle carte: due Megere lo passano alle compagne per quello scontro.
 
 | Liv. | Carta | Att/Sal (dorata) | Effetto | Dorata | Aspetto |
 |---|---|---|---|---|---|
-| 1 | Megera Apprendista | 2/2 (4/4) | Quando vendi una creatura, ottiene +1/+1. | Quando vendi una creatura, ottiene +2/+2. | Streghetta lentigginosa che inciampa e rovescia il mestolo. |
+| 1 | Megera Apprendista | 1/2 (2/4) | Quando vendi una creatura, ottiene +1/+1. Arrivo: evoca un Barattolo Saltellante 1/1. | Quando vendi una creatura, ottiene +2/+2. Arrivo: evoca un Barattolo Saltellante 2/2. | Streghetta lentigginosa che inciampa e rovescia il mestolo. |
 | 1 | Rana da Pentolone | 1/1 (2/2) | Quando la vendi, una tua creatura a caso ottiene +1/+2. | Quando la vendi, una tua creatura a caso ottiene +2/+4. | Rospetto marrone rassegnato nel paiolo, visto dall'alto. |
 | 2 | Serpe di Stagno | 1/2 (2/4) | Veleno. | Uguale | Serpe scura che si alza a S dall'acqua nera. |
 | 2 | Comare del Fango | 2/4 (4/8) | Quando vendi una creatura, un'altra tua Megera a caso ottiene +1/+1. | Quando vendi una creatura, un'altra tua Megera a caso ottiene +2/+2. | Comare larga di fango con un'anatra in testa, che spettegola. |
@@ -126,6 +131,7 @@ Novità:
 | 4 | Tessitrice di Malocchi | 4/5 (8/10) | Quando vendi una creatura, le tue altre Megere ottengono +1/+1. | Quando vendi una creatura, le tue altre Megere ottengono +2/+2. | Megera dalla testa di airone, su una gamba sola, con fili viola. |
 | 5 | Mamma Melma | 5/7 (10/14) | Inizio scontro: le creature vicine ottengono Veleno. | Inizio scontro: le creature vicine ottengono Veleno e +4/+4. | Montagnola di melma sorridente con tre occhi e braccia di radici. |
 | 6 | Gran Madre della Palude | 6/8 (12/16) | La prima volta che vendi in un turno, le tue altre creature ottengono +3/+3. | La prima volta che vendi in un turno, le tue altre creature ottengono +6/+6. | Strega antica con corna di legno secco che fluttua sull'acqua col corvo. |
+| 1 | Barattolo Saltellante | 1/1 (2/2) | Nessun effetto. Si può vendere come le altre creature. | Nessun effetto. Si può vendere come le altre creature. | Un barattolo di vetro con zampette, pieno di intruglio viola. |
 
 ## Vermi di Brace
 
@@ -165,15 +171,3 @@ Novità:
 | Mastro Cenerino | Vermi di Brace | Scintille | passivo | 10 | Inizio scontro: infligge 1 danno a 2 creature nemiche a caso. | Spazzacamino minuto seduto nel camino, che nutre un vermetto. |
 | Fra Baratto | Per tutti | Impegnare l'elmo | 0 | 20 | Perdi 3 armatura e ottieni 1 moneta. | Frate rotondo al banco dei pegni, che morde una moneta. |
 | Agata la Doratrice | Per tutti | Foglia d'oro | passivo | 14 | Quando giochi una creatura dorata, le tue creature ottengono +3/+3. | Artigiana riccia con lenti da lavoro che soffia una nuvola di foglia d'oro. |
-
-## Gettoni proposti (da approvare)
-
-Le carte qui sopra restano quelle approvate finché l'utente non dice sì. Vermi di Brace ha già il Vermetto.
-
-| Fazione | Gettone | Att/Sal (dorata) | Effetto | Lo evoca | Carta dopo la modifica |
-|---|---|---|---|---|---|
-| Zannaferro | Gemello Superstite | 2/2 (4/4) | Nessun effetto. | Gemelli delle Mannaie | 2/3. Doppio attacco. Commiato: evoca un Gemello Superstite 2/2. |
-| Stirpe del Gelo | Testa di Pupazzo | 1/2 (2/4) | Commiato: una creatura nemica a caso perde 2 attacco. | Pupazzo di Guardia | 1/4. Provocazione. Commiato: evoca una Testa di Pupazzo 1/2. |
-| Figli della Mezzanotte | Gufetto Spettinato | 1/1 (2/2) | Nessun effetto. | Ululatore | 2/3. Commiato: evoca un Gufetto Spettinato 1/1, poi i tuoi altri Figli della Mezzanotte ottengono +2/+1. |
-| Spaccamonti | Masso | 1/3 (2/6) | Provocazione. | Frana Ambulante | 2/5. Commiato: evoca un Masso 1/3, poi i tuoi altri Spaccamonti ottengono +3 salute. |
-| Megere della Palude | Barattolo Saltellante | 1/1 (2/2) | Nessun effetto. Si può vendere come le altre creature. | Megera Apprendista | 1/2. Quando vendi una creatura, ottiene +1/+1. Arrivo: evoca un Barattolo Saltellante 1/1. |

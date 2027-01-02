@@ -101,7 +101,7 @@ for f in NUOVE_FAZIONI:
     assert [s[0] for s in soggetti] == [c[1] for c in f['creature']], f['nome']
     for nome, soggetto, *verde in soggetti:
         disegno(f"Nuove: {f['nome']}", 'creatura', 'creatura', nome, soggetto, bool(verde), f['nome'])
-assert [g[0] for g in PF.GETTONI] == [g[1] for f in NUOVE_FAZIONI for g in f['gettoni']]
+assert [g[0] for g in PF.GETTONI] == [g[1] for f in NUOVE_FAZIONI for g in f['gettoni'] if f['nome'] == 'Vermi di Brace']
 for nome, soggetto in PF.GETTONI:
     disegno('Nuove: gettone', 'creatura', 'gettone', nome, soggetto, False, 'Vermi di Brace')
 assert [e[0] for e in PF.EROI] == [e['nome'] for e in NUOVI_EROI]
@@ -109,6 +109,11 @@ for (nome, soggetto), x in zip(PF.EROI, NUOVI_EROI):
     # gli eroi di una fazione stanno nel suo luogo, gli altri due in taverna
     disegno('Nuovi eroi', 'eroe', 'eroe', nome, soggetto, False, x['fazione'] if x['fazione'] in PF.SFONDI else None)
 nuovi_gruppi = list(dict.fromkeys(v['gruppo'] for v in voci[inizio_nuove:]))
+
+assert sorted(g[0] for g in PF.GETTONI_NUOVI) == sorted(g[1] for f in NUOVE_FAZIONI if f['nome'] != 'Vermi di Brace' for g in f['gettoni'])
+for nome, fazione, soggetto in PF.GETTONI_NUOVI:
+    disegno('Nuovi gettoni', 'creatura', 'gettone', nome, soggetto, False, fazione)
+nuovi_gruppi.insert(0, 'Nuovi gettoni')
 
 # Le voci fino alla 98 sono già state generate: la pagina le tiene chiuse in fondo e non le conta.
 # Quelle «in attesa» si vedono ma non si generano finché la prova non è approvata.
@@ -122,9 +127,9 @@ for v in voci:
 # Le fazioni nuove stanno in cima alla pagina.
 gruppi[:] = nuovi_gruppi + [g for g in gruppi if g != 'Tavolo nuovo' and g not in nuovi_gruppi] + ['La miccia']
 
-assert len(voci) == 183 and sum(v['riusata'] for v in voci) == 3
+assert len(voci) == 188 and sum(v['riusata'] for v in voci) == 3
 assert sum(v['fondo'] == 'magenta' for v in voci) == 9
-assert len(PROVA_5C) == 3 and sum(not v['fatta'] and not v['riusata'] for v in voci) == 14 + 63
+assert len(PROVA_5C) == 3 and sum(not v['fatta'] and not v['riusata'] for v in voci) == 14 + 68
 
 # le tre immagini della prova, da allegare in Gemini
 rifs = {}

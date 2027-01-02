@@ -1,7 +1,7 @@
 # python3 genera.py  ->  index.html (pagina da telefono) e docs/FAZIONI_NUOVE.md
 import html, re
 from pathlib import Path
-from dati import FAZIONI, EROI, GETTONI_PROPOSTI
+from dati import FAZIONI, EROI
 
 QUI = Path(__file__).parent
 e = lambda t: html.escape(t, quote=False)
@@ -14,30 +14,13 @@ def carta(liv, nome, a, s, testo, oro, aspetto, gettone=False):
 <p class="testo">{e(testo)}</p><p class="oro"><b>Dorata {a*2}/{s*2}.</b> {oro_t}</p>
 <p class="asp">{e(aspetto)}</p></article>'''
 
-def proposta(f):
-    p = GETTONI_PROPOSTI.get(f["id"])
-    if not p:
-        return ""
-    vecchia = next(c for c in f["creature"] if c[1] == p["carta"])
-    na, ns, nt, no = p["nuova"]
-    oro = p["oro"] or ("Stesso effetto, numeri doppi." if p["testo"] != "Nessun effetto." else "")
-    regola = f'<p class="testo2">{p["regola"]}</p>' if p["regola"] else ""
-    return f'''<div class="proposta"><p class="liv">Nuovo gettone, da approvare</p><h3>{e(p["nome"])}</h3>
-<p class="num"><span class="atk">Attacco {p["att"]}</span><span class="sal">Salute {p["sal"]}</span></p>
-<p class="testo">{e(p["testo"])}</p><p class="oro"><b>Dorata {p["att"]*2}/{p["sal"]*2}.</b> {e(oro)}</p>
-<p class="asp">{e(p["aspetto"])}</p>
-<p class="testo2"><b>Lo evoca: {e(p["carta"])}.</b> {e(p["perche"])}</p>
-<p class="prima"><b>Oggi</b> {vecchia[2]}/{vecchia[3]}. {e(vecchia[4])}</p>
-<p class="dopo"><b>Diventerebbe</b> {na}/{ns}. {e(nt)}<br>Dorata {na*2}/{ns*2}. {e(no)}</p>{regola}
-<p>Per dire sì scrivi in chat:</p><p class="frase">Sì al gettone {e(f["nome"])}</p></div>'''
-
 def sezione(f):
     nuovo = "".join(f"<li>{n}</li>" for n in f["nuovo"]) or "<li>Nessuna regola nuova.</li>"
     carte = "".join(carta(*c) for c in f["creature"]) + "".join(carta(*c, gettone=True) for c in f["gettoni"])
     return f'''<section id="{f['id']}" style="--fz:{f['colore']}"><h2>{e(f['nome'])}</h2>
 <p class="motto">«{e(f['motto'])}»</p><p>{e(f['gioco'])}</p><p class="storia">{e(f['storia'])}</p>
-{proposta(f)}<div class="nuovo"><b>Cose nuove per il gioco</b><ul>{nuovo}</ul></div>{carte}
-<div class="rispondi"><p>Fazione approvata. I gettoni nuovi si approvano a parte; per tutti insieme scrivi:</p><p class="frase">Sì a tutti i gettoni</p></div></section>'''
+<div class="nuovo"><b>Cose nuove per il gioco</b><ul>{nuovo}</ul></div>{carte}
+<div class="rispondi"><p>Fazione approvata, gettoni compresi. Se vuoi cambiare qualcosa, scrivi il nome della carta.</p></div></section>'''
 
 def sezione_eroi():
     righe = "".join(f'''<article><p class="liv">{e(x['fazione'])}</p><h3>{e(x['nome'])}</h3>
@@ -98,11 +81,4 @@ if EROI:
     md += ["", "## Eroi", "", "| Eroe | Fazione | Potere | Costo | Armatura | Effetto | Aspetto |", "|---|---|---|---|---|---|---|"]
     for x in EROI:
         md.append(f"| {x['nome']} | {x['fazione']} | {x['potere']} | {'passivo' if x['costo'] is None else x['costo']} | {x['armatura']} | {x['testo']} | {x['aspetto']} |")
-md += ["", "## Gettoni proposti (da approvare)", "", "Le carte qui sopra restano quelle approvate finché l'utente non dice sì. Vermi di Brace ha già il Vermetto.", "",
-       "| Fazione | Gettone | Att/Sal (dorata) | Effetto | Lo evoca | Carta dopo la modifica |", "|---|---|---|---|---|---|"]
-for f in FAZIONI:
-    p = GETTONI_PROPOSTI.get(f["id"])
-    if p:
-        na, ns, nt, _ = p["nuova"]
-        md.append(f"| {f['nome']} | {p['nome']} | {p['att']}/{p['sal']} ({p['att']*2}/{p['sal']*2}) | {p['testo']} | {p['carta']} | {na}/{ns}. {nt} |")
 (QUI / "../../docs/FAZIONI_NUOVE.md").write_text("\n".join(md) + "\n", encoding="utf8")

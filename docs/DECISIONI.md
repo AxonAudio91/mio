@@ -128,3 +128,4 @@
 | 02/01/2027 | Con 16 eroi, online si torna a sceglierli | Deciso dall'utente |
 | 02/01/2027 | 10A approvato: le sei fazioni e gli 8 eroi di FAZIONI_NUOVE.md; l'eroe di una fazione compare solo se la fazione è sorteggiata | Detto dall'utente («vanno bene tutti») |
 | 02/01/2027 | Nei disegni nuovi gli orchi hanno la pelle grigio cenere, non verde (scelta del Costruttore) | Non ricordare il gioco di riferimento e non dover usare il fondo magenta |
+| 02/01/2027 | Approvati cinque gettoni nuovi e le cinque carte modificate che li evocano; si può evocare anche durante il reclutamento (Barattolo Saltellante) | Detto dall'utente |
