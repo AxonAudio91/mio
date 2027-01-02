@@ -1,5 +1,7 @@
 // Il tavolo di reclutamento. Parla con la partita solo tramite `Posto`
 // (vista, mosse valide, muovi e gli eventi che il giocatore può ricevere).
+import { annuncia, preparaStendardo } from './fase';
+import { miccia } from './miccia';
 import { abbassaMusica, suona } from '../audio/audio';
 import { effettoCarta, scenaCarta, voloCarta, type ScenaAperta } from '../carte-effetti/disegna';
 import { CREATURE as SCHEDE, MAGIE as SCHEDE_MAGIE, POTERI as SCHEDE_POTERI, SCENE } from '../carte-effetti/schede';
@@ -85,7 +87,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
       </aside>
       <div class="sollevata" hidden></div>
       <div class="arena" hidden></div>
-      <div class="miccia" hidden><i></i><b></b></div>
+      <div class="miccia" hidden></div>
       <div class="inserisci" hidden></div>
       <div class="scintille" aria-hidden="true"></div>
       <p class="avviso" role="status"></p>
@@ -212,6 +214,21 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     );
   }
 
+  /** Dove stanno adesso le carte in vendita, per posto e nome. */
+  const postiVendita = () =>
+    new Map([...radice.querySelectorAll<HTMLElement>('.vendita .pezzo')].map((p) => [`${p.dataset.i ?? 'magia'} ${p.dataset.n}`, rett(p).x]));
+
+  /** Comprata una carta, le altre tornano al centro scivolando. Con carte nuove (ricambio, turno) no. */
+  function riallinea(prima: Map<string, number>) {
+    const pezzi = [...radice.querySelectorAll<HTMLElement>('.vendita .pezzo')];
+    const chiave = (p: HTMLElement) => `${p.dataset.i ?? 'magia'} ${p.dataset.n}`;
+    if (effettiRidotti() || pezzi.some((p) => !prima.has(chiave(p)))) return;
+    for (const p of pezzi) {
+      const da = prima.get(chiave(p))! - rett(p).x;
+      if (Math.abs(da) > 1) p.animate([{ translate: `${da}px 0` }, { translate: '0 0' }], { duration: 320, easing: 'cubic-bezier(.3,.7,.25,1)' });
+    }
+  }
+
   function disegna() {
     v = posto.vista();
     mosse = posto.mosse();
@@ -234,19 +251,21 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
 
     const vendita = q('.vendita');
     vendita.classList.toggle('gelata', io.congelata);
+    const prima = postiVendita();
     metti(
       vendita,
       io.taverna
         .map((n, i) =>
           n
-            ? `<div class="pezzo${puo('compra', (m) => m.posto === i) ? ' attivo' : ''}" data-presa="vendita" data-i="${i}">${P.creatura(P.stampata(n))}</div>`
-            : '<div class="vuoto"></div>',
+            ? `<div class="pezzo${puo('compra', (m) => m.posto === i) ? ' attivo' : ''}" data-presa="vendita" data-i="${i}" data-n="${n}">${P.creatura(P.stampata(n))}</div>`
+            : '',
         )
         .join('') +
         (io.magia
-          ? `<div class="pezzo incanto${puo('compraMagia') ? ' attivo' : ''}" data-presa="magia">${P.magia(io.magia)}</div>`
-          : '<div class="vuoto incanto"></div>'),
+          ? `<div class="pezzo incanto${puo('compraMagia') ? ' attivo' : ''}" data-presa="magia" data-n="${io.magia}">${P.magia(io.magia)}</div>`
+          : ''),
     );
+    riallinea(prima);
 
     metti(
       q('.campo'),
@@ -678,7 +697,12 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
   const trova = <T extends Mossa['tipo']>(tipo: T, filtro: (m: Extract<Mossa, { tipo: T }>) => boolean = () => true) =>
     mosse.find((m): m is Extract<Mossa, { tipo: T }> => m.tipo === tipo && filtro(m as Extract<Mossa, { tipo: T }>));
 
+  /** Quanto resta lo stendardo, a velocità ×1. */
+  const DURATA_SCONTRO = 1300;
+  const DURATA_RITORNO = 1150;
+
   // ——— Fine turno: lo scontro animato ———
+  preparaStendardo();
   let velocita = velocitaScelta();
 
   function combattimento(prima: Vista, eventi: Evento[]) {
@@ -704,6 +728,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
     sopra = 'scontro';
     arena.hidden = false;
     palco.classList.add('in-scontro');
+    annuncia(palco, 'Scontro!', DURATA_SCONTRO / velocita, effettiRidotti());
     q('.avviso').classList.remove('su');
     const avversario = inScena(altro);
     if (scontro.fantasma) {
@@ -726,6 +751,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
         v = posto.vista();
         disegnaClassifica();
       },
+      annuncia: (testo) => annuncia(palco, testo, DURATA_RITORNO / velocita, effettiRidotti()),
       finito: dopoLoScontro,
     });
   }
@@ -895,6 +921,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
   }
 
   // ——— Tempo ———
+  const fuoco = miccia(q('.miccia'), ULTIMI);
   let restano = 0;
   let ultimo = performance.now();
   const verticale = matchMedia('(orientation: portrait) and (pointer: coarse)');
@@ -907,19 +934,18 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
   }
   function scriviTempo() {
     const s = Math.max(0, Math.ceil(restano));
-    q('.tempo b').textContent = String(s);
+    const numero = q('.tempo b');
+    if (numero.textContent !== String(s)) numero.textContent = String(s);
     const poco = s <= ULTIMI;
     palco.classList.toggle('poco-tempo', poco);
-    const miccia = q('.miccia');
-    miccia.hidden = !poco;
-    if (poco) miccia.style.setProperty('--resta', String(Math.max(0, restano) / ULTIMI));
+    fuoco.segna(poco ? restano : null);
   }
   const orologio = window.setInterval(() => {
     const ora = performance.now();
     const passato = (ora - ultimo) / 1000;
     ultimo = ora;
     if (online) return tempoDelServer();
-    if (fermo() || scena?.aperta() || sopra === 'scontro' || sopra === 'fine' || sopra === 'menu' || sopra === 'guida' || regia || v.finita || !v.io.vivo) return;
+    if (fermo() || scena?.aperta() || sopra === 'scontro' || sopra === 'fine' || sopra === 'menu' || sopra === 'guida' || regia || v.finita || !v.io.vivo) return fuoco.ferma();
     const secondo = Math.ceil(restano);
     restano -= passato;
     scriviTempo();
@@ -932,7 +958,7 @@ export function apriTavolo(radice: HTMLElement, posto: Posto, uscite: Uscite, ri
 
   /** Online il conto è del server: qui si mostra soltanto. */
   function tempoDelServer() {
-    if (v.finita || !v.io.vivo || regia || sopra === 'scontro') return;
+    if (v.finita || !v.io.vivo || regia || sopra === 'scontro') return fuoco.ferma();
     const secondo = Math.ceil(restano);
     restano = online!.restano() ?? secondiDelTurno(v.turno);
     scriviTempo();

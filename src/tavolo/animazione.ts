@@ -35,6 +35,8 @@ export interface Arena {
   /** Effetti ridotti: niente schegge né scosse. */
   ridotti(): boolean;
   fermo(): boolean;
+  /** Lo stendardo che annuncia il cambio di fase; resta mentre il tavolo cambia sotto. */
+  annuncia(testo: string): void;
   /** Il colpo all'eroe è arrivato: si può aggiornare la classifica. */
   colpito(): void;
   finito(): void;
@@ -190,6 +192,12 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
       }
   }
 
+  /** La posizione di un nodo, spostata in verticale di `dy`. */
+  function spostato(n: HTMLElement, dy: number) {
+    const [x = '0', y = '0'] = (n.style.translate || '0px 0px').split(' ');
+    return `${parseFloat(x)}px ${parseFloat(y) + dy}px`;
+  }
+
   function numeri(nodo: HTMLElement, u: Unita) {
     const d = P.DEF_CREATURE.get(u.carta)!;
     const per = u.dorata ? 2 : 1;
@@ -226,7 +234,8 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
   }
   const scritta = (punto: { x: number; y: number }, testo: string, classe = '') =>
     sfuma(
-      sopra(`cartellino ${classe}`, { x: punto.x, y: punto.y - 34 }, `<span>${testo}</span>`),
+      // In alto c'è l'eroe avversario: sulle sue creature la scritta resta sulla creatura.
+      sopra(`cartellino ${classe}`, { x: punto.x, y: punto.y - (punto.y === -FILA / 2 ? 6 : 34) }, `<span>${testo}</span>`),
       [{ opacity: 0, transform: 'translateY(10px) scale(.7)' }, { opacity: 1, transform: 'none', offset: 0.15 }, { opacity: 1, offset: 0.8 }, { opacity: 0, transform: 'translateY(-10px)' }],
       1100,
     );
@@ -626,8 +635,13 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
     }
     await finale();
     musica('tavolo');
-    cartello('Reclutamento', 800);
-    await attendi(650);
+    a.annuncia('Reclutamento');
+    // Mentre lo stendardo scende l'avversario si ritira; poi, sotto, torna il tavolo.
+    // L'eroe è sul bordo dello schermo: sfuma senza muoversi.
+    anima(eroeDi(altro), [{ opacity: 1 }, { opacity: 0 }], 300, { fill: 'forwards', easing: 'ease-in' });
+    for (const n of campi[altro].flatMap((u) => nodi.get(u.id)?.nodo ?? []))
+      anima(n, [{ opacity: getComputedStyle(n).opacity, translate: n.style.translate || '0 0' }, { opacity: 0, translate: spostato(n, -36) }], 300, { fill: 'forwards', easing: 'ease-in' });
+    await attendi(420);
     a.finito();
   }
 
@@ -646,10 +660,17 @@ export function animaScontro(el: HTMLElement, a: Arena): Regia {
   disegna();
   musica('scontro');
   senti('battaglia');
-  cartello('Scontro!', 1000);
-  anima(zona, [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], 400);
+  // La mia squadra è già al suo posto, come sul tavolo; l'avversario appare, le creature scendendo dall'alto.
+  anima(eroeDi(altro), [{ opacity: 0 }, { opacity: 1 }], 380, { delay: durata(200), fill: 'backwards' });
+  campi[altro].flatMap((u) => nodi.get(u.id)?.nodo ?? []).forEach((n, i) =>
+    anima(n, [{ opacity: 0, translate: spostato(n, -44) }, { opacity: 1, translate: n.style.translate || '0 0' }], 380, {
+      delay: durata(220 + i * 45),
+      fill: 'backwards',
+      easing: 'cubic-bezier(.2,.7,.3,1)',
+    }),
+  );
   avvia(async () => {
-    await attendi(1000);
+    await attendi(1150);
     await corri(0);
   });
 

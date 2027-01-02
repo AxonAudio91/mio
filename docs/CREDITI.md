@@ -23,6 +23,8 @@ Limiti: la versione gratuita ha un tetto di immagini che cambia nel tempo. Alcun
 
 `public/immagini/tavolo/targa.webp` e `targa-gemma.webp`: targa delle spiegazioni, generata dall'utente con Gemini il 01/01/2027 alle stesse condizioni, montata con `strumenti/targa.py` (fondo verde tolto, ritagli, riduzione in WebP).
 
+`public/immagini/tavolo/stendardo-fase.webp`: stendardo di «Scontro!» e «Reclutamento», generato dall'utente con Gemini il 02/01/2027 alle stesse condizioni, montato con `strumenti/stendardo-fase.py` (fondo verde tolto, ritaglio, riduzione in WebP).
+
 ## Icona (compito 3)
 
 L'icona (mestolo e luna) è disegnata da `strumenti/icone.py`, originale. I disegni provvisori della pagina iniziale sono stati tolti nel 4B-2. Le licenze sono riassunte in [LICENZE_CONTENUTI.md](LICENZE_CONTENUTI.md).

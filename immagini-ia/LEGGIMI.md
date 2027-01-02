@@ -14,6 +14,10 @@ Voci 80–94, senza scritte né numeri (li scrive il gioco). Le 80–85 sono sta
 
 Il 01/01/2027 l'utente ha generato anche il fondo del tavolo (prompt dato in un'altra chat), il tasto Menu (95) e il quadrante del tempo (96), montati: nella pagina non resta nulla da generare.
 
+## Miccia (02/01/2027)
+
+Voci 97 (corda) e 98 (fiamma), richieste dall'utente: **da generare**. La corda è 16:9 e deve ripetersi affiancata.
+
 ## Aggiunte del 4B-2
 
 Gli scenari per i fondi magenta non avevano un prompt: eccoli (generati dall'utente il 30/12/2026). File `scenario-bosco` (riferimento: `riferimento-topo`) e `scenario-taverna` (riferimento: l'immagine 21).

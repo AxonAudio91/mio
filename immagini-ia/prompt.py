@@ -236,4 +236,8 @@ TAVOLO = [
    _MAT + "A small button plaque, slightly wider than tall: dark carved wood in the middle, a simple thick silver rim with four rivets and one tiny blue crystal at the top. The large middle is smooth, flat, dark and completely empty, because the game writes a word on it. Bold shape that stays readable when very small, filling most of the image."),
  _tavolo("quadrante-tempo", "Quadrante del tempo (vuoto)", "1:1", "cornice",
    _MAT + "A round timer medallion: a thick silver and dark wood ring with four small blue crystals and a tiny hourglass-shaped crest on top. The large round middle is smooth, flat, dark slate blue and completely empty, because the game writes a big number on it. Bold silhouette that stays readable when small, filling most of the image."),
+ _tavolo("miccia-corda", "Miccia: la corda", "16:9", "cornice",
+   _MAT + "One straight, perfectly horizontal piece of thick twisted fuse cord made of warm tan and brown hemp fibres, a little rough, with a few thin frayed hairs. It runs from the very left edge to the very right edge of the image, cut flat at both ends, with exactly the same thickness and the same twist all along, so that it can be repeated side by side. Thickness about one eighth of the image height, centred. No knots, no bends, no flame, no spark."),
+ _tavolo("miccia-fiamma", "Miccia: la fiamma", "1:1", "cornice",
+   _MAT + "One small lively burning spark for the tip of a fuse: a bright white and yellow core, short pointed orange and red flames around it and a few separate tiny sparks flying out. Solid painted shapes with a crisp edge, no smoke and no soft glow spreading on the background. Compact, centred, readable when very small, without any cord."),
 ]

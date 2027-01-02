@@ -862,5 +862,23 @@
   "formato": "1:1",
   "fondo": "verde",
   "riusata": false
+ },
+ {
+  "n": 97,
+  "file": "97-miccia-corda.png",
+  "titolo": "Miccia: la corda",
+  "gruppo": "La miccia",
+  "formato": "16:9",
+  "fondo": "verde",
+  "riusata": false
+ },
+ {
+  "n": 98,
+  "file": "98-miccia-fiamma.png",
+  "titolo": "Miccia: la fiamma",
+  "gruppo": "La miccia",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false
  }
 ]

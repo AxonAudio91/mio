@@ -18,14 +18,14 @@
 .principale .prove { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 6px; }
 .principale .motore { min-height: 44px; justify-content: center; font-size: 13px; }
 
-.vetrina { position: absolute; left: 12px; top: 10px; bottom: 6px; width: 500px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.vetrina { position: absolute; left: 12px; top: 22px; bottom: 6px; width: 500px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
 .vetrina h2 { font: 400 28px/1 MedievalSharp, serif; text-shadow: 0 0 .5em #2a55ff, 0 2px 3px #000; }
-.illustrazione { position: relative; width: 450px; height: 222px; overflow: hidden; border: 3px solid var(--riga); border-radius: 120px 120px 26px 26px; background: radial-gradient(ellipse at 50% 40%, #2a3a8a, #070a2c 75%); box-shadow: 0 0 22px #3fa8ff88; }
+.illustrazione { position: relative; width: 450px; height: 212px; overflow: hidden; border: 3px solid var(--riga); border-radius: 120px 120px 26px 26px; background: radial-gradient(ellipse at 50% 40%, #2a3a8a, #070a2c 75%); box-shadow: 0 0 22px #3fa8ff88; }
 .illustrazione img { position: absolute; bottom: 0; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, #0000, #000 18%, #000 82%, #0000); mask-image: linear-gradient(90deg, #0000, #000 18%, #000 82%, #0000); }
 .illustrazione .ala { width: 180px; height: 205px; object-position: center top; filter: brightness(.75); }
 .illustrazione .ala.sx { left: -8px; }
 .illustrazione .ala.dx { right: -8px; }
-.illustrazione .centrale { left: 130px; width: 190px; height: 222px; object-position: center top; }
+.illustrazione .centrale { left: 130px; width: 190px; height: 212px; object-position: center top; }
 .motto { font-size: 14px; text-shadow: 0 0 4px var(--contorno), 0 0 3px var(--contorno); }
 .sotto-vetrina { display: flex; gap: 12px; align-items: center; }
 .sotto-vetrina .voce { width: 120px; }

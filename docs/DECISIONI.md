@@ -114,6 +114,11 @@
 | 02/01/2027 | Stanze nello stesso oggetto del server che tiene gli amici (scelta del Costruttore) | Più semplice, stesso collegamento |
 | 02/01/2027 | Tolta la pagina di prova dei suoni | Richiesta dell'utente |
 | 02/01/2027 | Compito 10: si aggiungono 8 eroi (16 in tutto); nomi, poteri e numeri li approva prima l'utente | Richiesta dell'utente |
+| 02/01/2027 | Aggiunto il compito 18, «Aggiornamenti periodici»: dopo la fine del gioco si pubblicano a intervalli categorie, eroi, carte, eventi e sfide | Richiesta dell'utente |
+| 02/01/2027 | Dal compito 10 in poi dati e codice permettono di aggiungere contenuti senza rifare il gioco e senza rompere partite e collezioni già salvate | Richiesta dell'utente |
+| 02/01/2027 | «Scontro!» e «Reclutamento» sullo stendardo dell'utente, con la scritta messa dal gioco | Richiesta dell'utente |
+| 02/01/2027 | Gli stendardi non utilizzabili sono spenti ma riconoscibili (colore attenuato, non grigio) | Richiesta dell'utente |
+| 02/01/2027 | La taverna non lascia buchi: le carte rimaste si riallineano al centro | Richiesta dell'utente |
 
 ## Da decidere
 

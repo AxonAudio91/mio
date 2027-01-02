@@ -28,6 +28,7 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 02/01/2
 | 15 | Modalità classica con mazzi (8 eroi, circa 250 carte) | da fare |
 | 16 | Collezione, pacchetti senza soldi veri, scambi | da fare |
 | 17 | Rifiniture e guida | da fare |
+| 18 | Aggiornamenti periodici | da fare |
 
 I compiti grandi verranno divisi dall'Architetto. La tabella è nell'ordine di lavoro. Il 31/12/2026 il compito 9 è stato diviso in 9A (account e amici) e 9B (partite online); ordine: 9A, 5B, 9B. Il 01/01/2027 l'utente ha aggiunto l'8C, da fare prima del 9B: ordine 9A, 5B, 8C, 9B.
 
@@ -362,6 +363,21 @@ Come si prova con un amico:
 4. Lui tocca «Entra» nel riquadro che gli compare; tu premi «Inizia».
 5. Durante la partita: l'amico chiude il gioco, dopo un turno lo riapre e tocca «Rientra».
 
+## Correzioni del 02/01/2027 (da provare)
+
+Chieste dall'utente il 02/01/2027, con due video da iPhone. Regole e carte invariate.
+
+1. **Vendita senza buchi:** comprata una carta, le altre tornano al centro scivolando.
+2. **Cambio di fase:** «Scontro!» e «Reclutamento» sullo stendardo disegnato dall'utente (Gemini); la scritta la mette il gioco. Taverna, mano e colonna di destra si ritirano ai bordi e rientrano; l'avversario appare e si ritira.
+3. **Miccia a scatti, causa:** il video mostra che su iPhone la fiamma, ogni 100 ms, tornava all'inizio della corda e correva fino al punto giusto. Veniva da una transizione di `left` calcolata da una variabile, riavviata a ogni passo dell'orologio. Nel motore di Safari su computer (WebKitGTK) il difetto non si riproduce: la causa è letta dal video e dal codice. Ora corda e fiamma hanno un'unica animazione lineare lunga 10 secondi, che si ferma col tempo. Il numero dei secondi nel video cambiava già circa una volta al secondo.
+4. **Titoli** «Battaglia» e «Scegli il tuo eroe» staccati dal bordo in alto.
+5. **«Inizio scontro»** e le altre scritte sulle creature avversarie restano sulla creatura, senza coprire l'eroe.
+6. **Stendardi non utilizzabili:** smorti e senza bagliore, ma col colore e il simbolo riconoscibili.
+
+Provato: `npm test`, `npm run prova` (compresi amici e online), e una partita online con il server in locale nel motore di Safari su computer (WebKitGTK): carte riallineate, 253 fotogrammi di miccia senza ritorni (passo massimo 1,1 punti), nessun errore. **Non provato su un iPhone.**
+
+Miccia più bella: due prompt nuovi (voci 97 e 98) nella pagina di `immagini-ia`; si monta quando arrivano le immagini.
+
 ## Compito 10: sei categorie nuove (da fare)
 
 Chiesto dall'utente il 01/01/2027. Solo annotato, non realizzato.
@@ -376,3 +392,10 @@ Aggiunto il 02/01/2027, solo annotato, non realizzato: **8 nuovi eroi** (16 in t
 - Originali, alcuni legati alle nuove categorie, ognuno con un potere diverso.
 - Nessun nome o potere copiato dal gioco di riferimento.
 - Nomi, poteri e numeri li approva l'utente **prima** di realizzarli; i ritratti li genera lui con Gemini.
+
+## Compito 18: aggiornamenti periodici (da fare)
+
+Chiesto dall'utente il 02/01/2027. Solo annotato, non realizzato.
+
+- Finito il gioco, pubblicare a intervalli nuove categorie, eroi, carte, eventi e sfide.
+- Dal compito 10 in poi, dati e codice vanno preparati perché si possano aggiungere contenuti senza rifare il gioco e senza rompere partite e collezioni già salvate.
