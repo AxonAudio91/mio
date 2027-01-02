@@ -1878,5 +1878,185 @@
   "fondo": null,
   "riusata": false,
   "attesa": false
+ },
+ {
+  "n": 189,
+  "file": "189-potere-gruna.png",
+  "titolo": "Potere: Nessuno alle spalle (Gruna)",
+  "gruppo": "Da fare adesso: icone dei poteri degli eroi",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 190,
+  "file": "190-potere-sibilla.png",
+  "titolo": "Potere: Scorte d'inverno (Sibilla)",
+  "gruppo": "Da fare adesso: icone dei poteri degli eroi",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 191,
+  "file": "191-potere-ferrante.png",
+  "titolo": "Potere: Pochi ma fidati (Ferrante)",
+  "gruppo": "Da fare adesso: icone dei poteri degli eroi",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 192,
+  "file": "192-potere-orsolo.png",
+  "titolo": "Potere: Muro a secco (Orsolo)",
+  "gruppo": "Da fare adesso: icone dei poteri degli eroi",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 193,
+  "file": "193-potere-malerba.png",
+  "titolo": "Potere: Ingrediente segreto (Zia Malerba)",
+  "gruppo": "Da fare adesso: icone dei poteri degli eroi",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 194,
+  "file": "194-potere-cenerino.png",
+  "titolo": "Potere: Scintille (Mastro Cenerino)",
+  "gruppo": "Da fare adesso: icone dei poteri degli eroi",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 195,
+  "file": "195-potere-baratto.png",
+  "titolo": "Potere: Impegnare l'elmo (Fra Baratto)",
+  "gruppo": "Da fare adesso: icone dei poteri degli eroi",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 196,
+  "file": "196-potere-agata.png",
+  "titolo": "Potere: Foglia d'oro (Agata)",
+  "gruppo": "Da fare adesso: icone dei poteri degli eroi",
+  "formato": "1:1",
+  "fondo": "verde",
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 197,
+  "file": "197-creatura-signora-delle-iene.png",
+  "titolo": "Signora delle Iene",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 198,
+  "file": "198-creatura-istigatrice-sul-barile.png",
+  "titolo": "Istigatrice sul Barile",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 199,
+  "file": "199-creatura-testa-d-ariete.png",
+  "titolo": "Testa d'Ariete",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 200,
+  "file": "200-creatura-suonatrice-del-grande-corno.png",
+  "titolo": "Suonatrice del Grande Corno",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 201,
+  "file": "201-gettone-iena-ridente.png",
+  "titolo": "Iena Ridente",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 202,
+  "file": "202-creatura-pinguino-cassiere.png",
+  "titolo": "Pinguino Cassiere",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 203,
+  "file": "203-creatura-yeti-sulla-soglia.png",
+  "titolo": "Yeti sulla Soglia",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 204,
+  "file": "204-creatura-cigna-dell-aurora.png",
+  "titolo": "Cigna dell'Aurora",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 205,
+  "file": "205-creatura-intagliatrice-di-soldatini.png",
+  "titolo": "Intagliatrice di Soldatini",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
+ },
+ {
+  "n": 206,
+  "file": "206-gettone-soldatino-di-brina.png",
+  "titolo": "Soldatino di Brina",
+  "gruppo": "Da fare adesso: carte nuove approvate",
+  "formato": "3:4",
+  "fondo": null,
+  "riusata": false,
+  "attesa": false
  }
 ]

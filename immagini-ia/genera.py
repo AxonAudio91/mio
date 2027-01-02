@@ -119,21 +119,42 @@ for nome, fazione, soggetto in PF.GETTONI_NUOVI:
     disegno('Nuovi gettoni', 'creatura', 'gettone', nome, soggetto, False, fazione)
 nuovi_gruppi.insert(0, 'Nuovi gettoni')
 
+# 10E e icone dei poteri nuovi: in coda (da 189), così i numeri già dati non cambiano.
+import prompt_ondata1 as O1
+from prompt import _icona
+sys.path.insert(0, str(QUI.parent / 'proposte/ondata1'))
+import importlib.util
+spec = importlib.util.spec_from_file_location('ondata1', QUI.parent / 'proposte/ondata1/dati.py')
+ondata = importlib.util.module_from_spec(spec); spec.loader.exec_module(ondata)
+ICONE_NUOVE, CARTE_NUOVE = 'Da fare adesso: icone dei poteri degli eroi', 'Da fare adesso: carte nuove approvate'
+for file, titolo, soggetto in O1.ICONE:
+    f_, titolo_, formato, rif, testo, fondo = _icona(file, titolo, soggetto)
+    aggiungi(ICONE_NUOVE, f_, titolo_, formato, rif, testo, False, fondo)
+approvate = [f for f in ondata.FAZIONI if f.get('approvata')]
+assert list(O1.CREATURE) == [f['nome'] for f in approvate]
+for f in approvate:
+    gettoni = {g[1] for g in f['gettoni']}
+    soggetti = O1.CREATURE[f['nome']]
+    assert [s[0] for s in soggetti] == [c[1] for c in f['creature'] + f['gettoni']], f['nome']
+    for nome, soggetto in soggetti:
+        disegno(CARTE_NUOVE, 'creatura', 'gettone' if nome in gettoni else 'creatura', nome, soggetto, False, f['nome'])
+
+# Le voci fino alla 188: già generate e montate.
 # Le voci fino alla 98 sono già state generate: la pagina le tiene chiuse in fondo e non le conta.
 # Quelle «in attesa» si vedono ma non si generano finché la prova non è approvata.
 for v in voci:
     v['attesa'] = False
-    v['fatta'] = v['n'] <= 101 or v['n'] == 112 or 113 <= v['n'] <= 116
+    v['fatta'] = v['n'] <= 188
     if v['fatta']:
         v['attesa'] = False
     if 96 < v['n'] <= 98:
         v['gruppo'] = 'La miccia'
 # Le fazioni nuove stanno in cima alla pagina.
-gruppi[:] = nuovi_gruppi + [g for g in gruppi if g != 'Tavolo nuovo' and g not in nuovi_gruppi] + ['La miccia']
+gruppi[:] = [ICONE_NUOVE, CARTE_NUOVE] + nuovi_gruppi + [g for g in gruppi if g not in ('Tavolo nuovo', ICONE_NUOVE, CARTE_NUOVE) and g not in nuovi_gruppi] + ['La miccia']
 
-assert len(voci) == 188 and sum(v['riusata'] for v in voci) == 3
+assert len(voci) == 206 and sum(v['riusata'] for v in voci) == 3
 assert sum(v['fondo'] == 'magenta' for v in voci) == 9
-assert len(PROVA_5C) == 3 and sum(not v['fatta'] and not v['riusata'] for v in voci) == 14 + 68
+assert len(PROVA_5C) == 3 and sum(not v['fatta'] and not v['riusata'] for v in voci) == 8 + 10
 
 # le tre immagini della prova, da allegare in Gemini
 rifs = {}

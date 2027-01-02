@@ -24,7 +24,7 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 02/01/2
 | 10B | Prime due fazioni giocabili (Zannaferro, Stirpe del Gelo) | da provare |
 | 10C | Le altre quattro fazioni giocabili | da provare |
 | 10D | Gli 8 eroi nuovi (16 in tutto) | da provare |
-| 10E | Più carte per ogni fazione (circa 22 creature per tutte le 10) | da fare |
+| 10E | Più carte per ogni fazione (circa 22 creature per tutte le 10) | in corso |
 | 5C | Coerenza grafica (immagini 102–111 e 117–120 montate) | da provare |
 | 7B | Difficoltà del computer | da fare |
 | 9C | Duello 1 contro 1 | da fare |
@@ -481,9 +481,18 @@ Prove: 382 automatiche, quelle nel browser (gioco, amici, online), 6000 partite 
 
 Cosa prova l'utente: qualche partita contro il computer, poi una online.
 
-## Compito 10E: più carte per ogni fazione (da fare, dopo il 10D)
+## Compito 10E: più carte per ogni fazione (in corso: prima ondata, solo progetto)
 
-Annotato il 02/01/2027 per richiesta dell'Architetto, non progettato.
+### Prima ondata (02/01/2027)
+
+4 creature nuove per ognuna delle 10 fazioni (40, più 6 gettoni): [ONDATA_1.md](ONDATA_1.md), pagina da telefono in `proposte/ondata1/`, copia privata dell'utente: https://claude.ai/artifact/RUHaHWnAAafD7fTUQ3PVhx (si ripubblica sullo stesso link). Gioco e dati del gioco non toccati; 10B, 10C e 10D restano «da provare».
+
+- **Approvate:** Zannaferro e Stirpe del Gelo, gettoni compresi. Prompt Gemini: voci 197-206.
+- **Da approvare:** le altre otto. Per ogni fazione approvata si aggiungono i soggetti in `immagini-ia/prompt_ondata1.py`.
+- Icone dei poteri degli 8 eroi nuovi: prompt alle voci 189-196, da generare; poi vanno montate.
+- Piccole novità per il motore, quando si monterà: dare Provocazione (Lanterne) e Rinascita (Figli della Mezzanotte) durante lo scontro.
+- Numeri non provati. Nomi controllati a memoria, non con una ricerca.
+- Triple: misura su 300 partite con carte finte in [ONDATA_1.md](ONDATA_1.md); da decidere prima della seconda ondata (4 fazioni per partita, quante creature in tutto).
 
 - Obiettivo: circa 22 creature per ciascuna delle 10 fazioni, vecchie e nuove.
 - Si aggiungono a ondate di 4-5 per fazione, ognuna approvata dall'utente e bilanciata.

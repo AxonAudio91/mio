@@ -63,3 +63,7 @@ Portrait of one game hero, waist-up, facing the viewer. Subject: An elegant, hau
 ```
 Portrait of one game creature, facing the viewer. Subject: A young stag whose branching antlers are full of white blossoms and green leaves, wearing a short violet cape. Vertical 3:4 image, face in the upper middle, space around the antlers. The chest and cape continue down and reach the bottom edge of the image: no pointed or ragged cut. Background: one flat, uniform, pure magenta (#FF00FF), no scenery, no gradient, no shadow. No magenta or pink on the subject. Hand-painted fantasy game art with a clean dark outline and soft painterly shading. No text, no watermark.
 ```
+
+## Icone dei poteri nuovi e 10E (02/01/2027)
+
+Voci 189-196: icone dei poteri degli 8 eroi nuovi. Da 197: carte approvate del 10E, una fazione alla volta. Soggetti in `prompt_ondata1.py`; si aggiungono in coda. Le voci fino alla 188 sono fatte e la pagina le tiene chiuse in fondo.
