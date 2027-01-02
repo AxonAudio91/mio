@@ -380,9 +380,9 @@ Provato: `npm test`, `npm run prova` (compresi amici e online), e una partita on
 
 Corda e fiamma generate dall'utente (voci 97 e 98), montate con `strumenti/miccia-immagini.py`. Il movimento è quello approvato. Provata nel motore di Safari su computer, non su un iPhone.
 
-## Compito 9C: Duello 1 contro 1 (in attesa delle scelte dell'utente)
+## Compito 9C: Duello 1 contro 1 (rimandato dall'utente il 02/01/2027, non realizzato)
 
-Prima di realizzarlo vanno scelti il bilanciamento di danni e durata e il comportamento alla disconnessione. Stima su 200 partite tra due avversari automatici: con 30 di vita e il tetto 5/10/15, mediana 11 turni (8 su 10 tra 8 e 13); senza tetto, mediana 10 turni e colpi fino a 35.
+Si riprende dopo un altro lavoro che l'Architetto conosce. Prima di realizzarlo vanno scelti il bilanciamento di danni e durata e il comportamento alla disconnessione. Stima su 200 partite tra due avversari automatici: con 30 di vita e il tetto 5/10/15, mediana 11 turni (8 su 10 tra 8 e 13); senza tetto, mediana 10 turni e colpi fino a 35.
 
 ## Compito 10: sei categorie nuove (da fare)
 
