@@ -105,6 +105,7 @@
 | 01/01/2027 | Attacco, morte ed evocazione senza le voci delle singole carte (scelta del Costruttore) | Coprivano i colpi di legno |
 | 01/01/2027 | Riquadri delle spiegazioni con la targa dell'utente; solo i poteri speciali, niente «Fine turno», niente testo ripetuto | Richiesta dell'utente |
 | 01/01/2027 | Fuori dall'elenco dell'utente anche «Evocare» e «Dorata» (scelta del Costruttore) | Non sono tra i poteri elencati |
+| 02/01/2027 | Compito 8C e targa delle spiegazioni approvati | Detto dall'utente |
 
 ## Da decidere
 

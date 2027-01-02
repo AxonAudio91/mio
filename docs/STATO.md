@@ -18,7 +18,7 @@ Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 01/01/2
 | 8B | Effetti e suoni propri per ogni carta | approvato |
 | 9A | Accesso e amici | approvato |
 | 5B | Ritocco del tavolo | approvato |
-| 8C | Suoni e scontri più seri | da provare |
+| 8C | Suoni e scontri più seri | approvato |
 | 9B | Partite online | da fare |
 | 10 | Più eroi, creature, fazioni (sei categorie nuove), bilanciamento | da fare |
 | 11 | Missioni e classifica | da fare |
@@ -318,7 +318,7 @@ Da fare dall'utente, una volta: account Cloudflare e i tre segreti del repositor
 
 Non compreso: partite online (9B).
 
-## Compito 8C: suoni e scontri più seri (da provare)
+## Compito 8C: suoni e scontri più seri (approvato dall'utente il 02/01/2027)
 
 Chiesto dall'utente il 01/01/2027. Scelta fatta lo stesso giorno sulla [pagina di prova](https://axonaudio91.github.io/mio/galleria-scontro.html): suono **A «Legno secco»**, movimento **«Semplice»**. Le prime versioni con ferro e scudi erano state scartate («troppo metallico, una roba più legnosa senza troppi fronzoli»).
 
@@ -334,7 +334,7 @@ Provato: `npm test`, `npm run build`, `python3 strumenti/prova.py`, scontri veri
 
 Per chi sviluppa: `python3 strumenti/suoni-scontro.py CARTELLA_KENNEY CARTELLA_VCSL` rifà suoni di prova e del gioco; le varianti sono in `VARIANTI` (`src/audio/audio.ts`). La pagina di prova resta (`src/scontro-prova/`), si può togliere dopo l'approvazione.
 
-## Targa delle spiegazioni (da provare)
+## Targa delle spiegazioni (approvata dall'utente il 02/01/2027)
 
 Chiesta dall'utente il 01/01/2027, fuori dai compiti numerati.
 
