@@ -115,3 +115,34 @@ EROI = [
  dict(nome="Fra Baratto", fazione="Per tutti", potere="Impegnare l'elmo", costo=0, armatura=20, testo="Perdi 3 armatura e ottieni 1 moneta.", aspetto="Frate rotondo al banco dei pegni, che morde una moneta."),
  dict(nome="Agata la Doratrice", fazione="Per tutti", potere="Foglia d'oro", costo=None, armatura=14, testo="Quando giochi una creatura dorata, le tue creature ottengono +3/+3.", aspetto="Artigiana riccia con lenti da lavoro che soffia una nuvola di foglia d'oro."),
 ]
+
+# Gettoni proposti il 02/01/2027: DA APPROVARE. Le carte in FAZIONI restano quelle approvate
+# finché l'utente non dice sì. Carta: (attacco, salute, testo, testo_dorata).
+GETTONI_PROPOSTI = {
+ "zannaferro": dict(nome="Gemello Superstite", att=2, sal=2, testo="Nessun effetto.", oro=None,
+   aspetto="Uno dei due gemelli goblin rimasto solo, furioso, con due mannaie.",
+   carta="Gemelli delle Mannaie",
+   nuova=(2,3,"Doppio attacco. Commiato: evoca un Gemello Superstite 2/2.","Doppio attacco. Commiato: evoca un Gemello Superstite 4/4."),
+   perche="Quando i gemelli cadono, uno si rialza e continua. Per compensare perdono 1 di attacco.", regola=None),
+ "gelo": dict(nome="Testa di Pupazzo", att=1, sal=2, testo="Commiato: una creatura nemica a caso perde 2 attacco.", oro="Commiato: una creatura nemica a caso perde 4 attacco.",
+   aspetto="La testa del pupazzo di neve che saltella da sola, con l'elmo di latta storto.",
+   carta="Pupazzo di Guardia",
+   nuova=(1,4,"Provocazione. Commiato: evoca una Testa di Pupazzo 1/2.","Provocazione. Commiato: evoca una Testa di Pupazzo 2/4."),
+   perche="Il pupazzo si rompe e la testa continua a dare fastidio. Il togliere attacco passa al gettone.", regola=None),
+ "mezzanotte": dict(nome="Gufetto Spettinato", att=1, sal=1, testo="Nessun effetto.", oro=None,
+   aspetto="Piccolo gufo arruffato con gli occhi spalancati.",
+   carta="Ululatore",
+   nuova=(2,3,"Commiato: evoca un Gufetto Spettinato 1/1, poi i tuoi altri Figli della Mezzanotte ottengono +2/+1.","Commiato: evoca un Gufetto Spettinato 2/2, poi i tuoi altri Figli della Mezzanotte ottengono +4/+2."),
+   perche="Il richiamo porta un piccolo rinforzo. Uno muore e uno arriva, quindi i posti vuoti non cambiano.", regola=None),
+ "spaccamonti": dict(nome="Masso", att=1, sal=3, testo="Provocazione.", oro=None,
+   aspetto="Un masso tondo con due occhietti, mezzo piantato a terra.",
+   carta="Frana Ambulante",
+   nuova=(2,5,"Commiato: evoca un Masso 1/3, poi i tuoi altri Spaccamonti ottengono +3 salute.","Commiato: evoca un Masso 2/6, poi i tuoi altri Spaccamonti ottengono +6 salute."),
+   perche="La frana si ferma e lascia un masso che fa da muro. Per compensare la Frana perde 2 di salute.", regola=None),
+ "megere": dict(nome="Barattolo Saltellante", att=1, sal=1, testo="Nessun effetto. Si può vendere come le altre creature.", oro=None,
+   aspetto="Un barattolo di vetro con zampette, pieno di intruglio viola.",
+   carta="Megera Apprendista",
+   nuova=(1,2,"Quando vendi una creatura, ottiene +1/+1. Arrivo: evoca un Barattolo Saltellante 1/1.","Quando vendi una creatura, ottiene +2/+2. Arrivo: evoca un Barattolo Saltellante 2/2."),
+   perche="Un ingrediente pronto da vendere: dà 1 moneta e fa crescere le Megere. Per compensare l'Apprendista perde 1 di attacco.",
+   regola="<b>Evocare mentre si recluta</b> (regola nuova). Oggi i gettoni compaiono solo in battaglia. Il Barattolo compare sul tavolo, a destra della Megera, e resta finché non lo vendi. Senza un posto libero non compare."),
+}

@@ -165,3 +165,15 @@ Novità:
 | Mastro Cenerino | Vermi di Brace | Scintille | passivo | 10 | Inizio scontro: infligge 1 danno a 2 creature nemiche a caso. | Spazzacamino minuto seduto nel camino, che nutre un vermetto. |
 | Fra Baratto | Per tutti | Impegnare l'elmo | 0 | 20 | Perdi 3 armatura e ottieni 1 moneta. | Frate rotondo al banco dei pegni, che morde una moneta. |
 | Agata la Doratrice | Per tutti | Foglia d'oro | passivo | 14 | Quando giochi una creatura dorata, le tue creature ottengono +3/+3. | Artigiana riccia con lenti da lavoro che soffia una nuvola di foglia d'oro. |
+
+## Gettoni proposti (da approvare)
+
+Le carte qui sopra restano quelle approvate finché l'utente non dice sì. Vermi di Brace ha già il Vermetto.
+
+| Fazione | Gettone | Att/Sal (dorata) | Effetto | Lo evoca | Carta dopo la modifica |
+|---|---|---|---|---|---|
+| Zannaferro | Gemello Superstite | 2/2 (4/4) | Nessun effetto. | Gemelli delle Mannaie | 2/3. Doppio attacco. Commiato: evoca un Gemello Superstite 2/2. |
+| Stirpe del Gelo | Testa di Pupazzo | 1/2 (2/4) | Commiato: una creatura nemica a caso perde 2 attacco. | Pupazzo di Guardia | 1/4. Provocazione. Commiato: evoca una Testa di Pupazzo 1/2. |
+| Figli della Mezzanotte | Gufetto Spettinato | 1/1 (2/2) | Nessun effetto. | Ululatore | 2/3. Commiato: evoca un Gufetto Spettinato 1/1, poi i tuoi altri Figli della Mezzanotte ottengono +2/+1. |
+| Spaccamonti | Masso | 1/3 (2/6) | Provocazione. | Frana Ambulante | 2/5. Commiato: evoca un Masso 1/3, poi i tuoi altri Spaccamonti ottengono +3 salute. |
+| Megere della Palude | Barattolo Saltellante | 1/1 (2/2) | Nessun effetto. Si può vendere come le altre creature. | Megera Apprendista | 1/2. Quando vendi una creatura, ottiene +1/+1. Arrivo: evoca un Barattolo Saltellante 1/1. |

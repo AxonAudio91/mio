@@ -460,6 +460,10 @@ Da controllare nel 10B-10D:
 - il regolamento dice «4 fazioni» per «una creatura di ogni fazione»: diventerà «ogni fazione presente»;
 - nomi controllati solo a memoria contro il gioco di riferimento, non con una ricerca.
 
+### Aggiunta al 10A: gettoni (da approvare, 02/01/2027)
+
+Chiesta dall'utente tramite l'Architetto. Proposti cinque gettoni (Gemello Superstite, Testa di Pupazzo, Gufetto Spettinato, Masso, Barattolo Saltellante); i Vermi di Brace hanno già il Vermetto. Ognuno cambia una carta approvata: finché l'utente non dice sì, vale la carta di prima. Il Barattolo richiede una regola nuova, evocare durante il reclutamento. Dettaglio in [FAZIONI_NUOVE.md](FAZIONI_NUOVE.md) e nella pagina di approvazione. A ogni sì si aggiunge il prompt Gemini. Briciola, Moccolo e le carte attuali non cambiano.
+
 ## Compito 18: aggiornamenti periodici (da fare)
 
 Chiesto dall'utente il 02/01/2027. Solo annotato, non realizzato.
