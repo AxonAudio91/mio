@@ -1,6 +1,6 @@
 # Stato dei compiti
 
-Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 01/01/2027.
+Stati possibili: da fare, in corso, da provare, approvato. Aggiornato il 02/01/2027.
 
 | N. | Compito | Stato |
 |---|---|---|
